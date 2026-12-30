@@ -1,0 +1,37 @@
+name: Mistake in a lesson
+description: Something in a lesson is wrong, confusing or marked unfairly.
+title: 'Lesson: '
+body:
+  - type: input
+    # The app fills this in. src/app/links.ts uses its ID.
+    id: where
+    attributes:
+      label: Where is it?
+      description: The language, lesson and step. The app fills this in if you came from there.
+      placeholder: rust, moves/use-after-move
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Something is incorrect
+        - A good answer was marked wrong
+        - It's confusing
+        - A spelling or language mistake
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: If a good answer was marked wrong, include your answer.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you put it?
+      description: Optional. A better version, or a link that explains it.

@@ -1,0 +1,6 @@
+# Reviews and anything else can use a blank issue.
+blank_issues_enabled: true
+contact_links:
+  - name: Review a lesson
+    url: https://github.com/tvcsantos/ippo/blob/main/CONTRIBUTING.md#review-a-lesson-without-coding
+    about: Tell us whether a lesson is correct and clear. You don't need to write code.

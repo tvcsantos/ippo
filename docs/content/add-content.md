@@ -166,7 +166,7 @@ Learners can choose any language in the list. With one that has no comparisons, 
 
 ## Add a language
 
-This is the one kind of content that also needs small changes to the project. Please [open an issue](https://github.com/tvcsantos/ippo/issues) first, because a course is a lot of work and needs reviewers.
+This is the one kind of content that also needs small changes to the project. Please [suggest it](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) first, because a course is a lot of work and needs reviewers.
 
 1. **Create the folder**, such as `content/go`, with `language.yaml`, `concepts.yaml` and at least one unit. Its `id` must be a name that [Shiki](https://shiki.style/languages) knows, such as `go`.
 

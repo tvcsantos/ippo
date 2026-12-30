@@ -1,0 +1,32 @@
+name: Problem with the app
+description: Something doesn't work, looks wrong or is hard to use.
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please don't attach a backup file, because it contains your learning history.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Say what you expected instead. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      placeholder: |
+        1. Open Settings
+        2. Choose …
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: Say if you installed Ippo, or use a screen reader or only a keyboard.
+      placeholder: iPhone 15, Safari, installed
+    validations:
+      required: true

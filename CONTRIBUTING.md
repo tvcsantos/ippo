@@ -2,13 +2,14 @@
 
 Thank you for helping. You don't need to be an expert, and you don't need to write code.
 
-| You'd like to                             | Start here                                                     |
-| ----------------------------------------- | -------------------------------------------------------------- |
-| Say whether a lesson is correct and clear | [Review a lesson](#review-a-lesson-without-coding)             |
-| Report a mistake or a problem             | [Report a problem](#report-a-problem)                          |
-| Write a lesson, exercise or comparison    | [Add content](docs/content/add-content.md)                     |
-| Fix or improve the app                    | [Change the code](#change-the-code)                            |
-| Add a new kind of question                | [Add an exercise type](docs/contributing/add-exercise-type.md) |
+| You'd like to                             | Start here                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Say whether a lesson is correct and clear | [Review a lesson](#review-a-lesson-without-coding)                                                |
+| Report a mistake or a problem             | [Report a problem](#report-a-problem)                                                             |
+| Suggest a lesson or a language            | [Fill in the content form](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) |
+| Write a lesson, exercise or comparison    | [Add content](docs/content/add-content.md)                                                        |
+| Fix or improve the app                    | [Change the code](#change-the-code)                                                               |
+| Add a new kind of question                | [Add an exercise type](docs/contributing/add-exercise-type.md)                                    |
 
 ## Review a lesson without coding
 
@@ -92,8 +93,8 @@ The checks run on GitHub. If one fails, open it to see what's wrong, or ask for 
 
 ## Report a problem
 
-- **In a lesson:** choose **Report a problem** under any step in the app. It opens an issue that says where you were.
-- **In the app:** [open an issue](https://github.com/tvcsantos/ippo/issues/new) with what you did, what you expected, what happened, and your device and browser.
+- **In a lesson:** choose **Report a problem** under any step in the app. It opens a form that says where you were. You can also [open the form yourself](https://github.com/tvcsantos/ippo/issues/new?template=lesson-mistake.yml).
+- **In the app:** [fill in the bug form](https://github.com/tvcsantos/ippo/issues/new?template=bug.yml).
 
 Issues are public. Don't attach a backup file, because it contains your learning history.
 

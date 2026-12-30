@@ -157,7 +157,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] **5.7** Document the content schema and how to add a language, lesson, exercise and comparison
 - [x] **5.8** Document how to add an exercise type
 - [x] **5.9** Write the contributing guide, including how to review a lesson without coding
-- [ ] **5.10** Add issue templates for lesson mistakes, bugs and new content
+- [x] **5.10** Add issue templates for lesson mistakes, bugs and new content
 
 ### Publishing
 

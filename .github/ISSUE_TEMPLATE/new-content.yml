@@ -1,0 +1,42 @@
+name: New content
+description: Suggest a lesson, an exercise, a comparison or a language.
+title: 'Content: '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: The guide explains how to [add content](https://github.com/tvcsantos/ippo/blob/main/docs/content/add-content.md). An idea is enough to start.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to add?
+      options:
+        - A lesson
+        - An exercise
+        - A comparison with another language
+        - A new language
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it teach?
+      description: Say where it fits, such as the lesson it comes after.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why does it help learners?
+      description: Optional. For example, a mistake that people often make.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - Yes, I can write it
+        - I can review it
+        - No, it's only an idea
+    validations:
+      required: true

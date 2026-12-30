@@ -108,7 +108,7 @@ test('the catalogue and problem reports lead to the right places', async ({
     page.getByRole('link', { name: 'Report a problem' }),
   ).toHaveAttribute(
     'href',
-    /github\.com\/tvcsantos\/ippo\/issues\/new\?title=Problem\+in\+rust%3A\+moves%2F/,
+    /github\.com\/tvcsantos\/ippo\/issues\/new\?template=lesson-mistake\.yml&.*where=rust%2C\+moves%2F/,
   );
 });
 
