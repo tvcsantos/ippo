@@ -77,30 +77,30 @@ Tasks marked **(you)** need the project owner.
 
 ### Design
 
-- [ ] **3.1** Finalise typography, colour, spacing, icons and motion, with checked contrast
-- [ ] **3.2** Sketch mascot options
-- [ ] **3.3** **(you)** Choose a mascot
-- [ ] **3.4** Create the app icon, mascot artwork and lesson celebration, with reduced-motion versions
+- [x] **3.1** Finalise typography, colour, spacing, icons and motion, with checked contrast
+- [x] **3.2** Sketch mascot options
+- [x] **3.3** **(you)** Choose a mascot
+- [x] **3.4** Create the app icon, mascot artwork and lesson celebration, with reduced-motion versions
 
 ### Screens
 
-- [ ] **3.5** Complete onboarding, including language choice, skipping and placement
-- [ ] **3.6** Complete home: path, goal, streak, XP, due reviews and enrolled languages
-- [ ] **3.7** Build the language catalogue, listing only courses with content
-- [ ] **3.8** Build the stepping-stone learning path with every lesson state
-- [ ] **3.9** Build practice: weak concepts, mistakes, due reviews, topics and random
-- [ ] **3.10** Build profile: statistics, activity, mastery, XP and streaks
-- [ ] **3.11** Build settings: modes, familiar languages, goals, appearance, accessibility and hiding gamification
-- [ ] **3.12** Show a label on unreviewed lessons and a link for reporting problems
+- [x] **3.5** Complete onboarding, including language choice, skipping and placement
+- [x] **3.6** Complete home: path, goal, streak, XP, due reviews and enrolled languages
+- [x] **3.7** Build the language catalogue, listing only courses with content
+- [x] **3.8** Build the stepping-stone learning path with every lesson state
+- [x] **3.9** Build practice: weak concepts, mistakes, due reviews, topics and random
+- [x] **3.10** Build profile: statistics, activity, mastery, XP and streaks
+- [x] **3.11** Build settings: modes, familiar languages, goals, appearance, accessibility and hiding gamification
+- [x] **3.12** Show a label on unreviewed lessons and a link for reporting problems
 
 ### Data and offline
 
-- [ ] **3.13** Implement versioned progress export
-- [ ] **3.14** Implement import with validation, a preview and safe merging
-- [ ] **3.15** Request persistent storage and suggest backups occasionally
-- [ ] **3.16** Make the app installable and available offline, with short install instructions
-- [ ] **3.17** Apply updates only between lessons
-- [ ] **3.18** Handle storage failures with a clear message
+- [x] **3.13** Implement versioned progress export
+- [x] **3.14** Implement import with validation, a preview and safe merging
+- [x] **3.15** Request persistent storage and suggest backups occasionally
+- [x] **3.16** Make the app installable and available offline, with short install instructions
+- [x] **3.17** Apply updates only between lessons
+- [x] **3.18** Handle storage failures with a clear message
 
 **Done when:** every screen uses real data, the app works offline after one visit, and two separate histories merge without loss or duplicates.
 

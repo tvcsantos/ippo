@@ -1,0 +1,10 @@
+/* Leaves room for the navigation bar at the bottom of a phone. */
+.shell {
+  padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 48rem) {
+  .shell {
+    padding-bottom: 0;
+  }
+}

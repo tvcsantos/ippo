@@ -1,0 +1,38 @@
+.choose {
+  display: grid;
+  /* A long file name must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.choose label {
+  font-weight: 650;
+}
+
+.choose input {
+  max-width: 100%;
+}
+
+.choose input::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: var(--space-3);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choose [data-failed='true'] {
+  color: var(--bad);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

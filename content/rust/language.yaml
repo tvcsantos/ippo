@@ -3,3 +3,8 @@ id: rust
 name: Rust
 summary: A fast language that catches memory mistakes before your program runs.
 units: [ownership]
+placement:
+  - moves/use-after-move
+  - moves/second-call
+  - moves/keep-both
+  - moves/which-moves

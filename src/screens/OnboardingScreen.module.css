@@ -1,35 +1,28 @@
 .header {
-  margin-block: var(--space-5) var(--space-6);
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.header h1 {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
 }
 
 .header p {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--ink-soft);
-  font-size: 1.125rem;
+  font-size: var(--text-l);
 }
 
-.form {
-  display: grid;
-  gap: var(--space-6);
+.language {
+  margin-bottom: var(--space-6);
 }
 
-.field {
-  display: grid;
-  gap: var(--space-2);
+.restore {
+  margin-top: var(--space-6);
 }
 
-.field label {
-  font-weight: 650;
-}
-
-.field select {
-  min-height: 3rem;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.field p {
-  color: var(--ink-soft);
+.restore summary {
+  padding-block: var(--space-3);
+  color: var(--accent);
+  cursor: pointer;
 }

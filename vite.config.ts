@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 import { contentPlugin } from './tools/content/vitePlugin.ts';
 
@@ -9,6 +10,30 @@ export default defineConfig({
   plugins: [
     react(),
     contentPlugin([process.env.CONTENT_DIR ?? 'content/rust']),
+    VitePWA({
+      // src/app/offline.ts registers it and decides when to update.
+      injectRegister: false,
+      registerType: 'prompt',
+      workbox: { globPatterns: ['**/*.{html,js,css,woff2,svg,png}'] },
+      manifest: {
+        name: 'Ippo',
+        short_name: 'Ippo',
+        description: 'Learn programming languages one small step at a time.',
+        display: 'standalone',
+        background_color: '#f2f4f5',
+        theme_color: '#f2f4f5',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: 'icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+    }),
   ],
   test: {
     environment: 'jsdom',

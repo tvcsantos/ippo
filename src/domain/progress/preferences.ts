@@ -13,5 +13,19 @@ export const preferencesSchema = z.object({
       familiarLanguage: z.string().optional(),
     }),
   ),
+  theme: z.enum(['system', 'light', 'dark']).default('system'),
+  motion: z.enum(['system', 'reduced']).default('system'),
+  text: z.enum(['standard', 'large']).default('standard'),
+  /** Shows XP, levels and streaks. */
+  gamification: z.boolean().default(true),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
+
+/** What can be changed. The store adds the time. */
+export type PreferenceValues = Omit<Preferences, 'updatedAt'>;
+
+export const defaultPreferences: Preferences = preferencesSchema.parse({
+  updatedAt: '1970-01-01T00:00:00.000Z',
+  currentLanguage: '',
+  languages: {},
+});

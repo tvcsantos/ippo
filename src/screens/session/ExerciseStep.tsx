@@ -1,3 +1,4 @@
+import { BookOpen, CircleCheck, Eye, Lightbulb, RotateCcw } from 'lucide-react';
 import { useId, useState } from 'react';
 import { handlerFor, type Answer } from '../../domain/exercises/registry.ts';
 import type { ResolvedExercise } from '../../domain/learning/resolve.ts';
@@ -21,6 +22,8 @@ interface ExerciseStepProps {
   familiarLanguage: string | undefined;
   /** Attempts already saved, for example before a reload. */
   previousAttempts: number;
+  /** One attempt, without help or feedback. */
+  quiz?: boolean;
   onAnswer: (result: AnswerResult) => void;
   onContinue: () => void;
 }
@@ -31,6 +34,7 @@ export function ExerciseStep({
   exercise: { step, comparison, reminder },
   familiarLanguage,
   previousAttempts,
+  quiz = false,
   onAnswer,
   onContinue,
 }: ExerciseStepProps) {
@@ -47,14 +51,18 @@ export function ExerciseStep({
   const check = () => {
     if (status !== 'answering' || !handler.isAnswered(step, answer)) return;
     const evaluation = handler.evaluate(step, answer);
-    setStatus(evaluation.correct ? 'correct' : 'wrong');
-    setFeedback(evaluation.feedback);
     onAnswer({
       concepts: step.concepts,
       correct: evaluation.correct,
       attempt: previousAttempts + 1,
       assisted: help.hint || help.reminder,
     });
+    if (quiz) {
+      onContinue();
+      return;
+    }
+    setStatus(evaluation.correct ? 'correct' : 'wrong');
+    setFeedback(evaluation.feedback);
   };
 
   const reveal = () => {
@@ -85,13 +93,19 @@ export function ExerciseStep({
 
       {help.hint && !finished && (
         <div className={styles.help}>
-          <strong>Hint</strong>
+          <strong className={styles.label}>
+            <Lightbulb size={20} aria-hidden />
+            Hint
+          </strong>
           <RichText text={step.hint} />
         </div>
       )}
       {help.reminder && reminder && (
         <div className={styles.help}>
-          <strong>{reminder.step.title}</strong>
+          <strong className={styles.label}>
+            <BookOpen size={20} aria-hidden />
+            {reminder.step.title}
+          </strong>
           <ExplanationBody
             explanation={reminder}
             familiarLanguage={familiarLanguage}
@@ -102,7 +116,10 @@ export function ExerciseStep({
       <div role="status" id={feedbackId}>
         {status === 'wrong' && (
           <div className={styles.feedback} data-verdict="wrong">
-            <strong>Not quite</strong>
+            <strong className={styles.label}>
+              <RotateCcw size={20} aria-hidden />
+              Not quite
+            </strong>
             <RichText
               text={
                 feedback ??
@@ -116,7 +133,12 @@ export function ExerciseStep({
             className={styles.feedback}
             data-verdict={status === 'correct' ? 'correct' : 'revealed'}
           >
-            <strong>
+            <strong className={styles.label}>
+              {status === 'correct' ? (
+                <CircleCheck size={20} aria-hidden />
+              ) : (
+                <Eye size={20} aria-hidden />
+              )}
               {status === 'correct' ? 'Correct' : 'Here’s the answer'}
             </strong>
             <RichText text={step.explanation} />
@@ -134,7 +156,7 @@ export function ExerciseStep({
             type="submit"
             disabled={!handler.isAnswered(step, answer)}
           >
-            Check answer
+            {quiz ? 'Next' : 'Check answer'}
           </Button>
         )}
         {status === 'wrong' && (
@@ -164,7 +186,23 @@ export function ExerciseStep({
             Continue
           </Button>
         )}
-        {!finished && !help.hint && (
+        {quiz && (
+          <Button
+            variant="quiet"
+            onClick={() => {
+              onAnswer({
+                concepts: step.concepts,
+                correct: false,
+                attempt: previousAttempts + 1,
+                assisted: false,
+              });
+              onContinue();
+            }}
+          >
+            I don’t know
+          </Button>
+        )}
+        {!quiz && !finished && !help.hint && (
           <Button
             variant="quiet"
             onClick={() => {
@@ -174,7 +212,7 @@ export function ExerciseStep({
             Show hint
           </Button>
         )}
-        {!finished && reminder && !help.reminder && (
+        {!quiz && !finished && reminder && !help.reminder && (
           <Button
             variant="quiet"
             onClick={() => {

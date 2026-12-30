@@ -98,8 +98,8 @@ export async function loadCourse(directory: string): Promise<LoadedCourse> {
   if (problems.length > 0 || !language || !concepts) {
     throw new ContentError(problems);
   }
-  const { id, name, summary } = language;
-  const course = { id, name, summary, concepts, units };
+  const { id, name, summary, placement } = language;
+  const course = { id, name, summary, concepts, units, placement };
   const found = findProblems(course);
   if (found.length > 0) throw new ContentError(found);
   return { course, files };

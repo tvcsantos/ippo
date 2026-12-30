@@ -1,8 +1,11 @@
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { highlights } from 'virtual:content';
+import { reportProblemUrl } from '../app/links.ts';
 import { useProgressStore } from '../app/progressContext.ts';
 import { sessionSteps } from '../app/sessions.ts';
 import { openHome } from '../app/useHashRoute.ts';
+import { findLesson } from '../domain/content/course.ts';
 import type { Course } from '../domain/content/schema.ts';
 import type { Session } from '../domain/progress/derive.ts';
 import { Button } from '../ui/Button.tsx';
@@ -11,6 +14,7 @@ import { Page } from '../ui/Page.tsx';
 import { Stones } from '../ui/Stones.tsx';
 import { ExerciseStep } from './session/ExerciseStep.tsx';
 import { ExplanationStep } from './session/ExplanationStep.tsx';
+import { PlacementResult } from './session/PlacementResult.tsx';
 import { SessionSummary } from './session/SessionSummary.tsx';
 import styles from './SessionScreen.module.css';
 
@@ -24,7 +28,9 @@ export function SessionScreen({ course, session }: SessionScreenProps) {
     <HighlightsContext
       value={{ language: course.id, code: highlights[course.id] ?? {} }}
     >
-      {session.completed ? (
+      {session.completed && session.start.content.kind === 'placement' ? (
+        <PlacementResult course={course} session={session} />
+      ) : session.completed ? (
         <SessionSummary course={course} session={session} />
       ) : (
         <Player course={course} session={session} />
@@ -42,6 +48,10 @@ function Player({ course, session }: SessionScreenProps) {
     return next === -1 ? steps.length : next;
   });
   const current = steps[index];
+  const unreviewed =
+    current &&
+    findLesson(course, current.ref.split('/')[0] ?? '')?.review ===
+      'unreviewed';
 
   const finish = () => {
     void store.record({ type: 'session-completed', sessionId: session.id });
@@ -62,6 +72,7 @@ function Player({ course, session }: SessionScreenProps) {
       header={
         <div className={styles.bar}>
           <Button variant="quiet" onClick={openHome}>
+            <X size={20} aria-hidden />
             Leave
           </Button>
           <Stones done={index} total={steps.length} label="Session progress" />
@@ -84,6 +95,7 @@ function Player({ course, session }: SessionScreenProps) {
         <ExerciseStep
           key={current.ref}
           exercise={{ ...current, step: current.step }}
+          quiz={session.start.content.kind === 'placement'}
           familiarLanguage={session.start.familiarLanguage}
           previousAttempts={
             session.answers.filter((a) => a.exercise === current.ref).length
@@ -99,6 +111,18 @@ function Player({ course, session }: SessionScreenProps) {
           }}
           onContinue={next}
         />
+      )}
+      {current && (
+        <p className={styles.report}>
+          {unreviewed && 'Not yet reviewed by the community. '}
+          <a
+            href={reportProblemUrl(course.id, current.ref)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Report a problem
+          </a>
+        </p>
       )}
     </Page>
   );

@@ -26,6 +26,7 @@ export const course: Course = {
   ].map((concept) =>
     conceptSchema.parse({ ...concept, name: concept.id, summary: 'Summary' }),
   ),
+  placement: [],
   units: [
     {
       id: 'unit',

@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   useEffect,
   useRef,
@@ -156,15 +157,11 @@ export function ReorderCodeInput({
                         move(index, to);
                       }}
                     >
-                      <svg viewBox="0 0 16 16" aria-hidden="true">
-                        <path
-                          d={
-                            direction === 'up'
-                              ? 'M3 10l5-5 5 5'
-                              : 'M3 6l5 5 5-5'
-                          }
-                        />
-                      </svg>
+                      {direction === 'up' ? (
+                        <ChevronUp size={18} aria-hidden />
+                      ) : (
+                        <ChevronDown size={18} aria-hidden />
+                      )}
                     </button>
                   );
                 })}

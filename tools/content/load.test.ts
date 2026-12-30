@@ -110,6 +110,13 @@ it.each([
     'prerequisites: [copy-and-clone]',
     'circular prerequisites: moves → copy-and-clone → moves',
   ],
+  [
+    'an unknown placement exercise',
+    'language.yaml',
+    'moves/second-call',
+    'moves/gone',
+    'placement quiz: unknown exercise "moves/gone"',
+  ],
   ['broken YAML', 'concepts.yaml', '- id: moves', '- id: [', 'concepts.yaml'],
 ])('rejects %s', async (_, file, from, to, message) => {
   await change(file, from, to);

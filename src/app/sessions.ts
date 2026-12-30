@@ -1,5 +1,5 @@
 import type { Course } from '../domain/content/schema.ts';
-import { findLesson, isExercise } from '../domain/content/course.ts';
+import { findExercise, findLesson } from '../domain/content/course.ts';
 import {
   resolveForReview,
   resolveLesson,
@@ -9,7 +9,7 @@ import {
 import type { Session } from '../domain/progress/derive.ts';
 import type { EventOf } from '../domain/progress/events.ts';
 import { createId, type ProgressStore } from '../storage/progressStore.ts';
-import { openSession } from './useHashRoute.ts';
+import { openRoute } from './useHashRoute.ts';
 
 export type SessionContent = EventOf<'session-started'>['content'];
 
@@ -28,7 +28,7 @@ export function startSession(
     ...(familiarLanguage && { familiarLanguage }),
     content,
   });
-  openSession(sessionId);
+  openRoute({ name: 'session', id: sessionId });
 }
 
 /** The steps of a session. Content removed since it started is left out. */
@@ -44,13 +44,4 @@ export function sessionSteps(course: Course, session: Session): ResolvedStep[] {
       ? [resolveForReview(found.lesson, found.exercise, context)]
       : [];
   });
-}
-
-export function findExercise(course: Course, ref: string) {
-  const [lessonId = '', stepId] = ref.split('/');
-  const lesson = findLesson(course, lessonId);
-  const exercise = lesson?.steps
-    .filter(isExercise)
-    .find((step) => step.id === stepId);
-  return lesson && exercise ? { lesson, exercise } : undefined;
 }

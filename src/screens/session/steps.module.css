@@ -3,11 +3,12 @@
   /* Lets code scroll inside its block instead of widening the page. */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  animation: arrive var(--settle) var(--ease);
 }
 
 .step h2 {
   margin-bottom: var(--space-2);
-  font-size: 1.0625rem;
+  font-size: var(--text-l);
 }
 
 .actions {
@@ -26,6 +27,15 @@
   gap: var(--space-2);
   padding: var(--space-4);
   border-radius: var(--radius);
+  animation: arrive var(--settle) var(--ease);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--display);
+  font-weight: 700;
 }
 
 .help {
@@ -48,7 +58,7 @@
   background: var(--good-soft);
 }
 
-.feedback[data-verdict='correct'] > strong {
+.feedback[data-verdict='correct'] > .label {
   color: var(--good);
 }
 
@@ -56,12 +66,12 @@
   background: var(--bad-soft);
 }
 
-.feedback[data-verdict='wrong'] > strong {
+.feedback[data-verdict='wrong'] > .label {
   color: var(--bad);
 }
 
 .lead {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
 }
 
 .list {

@@ -1,0 +1,17 @@
+.form,
+.actions {
+  display: grid;
+}
+
+.form {
+  gap: var(--space-6);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.actions p {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+}

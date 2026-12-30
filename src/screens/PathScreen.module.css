@@ -1,0 +1,82 @@
+.path {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lesson:hover {
+  background: var(--accent-soft);
+}
+
+/* The stones wind from side to side like a real path. */
+.path li:nth-child(4n + 2) .lesson,
+.path li:nth-child(4n + 4) .lesson {
+  padding-left: 2.25rem;
+}
+
+.path li:nth-child(4n + 3) .lesson {
+  padding-left: 4rem;
+}
+
+.stone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.path li:nth-child(even) .stone {
+  border-radius: 45% 55% 48% 52% / 50% 62% 38% 50%;
+}
+
+.stone[data-status='available'],
+.stone[data-status='in-progress'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stone[data-status='completed'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.stone[data-status='known'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stone[data-status='needs-prerequisites'] {
+  border-style: dashed;
+}
+
+.status {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.details {
+  margin-block: var(--space-2) var(--space-4);
+}

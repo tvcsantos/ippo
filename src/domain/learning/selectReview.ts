@@ -1,8 +1,44 @@
 import { allLessons, isExercise, stepRef } from '../content/course.ts';
-import type { Course, LearningMode } from '../content/schema.ts';
+import type { Course, Exercise, LearningMode } from '../content/schema.ts';
 import { sessionsOf, type Progress } from '../progress/derive.ts';
 import { masteryKey, type ConceptMastery } from './mastery.ts';
 import { learningRules } from './rules.ts';
+
+interface UnlockedExercise {
+  ref: string;
+  exercise: Exercise;
+  suitsMode: boolean;
+}
+
+/** Exercises the learner has met, or already knew at placement. */
+export function unlockedExercises(
+  course: Course,
+  progress: Progress,
+  mode: LearningMode,
+): UnlockedExercise[] {
+  const completed = new Set(
+    sessionsOf(progress, course.id).flatMap(
+      ({ completed: done, start: { content } }) =>
+        done && content.kind === 'lesson' ? [content.lessonId] : [],
+    ),
+  );
+  return allLessons(course).flatMap((lesson) =>
+    lesson.steps
+      .filter(isExercise)
+      .filter(
+        (exercise) =>
+          completed.has(lesson.id) ||
+          exercise.concepts.every((id) =>
+            progress.mastery.has(masteryKey(course.id, id)),
+          ),
+      )
+      .map((exercise) => ({
+        ref: stepRef(lesson.id, exercise.id),
+        exercise,
+        suitsMode: !exercise.modes || exercise.modes.includes(mode),
+      })),
+  );
+}
 
 /**
  * Chooses exercises for the given concepts, most urgent concept first.
@@ -16,36 +52,15 @@ export function selectReviewExercises(
   concepts: ConceptMastery[],
   mode: LearningMode,
 ): string[] {
-  const sessions = sessionsOf(progress, course.id);
-  const completedLessons = new Set(
-    sessions.flatMap(({ completed, start: { content } }) =>
-      completed && content.kind === 'lesson' ? [content.lessonId] : [],
-    ),
-  );
   const lastAnswered = new Map<string, string>();
-  for (const answer of sessions.flatMap((session) => session.answers)) {
+  for (const answer of sessionsOf(progress, course.id).flatMap(
+    (session) => session.answers,
+  )) {
     const previous = lastAnswered.get(answer.exercise) ?? '';
     if (answer.at > previous) lastAnswered.set(answer.exercise, answer.at);
   }
 
-  // Only content the learner has met, or already knew at placement.
-  const candidates = allLessons(course).flatMap((lesson) =>
-    lesson.steps.filter(isExercise).flatMap((exercise) =>
-      completedLessons.has(lesson.id) ||
-      exercise.concepts.every((id) =>
-        progress.mastery.has(masteryKey(course.id, id)),
-      )
-        ? [
-            {
-              ref: stepRef(lesson.id, exercise.id),
-              exercise,
-              suitsMode: !exercise.modes || exercise.modes.includes(mode),
-            },
-          ]
-        : [],
-    ),
-  );
-
+  const candidates = unlockedExercises(course, progress, mode);
   const queues = concepts.map(({ concept, level }) => {
     const all = candidates.filter((c) => c.exercise.concepts.includes(concept));
     const suitable = all.filter((c) => c.suitsMode);

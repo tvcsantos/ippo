@@ -196,4 +196,4 @@ We target WCAG 2.2 AA and design for a 360 px wide screen first. Code scrolls in
 Neither blocks the start of work.
 
 1. **Licence**, needed before publishing. Suggestion: MIT for code and CC BY-SA 4.0 for lessons.
-2. **Mascot**, needed in M3. Suggestion: choose from a few sketches.
+2. **Mascot:** decided. Koishi (小石, "pebble"), a small mossy stone that matches the stepping stones.

@@ -1,0 +1,71 @@
+import { comparisonLanguages } from '../domain/content/course.ts';
+import {
+  familiarLanguages,
+  languageName,
+} from '../domain/content/languages.ts';
+import {
+  learningModes,
+  type Course,
+  type LearningMode,
+} from '../domain/content/schema.ts';
+import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
+import { SelectField } from '../ui/SelectField.tsx';
+import { modeDescriptions } from './modes.ts';
+
+export interface ModeChoice {
+  mode: LearningMode | null;
+  familiar: string;
+}
+
+export const initialModeChoice: ModeChoice = { mode: null, familiar: 'kotlin' };
+
+/** The settings to save for a course. */
+export function languageSettings(mode: LearningMode, familiar: string) {
+  return { mode, ...(mode === 'transition' && { familiarLanguage: familiar }) };
+}
+
+interface ModeFieldsProps {
+  course: Course;
+  value: ModeChoice;
+  onChange: (value: ModeChoice) => void;
+}
+
+/** Chooses how to learn a course. */
+export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
+  const { mode, familiar } = value;
+  const compared = comparisonLanguages(course);
+  return (
+    <>
+      <ChoiceGroup
+        legend={`How do you want to learn ${course.name}?`}
+        name="mode"
+        value={mode}
+        onChange={(next) => {
+          onChange({ ...value, mode: next });
+        }}
+        options={learningModes.map((id) => ({
+          id,
+          label: modeDescriptions[id].name,
+          description: modeDescriptions[id].description,
+        }))}
+      />
+      {mode === 'transition' && (
+        <SelectField
+          label="Which language do you know best?"
+          value={familiar}
+          onChange={(next) => {
+            onChange({ ...value, familiar: next });
+          }}
+          options={Object.entries(familiarLanguages).map(([id, label]) => ({
+            id,
+            label,
+          }))}
+          note={
+            !compared.includes(familiar) &&
+            `There are no ${languageName(familiar)} comparisons yet, so you’ll see the standard explanations. Available now: ${compared.map(languageName).join(', ')}.`
+          }
+        />
+      )}
+    </>
+  );
+}

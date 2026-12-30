@@ -1,0 +1,34 @@
+.koishi {
+  flex: none;
+  overflow: visible;
+}
+
+.body,
+.shadow {
+  transform-origin: 80px 150px;
+}
+
+.koishi[data-hop='true'] .body {
+  animation: hop var(--celebrate) var(--ease) 2;
+}
+
+.koishi[data-hop='true'] .shadow {
+  animation: shrink var(--celebrate) var(--ease) 2;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: scale(1.06, 0.92);
+  }
+
+  45% {
+    transform: translateY(-2rem) scale(0.98, 1.04);
+  }
+}
+
+@keyframes shrink {
+  45% {
+    transform: scale(0.65);
+  }
+}

@@ -1,10 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-
-const button = (page: Page, name: string) =>
-  page.getByRole('button', { name, exact: true });
-const press = (page: Page, name: string) => button(page, name).click();
-const heading = (page: Page, name: string) =>
-  expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+import {
+  button,
+  choose,
+  expectHeading as heading,
+  fill,
+  press,
+  visit,
+} from '../support/app.ts';
 
 async function onboard(page: Page, mode: string, familiar?: string) {
   await page.goto('./');
@@ -16,16 +18,6 @@ async function onboard(page: Page, mode: string, familiar?: string) {
   }
   await press(page, 'Start learning');
   await press(page, 'Start lesson');
-}
-
-async function choose(page: Page, name: string) {
-  await page.getByRole('radio', { name }).check();
-  await press(page, 'Check answer');
-}
-
-async function fill(page: Page, label: string, value: string) {
-  await page.getByLabel(label, { exact: true }).fill(value);
-  await press(page, 'Check answer');
 }
 
 async function expectNoSidewaysScroll(page: Page) {
@@ -88,13 +80,17 @@ test('learn, resume after a reload, then review a mistake', async ({
   await press(page, 'Back to home');
   await expect(page.getByText('Daily goal reached')).toBeVisible();
 
+  await visit(page, 'Practice');
   await press(page, 'Review mistakes');
   await choose(page, 'compile');
   await press(page, 'Continue');
   await heading(page, 'Review complete');
   await expect(page.getByText('25 XP earned')).toBeVisible();
   await press(page, 'Back to home');
-  await expect(button(page, 'Review mistakes')).toBeHidden();
+  await visit(page, 'Practice');
+  await expect(page.getByText('No mistakes to put right')).toBeVisible();
+  await visit(page, 'Path');
+  await page.getByRole('button', { name: /Completed/ }).click();
   await expect(button(page, 'Practise again')).toBeVisible();
 });
 

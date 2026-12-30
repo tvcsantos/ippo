@@ -22,6 +22,10 @@ Lessons live in `content/`. `npm run check:content` lists any mistakes in their 
 
 `npm run dev:samples` opens a small test course with the newer exercise types.
 
+The app icons are drawn from `public/icon.svg` and `tools/icons/icon-full.svg`. Run `npm run icons` after changing either.
+
+Offline support works only in a production build, so test it with `npm run build` and `npm run preview`.
+
 To build for a sub-path such as GitHub Pages, set `BASE_PATH`:
 
 ```bash

@@ -1,10 +1,18 @@
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   min-height: 3rem;
   padding: var(--space-2) var(--space-5);
   border: 1px solid transparent;
   border-radius: var(--radius);
-  font-weight: 650;
+  font-family: var(--display);
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color var(--quick) var(--ease),
+    scale var(--quick) var(--ease);
 }
 
 .primary {
@@ -24,14 +32,17 @@
   color: var(--accent);
 }
 
-.button:hover:enabled {
-  filter: brightness(1.08);
+.primary:hover:enabled {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+.button:active:enabled {
+  scale: 0.98;
 }
 
 .quiet:hover:enabled,
 .secondary:hover:enabled {
   background: var(--accent-soft);
-  filter: none;
 }
 
 .button:disabled {

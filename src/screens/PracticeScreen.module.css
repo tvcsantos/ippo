@@ -1,0 +1,8 @@
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.soft {
+  color: var(--ink-soft);
+}

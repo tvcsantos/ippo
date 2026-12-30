@@ -317,6 +317,8 @@ export const languageSchema = z.strictObject({
   name: text,
   summary: text,
   units: z.array(idSchema).min(1),
+  /** Exercises for the placement quiz, such as "moves/keep-both". */
+  placement: z.array(z.string()).default([]),
 });
 
 export interface Unit {
@@ -332,4 +334,6 @@ export interface Course {
   summary: string;
   concepts: Concept[];
   units: Unit[];
+  /** Empty when the course has no placement quiz yet. */
+  placement: string[];
 }

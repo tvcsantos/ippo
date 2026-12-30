@@ -9,6 +9,8 @@ export const learningRules = {
   difficultyByLevel: [1, 1, 2, 2, 3, 3],
   reviewLength: 10,
   reviewExercisesPerConcept: 3,
+  /** Concepts up to this level count as weak in practice. */
+  weakLevel: 2,
   placement: {
     /** Starting level when every answer about a concept is right. */
     knownLevel: 3,

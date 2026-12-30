@@ -1,14 +1,17 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { startOfflineSupport } from './app/offline.ts';
 import { ProgressContext } from './app/progressContext.ts';
 import { openProgressStore } from './storage/progressStore.ts';
-import './ui/global.css';
+import './ui/styles/index.css';
 import { Notice } from './ui/Notice.tsx';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 const root = createRoot(container);
+
+void startOfflineSupport();
 
 try {
   const store = await openProgressStore();

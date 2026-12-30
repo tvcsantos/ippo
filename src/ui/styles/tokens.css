@@ -1,0 +1,93 @@
+/*
+ * Ippo's design decisions. Components use these names, never raw values.
+ * Colours are light-dark(light, dark), and contrast.test.ts checks them.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Stone greys, with indigo dye as the one strong colour. */
+  --ground: light-dark(#f2f4f5, #12161c);
+  --surface: light-dark(#ffffff, #1b2129);
+  --ink: light-dark(#1b2230, #e8ebf0);
+  --ink-soft: light-dark(#515b69, #a7b1be);
+  --line: light-dark(#d9dee2, #2e3742);
+  --line-strong: light-dark(#7b8591, #7b8694);
+  --accent: light-dark(#2d4b96, #a6bcf5);
+  --accent-ink: light-dark(#ffffff, #121b31);
+  --accent-soft: light-dark(#e3e9f6, #242f47);
+
+  /* Only for right and wrong answers. */
+  --good: light-dark(#1b6549, #7fd3ac);
+  --good-soft: light-dark(#dff0e7, #1a352b);
+  --bad: light-dark(#9a391b, #f3a88c);
+  --bad-soft: light-dark(#f9e7df, #3d271f);
+
+  --code-foreground: var(--ink);
+  --code-background: var(--surface);
+  --code-token-constant: light-dark(#8a4b08, #e9b872);
+  --code-token-string: var(--good);
+  --code-token-string-expression: var(--good);
+  --code-token-comment: light-dark(#5c6670, #98a3ae);
+  --code-token-keyword: light-dark(#7a3390, #d3a2e6);
+  --code-token-parameter: var(--ink);
+  --code-token-function: var(--accent);
+  --code-token-punctuation: var(--ink-soft);
+  --code-token-link: var(--accent);
+
+  --display: 'Zen Maru Gothic', system-ui, sans-serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-s: 0.9375rem;
+  --text-m: 1rem;
+  --text-l: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.25rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+
+  --radius-s: 0.5rem;
+  --radius: 0.875rem;
+
+  /* Quick for responses to a press, settle for things that arrive. */
+  --quick: 120ms;
+  --settle: 280ms;
+  --celebrate: 600ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Learners can override what their device asks for. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Raises every size, since they are all relative. */
+:root[data-text='large'] {
+  font-size: 118.75%;
+}
+
+:root[data-motion='reduced'] {
+  --quick: 0ms;
+  --settle: 0ms;
+  --celebrate: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+    --settle: 0ms;
+    --celebrate: 0ms;
+  }
+}

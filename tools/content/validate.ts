@@ -1,4 +1,4 @@
-import { isExercise } from '../../src/domain/content/course.ts';
+import { findExercise, isExercise } from '../../src/domain/content/course.ts';
 import { familiarLanguages } from '../../src/domain/content/languages.ts';
 import {
   learningModes,
@@ -25,6 +25,13 @@ export function findProblems(course: Course): string[] {
     ]),
     ...cycles(course.concepts),
     ...lessons.flatMap((lesson) => lessonProblems(lesson, concepts)),
+    ...course.placement
+      .filter((ref) => !findExercise(course, ref))
+      .map((ref) => `placement quiz: unknown exercise "${ref}"`),
+    ...duplicates(
+      'exercise in the placement quiz',
+      course.placement.map((id) => ({ id })),
+    ),
   ];
 }
 

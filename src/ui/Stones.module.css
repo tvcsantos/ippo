@@ -10,6 +10,9 @@
   height: 0.75rem;
   border: 2px solid var(--line-strong);
   border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+  transition:
+    background-color var(--settle) var(--ease),
+    border-color var(--settle) var(--ease);
 }
 
 .stones span:nth-child(even) {
