@@ -31,3 +31,9 @@ To build for a sub-path such as GitHub Pages, set `BASE_PATH`:
 ```bash
 BASE_PATH=/ippo/ npm run build
 ```
+
+## Licences
+
+- The code is under the [MIT licence](LICENSE).
+- The lessons in `content/` are under [CC BY-SA 4.0](content/LICENSE). You can reuse and adapt them if you give credit and share your version under the same licence.
+- The Zen Maru Gothic font is under the [SIL Open Font License](public/zen-maru-gothic-license.txt).

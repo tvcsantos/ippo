@@ -191,9 +191,7 @@ We target WCAG 2.2 AA and design for a 360 px wide screen first. Code scrolls in
 - A contributor can add a lesson using only the documentation, without changing application code.
 - Running costs are zero.
 
-## 12. Open decisions
+## 12. Decisions made along the way
 
-Neither blocks the start of work.
-
-1. **Licence**, needed before publishing. Suggestion: MIT for code and CC BY-SA 4.0 for lessons.
-2. **Mascot:** decided. Koishi (小石, "pebble"), a small mossy stone that matches the stepping stones.
+1. **Licences:** MIT for the code and CC BY-SA 4.0 for the lessons in `content/`.
+2. **Mascot:** Koishi (小石, "pebble"), a small mossy stone that matches the stepping stones.

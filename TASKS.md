@@ -161,7 +161,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 
 ### Publishing
 
-- [ ] **5.11** **(you)** Choose the code and content licences
+- [x] **5.11** **(you)** Choose the code and content licences
 - [ ] **5.12** **(you)** Approve creating the public GitHub repository
 - [ ] **5.13** Set up automatic deployment to GitHub Pages
 - [ ] **5.14** Test the public site: first visit, install, offline use and update
