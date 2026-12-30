@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   static:
-    name: Format, lint, types and unit tests
+    name: Format, lint, types, unit tests and docs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run docs:build
 
   content:
     name: Course content

@@ -18,6 +18,7 @@ export default tseslint.config(
     ignores: [
       'dist',
       'dist-*',
+      'docs/.vitepress/cache',
       'coverage',
       'test-results',
       'playwright-report',

@@ -73,15 +73,16 @@ docs/                Contributor and architecture guides
 
 `src/domain` must not import React, browser storage or UI code. A lint rule enforces this. The current time is passed in, which makes streaks and reviews testable.
 
-| Need            | Choice                                   | Reason                                      |
-| --------------- | ---------------------------------------- | ------------------------------------------- |
-| Content schemas | Zod                                      | One definition for validation and types     |
-| Storage         | IndexedDB through `idb`                  | Thin wrapper; suits a growing history       |
-| Styling         | CSS Modules and CSS variables            | Simple theming, no runtime cost             |
-| Highlighting    | Shiki, at build time                     | Nothing to download or run on the phone     |
-| Routing         | Hash-based URLs                          | GitHub Pages has no fallback for app routes |
-| Offline         | `vite-plugin-pwa`                        | Generates the manifest and service worker   |
-| Tests           | Vitest, Testing Library, Playwright, axe | Logic, components, journeys, accessibility  |
+| Need            | Choice                                   | Reason                                            |
+| --------------- | ---------------------------------------- | ------------------------------------------------- |
+| Content schemas | Zod                                      | One definition for validation and types           |
+| Storage         | IndexedDB through `idb`                  | Thin wrapper; suits a growing history             |
+| Styling         | CSS Modules and CSS variables            | Simple theming, no runtime cost                   |
+| Highlighting    | Shiki, at build time                     | Nothing to download or run on the phone           |
+| Routing         | Hash-based URLs                          | GitHub Pages has no fallback for app routes       |
+| Offline         | `vite-plugin-pwa`                        | Generates the manifest and service worker         |
+| Tests           | Vitest, Testing Library, Playwright, axe | Logic, components, journeys, accessibility        |
+| Developer guide | VitePress                                | Markdown pages with search, built to static files |
 
 App updates are applied between lessons, never during one.
 

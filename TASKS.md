@@ -152,18 +152,18 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 
 ### Documentation
 
-- [ ] **5.5** Complete the README: vision, stack, setup, build, deployment, testing and limitations
-- [ ] **5.6** Document architecture, domain models, learning rules, exercise evaluation and persistence
-- [ ] **5.7** Document the content schema and how to add a language, lesson, exercise and comparison
-- [ ] **5.8** Document how to add an exercise type
-- [ ] **5.9** Write the contributing guide, including how to review a lesson without coding
+- [x] **5.5** Complete the README: vision, stack, setup, build, deployment, testing and limitations
+- [x] **5.6** Document architecture, domain models, learning rules, exercise evaluation and persistence
+- [x] **5.7** Document the content schema and how to add a language, lesson, exercise and comparison
+- [x] **5.8** Document how to add an exercise type
+- [x] **5.9** Write the contributing guide, including how to review a lesson without coding
 - [ ] **5.10** Add issue templates for lesson mistakes, bugs and new content
 
 ### Publishing
 
 - [x] **5.11** **(you)** Choose the code and content licences
 - [ ] **5.12** **(you)** Approve creating the public GitHub repository
-- [ ] **5.13** Set up automatic deployment to GitHub Pages
+- [ ] **5.13** Set up automatic deployment to GitHub Pages, with the developer guide under `/ippo/docs/`. The service worker must leave those addresses alone, or it would show the app there
 - [ ] **5.14** Test the public site: first visit, install, offline use and update
 - [ ] **5.15** Publish the first release and open issues asking for lesson reviews
 

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-*/
+docs/.vitepress/cache/
 coverage/
 test-results/
 playwright-report/
