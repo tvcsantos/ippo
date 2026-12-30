@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { courses } from '../app/content.ts';
 import { useProgressStore } from '../app/progressContext.ts';
 import { comparisonLanguages } from '../domain/content/course.ts';
+import {
+  familiarLanguages,
+  languageName,
+} from '../domain/content/languages.ts';
 import { learningModes, type LearningMode } from '../domain/content/schema.ts';
 import { dailyGoals } from '../domain/progress/events.ts';
 import { Button } from '../ui/Button.tsx';
 import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
 import { Page } from '../ui/Page.tsx';
-import { familiarLanguages, languageName, modeDescriptions } from './modes.ts';
+import { modeDescriptions } from './modes.ts';
 import styles from './OnboardingScreen.module.css';
 
 export function OnboardingScreen() {

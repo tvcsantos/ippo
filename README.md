@@ -18,7 +18,7 @@ npm run dev
 
 Run every check with `npm run check`. Fix formatting with `npm run format`.
 
-Lessons live in `content/`. `npm run check:snippets` runs their Rust examples with the real compiler, so it needs [Rust](https://rustup.rs) installed. Comparison code in other languages is not checked automatically.
+Lessons live in `content/`. `npm run check:content` lists any mistakes in their structure. `npm run check:snippets` runs their Rust examples with the real compiler, so it needs [Rust](https://rustup.rs) installed. Comparison code in other languages is not checked automatically.
 
 `npm run dev:samples` opens a small test course with the newer exercise types.
 

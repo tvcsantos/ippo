@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { Course } from '../../src/domain/content/schema.ts';
 import { highlightCourse } from './highlight.ts';
-import { loadCourse } from './load.ts';
+import { ContentError, loadCourse } from './load.ts';
 
 let directory: string;
 
@@ -23,20 +23,122 @@ async function change(file: string, from: string, to: string) {
 }
 
 const lesson = 'units/ownership/moves.yaml';
+const unit = 'units/ownership/unit.yaml';
 
 it.each([
-  [lesson, 'minutes: 6', 'minutes: 60', 'minutes'],
-  [lesson, 'answer: city', 'answer: town', 'must be one of the options'],
-  [lesson, '[[copy]]', 'title', 'exactly once'],
-  [lesson, 'type: predict-output', 'type: guess', 'type'],
-  [lesson, 'concepts: [moves]', 'concepts: [magic]', 'unknown concept'],
-  [lesson, 'id: who-owns', 'id: one-owner', 'Duplicate step'],
-  [lesson, 'explainedBy: one-owner', 'explainedBy: x', 'unknown explanation'],
-  [lesson, 'id: moves', 'id: moving', 'Expected ID'],
-  ['units/ownership/unit.yaml', '[moves]', '[moves, gone]', 'gone.yaml'],
-])('rejects %s when "%s" becomes "%s"', async (file, from, to, message) => {
+  ['a wrong value', lesson, 'minutes: 6', 'minutes: 60', 'minutes: Too big'],
+  ['a missing field', lesson, 'title: Moves', '', 'title: '],
+  ['an unknown field', lesson, 'minutes: 6', 'minutes: 6\nhours: 1', '"hours"'],
+  [
+    'an answer that is not an option',
+    lesson,
+    'answer: city',
+    'answer: town',
+    'steps > "who-owns" > answer: The answer must be one of the options',
+  ],
+  ['a missing blank', lesson, '[[copy]]', 'title', 'exactly once'],
+  [
+    'an unsupported exercise type',
+    lesson,
+    'type: predict-output',
+    'type: guess',
+    'steps > "follow-the-move" > type: unsupported type "guess"',
+  ],
+  [
+    'an unknown concept',
+    lesson,
+    'concepts: [moves]',
+    'concepts: [magic]',
+    'step "moves/follow-the-move": unknown concept "magic"',
+  ],
+  [
+    'a concept the lesson does not list',
+    lesson,
+    'concepts: [ownership, moves, copy-and-clone]',
+    'concepts: [ownership, moves]',
+    'add concept "copy-and-clone" to the lesson',
+  ],
+  [
+    'a duplicate step',
+    lesson,
+    'id: who-owns',
+    'id: one-owner',
+    'duplicate step in lesson "moves": "one-owner"',
+  ],
+  [
+    'a duplicate option',
+    lesson,
+    'id: days',
+    'id: main',
+    'duplicate option in step "moves/who-owns": "main"',
+  ],
+  [
+    'an unknown explanation',
+    lesson,
+    'explainedBy: one-owner',
+    'explainedBy: gone',
+    'unknown explanation "gone"',
+  ],
+  [
+    'an unknown comparison language',
+    lesson,
+    'kotlin:',
+    'klingon:',
+    'unknown comparison language "klingon"',
+  ],
+  ['an ID that changed', lesson, 'id: moves', 'id: moving', 'must match'],
+  ['a missing file', unit, '[moves]', '[moves, gone]', 'gone.yaml: file not'],
+  ['a file that is not listed', unit, '[moves]', '[other]', 'not listed'],
+  [
+    'an unknown prerequisite',
+    'concepts.yaml',
+    '[ownership]',
+    '[magic]',
+    'concept "moves": unknown concept "magic"',
+  ],
+  [
+    'a duplicate concept',
+    'concepts.yaml',
+    'id: copy-and-clone',
+    'id: moves',
+    'duplicate concept: "moves"',
+  ],
+  [
+    'circular prerequisites',
+    'concepts.yaml',
+    'prerequisites: [ownership]',
+    'prerequisites: [copy-and-clone]',
+    'circular prerequisites: moves → copy-and-clone → moves',
+  ],
+  ['broken YAML', 'concepts.yaml', '- id: moves', '- id: [', 'concepts.yaml'],
+])('rejects %s', async (_, file, from, to, message) => {
   await change(file, from, to);
   await expect(loadCourse(directory)).rejects.toThrow(message);
+});
+
+it('rejects a lesson without exercises for one of the modes', async () => {
+  const path = join(directory, lesson);
+  const text = await readFile(path, 'utf8');
+  // Limits every step that has no modes yet.
+  await writeFile(
+    path,
+    text
+      .replaceAll(/^ {4}modes: .*\n/gm, '')
+      .replaceAll(/^ {4}type: .*$/gm, '$&\n    modes: [scratch]'),
+  );
+  await expect(loadCourse(directory)).rejects.toThrow(
+    'no exercise for the "refresher" mode',
+  );
+});
+
+it('reports every problem at once', async () => {
+  await change(lesson, 'minutes: 6', 'minutes: 60');
+  await change('concepts.yaml', 'name: Moves', 'title: Moves');
+  const error: unknown = await loadCourse(directory).catch((e: unknown) => e);
+  expect(error).toBeInstanceOf(ContentError);
+  expect((error as ContentError).problems.join('\n')).toMatch(
+    /concepts\.yaml[^]*moves\.yaml/,
+  );
 });
 
 it('highlights all code without changing it', async () => {

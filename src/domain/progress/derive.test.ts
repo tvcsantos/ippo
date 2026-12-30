@@ -80,7 +80,7 @@ it('counts each completed session once', () => {
   const progress = deriveProgress(
     history(start('1'), complete('1'), complete('1')),
   );
-  expect(progress.completedSessionsByDate.get('2026-01-01')).toBe(1);
+  expect(progress.completions).toHaveLength(1);
 });
 
 it('gives the same result whatever order events are loaded in', () => {

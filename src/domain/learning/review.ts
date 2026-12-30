@@ -1,15 +1,6 @@
+import { addDays } from '../localDate.ts';
 import type { ConceptMastery, MasteryByConcept } from './mastery.ts';
 import { learningRules } from './rules.ts';
-
-const dayInMs = 24 * 60 * 60 * 1000;
-
-/** Adds days to a calendar date (YYYY-MM-DD). */
-export function addDays(date: string, days: number): string {
-  // UTC has no clock changes, so every day has the same length.
-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * dayInMs)
-    .toISOString()
-    .slice(0, 10);
-}
 
 /** The date a concept should be reviewed. Higher levels wait longer. */
 export function reviewDate({ level, assessedOn }: ConceptMastery): string {

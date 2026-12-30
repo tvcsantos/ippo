@@ -37,8 +37,9 @@ describe('concept mastery', () => {
     expect(moves(after(...twoDays, mistake))?.level).toBe(1);
   });
 
-  it('cannot regain the same level twice in a day', () => {
-    expect(moves(after({}, { correct: false }, {}))?.level).toBe(0);
+  it('can recover from a mistake on the same day, but not go further', () => {
+    const recovered = [{}, { correct: false }, {}, {}];
+    expect(moves(after(...recovered))?.level).toBe(1);
   });
 
   it('ignores retries', () => {

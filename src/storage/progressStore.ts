@@ -4,7 +4,7 @@ import {
   type IDBPObjectStore,
   type StoreNames,
 } from 'idb';
-import { toLocalDate } from '../domain/localDate.ts';
+import { momentOf } from '../domain/localDate.ts';
 import { deriveProgress, type Progress } from '../domain/progress/derive.ts';
 import {
   progressEventSchema,
@@ -109,13 +109,10 @@ export async function openProgressStore(
       return () => listeners.delete(listener);
     },
     async record(newEvent) {
-      const instant = now();
-      const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
       const event = {
         ...newEvent,
         id: createId(),
-        at: instant.toISOString(),
-        date: toLocalDate(instant, timeZone),
+        ...momentOf(now()),
         seq: nextSeq++,
       } as ProgressEvent;
       events.push(event);

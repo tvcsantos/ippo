@@ -3,4 +3,16 @@ export const learningRules = {
   maxMastery: 5,
   /** Days until a concept is due again, by mastery level from 0. */
   reviewAfterDays: [0, 1, 3, 7, 14, 30],
+  /** Mastery a prerequisite needs before a lesson is recommended. */
+  prerequisiteLevel: 1,
+  /** Exercise difficulty (1 to 3) to aim for, by mastery level from 0. */
+  difficultyByLevel: [1, 1, 2, 2, 3, 3],
+  reviewLength: 10,
+  reviewExercisesPerConcept: 3,
+  placement: {
+    /** Starting level when every answer about a concept is right. */
+    knownLevel: 3,
+    /** Starting level when at least half are right. */
+    partlyKnownLevel: 1,
+  },
 } as const;

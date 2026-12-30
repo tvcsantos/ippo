@@ -29,6 +29,25 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  content:
+    name: Course content
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check:content
+      - name: Install the pinned Rust version
+        run: |
+          version="$(cat tools/rust-version.txt)"
+          rustup toolchain install "$version" --profile minimal
+          rustup default "$version"
+      - run: npm run check:snippets
+
   browser:
     name: Build and browser tests
     runs-on: ubuntu-latest

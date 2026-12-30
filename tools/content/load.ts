@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -11,8 +11,17 @@ import {
   type Lesson,
   type Unit,
 } from '../../src/domain/content/schema.ts';
+import { findProblems } from './validate.ts';
 
-export class ContentError extends Error {}
+/** Lists everything wrong with a course, so it can be fixed in one go. */
+export class ContentError extends Error {
+  readonly problems: string[];
+
+  constructor(problems: string[]) {
+    super(problems.join('\n'));
+    this.problems = problems;
+  }
+}
 
 export interface LoadedCourse {
   course: Course;
@@ -22,8 +31,13 @@ export interface LoadedCourse {
 /** Reads and validates one language folder. */
 export async function loadCourse(directory: string): Promise<LoadedCourse> {
   const files: string[] = [];
+  const problems: string[] = [];
 
-  async function read<T>(path: string[], schema: z.ZodType<T>): Promise<T> {
+  /** Returns undefined, after noting why, when the file can't be used. */
+  async function read<T>(
+    path: string[],
+    schema: z.ZodType<T>,
+  ): Promise<T | undefined> {
     const file = join(directory, ...path);
     files.push(file);
     const name = relative(process.cwd(), file);
@@ -31,82 +45,79 @@ export async function loadCourse(directory: string): Promise<LoadedCourse> {
     try {
       source = parse(await readFile(file, 'utf8'));
     } catch (error) {
-      throw new ContentError(`${name}: ${(error as Error).message}`);
+      const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
+      problems.push(
+        `${name}: ${missing ? 'file not found' : (error as Error).message}`,
+      );
+      return undefined;
     }
     const result = schema.safeParse(source);
-    if (!result.success) {
-      throw new ContentError(`${name}:\n${z.prettifyError(result.error)}`);
+    if (result.success) return result.data;
+    for (const issue of result.error.issues) {
+      problems.push(`${name}: ${describe(issue, source)}`);
     }
-    return result.data;
+    return undefined;
   }
 
   const language = await read(['language.yaml'], languageSchema);
   const concepts = await read(['concepts.yaml'], z.array(conceptSchema));
   const units: Unit[] = [];
-  for (const unitId of language.units) {
+
+  for (const unitId of language?.units ?? []) {
     const unit = await read(['units', unitId, 'unit.yaml'], unitSchema);
+    if (!unit) continue;
+    checkId(`units/${unitId}/unit.yaml`, unitId, unit.id);
     const lessons: Lesson[] = [];
     for (const lessonId of unit.lessons) {
-      const path = ['units', unitId, `${lessonId}.yaml`];
-      lessons.push(await read(path, lessonSchema));
+      const file = `${lessonId}.yaml`;
+      const lesson = await read(['units', unitId, file], lessonSchema);
+      if (!lesson) continue;
+      checkId(`units/${unitId}/${file}`, lessonId, lesson.id);
+      lessons.push(lesson);
     }
-    checkIds([unitId, ...unit.lessons], [unit.id, ...lessons.map((l) => l.id)]);
     units.push({ ...unit, lessons });
+
+    const listed = new Set([
+      'unit.yaml',
+      ...unit.lessons.map((l) => `${l}.yaml`),
+    ]);
+    for (const file of await readdir(join(directory, 'units', unitId))) {
+      if (!file.endsWith('.yaml') || listed.has(file)) continue;
+      problems.push(`units/${unitId}/${file}: not listed in unit.yaml`);
+    }
   }
 
+  function checkId(file: string, expected: string, actual: string) {
+    if (expected === actual) return;
+    problems.push(
+      `${file}: the ID "${actual}" must match the name "${expected}"`,
+    );
+  }
+
+  // References can only be checked once every file could be read.
+  if (problems.length > 0 || !language || !concepts) {
+    throw new ContentError(problems);
+  }
   const { id, name, summary } = language;
   const course = { id, name, summary, concepts, units };
-  checkReferences(course);
+  const found = findProblems(course);
+  if (found.length > 0) throw new ContentError(found);
   return { course, files };
 }
 
-function checkIds(expected: string[], actual: string[]) {
-  expected.forEach((id, index) => {
-    if (id !== actual[index]) {
-      throw new ContentError(`Expected ID "${id}", found "${actual[index]}"`);
-    }
+/** Describes an issue, naming list items by their ID where they have one. */
+function describe(issue: z.core.$ZodIssue, source: unknown): string {
+  let current: unknown = source;
+  const path = issue.path.map((key) => {
+    current = (current as Record<PropertyKey, unknown> | undefined)?.[key];
+    const id = (current as { id?: unknown } | null | undefined)?.id;
+    return typeof key === 'number' && typeof id === 'string'
+      ? `"${id}"`
+      : String(key);
   });
-}
-
-function checkReferences(course: Course) {
-  const conceptIds = unique('concept', course.concepts);
-  for (const { id, prerequisites } of course.concepts) {
-    checkConcepts(`concept "${id}"`, prerequisites);
-  }
-  const lessons = course.units.flatMap((unit) => unit.lessons);
-  unique('unit', course.units);
-  unique('lesson', lessons);
-  for (const lesson of lessons) {
-    checkConcepts(`lesson "${lesson.id}"`, lesson.concepts);
-    unique(`step in lesson "${lesson.id}"`, lesson.steps);
-    const explanations = lesson.steps
-      .filter((step) => step.type === 'explanation')
-      .map((step) => step.id);
-    for (const step of lesson.steps) {
-      if (step.type === 'explanation') continue;
-      const where = `step "${lesson.id}/${step.id}"`;
-      checkConcepts(where, step.concepts);
-      if (step.explainedBy && !explanations.includes(step.explainedBy)) {
-        throw new ContentError(
-          `${where}: unknown explanation "${step.explainedBy}"`,
-        );
-      }
-    }
-  }
-
-  function checkConcepts(where: string, ids: string[]) {
-    const missing = ids.find((id) => !conceptIds.has(id));
-    if (missing) {
-      throw new ContentError(`${where}: unknown concept "${missing}"`);
-    }
-  }
-}
-
-function unique(kind: string, items: { id: string }[]): Set<string> {
-  const ids = new Set<string>();
-  for (const { id } of items) {
-    if (ids.has(id)) throw new ContentError(`Duplicate ${kind} "${id}"`);
-    ids.add(id);
-  }
-  return ids;
+  const message =
+    issue.code === 'invalid_union' && issue.path.at(-1) === 'type'
+      ? `unsupported type ${JSON.stringify(current)}`
+      : issue.message;
+  return path.length > 0 ? `${path.join(' > ')}: ${message}` : message;
 }

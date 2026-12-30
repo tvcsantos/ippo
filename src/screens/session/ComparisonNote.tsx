@@ -1,7 +1,7 @@
+import { languageName } from '../../domain/content/languages.ts';
 import type { Comparison } from '../../domain/content/schema.ts';
 import { CodeBlock } from '../../ui/CodeBlock.tsx';
 import { RichText } from '../../ui/RichText.tsx';
-import { languageName } from '../modes.ts';
 import styles from './steps.module.css';
 
 interface ComparisonNoteProps {

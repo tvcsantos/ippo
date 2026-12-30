@@ -21,19 +21,3 @@ export const modeDescriptions: Record<
     description: 'I know this language. Start with the exercises.',
   },
 };
-
-/** Languages a learner may already know. */
-export const familiarLanguages: Record<string, string> = {
-  kotlin: 'Kotlin',
-  java: 'Java',
-  python: 'Python',
-  javascript: 'JavaScript',
-  typescript: 'TypeScript',
-  swift: 'Swift',
-  go: 'Go',
-  cpp: 'C++',
-};
-
-export function languageName(id: string): string {
-  return familiarLanguages[id] ?? id;
-}

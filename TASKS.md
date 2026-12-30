@@ -55,21 +55,21 @@ Tasks marked **(you)** need the project owner.
 
 - [x] **2.4** Implement concept mastery levels
 - [x] **2.5** Implement review scheduling
-- [ ] **2.6** Implement step selection for all four modes, with fallback when a comparison is missing
-- [ ] **2.7** Implement prerequisites, lesson states and the next-step recommendation with its reason
-- [ ] **2.8** Choose exercise difficulty from concept mastery
-- [ ] **2.9** Implement placement scoring and starting levels
-- [ ] **2.10** Prove that changing mode keeps mastery and progress
+- [x] **2.6** Implement step selection for all four modes, with fallback when a comparison is missing
+- [x] **2.7** Implement prerequisites, lesson states and the next-step recommendation with its reason
+- [x] **2.8** Choose exercise difficulty from concept mastery
+- [x] **2.9** Implement placement scoring and starting levels
+- [x] **2.10** Prove that changing mode keeps mastery and progress
 
 ### Gamification
 
-- [ ] **2.11** Implement XP and levels, including the same-day repeat rule
-- [ ] **2.12** Implement daily goals and streaks, covering midnight, time zone and clock changes
+- [x] **2.11** Implement XP and levels, including the same-day repeat rule
+- [x] **2.12** Implement daily goals and streaks, covering midnight, time zone and clock changes
 
 ### Content tooling
 
-- [ ] **2.13** Complete the validator: references, duplicate IDs, exercise types, answers and prerequisite cycles
-- [ ] **2.14** Run the validator and Rust snippet checker in GitHub Actions with a pinned Rust version
+- [x] **2.13** Complete the validator: references, duplicate IDs, exercise types, answers and prerequisite cycles
+- [x] **2.14** Run the validator and Rust snippet checker in GitHub Actions with a pinned Rust version
 
 **Done when:** all learning rules are tested without a browser, and each kind of invalid content is rejected with a clear message.
 

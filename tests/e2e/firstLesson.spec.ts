@@ -84,6 +84,7 @@ test('learn, resume after a reload, then review a mistake', async ({
 
   await heading(page, 'Lesson complete');
   await expect(page.getByText('5 of 6 right first time')).toBeVisible();
+  await expect(page.getByText('75 XP earned')).toBeVisible();
   await press(page, 'Back to home');
   await expect(page.getByText('Daily goal reached')).toBeVisible();
 
@@ -91,6 +92,7 @@ test('learn, resume after a reload, then review a mistake', async ({
   await choose(page, 'compile');
   await press(page, 'Continue');
   await heading(page, 'Review complete');
+  await expect(page.getByText('25 XP earned')).toBeVisible();
   await press(page, 'Back to home');
   await expect(button(page, 'Review mistakes')).toBeHidden();
   await expect(button(page, 'Practise again')).toBeVisible();

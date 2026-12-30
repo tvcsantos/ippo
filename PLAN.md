@@ -139,16 +139,17 @@ A wrong answer gets an explanation and a retry. The correct answer is shown only
 
 ## 7. Learning rules
 
-The starting values below are simple, explainable and kept in one configuration file.
+The starting values below are simple, explainable and kept in two small files, one for learning and one for XP.
 
-- **Mastery:** each concept has a level from 0 to 5. A correct first attempt raises it at most one level per day. A mistake on a first attempt lowers it by one. Answers after a hint or retry do not raise it.
+- **Mastery:** each concept has a level from 0 to 5. A correct first attempt raises it by one, up to one level above where the day started. A mistake on a first attempt lowers it by one. Answers after a hint or retry do not raise it.
 - **Review:** levels 1 to 5 are due after 1, 3, 7, 14 and 30 days. Level 0 concepts already attempted are due immediately. The wait starts from the last mistake or unaided correct answer, so an answer given with a hint does not postpone a review.
-- **Prerequisites:** a lesson is recommended when its prerequisites reach level 2. Learners can open it anyway after a notice.
+- **Review exercises:** a review aims for a difficulty that suits each concept's level, and prefers exercises not seen for longest.
+- **Prerequisites:** a lesson is recommended when its prerequisites reach level 1, meaning one unaided correct answer. A higher bar would stop learners from doing two lessons on the same day. Learners can open any lesson after a notice.
 - **Next lesson:** resume an unfinished lesson, then offer due reviews, then the next lesson on the path.
-- **Placement:** a short optional quiz sets starting levels. Learners can override its suggestion.
-- **XP:** earned for correct answers and completed sessions. Repeating an already completed lesson on the same day earns none.
+- **Placement:** a short optional quiz suggests starting levels: 3 if every answer about a concept is right, 1 if at least half are, otherwise 0. Knowing a concept also credits its untested prerequisites. Nothing changes until the learner accepts, and earned levels are never lowered. Lessons they already know are not recommended.
+- **XP:** 10 for a correct first attempt, 5 after a hint or retry, and 20 for completing a session. Each exercise earns XP once a day, although putting a mistake right later that day earns the difference. Repeating a lesson completed that day earns none.
 - **Daily goal:** 1, 2 or 3 completed sessions, where a session is a lesson or a review.
-- **Streak:** any completed session keeps it alive for that local date.
+- **Streak:** any completed session keeps it alive for that local date. Travel across time zones does not break it.
 
 Mistakes never block a learner. XP, levels and streaks can be hidden.
 

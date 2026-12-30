@@ -3,7 +3,7 @@
  * This is for course code only. Never pass learner code to it.
  */
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -152,9 +152,20 @@ interface Diagnostic {
   code: { code: string } | null;
 }
 
+/** Error codes and output can differ between compiler versions. */
+async function checkVersion(actual: string) {
+  const file = new URL('rust-version.txt', import.meta.url);
+  const expected = (await readFile(file, 'utf8')).trim();
+  if (actual.split(' ')[1] === expected) return;
+  const message = `Expected Rust ${expected}, found ${actual.trim()}`;
+  if (process.env.CI) throw new Error(message);
+  console.warn(`${message}. Results may differ from GitHub Actions.`);
+}
+
 async function main() {
   const courses = await Promise.all(process.argv.slice(2).map(loadCourse));
   const { stdout: version } = await run('rustc', ['--version']);
+  await checkVersion(version);
   const checks = courses.flatMap(({ course }) => collectChecks(course));
   if (checks.length === 0) throw new Error('No snippets found to check');
   const directory = await mkdtemp(join(tmpdir(), 'ippo-snippets-'));

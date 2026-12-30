@@ -3,7 +3,8 @@ import { useProgress, useProgressStore } from '../app/progressContext.ts';
 import { openSession } from '../app/useHashRoute.ts';
 import type { Course } from '../domain/content/schema.ts';
 import type { LearnerContext } from '../domain/learning/resolve.ts';
-import { toLocalDate } from '../domain/localDate.ts';
+import { dailyGoalOn } from '../domain/gamification/daily.ts';
+import { momentOf } from '../domain/localDate.ts';
 import { latestLessonSession } from '../domain/progress/derive.ts';
 import { Button } from '../ui/Button.tsx';
 import { Card } from '../ui/Card.tsx';
@@ -23,9 +24,10 @@ export function HomeScreen({ course, settings }: HomeScreenProps) {
   const store = useProgressStore();
   const { progress } = useProgress();
 
-  const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
-  const today = toLocalDate(new Date(), timeZone);
-  const doneToday = progress.completedSessionsByDate.get(today) ?? 0;
+  const { done, goal, reached } = dailyGoalOn(
+    progress,
+    momentOf(new Date()).date,
+  );
 
   const mistakes = progress.mistakes
     .filter((mistake) => mistake.language === course.id)
@@ -41,15 +43,11 @@ export function HomeScreen({ course, settings }: HomeScreenProps) {
 
       <section className={styles.goal} aria-labelledby="goal">
         <h2 id="goal">Today</h2>
-        <Stones
-          done={Math.min(doneToday, progress.dailyGoal)}
-          total={progress.dailyGoal}
-          label="Daily goal"
-        />
+        <Stones done={Math.min(done, goal)} total={goal} label="Daily goal" />
         <p>
-          {doneToday >= progress.dailyGoal
+          {reached
             ? 'Daily goal reached. Anything more is a bonus.'
-            : `${doneToday} of ${progress.dailyGoal} ${progress.dailyGoal === 1 ? 'session' : 'sessions'} done`}
+            : `${done} of ${goal} ${goal === 1 ? 'session' : 'sessions'} done`}
         </p>
       </section>
 

@@ -1,4 +1,15 @@
-import { applyAnswer, type MasteryByConcept } from '../learning/mastery.ts';
+import {
+  emptyXp,
+  rewardAnswer,
+  rewardCompletion,
+  type Xp,
+} from '../gamification/xp.ts';
+import {
+  applyAnswer,
+  applyPlacement,
+  type MasteryByConcept,
+} from '../learning/mastery.ts';
+import type { Moment } from '../localDate.ts';
 import type { EventOf, ProgressEvent } from './events.ts';
 
 export interface Session {
@@ -20,18 +31,21 @@ export interface Progress {
   dailyGoal: number;
   /** Sessions in the order they started. */
   sessions: Map<string, Session>;
-  completedSessionsByDate: Map<string, number>;
+  /** When each lesson or review was completed, in order. */
+  completions: Moment[];
   /** Oldest first. */
   mistakes: Mistake[];
   mastery: MasteryByConcept;
+  xp: Xp;
 }
 
 /** Calculates the learner's current state from their full history. */
 export function deriveProgress(events: readonly ProgressEvent[]): Progress {
   const sessions = new Map<string, Session>();
-  const completedSessionsByDate = new Map<string, number>();
+  const completions: Moment[] = [];
   const mistakes = new Map<string, Mistake>();
   const mastery: MasteryByConcept = new Map();
+  const xp = emptyXp();
   let dailyGoal = 1;
 
   for (const event of [...events].sort(byTime)) {
@@ -52,7 +66,12 @@ export function deriveProgress(events: readonly ProgressEvent[]): Progress {
       case 'exercise-answered': {
         const session = sessions.get(event.sessionId);
         session?.answers.push(event);
+        if (session?.start.content.kind === 'placement') {
+          session.doneSteps.add(event.exercise);
+          break;
+        }
         applyAnswer(mastery, event);
+        if (session) rewardAnswer(xp, session, event);
         const key = `${event.language}:${event.exercise}`;
         if (event.correct) {
           session?.doneSteps.add(event.exercise);
@@ -66,6 +85,9 @@ export function deriveProgress(events: readonly ProgressEvent[]): Progress {
         }
         break;
       }
+      case 'levels-placed':
+        applyPlacement(mastery, event);
+        break;
       case 'step-completed':
         sessions.get(event.sessionId)?.doneSteps.add(event.step);
         break;
@@ -73,10 +95,11 @@ export function deriveProgress(events: readonly ProgressEvent[]): Progress {
         const session = sessions.get(event.sessionId);
         if (!session || session.completed) break;
         session.completed = true;
-        completedSessionsByDate.set(
-          event.date,
-          (completedSessionsByDate.get(event.date) ?? 0) + 1,
-        );
+        rewardCompletion(xp, session, event.date);
+        if (session.start.content.kind !== 'placement') {
+          const { at, date, offset } = event;
+          completions.push({ at, date, offset });
+        }
       }
     }
   }
@@ -84,9 +107,10 @@ export function deriveProgress(events: readonly ProgressEvent[]): Progress {
   return {
     dailyGoal,
     sessions,
-    completedSessionsByDate,
+    completions,
     mistakes: [...mistakes.values()],
     mastery,
+    xp,
   };
 }
 
@@ -102,17 +126,22 @@ function compare<T extends string | number>(a: T, b: T): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+/** Sessions for one language, in the order they started. */
+export function sessionsOf(progress: Progress, language: string): Session[] {
+  return [...progress.sessions.values()].filter(
+    (session) => session.language === language,
+  );
+}
+
 /** The most recent session for a lesson. */
 export function latestLessonSession(
   progress: Progress,
   language: string,
   lessonId: string,
 ): Session | undefined {
-  return [...progress.sessions.values()].findLast(
-    ({ language: sessionLanguage, start: { content } }) =>
-      sessionLanguage === language &&
-      content.kind === 'lesson' &&
-      content.lessonId === lessonId,
+  return sessionsOf(progress, language).findLast(
+    ({ start: { content } }) =>
+      content.kind === 'lesson' && content.lessonId === lessonId,
   );
 }
 

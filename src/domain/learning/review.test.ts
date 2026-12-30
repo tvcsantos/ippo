@@ -5,7 +5,7 @@ import {
   type ConceptMastery,
   type MasteryByConcept,
 } from './mastery.ts';
-import { addDays, dueConcepts, reviewDate } from './review.ts';
+import { dueConcepts, reviewDate } from './review.ts';
 import { learningRules } from './rules.ts';
 
 const concept = (
@@ -13,23 +13,19 @@ const concept = (
   level: number,
   assessedOn = '2026-01-10',
   language = 'rust',
-): ConceptMastery => ({ language, concept: name, level, assessedOn });
+): ConceptMastery => ({
+  language,
+  concept: name,
+  level,
+  levelBefore: level,
+  assessedOn,
+});
 
 const byConcept = (...items: ConceptMastery[]): MasteryByConcept =>
   new Map(items.map((m) => [masteryKey(m.language, m.concept), m]));
 
 const due = (mastery: MasteryByConcept, today: string) =>
   dueConcepts(mastery, 'rust', today).map((m) => m.concept);
-
-it.each([
-  ['2026-01-31', 1, '2026-02-01'],
-  ['2028-02-28', 1, '2028-02-29'],
-  ['2026-12-31', 30, '2027-01-30'],
-  // Clocks change on this night in much of Europe.
-  ['2026-03-28', 2, '2026-03-30'],
-])('adds to %s %i days', (date, days, expected) => {
-  expect(addDays(date, days)).toBe(expected);
-});
 
 it.each([
   [0, '2026-01-10'],

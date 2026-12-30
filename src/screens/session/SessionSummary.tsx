@@ -1,3 +1,4 @@
+import { useProgress } from '../../app/progressContext.ts';
 import { findExercise } from '../../app/sessions.ts';
 import { openHome } from '../../app/useHashRoute.ts';
 import type { Course } from '../../domain/content/schema.ts';
@@ -17,6 +18,8 @@ interface SessionSummaryProps {
 }
 
 export function SessionSummary({ course, session }: SessionSummaryProps) {
+  const { xp } = useProgress().progress;
+  const earned = xp.bySession.get(session.id) ?? 0;
   const summary = summariseSession(session);
   const concepts = course.concepts.filter(({ id }) =>
     summary.concepts.includes(id),
@@ -36,6 +39,7 @@ export function SessionSummary({ course, session }: SessionSummaryProps) {
         <p className={styles.lead}>
           {summary.correctFirstTime} of {summary.exercises} right first time
         </p>
+        {earned > 0 && <p>{earned} XP earned</p>}
         <section>
           <h2>What you practised</h2>
           <ul className={styles.list}>
