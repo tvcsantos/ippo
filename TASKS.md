@@ -148,7 +148,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] **5.1** Automate the eight user journeys from PRD section 19 in Chromium and WebKit, at phone and desktop sizes
 - [ ] **5.2** Check accessibility with axe, keyboard only and a screen reader (axe, keyboard and the text given to screen readers are done and automated; **(you)** listen to one lesson with VoiceOver)
 - [x] **5.3** Check loading speed and download size on a simulated slow phone
-- [ ] **5.4** **(you)** Install and use the app on a real phone, including offline
+- [x] **5.4** **(you)** Install and use the app on a real phone, including offline
 
 ### Documentation
 
@@ -162,9 +162,9 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 ### Publishing
 
 - [x] **5.11** **(you)** Choose the code and content licences
-- [ ] **5.12** **(you)** Approve creating the public GitHub repository
-- [ ] **5.13** Set up automatic deployment to GitHub Pages, with the developer guide under `/ippo/docs/`. The service worker must leave those addresses alone, or it would show the app there
-- [ ] **5.14** Test the public site: first visit, install, offline use and update
+- [x] **5.12** **(you)** Approve creating the public GitHub repository
+- [x] **5.13** Set up automatic deployment to GitHub Pages, with the developer guide under `/ippo/docs/`. The service worker must leave those addresses alone, or it would show the app there
+- [x] **5.14** Test the public site: first visit, install, offline use and update
 - [ ] **5.15** Publish the first release and open issues asking for lesson reviews
 
 **Done when:** every item in the plan's definition of done is met.

@@ -113,7 +113,7 @@ To publish your own copy, choose **GitHub Actions** as the source under **Settin
 - **The lessons are drafts.** The compiler confirms that the Rust examples do what they say. Nobody but the author has reviewed the teaching yet, and the app says so.
 - **Comparisons cover only Kotlin**, and no compiler checks their code.
 - **The app and lessons are only in English.**
-- **Not tried yet:** a physical phone, and listening with a screen reader. Automated accessibility and phone-size tests pass.
+- **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.
 
 ## Contributing
 
