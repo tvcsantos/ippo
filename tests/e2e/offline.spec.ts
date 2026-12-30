@@ -96,7 +96,7 @@ test.describe('updates', () => {
 
     // A reload would clear this mark.
     await page.evaluate(() => {
-      document.title = 'Same page';
+      document.documentElement.dataset.mark = 'same page';
     });
     version = 2;
     await page.evaluate(async () => {
@@ -112,10 +112,11 @@ test.describe('updates', () => {
     await fill(page, 'Output', 'small steps');
     await press(page, 'Continue');
     await expectHeading(page, 'What happens when you try to build');
-    await expect(page).toHaveTitle('Same page');
+    const marked = page.locator('html[data-mark]');
+    await expect(marked).toBeAttached();
 
     await press(page, 'Leave');
-    await expect(page).toHaveTitle('Ippo');
+    await expect(marked).not.toBeAttached();
     await expect.poll(waiting).toBe(false);
     await press(page, 'Continue lesson');
     await expectHeading(page, 'What happens when you try to build');

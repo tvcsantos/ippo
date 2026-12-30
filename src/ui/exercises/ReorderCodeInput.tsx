@@ -148,7 +148,7 @@ export function ReorderCodeInput({
                       key={direction}
                       type="button"
                       data-move={direction}
-                      aria-label={`Move ${direction}`}
+                      aria-label={`Move ${direction}: ${block?.code ?? ''}`}
                       // Stays focusable at the ends of the list.
                       aria-disabled={to < 0 || to >= order.length}
                       disabled={disabled}

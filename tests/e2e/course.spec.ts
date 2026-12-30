@@ -78,7 +78,7 @@ for (const mode of learningModes) {
   test(`the whole course in the "${mode}" mode`, async ({ page }, {
     project,
   }) => {
-    test.skip(project.name === 'desktop', 'A narrow screen is the hard case');
+    test.skip(project.name !== 'phone', 'One narrow screen is enough');
     test.setTimeout(120_000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 360, height: 740 });

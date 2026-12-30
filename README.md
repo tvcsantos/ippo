@@ -12,7 +12,7 @@ You need Node.js 24 or later.
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run dev
 ```
 

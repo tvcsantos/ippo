@@ -29,6 +29,9 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    // The engine behind Safari, and every browser on an iPhone.
+    { name: 'webkit-desktop', use: { ...devices['Desktop Safari'] } },
+    { name: 'webkit-phone', use: { ...devices['iPhone 15'] } },
   ],
   // Tests run against production builds.
   webServer: [

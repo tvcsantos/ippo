@@ -145,9 +145,9 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 
 ### Quality
 
-- [ ] **5.1** Automate the eight user journeys from PRD section 19 in Chromium and WebKit, at phone and desktop sizes
-- [ ] **5.2** Check accessibility with axe, keyboard only and a screen reader
-- [ ] **5.3** Check loading speed and download size on a simulated slow phone
+- [x] **5.1** Automate the eight user journeys from PRD section 19 in Chromium and WebKit, at phone and desktop sizes
+- [ ] **5.2** Check accessibility with axe, keyboard only and a screen reader (axe, keyboard and the text given to screen readers are done and automated; **(you)** listen to one lesson with VoiceOver)
+- [x] **5.3** Check loading speed and download size on a simulated slow phone
 - [ ] **5.4** **(you)** Install and use the app on a real phone, including offline
 
 ### Documentation

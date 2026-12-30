@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
   button,
-  choose,
   expectHeading,
   fill,
   finishRefresher,
@@ -11,24 +10,6 @@ import {
 } from '../support/app.ts';
 
 const root = (page: Page) => page.locator('html');
-
-test('a quiz can skip a lesson the learner already knows', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('radio', { name: 'Experienced developer' }).check();
-  await press(page, 'Take the quiz first');
-  await choose(page, 'compile', 'Next');
-  // The quiz gives no feedback and no help.
-  await expect(page.getByText('Correct', { exact: true })).toBeHidden();
-  await expect(button(page, 'Show hint')).toBeHidden();
-  await choose(page, 'The first call moved guest', 'Next');
-  await page.getByLabel('A second copy of title').fill('title.clone()');
-  await press(page, 'Next');
-  await choose(page, 'Vec<i32>', 'Next');
-  await expectHeading(page, 'You already know some of this');
-  await press(page, 'Skip what I know');
-  await visit(page, 'Path');
-  await expect(page.getByText('You know this already')).toBeVisible();
-});
 
 test('a quiz without right answers starts at the beginning', async ({
   page,
@@ -130,67 +111,6 @@ test('the catalogue and problem reports lead to the right places', async ({
     /github\.com\/tvcsantos\/ippo\/issues\/new\?title=Problem\+in\+rust%3A\+moves%2F/,
   );
 });
-
-test('two devices combine their progress without duplicates', async ({
-  page: phone,
-  browser,
-}) => {
-  const download = async (page: Page) => {
-    await visit(page, 'Settings');
-    const started = page.waitForEvent('download');
-    await press(page, 'Download backup');
-    const file = await started;
-    expect(file.suggestedFilename()).toMatch(
-      /^ippo-backup-\d{4}-\d\d-\d\d\.json$/,
-    );
-    return file.path();
-  };
-  await startCourse(phone, 'Refresher');
-  await press(phone, 'Start lesson');
-  await finishRefresher(phone);
-  await press(phone, 'Back to home');
-  const first = await download(phone);
-
-  // A new device can start from the backup.
-  const context = await browser.newContext();
-  const desktop = await context.newPage();
-  await desktop.goto(phone.url().split('#')[0] ?? '');
-  await desktop.getByText('Used Ippo before?').click();
-  const chooser = desktop.getByLabel('Add progress from a backup file');
-  await chooser.setInputFiles({
-    name: 'photo.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from('{}'),
-  });
-  await expect(desktop.getByText('isn’t an Ippo backup')).toBeVisible();
-  await chooser.setInputFiles(first);
-  await expect(desktop.getByText('It adds 1 completed session')).toBeVisible();
-  await press(desktop, 'Add backup');
-  await expect(desktop.getByText('Daily goal reached')).toBeVisible();
-
-  // Both go on separately, then the phone receives the desktop's work.
-  await visit(phone, 'Practice');
-  await press(phone, 'Practise topic');
-  await press(phone, 'Leave');
-  await visit(desktop, 'Path');
-  await desktop.getByRole('button', { name: /Completed/ }).click();
-  await press(desktop, 'Practise again');
-  await finishRefresher(desktop);
-  await press(desktop, 'Back to home');
-  const second = await download(desktop);
-
-  await visit(phone, 'Settings');
-  await chooserOn(phone).setInputFiles(second);
-  await expect(phone.getByText('You’ll have 2 sessions')).toBeVisible();
-  await press(phone, 'Add backup');
-  await expect(phone.getByText('Backup added')).toBeVisible();
-  await chooserOn(phone).setInputFiles(second);
-  await expect(phone.getByText('already has all the progress')).toBeVisible();
-  await context.close();
-});
-
-const chooserOn = (page: Page) =>
-  page.getByLabel('Add progress from a backup file');
 
 test('progress that could not be saved is saved on a retry', async ({
   page,

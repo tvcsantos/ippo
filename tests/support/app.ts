@@ -51,3 +51,48 @@ export async function startCourse(page: Page, mode: string, url = './') {
   await page.getByRole('radio', { name: mode }).check();
   await press(page, 'Start learning');
 }
+
+export async function onboard(page: Page, mode: string, familiar?: string) {
+  await page.goto('./');
+  await page.getByRole('radio', { name: mode }).check();
+  if (familiar) {
+    await page
+      .getByLabel('Which language do you know best?')
+      .selectOption(familiar);
+  }
+  await press(page, 'Start learning');
+  await press(page, 'Start lesson');
+}
+
+export async function expectNoSidewaysScroll(page: Page) {
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+}
+
+/** Answers the exercises shared by every mode except the first one. */
+export async function finishFromSecondCall(
+  page: Page,
+  extraExercises: boolean,
+) {
+  await choose(page, 'The first call moved guest');
+  await press(page, 'Continue');
+  if (await page.getByRole('heading', { name: /Clone|Keeping/ }).isVisible()) {
+    await press(page, 'Continue');
+  }
+  await fill(page, 'A second copy of title', 'title.clone()');
+  await press(page, 'Continue');
+  if (extraExercises) {
+    await choose(page, 'Vec<i32>');
+    await press(page, 'Continue');
+    await fill(page, 'What to loop over', '&steps');
+    await press(page, 'Continue');
+  }
+}
+
+/** Safari's Tab key skips buttons and links unless Option is held. */
+export const nextControl = (browserName: string) =>
+  browserName === 'webkit' ? 'Alt+Tab' : 'Tab';

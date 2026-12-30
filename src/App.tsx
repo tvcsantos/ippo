@@ -3,9 +3,12 @@ import { findCourse } from './app/content.ts';
 import { requestPersistentStorage } from './app/offline.ts';
 import { useProgress, useProgressStore } from './app/progressContext.ts';
 import { useAppearance } from './app/useAppearance.ts';
+import { usePageTitle } from './app/usePageTitle.ts';
+import { findLesson } from './domain/content/course.ts';
 import { useHashRoute, type Route } from './app/useHashRoute.ts';
 import type { Course } from './domain/content/schema.ts';
 import type { LearnerContext } from './domain/learning/resolve.ts';
+import type { Session } from './domain/progress/derive.ts';
 import { EnrolScreen } from './screens/EnrolScreen.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { LanguagesScreen } from './screens/LanguagesScreen.tsx';
@@ -47,25 +50,54 @@ export function App() {
   );
 }
 
+const screenTitles: Record<Route['name'], string> = {
+  home: 'Home',
+  path: 'Path',
+  practice: 'Practice',
+  profile: 'Profile',
+  settings: 'Settings',
+  languages: 'Languages',
+  enrol: 'New language',
+  // Shown when the session no longer exists, which opens home.
+  session: 'Home',
+};
+
+function sessionTitle(course: Course, { start: { content } }: Session) {
+  switch (content.kind) {
+    case 'lesson':
+      return findLesson(course, content.lessonId)?.title ?? 'Lesson';
+    case 'review':
+      return 'Review';
+    case 'placement':
+      return 'Placement quiz';
+  }
+}
+
 function CurrentScreen() {
   const route = useHashRoute();
   const { preferences, progress } = useProgress();
   const course = findCourse(preferences.currentLanguage);
   const settings = course && preferences.languages[course.id];
-  if (!settings) return <OnboardingScreen />;
+  const session =
+    route.name === 'session' ? progress.sessions.get(route.id) : undefined;
+  const sessionCourse = session && findCourse(session.language);
+  usePageTitle(
+    !settings
+      ? 'Welcome'
+      : sessionCourse
+        ? sessionTitle(sessionCourse, session)
+        : screenTitles[route.name],
+  );
 
-  if (route.name === 'session') {
-    const session = progress.sessions.get(route.id);
-    const sessionCourse = session && findCourse(session.language);
-    if (session && sessionCourse) {
-      return (
-        <SessionScreen
-          key={session.id}
-          course={sessionCourse}
-          session={session}
-        />
-      );
-    }
+  if (!settings) return <OnboardingScreen />;
+  if (sessionCourse) {
+    return (
+      <SessionScreen
+        key={session.id}
+        course={sessionCourse}
+        session={session}
+      />
+    );
   }
   return (
     <div className={styles.shell}>
