@@ -165,7 +165,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] **5.12** **(you)** Approve creating the public GitHub repository
 - [x] **5.13** Set up automatic deployment to GitHub Pages, with the developer guide under `/ippo/docs/`. The service worker must leave those addresses alone, or it would show the app there
 - [x] **5.14** Test the public site: first visit, install, offline use and update
-- [ ] **5.15** Publish the first release and open issues asking for lesson reviews
+- [x] **5.15** Publish the first release and open issues asking for lesson reviews
 
 **Done when:** every item in the plan's definition of done is met.
 
