@@ -64,6 +64,7 @@ src/domain/          Learning rules in plain TypeScript, no React
   gamification/      XP, levels, goals, streaks
   progress/          Events, derived state, merging
 src/storage/         IndexedDB, export and import
+src/app/             Navigation, sessions and access to progress
 src/ui/              Design system and exercise components
 src/screens/         Application screens
 tools/               Content validator, content build, Rust snippet checker
@@ -140,8 +141,8 @@ A wrong answer gets an explanation and a retry. The correct answer is shown only
 
 The starting values below are simple, explainable and kept in one configuration file.
 
-- **Mastery:** each concept has a level from 0 to 5. A correct first attempt raises it at most one level per day. A mistake lowers it by one. Answers after a hint or retry do not raise it.
-- **Review:** levels 1 to 5 are due after 1, 3, 7, 14 and 30 days. Level 0 concepts already attempted are due immediately.
+- **Mastery:** each concept has a level from 0 to 5. A correct first attempt raises it at most one level per day. A mistake on a first attempt lowers it by one. Answers after a hint or retry do not raise it.
+- **Review:** levels 1 to 5 are due after 1, 3, 7, 14 and 30 days. Level 0 concepts already attempted are due immediately. The wait starts from the last mistake or unaided correct answer, so an answer given with a hint does not postpone a review.
 - **Prerequisites:** a lesson is recommended when its prerequisites reach level 2. Learners can open it anyway after a notice.
 - **Next lesson:** resume an unfinished lesson, then offer due reviews, then the next lesson on the path.
 - **Placement:** a short optional quiz sets starting levels. Learners can override its suggestion.

@@ -1,0 +1,47 @@
+import type { ResolvedExplanation } from '../../domain/learning/resolve.ts';
+import { Button } from '../../ui/Button.tsx';
+import { CodeBlock } from '../../ui/CodeBlock.tsx';
+import { RichText } from '../../ui/RichText.tsx';
+import { StepHeading } from '../../ui/StepHeading.tsx';
+import { ComparisonNote } from './ComparisonNote.tsx';
+import styles from './steps.module.css';
+
+interface ExplanationStepProps {
+  explanation: ResolvedExplanation;
+  familiarLanguage: string | undefined;
+  onContinue: () => void;
+}
+
+export function ExplanationStep({
+  explanation,
+  familiarLanguage,
+  onContinue,
+}: ExplanationStepProps) {
+  return (
+    <article className={styles.step}>
+      <StepHeading>{explanation.step.title}</StepHeading>
+      <ExplanationBody
+        explanation={explanation}
+        familiarLanguage={familiarLanguage}
+      />
+      <div className={styles.actions}>
+        <Button onClick={onContinue}>Continue</Button>
+      </div>
+    </article>
+  );
+}
+
+export function ExplanationBody({
+  explanation: { step, comparison },
+  familiarLanguage,
+}: Omit<ExplanationStepProps, 'onContinue'>) {
+  return (
+    <>
+      <RichText text={step.body} />
+      {step.snippet && <CodeBlock code={step.snippet.code} />}
+      {comparison && familiarLanguage && (
+        <ComparisonNote comparison={comparison} language={familiarLanguage} />
+      )}
+    </>
+  );
+}

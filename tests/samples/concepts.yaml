@@ -1,0 +1,3 @@
+- id: moves
+  name: Moves
+  summary: Assigning or passing a value can hand its ownership to someone else.

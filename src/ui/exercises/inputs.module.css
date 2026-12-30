@@ -1,0 +1,42 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.output,
+.blank {
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 1rem;
+  opacity: 1;
+}
+
+.output {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+}
+
+.blank {
+  min-height: 2.25rem;
+  padding: 0 var(--space-2);
+}
+
+.output[data-verdict='correct'],
+.blank[data-verdict='correct'] {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.output[data-verdict='wrong'],
+.blank[data-verdict='wrong'] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}

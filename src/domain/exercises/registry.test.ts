@@ -1,0 +1,232 @@
+import { courses } from 'virtual:content';
+import { describe, expect, it } from 'vitest';
+import { allLessons, isExercise } from '../content/course.ts';
+import {
+  fillCodeSchema,
+  matchPairsSchema,
+  multipleAnswerSchema,
+  multipleChoiceSchema,
+  predictOutputSchema,
+  reorderCodeSchema,
+  trueFalseSchema,
+} from '../content/schema.ts';
+import { handlerFor } from './registry.ts';
+import { assembleCode } from './reorder.ts';
+
+const base = {
+  id: 'example',
+  concepts: ['moves'],
+  difficulty: 1,
+  prompt: 'Prompt',
+  hint: 'Hint',
+  explanation: 'Explanation',
+};
+
+const choice = multipleChoiceSchema.parse({
+  ...base,
+  type: 'multiple-choice',
+  options: [
+    { id: 'a', text: 'A', feedback: 'Not A' },
+    { id: 'b', text: 'B' },
+  ],
+  answer: 'b',
+});
+const fill = fillCodeSchema.parse({
+  ...base,
+  type: 'fill-code',
+  snippet: { code: 'let b = [[copy]];', expect: { compiles: true } },
+  blanks: { copy: { label: 'Copy', accept: ['a.clone()', '&mut a'] } },
+});
+const predict = predictOutputSchema.parse({
+  ...base,
+  type: 'predict-output',
+  snippet: { code: 'code', expect: { output: 'one\ntwo' } },
+});
+
+describe('multiple choice', () => {
+  it('explains a wrong option', () => {
+    const handler = handlerFor(choice);
+    expect(handler.isAnswered(choice, null)).toBe(false);
+    expect(handler.evaluate(choice, 'a')).toEqual({
+      correct: false,
+      feedback: 'Not A',
+    });
+    expect(handler.evaluate(choice, 'b').correct).toBe(true);
+  });
+});
+
+describe('fill in the code', () => {
+  it.each([
+    ['a.clone()', true],
+    ['  a . clone( ) ', true],
+    ['& mut  a', true],
+    ['&muta', false],
+    ['a', false],
+  ])('evaluates %j as %s', (copy, correct) => {
+    expect(handlerFor(fill).evaluate(fill, { copy }).correct).toBe(correct);
+  });
+
+  it('needs every blank to be filled in', () => {
+    expect(handlerFor(fill).isAnswered(fill, { copy: ' ' })).toBe(false);
+  });
+});
+
+describe('predict the output', () => {
+  it.each([
+    ['one\ntwo', true],
+    ['one  \r\ntwo\n', true],
+    ['one two', false],
+    ['One\ntwo', false],
+  ])('evaluates %j as %s', (answer, correct) => {
+    expect(handlerFor(predict).evaluate(predict, answer).correct).toBe(correct);
+  });
+});
+
+describe('multiple answer', () => {
+  const exercise = multipleAnswerSchema.parse({
+    ...base,
+    type: 'multiple-answer',
+    options: [
+      { id: 'a', text: 'A' },
+      { id: 'b', text: 'B', feedback: 'Not B' },
+      { id: 'c', text: 'C' },
+    ],
+    answers: ['a', 'c'],
+  });
+  const evaluate = (answer: string[]) =>
+    handlerFor(exercise).evaluate(exercise, answer);
+
+  it('needs exactly the right options, in any order', () => {
+    expect(evaluate(['c', 'a']).correct).toBe(true);
+    expect(evaluate(['a', 'b', 'c'])).toEqual({
+      correct: false,
+      feedback: 'Not B',
+    });
+  });
+
+  it('says when something is missing', () => {
+    expect(evaluate(['a'])).toMatchObject({
+      correct: false,
+      feedback: expect.stringContaining('missing') as string,
+    });
+  });
+});
+
+it('evaluates true or false', () => {
+  const exercise = trueFalseSchema.parse({
+    ...base,
+    type: 'true-false',
+    answer: false,
+    feedback: 'Look again',
+  });
+  const handler = handlerFor(exercise);
+  expect(handler.isAnswered(exercise, null)).toBe(false);
+  expect(handler.isAnswered(exercise, false)).toBe(true);
+  expect(handler.evaluate(exercise, false).correct).toBe(true);
+  expect(handler.evaluate(exercise, true).feedback).toBe('Look again');
+});
+
+describe('reorder code', () => {
+  const source = {
+    ...base,
+    type: 'reorder-code',
+    snippet: {
+      code: 'fn main() {\n    [[blocks]]\n}',
+      expect: { output: 'x' },
+    },
+    blocks: [
+      { id: 'a', code: 'let a = 1;' },
+      { id: 'b', code: 'if a > 0 {\n    run();\n}' },
+      { id: 'c', code: 'stop();' },
+    ],
+    alternatives: [['a', 'c', 'b']],
+    start: ['c', 'a', 'b'],
+  };
+  const exercise = reorderCodeSchema.parse(source);
+
+  it('accepts the listed orders only', () => {
+    const evaluate = (answer: string[]) =>
+      handlerFor(exercise).evaluate(exercise, answer).correct;
+    expect(evaluate(['a', 'b', 'c'])).toBe(true);
+    expect(evaluate(['a', 'c', 'b'])).toBe(true);
+    expect(evaluate(exercise.start)).toBe(false);
+  });
+
+  it('indents blocks to match the surrounding code', () => {
+    expect(assembleCode(exercise, ['a', 'b', 'c'])).toBe(
+      [
+        'fn main() {',
+        '    let a = 1;',
+        '    if a > 0 {',
+        '        run();',
+        '    }',
+        '    stop();',
+        '}',
+      ].join('\n'),
+    );
+  });
+
+  it.each([
+    [{ start: ['a', 'c', 'b'] }, 'already be correct'],
+    [{ start: ['a', 'b'] }, 'each block once'],
+    [{ alternatives: [['a', 'a', 'b']] }, 'each block once'],
+    [{ snippet: { ...source.snippet, code: 'fn main() {}' } }, '[[blocks]]'],
+  ])('rejects %j', (change, message) => {
+    expect(() => reorderCodeSchema.parse({ ...source, ...change })).toThrow(
+      message,
+    );
+  });
+});
+
+describe('match pairs', () => {
+  const source = {
+    ...base,
+    type: 'match-pairs',
+    pairs: ['a', 'b', 'c'].map((id) => ({
+      id,
+      left: `left ${id}`,
+      right: `right ${id}`,
+    })),
+    start: ['b', 'c', 'a'],
+  };
+  const exercise = matchPairsSchema.parse(source);
+  const handler = handlerFor(exercise);
+
+  it('needs every pair, then counts the right ones', () => {
+    expect(handler.isAnswered(exercise, { a: 'a', b: 'b' })).toBe(false);
+    expect(handler.evaluate(exercise, { a: 'a', b: 'c', c: 'b' })).toEqual({
+      correct: false,
+      feedback: expect.stringContaining('1 of 3') as string,
+    });
+    expect(handler.evaluate(exercise, handler.solution(exercise)).correct).toBe(
+      true,
+    );
+  });
+
+  it.each([
+    [{ start: ['a', 'b', 'c'] }, 'same order'],
+    [{ start: ['a', 'b'] }, 'each pair once'],
+    [
+      { pairs: source.pairs.map((pair) => ({ ...pair, right: 'same' })) },
+      'must differ',
+    ],
+  ])('rejects %j', (change, message) => {
+    expect(() => matchPairsSchema.parse({ ...source, ...change })).toThrow(
+      message,
+    );
+  });
+});
+
+it('accepts the solution of every exercise in the course', () => {
+  const exercises = courses
+    .flatMap(allLessons)
+    .flatMap((lesson) => lesson.steps)
+    .filter(isExercise);
+  expect(exercises.length).toBeGreaterThan(0);
+  for (const exercise of exercises) {
+    const handler = handlerFor(exercise);
+    const solution = handler.solution(exercise);
+    expect(handler.isAnswered(exercise, solution)).toBe(true);
+    expect(handler.evaluate(exercise, solution).correct).toBe(true);
+  }
+});

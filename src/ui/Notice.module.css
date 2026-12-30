@@ -1,0 +1,5 @@
+.notice {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bad-soft);
+  text-align: center;
+}

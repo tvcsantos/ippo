@@ -1,0 +1,35 @@
+.header {
+  margin-block: var(--space-5) var(--space-6);
+}
+
+.header p {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.field select {
+  min-height: 3rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field p {
+  color: var(--ink-soft);
+}

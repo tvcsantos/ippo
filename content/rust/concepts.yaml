@@ -1,0 +1,11 @@
+- id: ownership
+  name: Ownership
+  summary: Every value has one owner, which decides how long the value lives.
+- id: moves
+  name: Moves
+  summary: Assigning or passing a value can hand its ownership to someone else.
+  prerequisites: [ownership]
+- id: copy-and-clone
+  name: Copy and clone
+  summary: Simple values are copied automatically. Others need an explicit clone.
+  prerequisites: [moves]

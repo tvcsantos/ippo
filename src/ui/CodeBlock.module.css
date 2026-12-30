@@ -1,0 +1,30 @@
+.block {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.block pre {
+  width: max-content;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.lines {
+  font: inherit;
+}
+
+/* Fits typical course code on a 360px screen without scrolling. */
+@media (max-width: 30rem) {
+  .block {
+    padding: var(--space-3);
+  }
+
+  .block pre {
+    font-size: 0.8125rem;
+  }
+}

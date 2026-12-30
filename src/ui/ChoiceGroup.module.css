@@ -1,0 +1,88 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-weight: 650;
+}
+
+.group .bare {
+  margin: 0;
+}
+
+.options,
+.inline {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.inline {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.option:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option:has(:focus-visible) input {
+  outline: none;
+}
+
+.option:has(:disabled) {
+  cursor: default;
+}
+
+.option[data-verdict='correct'] {
+  border-color: var(--good);
+  background: var(--good-soft);
+  box-shadow: inset 0 0 0 1px var(--good);
+}
+
+.option[data-verdict='wrong'] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+.label {
+  display: block;
+}
+
+.description,
+.note {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.note {
+  margin-top: var(--space-2);
+}

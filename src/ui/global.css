@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#f3f5f4, #13171c);
+  --surface: light-dark(#ffffff, #1c2229);
+  --ink: light-dark(#1d2329, #e8ebee);
+  --ink-soft: light-dark(#525c66, #a8b2bc);
+  --line: light-dark(#dbe0e0, #2f3841);
+  --line-strong: light-dark(#7d878f, #7a8692);
+  --accent: light-dark(#30508c, #a5bcf2);
+  --accent-ink: light-dark(#ffffff, #131c30);
+  --accent-soft: light-dark(#e4eaf5, #252f43);
+  --good: light-dark(#1c6549, #7fd3ac);
+  --good-soft: light-dark(#dff0e7, #1b352b);
+  --bad: light-dark(#9c3a1c, #f3a88c);
+  --bad-soft: light-dark(#f9e7df, #3d271f);
+
+  --code-foreground: var(--ink);
+  --code-background: var(--surface);
+  --code-token-constant: light-dark(#8a4b08, #e9b872);
+  --code-token-string: light-dark(#1c6549, #7fd3ac);
+  --code-token-string-expression: light-dark(#1c6549, #7fd3ac);
+  --code-token-comment: light-dark(#5c6670, #98a3ae);
+  --code-token-keyword: light-dark(#7a3390, #d3a2e6);
+  --code-token-parameter: var(--ink);
+  --code-token-function: light-dark(#30508c, #a5bcf2);
+  --code-token-punctuation: light-dark(#525c66, #a8b2bc);
+  --code-token-link: var(--accent);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --radius: 0.75rem;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  background: var(--ground);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+/* Inputs below 16px make iPhones zoom in. */
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

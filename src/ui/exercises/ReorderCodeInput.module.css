@@ -1,0 +1,116 @@
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  min-height: 4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.list[data-dragging='true'] .row:not([data-dragged='true']) {
+  transition: transform 150ms ease;
+}
+
+.row[data-dragged='true'] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
+}
+
+.list[data-verdict='correct'] .row {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.list[data-verdict='wrong'] .row {
+  border-color: var(--bad);
+}
+
+/* A grip made of dots. Only the grip drags, so touch can still scroll. */
+.handle {
+  flex: none;
+  width: 2rem;
+  background: radial-gradient(circle, var(--ink-soft) 1.5px, transparent 2px)
+    center / 0.5rem 0.5rem content-box;
+  padding: 1.25rem 0.5rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.row[data-dragged='true'] .handle {
+  cursor: grabbing;
+}
+
+.list[data-verdict] .handle {
+  visibility: hidden;
+}
+
+.code {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 0;
+  padding: var(--space-2) var(--space-1);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.buttons {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+}
+
+.buttons button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.buttons button:hover:enabled {
+  background: var(--accent-soft);
+}
+
+.buttons button:disabled,
+.buttons button[aria-disabled='true'] {
+  color: var(--line-strong);
+  cursor: default;
+}
+
+.buttons svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 30rem) {
+  .code {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list[data-dragging='true'] .row:not([data-dragged='true']) {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+.header p,
+.unit > p,
+.meta,
+.goal p {
+  color: var(--ink-soft);
+}
+
+.goal {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-5);
+}
+
+.unit {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.unit > :last-child {
+  margin-top: var(--space-2);
+}
+
+.meta {
+  font-size: 0.9375rem;
+}

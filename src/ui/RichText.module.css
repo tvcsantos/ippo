@@ -1,0 +1,13 @@
+.text {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.code {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  font-family: var(--mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}

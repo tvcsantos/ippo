@@ -1,0 +1,77 @@
+id: exercise-types
+title: Exercise types
+summary: Try each kind of exercise.
+minutes: 3
+concepts: [moves]
+review: unreviewed
+
+steps:
+  - id: which-copy
+    type: multiple-answer
+    concepts: [moves]
+    difficulty: 1
+    prompt: Which of these types are copied when you assign them?
+    options:
+      - id: integer
+        text: '`i32`'
+      - id: string
+        text: '`String`'
+        feedback: A `String` manages memory that must be freed exactly once.
+      - id: boolean
+        text: '`bool`'
+    answers: [integer, boolean]
+    hint: Simple values that own nothing can be copied.
+    explanation: '`i32` and `bool` are `Copy`. A `String` owns heap memory, so it moves.'
+
+  - id: clone-leaves-original
+    type: true-false
+    concepts: [moves]
+    difficulty: 1
+    prompt: After calling `first.clone()`, you can still use `first`.
+    answer: true
+    feedback: Think about whether `clone` takes the value or only reads it.
+    hint: A clone is a second, separate value.
+    explanation: '`clone` only reads `first` and builds a new value, so `first` keeps its own.'
+
+  - id: clone-then-move
+    type: reorder-code
+    concepts: [moves]
+    difficulty: 2
+    prompt: Put these lines in order so that the program prints `tea and tea`.
+    snippet:
+      code: |
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: tea and tea }
+    blocks:
+      - id: create
+        code: let first = String::from("tea");
+      - id: clone
+        code: let second = first.clone();
+      - id: move
+        code: let third = first;
+      - id: print
+        code: println!("{second} and {third}");
+    start: [print, move, clone, create]
+    hint: You can only clone `first` while it still owns the text.
+    explanation: Moving `first` into `third` ends its use, so the clone has to come before that.
+
+  - id: what-each-does
+    type: match-pairs
+    concepts: [moves]
+    difficulty: 2
+    prompt: Match each line with what it does. `a` is a `String`.
+    pairs:
+      - id: move
+        left: '`let b = a;`'
+        right: Moves the text to `b`
+      - id: clone
+        left: '`let b = a.clone();`'
+        right: Copies the text into `b`
+      - id: borrow
+        left: '`let b = &a;`'
+        right: Borrows the text without taking it
+    start: [clone, borrow, move]
+    hint: Look for the line that leaves `a` unusable.
+    explanation: Plain assignment moves a `String`. `.clone()` duplicates it, and `&` only borrows it.

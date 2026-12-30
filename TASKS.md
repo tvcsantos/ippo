@@ -18,28 +18,28 @@ Tasks marked **(you)** need the project owner.
 
 ### Foundations
 
-- [ ] **1.1** Define schemas for languages, concepts, units, lessons, steps, mode variants and comparisons
-- [ ] **1.2** Build the content loader: YAML in, validated and highlighted data out
-- [ ] **1.3** Define progress events and the function that derives state from them
-- [ ] **1.4** Store events and preferences in IndexedDB
+- [x] **1.1** Define schemas for languages, concepts, units, lessons, steps, mode variants and comparisons
+- [x] **1.2** Build the content loader: YAML in, validated and highlighted data out
+- [x] **1.3** Define progress events and the function that derives state from them
+- [x] **1.4** Store events and preferences in IndexedDB
 
 ### Lesson
 
-- [ ] **1.5** Create the exercise registry and evaluator contract
-- [ ] **1.6** Implement multiple choice, fill in the code and predict the output
-- [ ] **1.7** Create initial design tokens, light and dark themes, and basic components
-- [ ] **1.8** Build the lesson player: steps, hints, feedback, retry and progress
-- [ ] **1.9** Write the "Moves" lesson with variants for all four modes and a Kotlin comparison
-- [ ] **1.10** Build the Rust snippet checker and run it on the lesson
+- [x] **1.5** Create the exercise registry and evaluator contract
+- [x] **1.6** Implement multiple choice, fill in the code and predict the output
+- [x] **1.7** Create initial design tokens, light and dark themes, and basic components
+- [x] **1.8** Build the lesson player: steps, hints, feedback, retry and progress
+- [x] **1.9** Write the "Moves" lesson with variants for all four modes and a Kotlin comparison
+- [x] **1.10** Build the Rust snippet checker and run it on the lesson
 
 ### Journey
 
-- [ ] **1.11** Build short onboarding: mode, familiar language and daily goal
-- [ ] **1.12** Build the lesson summary and a basic home screen with a continue action
-- [ ] **1.13** Build a mistake review session
-- [ ] **1.14** Test the journey end to end, including a reload partway through a lesson
-- [ ] **1.15** **(you)** Try the lesson at phone and desktop sizes and give feedback
-- [ ] **1.16** Adjust the lesson format based on that feedback
+- [x] **1.11** Build short onboarding: mode, familiar language and daily goal
+- [x] **1.12** Build the lesson summary and a basic home screen with a continue action
+- [x] **1.13** Build a mistake review session
+- [x] **1.14** Test the journey end to end, including a reload partway through a lesson
+- [x] **1.15** **(you)** Try the lesson at phone and desktop sizes and give feedback
+- [x] **1.16** Adjust the lesson format based on that feedback
 
 **Done when:** a new learner can onboard, finish the lesson, reload without losing progress, and review a mistake.
 
@@ -47,14 +47,14 @@ Tasks marked **(you)** need the project owner.
 
 ### Exercises
 
-- [ ] **2.1** Implement multiple answer and true or false
-- [ ] **2.2** Implement reorder code, with drag, tap and keyboard controls
-- [ ] **2.3** Implement match pairs, with tap and keyboard controls
+- [x] **2.1** Implement multiple answer and true or false
+- [x] **2.2** Implement reorder code, with drag, tap and keyboard controls
+- [x] **2.3** Implement match pairs, with tap and keyboard controls
 
 ### Learning
 
-- [ ] **2.4** Implement concept mastery levels
-- [ ] **2.5** Implement review scheduling
+- [x] **2.4** Implement concept mastery levels
+- [x] **2.5** Implement review scheduling
 - [ ] **2.6** Implement step selection for all four modes, with fallback when a comparison is missing
 - [ ] **2.7** Implement prerequisites, lesson states and the next-step recommendation with its reason
 - [ ] **2.8** Choose exercise difficulty from concept mastery

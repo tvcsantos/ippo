@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:samples": "CONTENT_DIR=tests/samples vite --port 5174 --strictPort --bypass-lock",
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write .",
@@ -18,11 +19,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:e2e"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run check:snippets && npm run test:e2e",
+    "check:snippets": "node tools/check-snippets.ts content/rust tests/samples"
   },
   "dependencies": {
+    "idb": "^8.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,18 +34,22 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
+    "shiki": "^4.8.3",
     "typescript": ">=6.0 <6.1",
     "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }
