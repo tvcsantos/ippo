@@ -54,3 +54,5 @@ Addresses start with `#`, such as `#/path`. A static host always serves the same
 ## Offline use
 
 In the production build, a service worker downloads the whole app on the first visit. `src/app/offline.ts` decides when to switch to a new version: when the learner moves between screens outside a session. An update never interrupts a lesson.
+
+This guide is published next to the app, under `docs/`. The service worker leaves those addresses alone, as set in `vite.config.ts`.

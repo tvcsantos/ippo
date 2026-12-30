@@ -3,10 +3,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 import { contentPlugin } from './tools/content/vitePlugin.ts';
 
+// GitHub Pages serves the app from a sub-path, such as /ippo/.
+const base = process.env.BASE_PATH ?? '/';
+
 // CONTENT_DIR swaps in the sample course used to test every exercise type.
 export default defineConfig({
-  // GitHub Pages serves the app from a sub-path, such as /ippo/.
-  base: process.env.BASE_PATH ?? '/',
+  base,
   plugins: [
     react(),
     contentPlugin([process.env.CONTENT_DIR ?? 'content/rust']),
@@ -14,7 +16,12 @@ export default defineConfig({
       // src/app/offline.ts registers it and decides when to update.
       injectRegister: false,
       registerType: 'prompt',
-      workbox: { globPatterns: ['**/*.{html,js,css,woff2,svg,png}'] },
+      workbox: {
+        globPatterns: ['**/*.{html,js,css,woff2,svg,png}'],
+        // The developer guide shares the site. Without this, the app would
+        // open in its place.
+        navigateFallbackDenylist: [new RegExp(`^${base}docs(/|$)`)],
+      },
       manifest: {
         name: 'Ippo',
         short_name: 'Ippo',

@@ -9,10 +9,15 @@ export const samplesUrl = address(4174);
 export const courseUrl = address(4175);
 
 /** Builds the app with a course, and serves it. */
-function serve(course: string, output: string, port: number) {
+function serve(
+  course: string,
+  output: string,
+  port: number,
+  build = `npm run build -- --outDir ${output}`,
+) {
   return {
     // Vite allows one preview per project unless told otherwise.
-    command: `npm run build -- --outDir ${output} && npm run preview -- --outDir ${output} --port ${port} --strictPort --bypass-lock`,
+    command: `${build} && npm run preview -- --outDir ${output} --port ${port} --strictPort --bypass-lock`,
     env: { CONTENT_DIR: course },
     url: address(port),
     reuseExistingServer: false,
@@ -37,6 +42,7 @@ export default defineConfig({
   webServer: [
     serve('tests/first-lesson', 'dist-first-lesson', 4173),
     serve('tests/samples', 'dist-samples', 4174),
-    serve('content/rust', 'dist', 4175),
+    // The site as it is published, with the developer guide.
+    serve('content/rust', 'dist', 4175, 'npm run build:site'),
   ],
 });

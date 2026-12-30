@@ -5,7 +5,9 @@
 Ippo is a free, open-source web app for learning programming languages in short daily lessons, starting with Rust. _Ippo_ is Japanese for "one step".
 
 > [!NOTE]
-> Ippo is in early development and isn't online yet. The first two Rust units, with 17 lessons, are drafted and waiting for community review.
+> Ippo is in early development. The first two Rust units, with 17 lessons, are drafted and waiting for community review.
+
+**[Open Ippo](https://tvcsantos.github.io/ippo/)** · [Developer guide](https://tvcsantos.github.io/ippo/docs/) · [Contributing](CONTRIBUTING.md)
 
 ## Vision
 
@@ -91,7 +93,18 @@ BASE_PATH=/ippo/ npm run build
 
 Any static host works, as long as it uses HTTPS. Browsers need that for offline use and installing. Addresses inside the app start with `#`, so the host needs no special rules.
 
-The plan is to publish Ippo on GitHub Pages at `/ippo/`, with the developer guide at `/ippo/docs/`. This isn't set up yet.
+Every push to `main` is published on GitHub Pages once all checks pass. The app is at `/ippo/` and the developer guide at `/ippo/docs/`. The `deploy` job in `.github/workflows/checks.yml` does this.
+
+To build the same site on your computer:
+
+```bash
+BASE_PATH=/ippo/ npm run build:site
+```
+
+To publish your own copy, choose **GitHub Actions** as the source under **Settings → Pages** in your repository, and change `BASE_PATH` in the workflow to its name.
+
+> [!IMPORTANT]
+> A browser ties saved progress to the site's address. If the address changes, learners need to export a backup from the old one first.
 
 ## Limitations
 

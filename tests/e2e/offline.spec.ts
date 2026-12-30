@@ -3,6 +3,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { courseUrl } from '../../playwright.config.ts';
 import {
   expectHeading,
   fill,
@@ -31,6 +32,30 @@ test('works offline after one visit', async ({ page, context }) => {
     document.fonts.check('700 16px "Zen Maru Gothic"'),
   );
   expect(loaded).toBe(true);
+});
+
+test('the developer guide opens next to the app', async ({ page }) => {
+  await page.goto(courseUrl);
+  await serviceWorkerReady(page);
+  // From now on, the app's service worker sees every request.
+  await page.reload();
+  await expect
+    .poll(() =>
+      page.evaluate(() => navigator.serviceWorker.controller !== null),
+    )
+    .toBe(true);
+
+  await page.goto(`${courseUrl}docs/`);
+  await expectHeading(page, 'Ippo docs');
+  await page.getByRole('link', { name: 'How Ippo works' }).click();
+  await expectHeading(page, 'Architecture');
+  await page.reload();
+  await expectHeading(page, 'Architecture');
+
+  await page.goto(courseUrl);
+  await expect(
+    page.getByRole('button', { name: 'Start learning' }),
+  ).toBeVisible();
 });
 
 test('can be installed', async ({ page, request }) => {

@@ -25,7 +25,9 @@ You only need a browser and a free GitHub account.
 
 ### 1. Choose a lesson
 
-Ippo isn't online yet, so for now you read the lesson's file:
+[Play the lesson in Ippo](https://tvcsantos.github.io/ippo/). On the path, you can open any lesson, even if it builds on others. To see how it changes for other learners, choose another mode in Settings.
+
+You can also read everything at once in the lesson's file:
 
 1. Open the [Rust lessons](content/rust/units) and choose a unit, then a lesson.
 2. Look near the top for `review: unreviewed`.
@@ -43,8 +45,6 @@ What the words in the file mean:
 | `feedback`                 | Shown after a wrong answer                         |
 | `hint`                     | Shown on request                                   |
 | `explanation`              | Shown after the right answer                       |
-
-If you can run the project, playing the lesson is even better. The [setup](README.md#setup) takes two commands.
 
 ### 2. Ask these questions
 

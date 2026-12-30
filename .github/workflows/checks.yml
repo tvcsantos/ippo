@@ -1,4 +1,4 @@
-name: Checks
+name: Checks and deployment
 
 on:
   push:
@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  # Never stops a deployment halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   static:
@@ -79,3 +80,33 @@ jobs:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report
           retention-days: 7
+
+  # Publishes main once every check has passed.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [static, content, browser]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build:site
+        env:
+          BASE_PATH: /ippo/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
