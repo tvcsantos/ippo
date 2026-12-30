@@ -1,0 +1,263 @@
+id: mutable-references
+title: Mutable references
+summary: Let other code change your value, one at a time.
+minutes: 7
+concepts: [mutable-references]
+review: unreviewed
+
+steps:
+  - id: lend-to-change
+    type: explanation
+    title: Lend it to be changed
+    body: |
+      Sometimes you want a function to change your value. Lend it with `&mut`, which creates a **mutable reference**.
+
+      You need `mut` in three places:
+
+      - the variable: `let mut word`
+      - the parameter's type: `&mut String`
+      - the call: `add_bang(&mut word)`
+
+      That may look like a lot, but it means that nothing ever changes by surprise.
+    snippet:
+      code: |
+        fn add_bang(text: &mut String) {
+            text.push_str("!");
+        }
+
+        fn main() {
+            let mut word = String::from("Hey");
+            add_bang(&mut word);
+            println!("{word}");
+        }
+      expect: { output: Hey! }
+    variants:
+      experienced:
+        title: Mutable borrows
+        body: |
+          `&mut T` lends a value for changing. The owner itself must be `mut`, and the call shows `&mut`, so you can see every place where a value may change.
+
+          To assign to the value behind the reference, dereference it: `*count += 1`. Method calls such as `text.push_str("!")` do this for you.
+    comparisons:
+      kotlin:
+        body: In Kotlin, any function that receives a `MutableList` can change it, and the call looks the same either way. In Rust, `&mut` in the call tells you.
+        code: |
+          fun addBang(text: StringBuilder) {
+              text.append("!")
+          }
+
+  - id: changed-by-call
+    type: predict-output
+    concepts: [mutable-references]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn add_step(path: &mut String) {
+            path.push_str(">");
+        }
+
+        fn main() {
+            let mut path = String::from("start");
+            add_step(&mut path);
+            add_step(&mut path);
+            println!("{path}");
+        }
+      expect: { output: start>> }
+    hint: Each call changes the same text.
+    explanation: Both calls borrow the same `String`, one after the other. Each adds a `>` to the end.
+    explainedBy: lend-to-change
+
+  - id: write-the-borrow
+    type: fill-code
+    concepts: [mutable-references]
+    difficulty: 1
+    prompt: Complete the call so that the function can change `list`.
+    snippet:
+      code: |
+        fn add_tea(list: &mut String) {
+            list.push_str(" tea");
+        }
+
+        fn main() {
+            let mut list = String::from("Buy:");
+            add_tea([[argument]]);
+            println!("{list}");
+        }
+      expect: { output: 'Buy: tea' }
+    blanks:
+      argument:
+        label: What to pass
+        accept: ['&mut list']
+    hint: It should match the parameter's type, with the variable's name at the end.
+    explanation: '`&mut list` lends the text and allows changes. A plain `&list` would only allow reading.'
+    explainedBy: lend-to-change
+
+  - id: change-a-number
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [mutable-references]
+    difficulty: 3
+    prompt: Complete `add_point` so that it adds 1 to the caller's number.
+    snippet:
+      code: |
+        fn add_point(score: &mut i32) {
+            [[target]] += 1;
+        }
+
+        fn main() {
+            let mut score = 4;
+            add_point(&mut score);
+            println!("{score}");
+        }
+      expect: { output: '5' }
+    blanks:
+      target:
+        label: The number behind the reference
+        accept: ['*score', '(*score)']
+    hint: '`score` is a reference. Which symbol gets you to the value it points to?'
+    explanation: '`*score` means "the number that `score` points to". Without the `*`, you would be trying to add 1 to the reference itself.'
+    explainedBy: lend-to-change
+
+  - id: one-at-a-time
+    type: explanation
+    title: Only one at a time
+    body: |
+      A mutable reference comes with one strict rule. While it's in use, **nobody else** can use the value, not even to read it.
+
+      At any moment you can have one of these, but not both:
+
+      - any number of `&` references
+      - exactly one `&mut` reference
+
+      Think of a shared document. Many people can read it together, but while someone rewrites it, the others have to wait.
+    snippet:
+      code: |
+        fn main() {
+            let mut plan = String::from("walk");
+
+            let editor = &mut plan;
+            editor.push_str(" home");
+
+            // `editor` isn't used any more, so reading is fine.
+            let reader = &plan;
+            println!("{reader}");
+        }
+      expect: { output: walk home }
+    variants:
+      experienced:
+        title: Exclusive access
+        body: |
+          `&mut` means **exclusive** access. A value has either any number of shared references or a single mutable one, never both at once.
+
+          This rules out data races, and also bugs like changing a list while looping over it. The rule applies until each reference is last used, so moving a line is often all it takes to satisfy the borrow checker.
+    comparisons:
+      kotlin:
+        body: Changing a Kotlin list while looping over it throws a `ConcurrentModificationException` when the program runs. In Rust, the same mistake doesn't compile.
+
+  - id: two-editors
+    type: multiple-choice
+    concepts: [mutable-references]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let mut note = String::from("a");
+            let first = &mut note;
+            let second = &mut note;
+            first.push_str("b");
+            second.push_str("c");
+            println!("{note}");
+        }
+      expect: { error: E0499 }
+    options:
+      - id: prints-abc
+        text: It prints `abc`
+        feedback: How many mutable references are in use at the same time?
+      - id: prints-ac
+        text: It prints `ac`
+        feedback: Both would point to the same text. But are both allowed?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: '`first` is still needed after `second` is created.'
+    explanation: Two mutable references would be in use at once, which is error **E0499**. Finish with `first` before creating `second`, and it works.
+    explainedBy: one-at-a-time
+
+  - id: read-while-changing
+    type: multiple-choice
+    concepts: [mutable-references]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let mut plan = String::from("walk");
+            let reader = &plan;
+            plan.push_str(" home");
+            println!("{reader}");
+        }
+      expect: { error: E0502 }
+    options:
+      - id: still-reading
+        text: '`plan` is changed while `reader` is still in use'
+      - id: not-mutable
+        text: "`plan` isn't allowed to change"
+        feedback: It was created with `mut`, so it can change. When is the problem.
+      - id: moved
+        text: '`plan` was moved into `reader`'
+        feedback: '`&plan` only borrows the text. The owner stays the same.'
+    answer: still-reading
+    hint: Where is `reader` used for the last time?
+    explanation: '`push_str` needs a mutable reference to `plan`, but `reader` is needed again on the next line. Print `reader` first, and the program compiles.'
+    explainedBy: one-at-a-time
+
+  - id: order-the-borrows
+    type: reorder-code
+    concepts: [mutable-references]
+    difficulty: 3
+    prompt: Put these lines in order so that the program prints `one`, then `one two`.
+    snippet:
+      code: |
+        fn main() {
+            let mut text = String::from("one");
+            [[blocks]]
+        }
+      expect: { output: "one\none two" }
+    blocks:
+      - id: borrow
+        code: let reader = &text;
+      - id: read
+        code: println!("{reader}");
+      - id: change
+        code: text.push_str(" two");
+      - id: print
+        code: println!("{text}");
+    alternatives:
+      - [print, change, borrow, read]
+    start: [change, borrow, print, read]
+    hint: Finish reading before you change the text.
+    explanation: "`reader` is used for the last time when it's printed. After that, `text` is free to change. You could also print `text` first, then change it and borrow it."
+    explainedBy: one-at-a-time
+
+  - id: allowed-together
+    type: multiple-answer
+    concepts: [mutable-references]
+    difficulty: 2
+    prompt: Which of these can be in use at the same time for one value? Choose all that apply.
+    options:
+      - id: two-readers
+        text: Two `&` references
+      - id: reader-and-editor
+        text: One `&` and one `&mut` reference
+        feedback: Someone would be reading while the value changes.
+      - id: two-editors
+        text: Two `&mut` references
+        feedback: Two editors at once could undo each other's work.
+      - id: one-editor
+        text: One `&mut` reference by itself
+    answers: [two-readers, one-editor]
+    hint: Many readers, or a single editor.
+    explanation: Any number of readers can share a value. An editor needs it alone.
+    explainedBy: one-at-a-time

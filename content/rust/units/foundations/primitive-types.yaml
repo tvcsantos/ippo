@@ -1,0 +1,236 @@
+id: primitive-types
+title: Primitive types
+summary: Meet the basic kinds of values and see why Rust keeps them apart.
+minutes: 7
+concepts: [primitive-types]
+review: unreviewed
+
+steps:
+  - id: basic-types
+    type: explanation
+    title: Every value has a type
+    body: |
+      A **type** says what kind of value something is. These are the most common simple ones:
+
+      - `i32`: a whole number, such as `-5`
+      - `f64`: a number with a decimal point, such as `1.5`
+      - `bool`: either `true` or `false`
+      - `char`: a single character in single quotes, such as `'a'`
+
+      Rust usually works out the type for you. You can also write it after the name.
+    snippet:
+      code: |
+        fn main() {
+            let floor: i32 = -1;
+            let price: f64 = 2.5;
+            let open: bool = true;
+            let grade: char = 'A';
+            println!("{floor} {price} {open} {grade}");
+        }
+      expect: { output: '-1 2.5 true A' }
+    variants:
+      experienced:
+        title: Scalar types
+        body: |
+          Integers name their size: `i8` to `i128` are signed, `u8` to `u128` are unsigned, and `isize` and `usize` match the size of a pointer. Lengths and indexes are always `usize`.
+
+          Without other clues, integers are `i32` and decimals are `f64`. A `char` is a full Unicode character and takes four bytes.
+    comparisons:
+      kotlin:
+        body: "`Int` is `i32`, `Long` is `i64` and `Double` is `f64`. A Kotlin `Char` is 16 bits, so an emoji doesn't fit in one. It does fit in a Rust `char`."
+
+  - id: match-types
+    type: match-pairs
+    concepts: [primitive-types]
+    difficulty: 1
+    prompt: Match each value with its type.
+    pairs:
+      - id: whole
+        left: '`42`'
+        right: '`i32`'
+      - id: decimal
+        left: '`4.2`'
+        right: '`f64`'
+      - id: truth
+        left: '`false`'
+        right: '`bool`'
+      - id: character
+        left: "`'x'`"
+        right: '`char`'
+    start: [truth, character, whole, decimal]
+    hint: Look for a decimal point, then for quotes.
+    explanation: A decimal point makes a number an `f64`. Single quotes make a `char`, and `true` and `false` are the only `bool` values.
+    explainedBy: basic-types
+
+  - id: write-the-type
+    type: fill-code
+    concepts: [primitive-types]
+    difficulty: 1
+    prompt: Complete the code with the type of `ready`.
+    snippet:
+      code: |
+        fn main() {
+            let ready: [[type]] = true;
+            println!("{ready}");
+        }
+      expect: { output: 'true' }
+    blanks:
+      type:
+        label: Type of ready
+        accept: [bool]
+    hint: This type has only two values, `true` and `false`.
+    explanation: '`true` is a `bool`. The name comes from George Boole, who studied this kind of logic.'
+    explainedBy: basic-types
+
+  - id: no-mixing
+    type: explanation
+    title: Types don't mix by themselves
+    body: |
+      Rust never changes a number's type behind your back. To add an `i32` and an `f64`, convert one of them first with `as`.
+
+      Dividing two whole numbers gives a whole number, and the rest is dropped. `%` gives you that rest, called the **remainder**.
+    snippet:
+      code: |
+        fn main() {
+            let steps: i32 = 3;
+            let extra: f64 = 0.5;
+            let total = steps as f64 + extra;
+            println!("{total}");
+
+            let half = 7 / 2;
+            let rest = 7 % 2;
+            println!("{half}, rest {rest}");
+        }
+      expect: { output: "3.5\n3, rest 1" }
+    variants:
+      experienced:
+        title: No implicit conversions
+        body: |
+          Mixed arithmetic doesn't compile, not even `i32` with `i64`. `as` converts explicitly, but it can lose data without warning: `300 as u8` is 44. When nothing can be lost, prefer `f64::from(steps)`.
+
+          Overflow is treated as a bug. By default, debug builds stop with an error and release builds wrap around.
+    comparisons:
+      kotlin:
+        body: Kotlin lets you add an `Int` to a `Double` directly. Rust needs a conversion, a little like calling `toDouble()` yourself every time.
+        code: |
+          val total = 3 + 0.5 // Fine in Kotlin
+
+  - id: whole-division
+    type: predict-output
+    concepts: [primitive-types]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let cakes = 11;
+            let people = 4;
+            let each = cakes / people;
+            let left = cakes % people;
+            println!("{each} each, {left} left");
+        }
+      expect: { output: '2 each, 3 left' }
+    hint: Both numbers are whole, so the result of `/` is whole too.
+    explanation: 11 ÷ 4 is 2 with a remainder of 3. `/` drops the remainder and `%` returns it.
+    explainedBy: no-mixing
+
+  - id: mixed-types
+    type: multiple-choice
+    concepts: [primitive-types]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let count: i32 = 2;
+            let price: f64 = 1.5;
+            let cost = count * price;
+            println!("{cost}");
+        }
+      expect: { error: E0277 }
+    options:
+      - id: prints-three
+        text: It prints `3`
+        feedback: Many languages would do that. Rust wants you to be explicit.
+      - id: prints-two
+        text: It prints `2`, because the decimals are dropped
+        feedback: Rust doesn't quietly throw away part of a number.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the types of `count` and `price`.
+    explanation: An `i32` can't be multiplied by an `f64`. Writing `count as f64 * price` converts the count first, and then it prints `3`.
+    explainedBy: no-mixing
+
+  - id: convert-a-number
+    type: fill-code
+    concepts: [primitive-types]
+    difficulty: 2
+    prompt: Complete the code so that `average` is `2.5`.
+    snippet:
+      code: |
+        fn main() {
+            let total: i32 = 5;
+            let average = [[converted]] / 2.0;
+            println!("{average}");
+        }
+      expect: { output: '2.5' }
+    blanks:
+      converted:
+        label: total as a decimal number
+        accept:
+          - total as f64
+          - (total as f64)
+          - f64::from(total)
+          - total as f32
+          - (total as f32)
+    hint: Write the variable, then `as`, then the type that has decimals.
+    explanation: '`total as f64` turns `5` into `5.0`, so both sides of the division have the same type.'
+    explainedBy: no-mixing
+
+  - id: grouping-values
+    type: explanation
+    title: Several values together
+    body: |
+      A **tuple** groups a few values, which can have different types. Use `.0` for the first, `.1` for the second and so on.
+
+      An **array** holds a fixed number of values of the same type. Use `[0]` for the first. Counting starts at zero in both.
+    snippet:
+      code: |
+        fn main() {
+            let seat = (12, 'C');
+            let row = seat.0;
+            let letter = seat.1;
+            println!("{row}{letter}");
+
+            let days = [10, 20, 30];
+            let first = days[0];
+            println!("{first}");
+        }
+      expect: { output: "12C\n10" }
+    variants:
+      experienced:
+        title: Tuples and arrays
+        body: |
+          A tuple such as `(i32, char)` has a fixed size and mixed types. An array such as `[i32; 3]` has its length in its type, so `[i32; 3]` and `[i32; 4]` are different types.
+
+          Array access is checked. An index that is out of range stops the program instead of reading other memory. For a list that grows, use `Vec`.
+
+  - id: read-a-group
+    type: predict-output
+    concepts: [primitive-types]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let point = (3, 8);
+            let sizes = [5, 6, 7];
+            let a = point.1;
+            let b = sizes[1];
+            println!("{a} {b}");
+        }
+      expect: { output: 8 6 }
+    hint: Position 1 is not the first position.
+    explanation: Counting starts at 0, so `.1` and `[1]` both mean the second value. That's 8 in the tuple and 6 in the array.
+    explainedBy: grouping-values

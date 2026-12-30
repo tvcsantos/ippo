@@ -2,9 +2,13 @@ formatVersion: 1
 id: rust
 name: Rust
 summary: A fast language that catches memory mistakes before your program runs.
-units: [ownership]
+units: [foundations, ownership]
 placement:
+  - constants/constant-from-variable
+  - functions/stray-semicolon
+  - control-flow/while-countdown
   - moves/use-after-move
-  - moves/second-call
-  - moves/keep-both
-  - moves/which-moves
+  - copy-and-clone/number-after-call
+  - shared-references/move-while-borrowed
+  - mutable-references/two-editors
+  - slices/clear-while-sliced

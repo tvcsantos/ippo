@@ -57,20 +57,21 @@ export function lessonStates(
     ),
   );
 
-  const isMet = (concept: string) => {
+  const isMet = (concept: string, earlier: Lesson[]) => {
     const mastery = masteryOf(concept);
     if (mastery) return mastery.level >= learningRules.prerequisiteLevel;
     // Some modes teach a concept without testing it.
-    return lessons
+    return earlier
       .filter((lesson) => lesson.concepts.includes(concept))
       .every((lesson) => completed.has(lesson.id));
   };
 
-  return lessons.map((lesson) => {
+  return lessons.map((lesson, index) => {
+    const earlier = lessons.slice(0, index);
     const latest = latestLessonSession(progress, course.id, lesson.id);
     const session = latest && !latest.completed ? latest : undefined;
-    const missing = prerequisitesOf(course, lesson).filter(
-      ({ id }) => !isMet(id),
+    const missing = prerequisitesOf(course, lesson, earlier).filter(
+      ({ id }) => !isMet(id, earlier),
     );
     const known = lesson.concepts.every(
       (id) =>
@@ -96,15 +97,24 @@ export function lessonStates(
   });
 }
 
-/** Concepts a lesson builds on, apart from those it teaches itself. */
-function prerequisitesOf(course: Course, lesson: Lesson): Concept[] {
+/**
+ * Concepts a lesson builds on. A checkpoint also builds on the concepts that
+ * it repeats from earlier lessons.
+ */
+function prerequisitesOf(
+  course: Course,
+  lesson: Lesson,
+  earlier: Lesson[],
+): Concept[] {
   const needed = new Set(
     course.concepts
       .filter(({ id }) => lesson.concepts.includes(id))
       .flatMap(({ prerequisites }) => prerequisites),
   );
-  return course.concepts.filter(
-    ({ id }) => needed.has(id) && !lesson.concepts.includes(id),
+  return course.concepts.filter(({ id }) =>
+    lesson.concepts.includes(id)
+      ? earlier.some(({ concepts }) => concepts.includes(id))
+      : needed.has(id),
   );
 }
 

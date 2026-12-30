@@ -1,0 +1,204 @@
+id: slices
+title: Slices
+summary: Borrow just a part of some text or a list.
+minutes: 6
+concepts: [slices]
+review: unreviewed
+
+steps:
+  - id: part-of-a-text
+    type: explanation
+    title: Borrow a part
+    body: |
+      Sometimes you need only part of a text, such as its first word. A **slice** borrows just that part, without copying anything.
+
+      Write a range in square brackets after `&`. Counting starts at 0, and the end isn't included, just like in a `for` loop. So `[0..5]` gives the first five letters.
+
+      You can leave out the start or the end: `[..5]` starts at the beginning, and `[6..]` goes on to the end.
+    snippet:
+      code: |
+        fn main() {
+            let text = String::from("small steps");
+            let first = &text[0..5];
+            let rest = &text[6..];
+            println!("{first}");
+            println!("{rest}");
+        }
+      expect: { output: "small\nsteps" }
+    variants:
+      experienced:
+        title: String slices
+        body: |
+          A slice is a reference to part of a value: a pointer and a length. A slice of text has the type `&str`, and no text is copied.
+
+          Positions count **bytes**, not characters. In UTF-8, `é` takes two bytes and `歩` takes three. A range that cuts through a character stops the program, so take positions from methods such as `find` rather than guessing.
+    comparisons:
+      kotlin:
+        body: '`substring(0, 5)` creates a new string in Kotlin. A Rust slice points into the original text, so the original has to stay unchanged while you use it.'
+
+  - id: cut-the-text
+    type: predict-output
+    concepts: [slices]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let word = String::from("notebook");
+            let start = &word[..4];
+            let end = &word[4..];
+            println!("{end} {start}");
+        }
+      expect: { output: book note }
+    hint: '`[..4]` takes positions 0 to 3.'
+    explanation: '`start` is the first four letters, "note", and `end` is everything from position 4, "book". The program prints `end` first.'
+    explainedBy: part-of-a-text
+
+  - id: write-the-range
+    type: fill-code
+    concepts: [slices]
+    difficulty: 2
+    prompt: Complete the slice so that the program prints `cat`.
+    snippet:
+      code: |
+        fn main() {
+            let text = String::from("my cat naps");
+            let animal = &text[[[range]]];
+            println!("{animal}");
+        }
+      expect: { output: cat }
+    blanks:
+      range:
+        label: Range of the letters
+        accept: ['3..6', '3..=5']
+    hint: Count from 0, and count the space too. The end isn't included.
+    explanation: The letter `c` is at position 3 and `t` is at position 5. The range `3..6` stops before 6.
+    explainedBy: part-of-a-text
+
+  - id: text-parameters
+    type: explanation
+    title: One type for all text
+    body: |
+      The type of a text slice is `&str`. You've seen it before: text in quotes, such as `"tea"`, is a `&str` too.
+
+      So a function that takes `&str` accepts everything: text in quotes, a slice, and a whole `String` that you lend with `&`.
+
+      That's why functions that only read text usually ask for `&str` instead of `&String`.
+    snippet:
+      code: |
+        fn show(text: &str) {
+            println!("[{text}]");
+        }
+
+        fn main() {
+            let name = String::from("Ippo");
+            show(&name);
+            show(&name[..2]);
+            show("tea");
+        }
+      expect: { output: "[Ippo]\n[Ip]\n[tea]" }
+    variants:
+      experienced:
+        title: Prefer &str to &String
+        body: |
+          `&String` converts to `&str` automatically, but not the other way round. A `&str` parameter therefore accepts literals, slices and borrowed `String`s, at no extra cost.
+
+          Lists work the same way: `&Vec<i32>` converts to the slice `&[i32]`, which also accepts arrays.
+
+  - id: accepts-any-text
+    type: multiple-answer
+    concepts: [slices]
+    difficulty: 2
+    prompt: 'A function starts with `fn show(text: &str)`, and `name` is a `String`. Which calls work? Choose all that apply.'
+    options:
+      - id: literal
+        text: '`show("tea")`'
+      - id: owned
+        text: '`show(name)`'
+        feedback: This would give the `String` away, but `show` only wants to borrow.
+      - id: borrowed
+        text: '`show(&name)`'
+      - id: part
+        text: '`show(&name[1..])`'
+    answers: [literal, borrowed, part]
+    hint: Which of these is not a reference?
+    explanation: Text in quotes, a borrowed `String` and a slice all work as `&str`. A `String` without `&` doesn't, because the types differ.
+    explainedBy: text-parameters
+
+  - id: slices-of-lists
+    type: explanation
+    title: Slices of lists
+    body: |
+      Slices work for arrays and lists too. A slice of `i32` values has the type `&[i32]`.
+
+      A slice is a reference, so the rules you know still apply. While a slice is in use, the original can't be changed or dropped.
+    snippet:
+      code: |
+        fn sum(numbers: &[i32]) -> i32 {
+            let mut total = 0;
+            for n in numbers {
+                total += n;
+            }
+            total
+        }
+
+        fn main() {
+            let days = [4, 6, 5, 9];
+            println!("{}", sum(&days));
+            println!("{}", sum(&days[..2]));
+        }
+      expect: { output: "24\n10" }
+    variants:
+      experienced:
+        title: Array and vector slices
+        body: |
+          `&[T]` is a view into an array, a `Vec<T>` or another slice. A range that goes past the end stops the program, and `get(0..3)` lets you check first.
+
+          A slice borrows the whole original. While it's in use you can't call `clear` or `push`, which could free or relocate the memory that the slice points to.
+
+  - id: part-of-a-list
+    type: predict-output
+    concepts: [slices]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let steps = [10, 20, 30, 40];
+            let middle = &steps[1..3];
+            let first = middle[0];
+            let count = middle.len();
+            println!("{first} {count}");
+        }
+      expect: { output: 20 2 }
+    hint: A slice has its own positions, starting at 0.
+    explanation: '`[1..3]` covers positions 1 and 2, so `middle` contains 20 and 30. Its first item is 20, and it has 2 items.'
+    explainedBy: slices-of-lists
+
+  - id: clear-while-sliced
+    type: multiple-choice
+    concepts: [slices]
+    difficulty: 2
+    prompt: "`clear` removes all the text from a `String`. Why doesn't this program compile?"
+    snippet:
+      code: |
+        fn main() {
+            let mut text = String::from("small steps");
+            let first = &text[..5];
+            text.clear();
+            println!("{first}");
+        }
+      expect: { error: E0502 }
+    options:
+      - id: slice-in-use
+        text: '`first` still needs the text that `clear` would remove'
+      - id: needs-clone
+        text: '`clear` only works on a clone'
+        feedback: '`clear` works on any `String` that can change. Look at the last line.'
+      - id: wrong-range
+        text: '`[..5]` needs a number before the dots'
+        feedback: Leaving out the start is fine. It means the beginning.
+    answer: slice-in-use
+    hint: What does `first` point to?
+    explanation: A slice is an immutable reference, and `clear` needs to change the text. As `first` is printed later, Rust doesn't allow the change. Many languages only show this kind of bug while the program runs.
+    explainedBy: slices-of-lists

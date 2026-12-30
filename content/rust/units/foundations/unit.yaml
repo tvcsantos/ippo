@@ -1,0 +1,12 @@
+id: foundations
+title: Foundations
+summary: Learn the building blocks of every Rust program.
+lessons:
+  - variables
+  - mutability
+  - constants
+  - primitive-types
+  - functions
+  - expressions
+  - control-flow
+  - foundations-checkpoint

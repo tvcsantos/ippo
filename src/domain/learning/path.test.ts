@@ -41,6 +41,26 @@ describe('lesson states', () => {
     expect(statuses(new Learner().lesson('one'))[1]).toBe('available');
   });
 
+  it('keeps a checkpoint back until its unit is learned', () => {
+    const [unit] = course.units;
+    const [one] = unit?.lessons ?? [];
+    if (!unit || !one) throw new Error('Missing lessons');
+    const checkpoint = { ...one, id: 'check', concepts: ['a', 'b', 'c'] };
+    const longer = {
+      ...course,
+      units: [{ ...unit, lessons: [...unit.lessons, checkpoint] }],
+    };
+    const last = ({ progress, date }: Learner) =>
+      lessonStates(longer, progress, date).at(-1)?.status;
+
+    const learner = new Learner();
+    expect(last(learner)).toBe('needs-prerequisites');
+    learner.lesson('one', [easy('one')]).lesson('two', [easy('two')]);
+    expect(last(learner)).toBe('needs-prerequisites');
+    learner.lesson('three', [easy('three')]);
+    expect(last(learner)).toBe('available');
+  });
+
   it('remembers completion while a repeat is in progress', () => {
     const learner = new Learner().lesson('one').lesson('one', [], false);
     const [first] = lessonStates(course, learner.progress, learner.date);

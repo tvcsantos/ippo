@@ -1,0 +1,170 @@
+id: copy-and-clone
+title: Copy and clone
+summary: Find out which values are copied, and how to duplicate the rest.
+minutes: 5
+concepts: [copy-and-clone]
+review: unreviewed
+
+steps:
+  - id: clone-or-copy
+    type: explanation
+    title: Keeping both
+    body: |
+      Sometimes you need the value in two places. Calling `.clone()` makes a second, separate text, so each variable owns its own.
+
+      Simple values such as whole numbers and `true` or `false` are different. Rust **copies** them automatically, so both variables stay usable.
+    snippet:
+      code: |
+        fn main() {
+            let first = String::from("tea");
+            let second = first.clone();
+            println!("{first} and {second}");
+
+            let steps = 3;
+            let goal = steps;
+            println!("{steps} of {goal}");
+        }
+      expect: { output: "tea and tea\n3 of 3" }
+    variants:
+      experienced:
+        title: Clone and Copy
+        body: |
+          `.clone()` duplicates a value explicitly. For a `String`, that includes the text on the heap, so the cost is visible in the code.
+
+          Types that implement `Copy`, such as integers, `bool` and `char`, are duplicated on assignment and never move. A type that frees resources when dropped, like `String` or `Vec`, can't be `Copy`.
+    comparisons:
+      kotlin:
+        body: This is not the same as `copy()` on a Kotlin data class, which copies references to nested objects. Cloning a `String` duplicates its text.
+
+  - id: copies-are-separate
+    type: predict-output
+    concepts: [copy-and-clone]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let start = 5;
+            let mut now = start;
+            now += 2;
+            println!("{start} to {now}");
+        }
+      expect: { output: 5 to 7 }
+    hint: Do both names share one number, or does each have its own?
+    explanation: '`now` gets its own copy of 5. Changing it to 7 leaves `start` as it was.'
+    explainedBy: clone-or-copy
+
+  - id: keep-both
+    type: fill-code
+    concepts: [copy-and-clone]
+    difficulty: 2
+    prompt: Complete the code so that both variables own their own text.
+    snippet:
+      code: |
+        fn main() {
+            let title = String::from("Moves");
+            let backup = [[copy]];
+            println!("{title} and {backup}");
+        }
+      expect: { output: Moves and Moves }
+    blanks:
+      copy:
+        label: A second copy of title
+        accept:
+          - title.clone()
+          - title.to_string()
+          - title.to_owned()
+          - String::from(&title)
+    hint: Call the method that makes a separate copy of a value.
+    explanation: '`title.clone()` creates a second text for `backup`. `title` still owns the original, so both can be printed.'
+    explainedBy: clone-or-copy
+
+  - id: number-after-call
+    type: multiple-choice
+    concepts: [copy-and-clone]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn show(n: i32) {
+            println!("{n}");
+        }
+
+        fn main() {
+            let steps = 4;
+            show(steps);
+            show(steps);
+        }
+      expect: { output: "4\n4" }
+    options:
+      - id: prints-twice
+        text: It prints `4` twice
+      - id: does-not-compile
+        text: It doesn't compile, because `steps` was moved
+        feedback: That would be true for a `String`. What type is `steps`?
+      - id: prints-once
+        text: It prints `4` once
+        feedback: Both calls run. The question is whether they are allowed.
+    answer: prints-twice
+    hint: Is `steps` a type that Rust copies?
+    explanation: Each call gets a copy of the number, so `steps` stays usable. With a `String`, the second call wouldn't compile.
+    explainedBy: clone-or-copy
+
+  - id: which-moves
+    type: multiple-choice
+    modes: [experienced, transition, refresher]
+    concepts: [copy-and-clone]
+    difficulty: 2
+    prompt: Assigning a variable of one of these types moves it. Which one?
+    options:
+      - id: integer
+        text: '`i32`'
+        feedback: An integer owns nothing that needs freeing, so Rust can copy it.
+      - id: tuple
+        text: '`(i32, char)`'
+        feedback: A tuple is `Copy` when all of its parts are.
+      - id: vector
+        text: '`Vec<i32>`'
+      - id: boolean
+        text: '`bool`'
+        feedback: A `bool` is a plain value that Rust copies.
+    answer: vector
+    hint: Look for the type that manages memory on the heap.
+    explanation: "`Vec<i32>` owns heap memory that must be freed exactly once, so it can't be `Copy`. The numbers inside it are `Copy`, but the vector isn't."
+    explainedBy: clone-or-copy
+
+  - id: clone-leaves-original
+    type: true-false
+    concepts: [copy-and-clone]
+    difficulty: 1
+    prompt: After `let second = first.clone();`, changing `second` also changes `first`.
+    answer: false
+    feedback: How many texts are there after the clone?
+    hint: A clone is separate from the original.
+    explanation: '`clone` creates a second text with its own space on the heap. From then on, the two have nothing to do with each other.'
+    explainedBy: clone-or-copy
+
+  - id: clone-before-move
+    type: reorder-code
+    concepts: [copy-and-clone]
+    difficulty: 3
+    prompt: Put these lines in order so that the program prints `tea and tea`.
+    snippet:
+      code: |
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: tea and tea }
+    blocks:
+      - id: create
+        code: let first = String::from("tea");
+      - id: clone
+        code: let second = first.clone();
+      - id: move
+        code: let third = first;
+      - id: print
+        code: println!("{second} and {third}");
+    start: [print, move, clone, create]
+    hint: You can only clone `first` while it still owns the text.
+    explanation: Moving `first` into `third` ends its use, so the clone has to come before that.
+    explainedBy: clone-or-copy

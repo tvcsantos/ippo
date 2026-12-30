@@ -17,7 +17,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
-      'dist-samples',
+      'dist-*',
       'coverage',
       'test-results',
       'playwright-report',

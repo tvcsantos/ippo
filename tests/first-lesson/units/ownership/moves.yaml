@@ -1,0 +1,312 @@
+id: moves
+title: Moves
+summary: See what happens to a value when you assign it or pass it on.
+minutes: 6
+concepts: [ownership, moves, copy-and-clone]
+review: unreviewed
+
+steps:
+  - id: one-owner
+    type: explanation
+    modes: [scratch]
+    title: Every value has an owner
+    body: |
+      A program keeps its data in memory. Someone has to decide when that memory can be freed.
+
+      In Rust, each value belongs to one variable, called its **owner**. When the owner reaches the end of its block, marked by `}`, Rust frees the value for you.
+
+      Here `drink` owns the text "tea".
+    snippet:
+      code: |
+        fn main() {
+            let drink = String::from("tea");
+            println!("{drink}");
+        }
+      expect: { output: tea }
+
+  - id: who-owns
+    type: multiple-choice
+    modes: [scratch]
+    concepts: [ownership]
+    difficulty: 1
+    prompt: Which variable owns the text "Kyoto"?
+    snippet:
+      code: |
+        fn main() {
+            let days = 3;
+            let city = String::from("Kyoto");
+            println!("{days} days in {city}");
+        }
+      expect: { output: 3 days in Kyoto }
+    options:
+      - id: days
+        text: '`days`'
+        feedback: '`days` owns a value too, but look at which one it was given.'
+      - id: city
+        text: '`city`'
+      - id: main
+        text: '`main`'
+        feedback: '`main` is the function that contains the variables. It is not a variable itself.'
+    answer: city
+    hint: Find the `let` line that creates the text.
+    explanation: '`let city = ...` creates the text and makes `city` its owner. The text is freed when `main` ends.'
+    explainedBy: one-owner
+
+  - id: assignment-moves
+    type: explanation
+    title: Assigning can move a value
+    body: |
+      A value can only have one owner at a time. So what happens when you assign it to a second variable?
+
+      Rust **moves** it. In this example, `second` becomes the owner of the text, and `first` can no longer be used.
+
+      Think of handing someone a book: they have it now, and you don't.
+    snippet:
+      code: |
+        fn main() {
+            let first = String::from("tea");
+            let second = first;
+            println!("{second}");
+        }
+      expect: { output: tea }
+    variants:
+      experienced:
+        title: Assignment moves ownership
+        body: |
+          Each value has exactly one owner, and it is dropped when that owner goes out of scope.
+
+          Assigning a `String` transfers ownership. Only the small handle is copied (pointer, length and capacity), not the text on the heap. The compiler then rejects any use of `first`, so the text can never be freed twice.
+    comparisons:
+      kotlin:
+        body: In Kotlin, assignment copies a reference. Both names point to the same object, and the garbage collector frees it later. In Rust, the first name stops being usable.
+        code: |
+          val first = StringBuilder("tea")
+          val second = first
+          println(first) // Still fine in Kotlin
+
+  - id: follow-the-move
+    type: predict-output
+    concepts: [moves]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let a = String::from("small");
+            let b = a;
+            let c = b;
+            println!("{c} steps");
+        }
+      expect: { output: small steps }
+    hint: Follow the text from one variable to the next. Moving it doesn't change it.
+    explanation: The text moves from `a` to `b`, then to `c`. Its owner changes twice, but the text stays the same.
+    explainedBy: assignment-moves
+
+  - id: use-after-move
+    type: multiple-choice
+    concepts: [moves]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let city = String::from("Kyoto");
+            let trip = city;
+            println!("{city}");
+        }
+      expect: { error: E0382 }
+    options:
+      - id: prints-city
+        text: It prints `Kyoto`
+        feedback: Look at which variable is printed. Who owns the text by then?
+      - id: prints-empty
+        text: It prints an empty line
+        feedback: Rust doesn't leave an empty value behind after a move.
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: crashes
+        text: It starts, then crashes
+        feedback: Rust finds this kind of problem before the program can run.
+    answer: does-not-compile
+    hint: Check who owns the text when `println!` needs it.
+    explanation: '`let trip = city;` moves the text to `trip`. Using `city` afterwards is error **E0382**, "borrow of moved value". Printing `trip` would work.'
+    explainedBy: assignment-moves
+    comparisons:
+      kotlin:
+        body: The same steps in Kotlin would print `Kyoto`, because both names refer to one object.
+
+  - id: calls-move
+    type: explanation
+    title: Passing a value can move it too
+    body: |
+      Giving a value to a function works like assigning it to a variable. The function's parameter becomes the new owner.
+
+      Here the text moves into `label`. It is freed when `print_label` ends, so `main` can't use `name` after the call.
+    snippet:
+      code: |
+        fn print_label(label: String) {
+            println!("{label}");
+        }
+
+        fn main() {
+            let name = String::from("Ippo");
+            print_label(name);
+            // `name` can't be used here any more.
+        }
+      expect: { output: Ippo }
+    variants:
+      experienced:
+        title: Function calls move arguments
+        body: |
+          Passing by value follows the same rule as assignment. The parameter takes ownership, and the value is dropped when the function returns, unless the function moves it somewhere else.
+
+          The signature tells you what to expect: a `String` parameter takes ownership.
+    comparisons:
+      kotlin:
+        body: A Kotlin function receives a reference, so the caller can keep using the object. A Rust function that takes a `String` keeps it.
+        code: |
+          fun printLabel(label: StringBuilder) = println(label)
+
+          val name = StringBuilder("Ippo")
+          printLabel(name)
+          println(name) // Still fine in Kotlin
+
+  - id: second-call
+    type: multiple-choice
+    concepts: [moves]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn greet(name: String) {
+            println!("Hello, {name}!");
+        }
+
+        fn main() {
+            let guest = String::from("Aiko");
+            greet(guest);
+            greet(guest);
+        }
+      expect: { error: E0382 }
+    options:
+      - id: moved-by-first-call
+        text: The first call moved `guest`, so the second call can't use it
+      - id: called-twice
+        text: A function can only be called once with the same type
+        feedback: Functions can be called as often as you like. Think about the argument instead.
+      - id: names-differ
+        text: The argument must have the same name as the parameter
+        feedback: The names don't need to match. `guest` can be passed to `name`.
+    answer: moved-by-first-call
+    hint: After `greet(guest);` finishes, who owns the text?
+    explanation: The first call moves the text into `name`, and it is freed when `greet` returns. The second call has nothing left to pass.
+    explainedBy: calls-move
+
+  - id: clone-or-copy
+    type: explanation
+    title: Keeping both
+    body: |
+      Sometimes you need the value in two places. Calling `.clone()` makes a second, separate text, so each variable owns its own.
+
+      Simple values such as whole numbers and `true` or `false` are different. Rust **copies** them automatically, so both variables stay usable.
+    snippet:
+      code: |
+        fn main() {
+            let first = String::from("tea");
+            let second = first.clone();
+            println!("{first} and {second}");
+
+            let steps = 3;
+            let goal = steps;
+            println!("{steps} of {goal}");
+        }
+      expect: { output: "tea and tea\n3 of 3" }
+    variants:
+      experienced:
+        title: Clone and Copy
+        body: |
+          `.clone()` duplicates a value explicitly. For a `String`, that includes the text on the heap, so the cost is visible in the code.
+
+          Types that implement `Copy`, such as integers, `bool` and `char`, are duplicated on assignment and never move. A type that frees resources when dropped, like `String` or `Vec`, can't be `Copy`.
+    comparisons:
+      kotlin:
+        body: This is not the same as `copy()` on a Kotlin data class, which copies references to nested objects. Cloning a `String` duplicates its text.
+
+  - id: keep-both
+    type: fill-code
+    concepts: [copy-and-clone]
+    difficulty: 2
+    prompt: Complete the code so that both variables own their own text.
+    snippet:
+      code: |
+        fn main() {
+            let title = String::from("Moves");
+            let backup = [[copy]];
+            println!("{title} and {backup}");
+        }
+      expect: { output: Moves and Moves }
+    blanks:
+      copy:
+        label: A second copy of title
+        accept:
+          - title.clone()
+          - title.to_string()
+          - title.to_owned()
+          - String::from(&title)
+    hint: Call the method that makes a separate copy of a value.
+    explanation: '`title.clone()` creates a second text for `backup`. `title` still owns the original, so both can be printed.'
+    explainedBy: clone-or-copy
+
+  - id: which-moves
+    type: multiple-choice
+    modes: [experienced, transition, refresher]
+    concepts: [copy-and-clone]
+    difficulty: 2
+    prompt: Assigning a variable of one of these types moves it. Which one?
+    options:
+      - id: integer
+        text: '`i32`'
+        feedback: An integer owns nothing that needs freeing, so Rust can copy it.
+      - id: tuple
+        text: '`(i32, char)`'
+        feedback: A tuple is `Copy` when all of its parts are.
+      - id: vector
+        text: '`Vec<i32>`'
+      - id: boolean
+        text: '`bool`'
+        feedback: A `bool` is a plain value that Rust copies.
+    answer: vector
+    hint: Look for the type that manages memory on the heap.
+    explanation: "`Vec<i32>` owns heap memory that must be freed exactly once, so it can't be `Copy`. The numbers inside it are `Copy`, but the vector isn't."
+    explainedBy: clone-or-copy
+
+  - id: loop-keeps
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [moves]
+    difficulty: 3
+    prompt: A `for` loop takes ownership of what it loops over. Complete it so that `steps` can still be used afterwards.
+    snippet:
+      code: |
+        fn main() {
+            let steps = vec![1, 2, 3];
+            for step in [[items]] {
+                println!("{step}");
+            }
+            println!("{} steps", steps.len());
+        }
+      expect: { output: "1\n2\n3\n3 steps" }
+    blanks:
+      items:
+        label: What to loop over
+        accept:
+          - '&steps'
+          - steps.iter()
+          - steps.clone()
+          - steps.clone().into_iter()
+    hint: Writing `steps` alone would move it. Putting `&` in front of a value lets you look at it without taking it.
+    explanation: '`&steps` borrows the vector, so the loop reads the items without taking ownership. `steps.clone()` also works, but duplicates the whole vector.'
+    explainedBy: calls-move
+    comparisons:
+      kotlin:
+        body: Looping over a Kotlin list never affects whether you can use it later. In Rust, a plain `for step in steps` uses the vector up.

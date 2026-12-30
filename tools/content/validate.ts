@@ -24,6 +24,7 @@ export function findProblems(course: Course): string[] {
         : [`concept "${concept.id}": no lesson teaches it`]),
     ]),
     ...cycles(course.concepts),
+    ...orderProblems(course.concepts, lessons),
     ...lessons.flatMap((lesson) => lessonProblems(lesson, concepts)),
     ...course.placement
       .filter((ref) => !findExercise(course, ref))
@@ -75,6 +76,22 @@ function lessonProblems(lesson: Lesson, concepts: Set<string>): string[] {
       ];
     }),
   ];
+}
+
+/** Finds lessons that come before something they build on. */
+function orderProblems(concepts: Concept[], lessons: Lesson[]): string[] {
+  const firstLesson = (id: string) =>
+    lessons.findIndex((lesson) => lesson.concepts.includes(id));
+  return concepts.flatMap(({ id, prerequisites }) => {
+    const lesson = lessons[firstLesson(id)];
+    if (!lesson) return [];
+    return prerequisites
+      .filter((other) => firstLesson(other) > firstLesson(id))
+      .map(
+        (other) =>
+          `lesson "${lesson.id}": teaches "${id}" before its prerequisite "${other}"`,
+      );
+  });
 }
 
 function duplicates(kind: string, items: { id: string }[]): string[] {

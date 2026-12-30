@@ -108,36 +108,36 @@ Tasks marked **(you)** need the project owner.
 
 Each lesson includes explanations, examples, exercises, hints, feedback, mode variants and useful Kotlin comparisons. Each must pass the validator and snippet checker.
 
-- [ ] **4.1** Write a style guide and lesson template based on the M1 lesson
-- [ ] **4.2** Define the concept map and prerequisites for both units
+- [x] **4.1** Write a style guide and lesson template based on the M1 lesson
+- [x] **4.2** Define the concept map and prerequisites for both units
 
 ### Unit 1: Foundations
 
-- [ ] **4.3** Variables
-- [ ] **4.4** Mutability
-- [ ] **4.5** Constants
-- [ ] **4.6** Primitive types
-- [ ] **4.7** Functions
-- [ ] **4.8** Expressions and statements
-- [ ] **4.9** Control flow
-- [ ] **4.10** Unit 1 checkpoint
+- [x] **4.3** Variables
+- [x] **4.4** Mutability
+- [x] **4.5** Constants
+- [x] **4.6** Primitive types
+- [x] **4.7** Functions
+- [x] **4.8** Expressions and statements
+- [x] **4.9** Control flow
+- [x] **4.10** Unit 1 checkpoint
 
 ### Unit 2: Ownership
 
-- [ ] **4.11** Stack and heap
-- [ ] **4.12** Ownership
-- [ ] **4.13** Moves: update the M1 lesson to match the style guide
-- [ ] **4.14** Copy semantics
-- [ ] **4.15** Borrowing
-- [ ] **4.16** Immutable references
-- [ ] **4.17** Mutable references
-- [ ] **4.18** Slices
-- [ ] **4.19** Unit 2 checkpoint
+- [x] **4.11** Stack and heap
+- [x] **4.12** Ownership
+- [x] **4.13** Moves: update the M1 lesson to match the style guide
+- [x] **4.14** Copy semantics
+- [x] **4.15** Borrowing
+- [x] **4.16** Immutable references
+- [x] **4.17** Mutable references
+- [x] **4.18** Slices
+- [x] **4.19** Unit 2 checkpoint
 
 ### Whole course
 
-- [ ] **4.20** Assemble the placement quiz
-- [ ] **4.21** Play through both units in every mode and fix gaps, repetition and pacing
+- [x] **4.20** Assemble the placement quiz
+- [x] **4.21** Play through both units in every mode and fix gaps, repetition and pacing
 
 **Done when:** both units can be completed in all four modes, and make sense without knowing Kotlin.
 

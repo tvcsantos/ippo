@@ -69,7 +69,7 @@ test.describe('updates', () => {
     };
     server = createServer((request, response) => {
       const path = (request.url ?? '').slice(base.length) || 'index.html';
-      readFile(join('dist', path)).then(
+      readFile(join('dist-first-lesson', path)).then(
         (body) => {
           const type = types[extname(path)] ?? 'application/octet-stream';
           response.writeHead(200, { 'content-type': type });

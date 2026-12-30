@@ -14,7 +14,7 @@ it('checks that unlisted orders of blocks do not work', async () => {
 });
 
 it('checks every accepted answer for a blank', async () => {
-  const { course } = await loadCourse('content/rust');
+  const { course } = await loadCourse('tests/first-lesson');
   const checks = collectChecks(course).filter(({ where }) =>
     where.startsWith('moves/keep-both'),
   );

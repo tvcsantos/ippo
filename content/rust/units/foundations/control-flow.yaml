@@ -1,0 +1,225 @@
+id: control-flow
+title: Control flow
+summary: Choose what runs with if, and repeat it with loops.
+minutes: 8
+concepts: [control-flow]
+review: unreviewed
+
+steps:
+  - id: decide-with-if
+    type: explanation
+    title: Make a decision
+    body: |
+      `if` runs a block only when its condition is `true`. The `else` block runs otherwise.
+
+      Common conditions compare two values: `<` is less than, `>` is greater than, and `==` means equal. A single `=` gives a variable a value instead.
+    snippet:
+      code: |
+        fn main() {
+            let steps = 8;
+            if steps > 5 {
+                println!("Long walk");
+            } else {
+                println!("Short walk");
+            }
+        }
+      expect: { output: Long walk }
+    variants:
+      experienced:
+        title: Conditions with if
+        body: |
+          The condition needs no parentheses, but the braces are required. It must be a `bool`: numbers and lists are never treated as true or false.
+
+          `if` is an expression, so it can produce a value. There is no separate `? :` operator.
+    comparisons:
+      kotlin:
+        body: '`if` works the same way, and is an expression in both languages. Rust leaves out the parentheses and always needs the braces.'
+
+  - id: which-branch
+    type: predict-output
+    concepts: [control-flow]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let age = 12;
+            if age < 12 {
+                println!("child");
+            } else if age < 18 {
+                println!("teenager");
+            } else {
+                println!("adult");
+            }
+        }
+      expect: { output: teenager }
+    hint: Is 12 less than 12?
+    explanation: 12 is not less than 12, so the first block is skipped. 12 is less than 18, so the second block runs, and the rest is ignored.
+    explainedBy: decide-with-if
+
+  - id: number-as-condition
+    type: multiple-choice
+    concepts: [control-flow]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let lives = 3;
+            if lives {
+                println!("Keep going");
+            }
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints
+        text: It prints `Keep going`
+        feedback: Some languages treat 3 as true. Rust doesn't.
+      - id: prints-nothing
+        text: It prints nothing
+        feedback: Rust doesn't treat 3 as false either.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: What type must a condition have?
+    explanation: A condition must be a `bool`, and `lives` is a number. Say what you mean, for example `if lives > 0`.
+    explainedBy: decide-with-if
+
+  - id: choose-a-value
+    type: fill-code
+    concepts: [control-flow]
+    difficulty: 2
+    prompt: '`if` can also give a value. Complete the code so that `size` is always set.'
+    snippet:
+      code: |
+        fn main() {
+            let guests = 2;
+            let size = if guests > 4 { "large" } [[otherwise]] { "small" };
+            println!("{size} table");
+        }
+      expect: { output: small table }
+    blanks:
+      otherwise:
+        label: Keyword for the other case
+        accept: [else]
+    hint: Which keyword introduces the block for "otherwise"?
+    explanation: Each block gives a value, and `size` gets the value of the block that runs. Without `else`, there would be no value when the condition is false.
+    explainedBy: decide-with-if
+
+  - id: repeat-with-loops
+    type: explanation
+    title: Repeat with loops
+    body: |
+      A `for` loop runs its block once for each value. `1..4` counts from 1 up to, but **not including**, 4. Write `1..=4` to include it.
+
+      A `while` loop repeats as long as its condition is true. Make sure that something in the block changes the condition, or it never ends.
+    snippet:
+      code: |
+        fn main() {
+            for n in 1..4 {
+                println!("step {n}");
+            }
+
+            let mut left = 2;
+            while left > 0 {
+                println!("{left} left");
+                left -= 1;
+            }
+        }
+      expect: { output: "step 1\nstep 2\nstep 3\n2 left\n1 left" }
+    variants:
+      experienced:
+        title: for, while and loop
+        body: |
+          `for` works on ranges and anything else that can be iterated. `a..b` leaves out the end and `a..=b` includes it. There is no `for (i = 0; ...)` form.
+
+          `while` checks a condition before each round. `loop` repeats until `break`, and `break value` makes the whole loop give a value. `continue` skips to the next round.
+    comparisons:
+      kotlin:
+        body: "Watch out for ranges: Kotlin's `1..4` includes 4, but Rust's doesn't. Rust's `1..4` matches Kotlin's `1..<4`, and `1..=4` matches `1..4`."
+        code: |
+          for (n in 1..<4) {
+              println("step $n")
+          }
+
+  - id: count-the-range
+    type: predict-output
+    concepts: [control-flow]
+    difficulty: 1
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn main() {
+            for n in 2..5 {
+                println!("{n}");
+            }
+        }
+      expect: { output: "2\n3\n4" }
+    hint: The range starts at 2. Does it include 5?
+    explanation: '`2..5` stops before 5, so the loop runs for 2, 3 and 4.'
+    explainedBy: repeat-with-loops
+
+  - id: include-the-end
+    type: fill-code
+    concepts: [control-flow]
+    difficulty: 2
+    prompt: Complete the range so that the last line printed is `3`.
+    snippet:
+      code: |
+        fn main() {
+            for n in [[range]] {
+                println!("{n}");
+            }
+        }
+      expect: { output: "1\n2\n3" }
+    blanks:
+      range:
+        label: A range from 1 to 3
+        accept: ['1..=3', '(1..=3)', '1..4', '(1..4)']
+    hint: You can include the end with `=`, or stop one later.
+    explanation: '`1..=3` includes 3. `1..4` gives the same numbers, because it stops before 4.'
+    explainedBy: repeat-with-loops
+
+  - id: while-countdown
+    type: predict-output
+    concepts: [control-flow]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut coins = 10;
+            let mut days = 0;
+            while coins >= 3 {
+                coins -= 3;
+                days += 1;
+            }
+            println!("{days} days, {coins} left");
+        }
+      expect: { output: '3 days, 1 left' }
+    hint: Write down `coins` and `days` after each round.
+    explanation: The coins go from 10 to 7, 4 and 1. That's three rounds. 1 is less than 3, so the loop ends.
+    explainedBy: repeat-with-loops
+
+  - id: loop-with-a-result
+    type: predict-output
+    modes: [experienced, transition, refresher]
+    concepts: [control-flow]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut n = 1;
+            let result = loop {
+                n *= 2;
+                if n > 10 {
+                    break n + 1;
+                }
+            };
+            println!("{result}");
+        }
+      expect: { output: '17' }
+    hint: Follow `n` until it passes 10, then look at what `break` returns.
+    explanation: '`n` becomes 2, 4, 8 and 16. At 16 the loop stops, and `break n + 1` makes 17 the value of the whole loop.'
+    explainedBy: repeat-with-loops

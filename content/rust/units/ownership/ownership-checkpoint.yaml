@@ -1,0 +1,192 @@
+id: ownership-checkpoint
+title: Unit 2 checkpoint
+summary: Move, borrow and slice your way through a few small programs.
+minutes: 8
+concepts:
+  - stack-and-heap
+  - ownership
+  - moves
+  - copy-and-clone
+  - borrowing
+  - shared-references
+  - mutable-references
+  - slices
+review: unreviewed
+
+steps:
+  - id: what-happens-to-it
+    type: match-pairs
+    concepts: [moves, copy-and-clone, borrowing, mutable-references]
+    difficulty: 1
+    prompt: '`a` is a `String` that can change. Match each line with what it does.'
+    pairs:
+      - id: move
+        left: '`let b = a;`'
+        right: Makes `b` the new owner
+      - id: clone
+        left: '`let b = a.clone();`'
+        right: Creates a second text
+      - id: share
+        left: '`let b = &a;`'
+        right: Lets `b` read the text
+      - id: edit
+        left: '`let b = &mut a;`'
+        right: Lets `b` change the text
+    start: [share, edit, move, clone]
+    hint: Start with the lines that contain `&`. They only borrow.
+    explanation: A plain assignment moves the text and `.clone()` duplicates it. `&` lends it for reading, and `&mut` lends it for changing.
+
+  - id: number-or-text
+    type: multiple-choice
+    concepts: [moves, copy-and-clone]
+    difficulty: 2
+    prompt: This program doesn't compile. Which line causes the error?
+    snippet:
+      code: |
+        fn main() {
+            let age = 30;
+            let name = String::from("Aiko");
+            let other_age = age;
+            let other_name = name;
+            println!("{age} {other_age}");
+            println!("{name} {other_name}");
+        }
+      expect: { error: E0382 }
+    options:
+      - id: copy-age
+        text: '`let other_age = age;`'
+        feedback: '`age` is a number. What does assigning a number do?'
+      - id: print-ages
+        text: The line that prints the ages
+        feedback: Numbers are copied, so both ages can be used.
+      - id: print-names
+        text: The line that prints the names
+    answer: print-names
+    hint: Which value was moved, and where is its old name used again?
+    explanation: The number is copied, so `age` is still fine. The text moved to `other_name`, so `name` can't be printed.
+
+  - id: end-of-the-block
+    type: multiple-choice
+    concepts: [ownership, stack-and-heap]
+    difficulty: 1
+    prompt: What happens to the text "mochi" at the inner closing brace?
+    snippet:
+      code: |
+        fn main() {
+            let day = String::from("Monday");
+            {
+                let snack = String::from("mochi");
+                println!("{snack}");
+            }
+            println!("{day}");
+        }
+      expect: { output: "mochi\nMonday" }
+    options:
+      - id: moves-out
+        text: It moves to `day`
+        feedback: Nothing assigns `snack` to `day`.
+      - id: freed
+        text: It is dropped, and its heap memory is freed
+      - id: until-main
+        text: It stays in memory until `main` ends
+        feedback: Look at the block that `snack` was created in.
+    answer: freed
+    hint: Whose scope ends there?
+    explanation: '`snack` owns the text, and its scope ends at that brace. `day` belongs to `main`, so it lives on.'
+
+  - id: signature-and-call
+    type: fill-code
+    concepts: [borrowing, slices]
+    difficulty: 2
+    prompt: Complete the program so that `measure` only borrows the text.
+    snippet:
+      code: |
+        fn measure(text: [[type]]) -> usize {
+            text.len()
+        }
+
+        fn main() {
+            let word = String::from("pebble");
+            let length = measure([[argument]]);
+            println!("{word} has {length} letters");
+        }
+      expect: { output: pebble has 6 letters }
+    blanks:
+      type:
+        label: Type of text
+        accept: ['&str', '&String']
+      argument:
+        label: What to pass
+        accept: ['&word']
+    hint: Both blanks start with the same symbol.
+    explanation: '`&word` lends the text, and `measure` accepts it as `&str`. `&String` also works, but `&str` accepts more kinds of text.'
+
+  - id: fix-the-order
+    type: reorder-code
+    concepts: [mutable-references, shared-references]
+    difficulty: 3
+    prompt: Put these lines in order so that the program prints `5`, then `stones`.
+    snippet:
+      code: |
+        fn add_s(text: &mut String) {
+            text.push_str("s");
+        }
+
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: "5\nstones" }
+    blocks:
+      - id: create
+        code: let mut word = String::from("stone");
+      - id: borrow
+        code: let reader = &word;
+      - id: length
+        code: println!("{}", reader.len());
+      - id: change
+        code: add_s(&mut word);
+      - id: print
+        code: println!("{word}");
+    start: [borrow, change, create, print, length]
+    hint: The length is 5 before the text changes.
+    explanation: '`reader` is used for the last time when the length is printed. Only then can `word` be lent for changing.'
+
+  - id: which-parameter
+    type: match-pairs
+    concepts: [borrowing, mutable-references, shared-references]
+    difficulty: 2
+    prompt: Match each job with the best parameter type for a function.
+    pairs:
+      - id: read
+        left: Count the letters in a text
+        right: '`&str`'
+      - id: change
+        left: Add a full stop to the caller's text
+        right: '`&mut String`'
+      - id: keep
+        left: Take over a text and store it
+        right: '`String`'
+    start: [keep, read, change]
+    hint: Ask whether each function reads, changes or keeps the text.
+    explanation: Reading needs only `&str`. Changing the caller's text needs `&mut String`, and keeping it means owning a `String`.
+
+  - id: predict-the-whole
+    type: predict-output
+    concepts: [slices, mutable-references]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn extend(text: &mut String) {
+            text.push_str("land");
+        }
+
+        fn main() {
+            let mut word = String::from("high");
+            extend(&mut word);
+            let end = &word[4..];
+            println!("{end} {}", word.len());
+        }
+      expect: { output: land 8 }
+    hint: Write down the whole text after `extend`, and then cut it.
+    explanation: '`word` becomes "highland", which has 8 letters. From position 4 to the end, that''s "land".'

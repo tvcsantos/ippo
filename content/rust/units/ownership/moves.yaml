@@ -2,56 +2,10 @@ id: moves
 title: Moves
 summary: See what happens to a value when you assign it or pass it on.
 minutes: 6
-concepts: [ownership, moves, copy-and-clone]
+concepts: [moves]
 review: unreviewed
 
 steps:
-  - id: one-owner
-    type: explanation
-    modes: [scratch]
-    title: Every value has an owner
-    body: |
-      A program keeps its data in memory. Someone has to decide when that memory can be freed.
-
-      In Rust, each value belongs to one variable, called its **owner**. When the owner reaches the end of its block, marked by `}`, Rust frees the value for you.
-
-      Here `drink` owns the text "tea".
-    snippet:
-      code: |
-        fn main() {
-            let drink = String::from("tea");
-            println!("{drink}");
-        }
-      expect: { output: tea }
-
-  - id: who-owns
-    type: multiple-choice
-    modes: [scratch]
-    concepts: [ownership]
-    difficulty: 1
-    prompt: Which variable owns the text "Kyoto"?
-    snippet:
-      code: |
-        fn main() {
-            let days = 3;
-            let city = String::from("Kyoto");
-            println!("{days} days in {city}");
-        }
-      expect: { output: 3 days in Kyoto }
-    options:
-      - id: days
-        text: '`days`'
-        feedback: '`days` owns a value too, but look at which one it was given.'
-      - id: city
-        text: '`city`'
-      - id: main
-        text: '`main`'
-        feedback: '`main` is the function that contains the variables. It is not a variable itself.'
-    answer: city
-    hint: Find the `let` line that creates the text.
-    explanation: '`let city = ...` creates the text and makes `city` its owner. The text is freed when `main` ends.'
-    explainedBy: one-owner
-
   - id: assignment-moves
     type: explanation
     title: Assigning can move a value
@@ -202,83 +156,58 @@ steps:
     explanation: The first call moves the text into `name`, and it is freed when `greet` returns. The second call has nothing left to pass.
     explainedBy: calls-move
 
-  - id: clone-or-copy
+  - id: returning-moves
     type: explanation
-    title: Keeping both
+    title: Getting a value back
     body: |
-      Sometimes you need the value in two places. Calling `.clone()` makes a second, separate text, so each variable owns its own.
+      A function can also hand a value to its caller. Returning it moves it out of the function, and the variable that stores the result becomes the owner.
 
-      Simple values such as whole numbers and `true` or `false` are different. Rust **copies** them automatically, so both variables stay usable.
+      So a value isn't always dropped where it was created. It's dropped where its **last** owner goes out of scope.
     snippet:
       code: |
-        fn main() {
-            let first = String::from("tea");
-            let second = first.clone();
-            println!("{first} and {second}");
-
-            let steps = 3;
-            let goal = steps;
-            println!("{steps} of {goal}");
+        fn make_label(number: i32) -> String {
+            let label = format!("Step {number}");
+            label
         }
-      expect: { output: "tea and tea\n3 of 3" }
+
+        fn main() {
+            let first = make_label(1);
+            println!("{first}");
+        }
+      expect: { output: Step 1 }
     variants:
       experienced:
-        title: Clone and Copy
+        title: Returning moves ownership out
         body: |
-          `.clone()` duplicates a value explicitly. For a `String`, that includes the text on the heap, so the cost is visible in the code.
+          Returning a value moves it to the caller. The text on the heap stays where it is, so this is cheap even for a long `String`.
 
-          Types that implement `Copy`, such as integers, `bool` and `char`, are duplicated on assignment and never move. A type that frees resources when dropped, like `String` or `Vec`, can't be `Copy`.
-    comparisons:
-      kotlin:
-        body: This is not the same as `copy()` on a Kotlin data class, which copies references to nested objects. Cloning a `String` duplicates its text.
+          A function could take a value and return it again just to look at it, but that's clumsy. Borrowing, which comes soon, solves this properly. `format!` works like `println!`, but gives you a `String`.
 
-  - id: keep-both
+  - id: take-it-back
     type: fill-code
-    concepts: [copy-and-clone]
+    concepts: [moves]
     difficulty: 2
-    prompt: Complete the code so that both variables own their own text.
+    prompt: '`shout` takes the text and returns it with an exclamation mark. Complete the code so that `word` can be printed afterwards.'
     snippet:
       code: |
-        fn main() {
-            let title = String::from("Moves");
-            let backup = [[copy]];
-            println!("{title} and {backup}");
+        fn shout(mut text: String) -> String {
+            text.push_str("!");
+            text
         }
-      expect: { output: Moves and Moves }
-    blanks:
-      copy:
-        label: A second copy of title
-        accept:
-          - title.clone()
-          - title.to_string()
-          - title.to_owned()
-          - String::from(&title)
-    hint: Call the method that makes a separate copy of a value.
-    explanation: '`title.clone()` creates a second text for `backup`. `title` still owns the original, so both can be printed.'
-    explainedBy: clone-or-copy
 
-  - id: which-moves
-    type: multiple-choice
-    modes: [experienced, transition, refresher]
-    concepts: [copy-and-clone]
-    difficulty: 2
-    prompt: Assigning a variable of one of these types moves it. Which one?
-    options:
-      - id: integer
-        text: '`i32`'
-        feedback: An integer owns nothing that needs freeing, so Rust can copy it.
-      - id: tuple
-        text: '`(i32, char)`'
-        feedback: A tuple is `Copy` when all of its parts are.
-      - id: vector
-        text: '`Vec<i32>`'
-      - id: boolean
-        text: '`bool`'
-        feedback: A `bool` is a plain value that Rust copies.
-    answer: vector
-    hint: Look for the type that manages memory on the heap.
-    explanation: "`Vec<i32>` owns heap memory that must be freed exactly once, so it can't be `Copy`. The numbers inside it are `Copy`, but the vector isn't."
-    explainedBy: clone-or-copy
+        fn main() {
+            let word = String::from("ippo");
+            let word = [[call]];
+            println!("{word}");
+        }
+      expect: { output: ippo! }
+    blanks:
+      call:
+        label: Call to shout
+        accept: [shout(word), shout(word.clone()), 'shout(word.to_string())']
+    hint: Pass the old `word` to the function. What it returns goes into the new one.
+    explanation: The text moves into `shout`, and moves back out as the result. The new `word` owns it.
+    explainedBy: returning-moves
 
   - id: loop-keeps
     type: fill-code

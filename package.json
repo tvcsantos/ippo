@@ -22,8 +22,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run check:content && npm run check:snippets && npm run test:e2e",
-    "check:content": "node tools/check-content.ts content/rust tests/samples",
-    "check:snippets": "node tools/check-snippets.ts content/rust tests/samples"
+    "check:content": "node tools/check-content.ts content/rust tests/first-lesson tests/samples",
+    "check:snippets": "node tools/check-snippets.ts content/rust tests/first-lesson tests/samples"
   },
   "dependencies": {
     "@fontsource/zen-maru-gothic": "^6.0.1",

@@ -1,0 +1,191 @@
+id: foundations-checkpoint
+title: Unit 1 checkpoint
+summary: Bring everything from this unit together in a few small programs.
+minutes: 7
+concepts:
+  - variables
+  - mutability
+  - constants
+  - primitive-types
+  - functions
+  - expressions
+  - control-flow
+review: unreviewed
+
+steps:
+  - id: shadow-or-change
+    type: predict-output
+    concepts: [variables, mutability]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let tea = 2;
+            let mut total = tea * 3;
+            let tea = 10;
+            total += tea;
+            println!("{total}");
+        }
+      expect: { output: '16' }
+    hint: Which `tea` is visible on each line?
+    explanation: "`total` starts as 2 × 3 = 6. The new `tea` doesn't change that, but it is the one added afterwards: 6 + 10 = 16."
+
+  - id: right-keyword
+    type: match-pairs
+    concepts: [mutability, constants, functions]
+    difficulty: 1
+    prompt: Match each need with the right start of a line.
+    pairs:
+      - id: changing
+        left: A score that goes up
+        right: '`let mut score`'
+      - id: fixed-fact
+        left: A limit that never changes, for the whole program
+        right: '`const LIMIT: i32`'
+      - id: result
+        left: A result worked out once in `main`
+        right: '`let result`'
+      - id: reuse
+        left: Code to run from several places
+        right: '`fn work()`'
+    start: [fixed-fact, reuse, changing, result]
+    hint: Start with the one that has to change while the program runs.
+    explanation: '`mut` allows changes and `const` is for facts known in advance. A plain `let` suits everything else, and `fn` names code you can run again.'
+
+  - id: average-price
+    type: multiple-choice
+    concepts: [primitive-types]
+    difficulty: 2
+    prompt: This prints `3`, but the average is 3.5. Why?
+    snippet:
+      code: |
+        fn main() {
+            let sum = 7;
+            let count = 2;
+            println!("{}", sum / count);
+        }
+      expect: { output: '3' }
+    options:
+      - id: rounds-down
+        text: '`println!` leaves out decimals'
+        feedback: '`println!` shows decimals when there are any. Look at the division.'
+      - id: whole-numbers
+        text: Dividing whole numbers gives a whole number
+      - id: needs-mut
+        text: '`sum` needs `mut`'
+        feedback: Nothing changes `sum` here.
+    answer: whole-numbers
+    hint: What are the types of `sum` and `count`?
+    explanation: Both are `i32`, so the remainder is dropped. Using `7.0` and `2.0`, or converting with `as f64`, gives 3.5.
+
+  - id: complete-the-function
+    type: fill-code
+    concepts: [functions, expressions]
+    difficulty: 2
+    prompt: Complete `area` so that it returns the width times the height.
+    snippet:
+      code: |
+        fn area(width: i32, height: i32) [[returns]] {
+            [[result]]
+        }
+
+        fn main() {
+            println!("{}", area(3, 5));
+        }
+      expect: { output: '15' }
+    blanks:
+      returns:
+        label: What area returns
+        accept: ['-> i32']
+      result:
+        label: The result
+        accept:
+          - width * height
+          - height * width
+          - return width * height;
+          - return height * width;
+          - return width * height
+          - return height * width
+    hint: You need an arrow with a type. The last line then gives the value.
+    explanation: '`-> i32` announces the result, and `width * height` without a semicolon returns it.'
+
+  - id: find-the-problem
+    type: multiple-choice
+    concepts: [expressions, functions]
+    difficulty: 2
+    prompt: The compiler says that it "expected `i32`, found `()`". What is wrong?
+    snippet:
+      code: |
+        fn bonus(points: i32) -> i32 {
+            let extra = points / 10;
+            points + extra;
+        }
+
+        fn main() {
+            println!("{}", bonus(50));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: division
+        text: '`points / 10` might not be a whole number'
+        feedback: Dividing two `i32` values always gives an `i32`.
+      - id: last-semicolon
+        text: The last line of `bonus` ends in a semicolon
+      - id: parameter
+        text: "`points` can't be used twice"
+        feedback: You can use a number as often as you like.
+    answer: last-semicolon
+    hint: '`()` means "no value". Which line should give the value?'
+    explanation: The semicolon drops the value of `points + extra`, so the function gives `()`. Remove it, and `bonus(50)` returns 55.
+
+  - id: build-a-sum
+    type: reorder-code
+    concepts: [control-flow, mutability]
+    difficulty: 2
+    prompt: Put these blocks in order so that the program prints `6`.
+    snippet:
+      code: |
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: '6' }
+    blocks:
+      - id: start
+        code: let mut sum = 0;
+      - id: add
+        code: |-
+          for n in 1..4 {
+              sum += n;
+          }
+      - id: print
+        code: println!("{sum}");
+    start: [add, print, start]
+    hint: The loop needs something to add to.
+    explanation: '`sum` starts at 0, the loop adds 1, 2 and 3, and then the total is printed.'
+
+  - id: put-it-together
+    type: predict-output
+    concepts: [constants, control-flow]
+    difficulty: 3
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        const LIMIT: i32 = 3;
+
+        fn show(n: i32) {
+            if n % 2 == 0 {
+                println!("even");
+            } else {
+                println!("odd");
+            }
+        }
+
+        fn main() {
+            for n in 1..=LIMIT {
+                show(n);
+            }
+        }
+      expect: { output: "odd\neven\nodd" }
+    hint: '`n % 2` is the remainder after dividing by 2.'
+    explanation: The loop runs for 1, 2 and 3, because `..=` includes the end. Only 2 has no remainder when divided by 2.

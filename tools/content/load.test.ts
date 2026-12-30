@@ -11,7 +11,7 @@ let directory: string;
 
 beforeEach(async () => {
   directory = await mkdtemp(join(tmpdir(), 'ippo-content-'));
-  await cp('content/rust', directory, { recursive: true });
+  await cp('tests/first-lesson', directory, { recursive: true });
 });
 afterEach(() => rm(directory, { recursive: true, force: true }));
 

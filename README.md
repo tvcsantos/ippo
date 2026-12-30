@@ -2,7 +2,7 @@
 
 **Small steps. Big skills.**
 
-Ippo is a free, open-source web app for learning programming languages in short daily lessons, starting with Rust. It is in early development, with one trial lesson so far.
+Ippo is a free, open-source web app for learning programming languages in short daily lessons, starting with Rust. It is in early development. The first two Rust units, with 17 lessons, are drafted and waiting for community review.
 
 See the [plan](PLAN.md), [tasks](TASKS.md) and [product requirements](PRD.md).
 
@@ -18,9 +18,9 @@ npm run dev
 
 Run every check with `npm run check`. Fix formatting with `npm run format`.
 
-Lessons live in `content/`. `npm run check:content` lists any mistakes in their structure. `npm run check:snippets` runs their Rust examples with the real compiler, so it needs [Rust](https://rustup.rs) installed. Comparison code in other languages is not checked automatically.
+Lessons live in `content/`, with a [guide to writing them](content/README.md). `npm run check:content` lists any mistakes in their structure. `npm run check:snippets` runs their Rust examples with the real compiler, so it needs [Rust](https://rustup.rs) installed. Comparison code in other languages is not checked automatically.
 
-`npm run dev:samples` opens a small test course with the newer exercise types.
+`npm run dev:samples` opens a small test course with the newer exercise types. The browser tests use that one and the frozen course in `tests/first-lesson`, so editing lessons doesn't break them.
 
 The app icons are drawn from `public/icon.svg` and `tools/icons/icon-full.svg`. Run `npm run icons` after changing either.
 

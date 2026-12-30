@@ -1,0 +1,163 @@
+id: constants
+title: Constants
+summary: Name the values that never change.
+minutes: 4
+concepts: [constants]
+review: unreviewed
+
+steps:
+  - id: named-for-good
+    type: explanation
+    title: Values that never change
+    body: |
+      Some values are the same every time, such as the number of days in a week. Make these a **constant** with `const`.
+
+      A constant always needs its type after the name. Here `u32` means a whole number that isn't negative. You'll meet more types in the next lesson.
+
+      Constants are written in capitals and can go outside `main`, so all of your code can use them.
+    snippet:
+      code: |
+        const DAYS_IN_WEEK: u32 = 7;
+
+        fn main() {
+            println!("{DAYS_IN_WEEK} days");
+        }
+      expect: { output: 7 days }
+    variants:
+      experienced:
+        title: Compile-time constants
+        body: |
+          `const` names a value that the compiler works out while building. It must have an explicit type, and `mut` isn't allowed.
+
+          Constants can be declared in any scope, including outside functions, where `let` can't be used. The compiler puts the value in each place that uses it.
+    comparisons:
+      kotlin:
+        body: This is like `const val`, with fewer limits. A Rust constant can also be declared inside a function, and isn't limited to strings and primitive types.
+        code: |
+          const val DAYS_IN_WEEK = 7
+
+  - id: write-a-constant
+    type: fill-code
+    concepts: [constants]
+    difficulty: 1
+    prompt: Complete the code so that `MAX_GUESTS` is a constant.
+    snippet:
+      code: |
+        [[keyword]] MAX_GUESTS: u32 = 4;
+
+        fn main() {
+            println!("Room for {MAX_GUESTS}");
+        }
+      expect: { output: Room for 4 }
+    blanks:
+      keyword:
+        label: Keyword before MAX_GUESTS
+        accept: [const]
+    hint: It's a short form of the word "constant".
+    explanation: "`const` creates a constant. It's followed by the name, the type and the value."
+    explainedBy: named-for-good
+
+  - id: change-a-constant
+    type: true-false
+    concepts: [constants]
+    difficulty: 1
+    prompt: Writing `const mut LIMIT` creates a constant that you can change later.
+    answer: false
+    feedback: Think about what the word "constant" promises.
+    hint: Could you still call it a constant?
+    explanation: A constant can never change, so Rust doesn't allow `mut` with `const`. Use `let mut` for a value that changes.
+    explainedBy: named-for-good
+
+  - id: known-early
+    type: explanation
+    title: Known before the program runs
+    body: |
+      Rust works out a constant while it builds your program. The value can be a calculation, but it can only use other constants, not variables.
+
+      How do you choose?
+
+      - Use `const` for a fixed fact that you know now, such as a limit.
+      - Use `let` for a value that comes up while the program runs.
+    snippet:
+      code: |
+        const MINUTES: u32 = 60;
+        const HOURS: u32 = 24;
+        const MINUTES_IN_DAY: u32 = MINUTES * HOURS;
+
+        fn main() {
+            println!("{MINUTES_IN_DAY}");
+        }
+      expect: { output: '1440' }
+    variants:
+      experienced:
+        title: Constant expressions
+        body: |
+          The value must be a constant expression: literals, other constants, operators and calls to functions marked `const fn`. A `let` binding never qualifies, even an immutable one.
+
+          An immutable variable is a value that doesn't change after it's set. A constant is known before the program exists.
+
+  - id: constant-calculation
+    type: predict-output
+    concepts: [constants]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        const ROWS: u32 = 3;
+        const SEATS: u32 = ROWS * 4;
+
+        fn main() {
+            println!("{SEATS} seats");
+        }
+      expect: { output: 12 seats }
+    hint: Work out `SEATS` first.
+    explanation: '`SEATS` is 3 × 4 = 12. Rust calculates it while building the program.'
+    explainedBy: known-early
+
+  - id: constant-from-variable
+    type: multiple-choice
+    concepts: [constants]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let guests = 4;
+            const CUPS: i32 = guests * 2;
+            println!("{CUPS}");
+        }
+      expect: { error: E0435 }
+    options:
+      - id: inside-main
+        text: A constant can't be created inside `main`
+        feedback: Constants are allowed there too. Look at how the value is worked out.
+      - id: uses-variable
+        text: A constant can't be worked out from a variable
+      - id: needs-mut
+        text: '`guests` needs `mut`'
+        feedback: "`guests` never changes here, so it doesn't need `mut`."
+    answer: uses-variable
+    hint: When does Rust work out a constant, and when does `guests` get its value?
+    explanation: A constant is worked out before the program runs, and variables only exist while it runs. Use `let cups = guests * 2;`, or make `guests` a constant too.
+    explainedBy: known-early
+
+  - id: const-or-let
+    type: multiple-answer
+    concepts: [constants]
+    difficulty: 2
+    prompt: Which of these fit a constant? Choose all that apply.
+    options:
+      - id: hours
+        text: The number of hours in a day
+      - id: score
+        text: A player's score
+        feedback: A score changes during the game.
+      - id: limit
+        text: The longest name your app allows
+      - id: typed-name
+        text: The name a user types in
+        feedback: You can't know what someone will type before the program runs.
+    answers: [hours, limit]
+    hint: Which ones do you know while writing the program?
+    explanation: The hours in a day and the limit you choose are both known in advance and never change. A score and a typed name only exist while the program runs.
+    explainedBy: known-early

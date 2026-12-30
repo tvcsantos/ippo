@@ -1,33 +1,39 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const base = process.env.BASE_PATH ?? '/';
-const url = `http://localhost:4173${base}`;
-/** The same app with a sample course that uses every exercise type. */
-export const samplesUrl = `http://localhost:4174${base}`;
+const address = (port: number) => `http://localhost:${port}${base}`;
+
+/** A small course with one exercise of each newer type. */
+export const samplesUrl = address(4174);
+/** The course that learners see. */
+export const courseUrl = address(4175);
+
+/** Builds the app with a course, and serves it. */
+function serve(course: string, output: string, port: number) {
+  return {
+    // Vite allows one preview per project unless told otherwise.
+    command: `npm run build -- --outDir ${output} && npm run preview -- --outDir ${output} --port ${port} --strictPort --bypass-lock`,
+    env: { CONTENT_DIR: course },
+    url: address(port),
+    reuseExistingServer: false,
+  };
+}
 
 export default defineConfig({
   testDir: './tests/e2e',
+  fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: url, trace: 'retain-on-failure' },
+  // Most tests use a frozen course, so that editing lessons doesn't break them.
+  use: { baseURL: address(4173), trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
-  // Tests run against the production build.
+  // Tests run against production builds.
   webServer: [
-    {
-      command: 'npm run build && npm run preview -- --port 4173 --strictPort',
-      url,
-      reuseExistingServer: false,
-    },
-    {
-      // Vite allows one preview per project unless told otherwise.
-      command:
-        'npm run build -- --outDir dist-samples && npm run preview -- --outDir dist-samples --port 4174 --strictPort --bypass-lock',
-      env: { CONTENT_DIR: 'tests/samples' },
-      url: samplesUrl,
-      reuseExistingServer: false,
-    },
+    serve('tests/first-lesson', 'dist-first-lesson', 4173),
+    serve('tests/samples', 'dist-samples', 4174),
+    serve('content/rust', 'dist', 4175),
   ],
 });

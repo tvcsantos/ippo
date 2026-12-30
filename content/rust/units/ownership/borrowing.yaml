@@ -1,0 +1,204 @@
+id: borrowing
+title: Borrowing
+summary: Let code use a value without giving it away.
+minutes: 6
+concepts: [borrowing]
+review: unreviewed
+
+steps:
+  - id: lend-a-value
+    type: explanation
+    title: Lend it instead of giving it
+    body: |
+      Passing a `String` to a function moves it away. Often, the function only needs a quick look.
+
+      Put `&` in front of a value to create a **reference** to it. A reference lets someone use the value while you stay the owner. This is called **borrowing**, like lending a book and getting it back.
+
+      The `&` goes in both places: in the parameter's type and in the call.
+    snippet:
+      code: |
+        fn print_label(label: &String) {
+            println!("[{label}]");
+        }
+
+        fn main() {
+            let name = String::from("Ippo");
+            print_label(&name);
+            println!("{name} is still here");
+        }
+      expect: { output: "[Ippo]\nIppo is still here" }
+    variants:
+      experienced:
+        title: References borrow
+        body: |
+          `&value` creates a reference: a pointer that doesn't own what it points to. Creating one is called **borrowing**. When the reference goes away, the value isn't dropped.
+
+          Unlike a C pointer, a reference is never null and always points to a valid value, and the compiler checks this. Borrowing is visible in the signature and in the call.
+    comparisons:
+      kotlin:
+        body: Kotlin passes references to objects all the time, without any marking. In Rust you choose each time whether to lend the value with `&` or hand it over.
+
+  - id: still-the-owner
+    type: predict-output
+    concepts: [borrowing]
+    difficulty: 1
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn count_letters(word: &String) -> usize {
+            word.len()
+        }
+
+        fn main() {
+            let word = String::from("stone");
+            let letters = count_letters(&word);
+            println!("{word}");
+            println!("{letters}");
+        }
+      expect: { output: "stone\n5" }
+    hint: '`len` counts the letters here, and `usize` is the type Rust uses for lengths. Is `word` still usable after the call?'
+    explanation: '`count_letters` only borrows the text, so `word` can be printed afterwards. The length of "stone" is 5.'
+    explainedBy: lend-a-value
+
+  - id: lend-in-the-call
+    type: fill-code
+    concepts: [borrowing]
+    difficulty: 1
+    prompt: Complete the call so that `main` keeps the text.
+    snippet:
+      code: |
+        fn welcome(guest: &String) {
+            println!("Welcome, {guest}!");
+        }
+
+        fn main() {
+            let guest = String::from("Ren");
+            welcome([[argument]]);
+            println!("Goodbye, {guest}!");
+        }
+      expect: { output: "Welcome, Ren!\nGoodbye, Ren!" }
+    blanks:
+      argument:
+        label: What to pass
+        accept: ['&guest', '&guest.clone()']
+    hint: The parameter's type starts with a certain symbol. The call needs it too.
+    explanation: '`&guest` lends the text to `welcome`. `guest` is still the owner, so it can be used again.'
+    explainedBy: lend-a-value
+
+  - id: forgot-to-lend
+    type: multiple-choice
+    concepts: [borrowing]
+    difficulty: 1
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn welcome(guest: &String) {
+            println!("Welcome, {guest}!");
+        }
+
+        fn main() {
+            let guest = String::from("Ren");
+            welcome(guest);
+        }
+      expect: { error: E0308 }
+    options:
+      - id: add-ampersand
+        text: Write `welcome(&guest)`
+      - id: rename
+        text: Rename one of the two `guest` variables
+        feedback: A parameter and a variable can share a name. Compare their types.
+      - id: add-mut
+        text: Write `let mut guest`
+        feedback: Nothing changes the text, so `mut` isn't needed.
+    answer: add-ampersand
+    hint: The function expects a `&String`. What does it get?
+    explanation: "`guest` is a `String`, but the function wants a reference to one. Rust doesn't borrow it for you, so that you can see in the call what happens to the value."
+    explainedBy: lend-a-value
+
+  - id: move-or-borrow
+    type: explanation
+    title: Take it or borrow it?
+    body: |
+      How do you decide what a function should ask for?
+
+      - `&String`, if it only needs to **look at** the text. This is the most common case.
+      - `String`, if it needs to **keep** the text, for example to store it somewhere.
+
+      A function's first line tells you which it is, before you read anything else.
+    snippet:
+      code: |
+        fn shelf_with(book: String) -> Vec<String> {
+            vec![book]
+        }
+
+        fn has_long_title(book: &String) -> bool {
+            book.len() > 10
+        }
+
+        fn main() {
+            let book = String::from("Small Steps");
+            println!("{}", has_long_title(&book));
+            let shelf = shelf_with(book);
+            println!("{} book", shelf.len());
+        }
+      expect: { output: "true\n1 book" }
+    variants:
+      experienced:
+        title: Choosing a parameter type
+        body: |
+          Borrow by default, and take ownership only when the function has to keep or consume the value. The caller can then decide whether to give the value away or pass a clone.
+
+          Method calls borrow for you: `book.len()` is short for `String::len(&book)`. A borrowed text parameter is normally written `&str` rather than `&String`. The lesson on slices explains why.
+
+  - id: who-can-use-it
+    type: match-pairs
+    concepts: [borrowing]
+    difficulty: 2
+    prompt: '`name` is a `String`. Match each call with what it does.'
+    pairs:
+      - id: move
+        left: '`show(name)`'
+        right: Gives the text away
+      - id: borrow
+        left: '`show(&name)`'
+        right: Lends the text
+      - id: clone
+        left: '`show(name.clone())`'
+        right: Gives a duplicate away and keeps the original
+    start: [clone, move, borrow]
+    hint: Only one of these leaves `name` unusable.
+    explanation: Passing `name` moves it. `&name` only lends it, and `.clone()` makes a second text to give away.
+    explainedBy: move-or-borrow
+
+  - id: borrow-then-move
+    type: reorder-code
+    concepts: [borrowing]
+    difficulty: 2
+    prompt: Put these lines in order so that the program prints `3 letters`, then `tea`.
+    snippet:
+      code: |
+        fn letters(text: &String) -> usize {
+            text.len()
+        }
+
+        fn finish(text: String) {
+            println!("{text}");
+        }
+
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: "3 letters\ntea" }
+    blocks:
+      - id: create
+        code: let drink = String::from("tea");
+      - id: count
+        code: let count = letters(&drink);
+      - id: print
+        code: println!("{count} letters");
+      - id: finish
+        code: finish(drink);
+    start: [finish, print, create, count]
+    hint: Which of the two functions takes the text away?
+    explanation: "`letters` borrows `drink`, so it must come before `finish`, which takes it. After that, `drink` can't be used any more."
+    explainedBy: move-or-borrow

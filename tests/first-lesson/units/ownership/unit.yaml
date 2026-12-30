@@ -1,0 +1,4 @@
+id: ownership
+title: Ownership
+summary: Learn how Rust decides who is responsible for a value.
+lessons: [moves]

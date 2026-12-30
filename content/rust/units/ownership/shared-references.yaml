@@ -1,0 +1,195 @@
+id: shared-references
+title: Immutable references
+summary: Share a value with many readers, safely.
+minutes: 5
+concepts: [shared-references]
+review: unreviewed
+
+steps:
+  - id: many-readers
+    type: explanation
+    title: Many can read at once
+    body: |
+      A reference created with `&` is an **immutable reference**. It lets you read a value, but not change it.
+
+      You can have as many of these as you like. Nobody can change the text while others are reading it, so they can't get in each other's way.
+
+      Think of a poster on a wall. Everyone can read it, and nobody writes on it.
+    snippet:
+      code: |
+        fn main() {
+            let sign = String::from("Open");
+            let first = &sign;
+            let second = &sign;
+            println!("{first}, {second}, {sign}");
+        }
+      expect: { output: 'Open, Open, Open' }
+    variants:
+      experienced:
+        title: Shared references
+        body: |
+          `&T` is also called a **shared** reference. Any number can exist at once, and the owner can still read the value too. While they are in use, nobody can change it, not even the owner.
+
+          References are `Copy`, so passing one on doesn't use it up. To get at the value itself, write `*reference`, although `println!` and method calls do that for you.
+    comparisons:
+      kotlin:
+        body: 'A `List` parameter in Kotlin stops you from changing the list, but someone else may still change it through a `MutableList`. With `&`, nobody can, for as long as you hold the reference.'
+
+  - id: read-twice
+    type: predict-output
+    concepts: [shared-references]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let word = String::from("go");
+            let a = &word;
+            let b = a;
+            println!("{a} {b} {word}");
+        }
+      expect: { output: go go go }
+    hint: Does copying a reference copy the text, or take it away from anyone?
+    explanation: '`a` and `b` both point to the text that `word` owns. References are copied when you assign them, so `a` stays usable too.'
+    explainedBy: many-readers
+
+  - id: change-through-reference
+    type: multiple-choice
+    concepts: [shared-references]
+    difficulty: 1
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn add_bang(text: &String) {
+            text.push_str("!");
+        }
+
+        fn main() {
+            let word = String::from("Hey");
+            add_bang(&word);
+            println!("{word}");
+        }
+      expect: { error: E0596 }
+    options:
+      - id: moved
+        text: '`word` was moved by the call'
+        feedback: '`&word` only lends the text. Look inside the function.'
+      - id: read-only
+        text: '`text` is only allowed to read, not to change'
+      - id: no-return
+        text: "`add_bang` doesn't return anything"
+        feedback: A function doesn't have to return a value.
+    answer: read-only
+    hint: What does `&` allow?
+    explanation: "`&String` is an immutable reference, and `push_str` changes the text. That's error **E0596**. The next lesson shows how to lend something so that it can be changed."
+    explainedBy: many-readers
+
+  - id: owner-must-stay
+    type: explanation
+    title: The owner has to stay
+    body: |
+      A reference points to a value that someone else owns. If the owner disappeared, the reference would point to nothing.
+
+      Rust prevents that. As long as a reference is still going to be used, its value can't be moved, changed or dropped.
+
+      In this example, `note` is used for the last time before `text` is given away, so all is well.
+    snippet:
+      code: |
+        fn main() {
+            let text = String::from("hello");
+            let note = &text;
+            println!("{note}");
+
+            let new_owner = text;
+            println!("{new_owner}");
+        }
+      expect: { output: "hello\nhello" }
+    variants:
+      experienced:
+        title: No dangling references
+        body: |
+          The **borrow checker** makes sure that a reference never outlives its value. While a borrow is live, the owner can't move, change or drop the value.
+
+          A borrow lasts until the reference is **last used**, not until the end of the block. That's why this example compiles.
+
+          It also means that a function can't return a reference to its own local variable. Return the `String` itself instead.
+
+  - id: outlives-the-owner
+    type: multiple-choice
+    concepts: [shared-references]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let reader;
+            {
+                let page = String::from("one");
+                reader = &page;
+            }
+            println!("{reader}");
+        }
+      expect: { error: E0597 }
+    options:
+      - id: prints-one
+        text: It prints `one`
+        feedback: What happens to `page` at the first closing brace?
+      - id: prints-garbage
+        text: It prints something random
+        feedback: Some languages allow this kind of mistake. Rust finds it earlier.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Who owns the text, and where does that owner's scope end?
+    explanation: '`page` is dropped at the end of the inner block, but `reader` would still point to it. Rust says that `page` "does not live long enough", error **E0597**.'
+    explainedBy: owner-must-stay
+
+  - id: move-while-borrowed
+    type: multiple-choice
+    concepts: [shared-references]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let text = String::from("hello");
+            let note = &text;
+            let new_owner = text;
+            println!("{note}");
+            println!("{new_owner}");
+        }
+      expect: { error: E0505 }
+    options:
+      - id: print-earlier
+        text: Print `note` before the line that creates `new_owner`
+      - id: add-mut
+        text: Write `let mut text`
+        feedback: Nothing changes the text itself. Look at the order of the lines.
+      - id: second-reference
+        text: Create a second reference to `text` first
+        feedback: More readers don't help. The text is still taken away too early.
+    answer: print-earlier
+    hint: Where is `note` used for the last time?
+    explanation: "`text` can't be moved while `note` is still needed. Once `note` has been used for the last time, moving is fine."
+    explainedBy: owner-must-stay
+
+  - id: true-of-references
+    type: multiple-answer
+    concepts: [shared-references]
+    difficulty: 2
+    prompt: What is true of references created with `&`? Choose all that apply.
+    options:
+      - id: many
+        text: There can be several to the same value
+      - id: change
+        text: You can use them to change the value
+        feedback: '`&` only allows reading.'
+      - id: free
+        text: The value is dropped when the reference goes away
+        feedback: Only the owner decides that. A reference just borrows.
+      - id: owner-reads
+        text: The owner can still read the value
+    answers: [many, owner-reads]
+    hint: Think of the poster on the wall.
+    explanation: Any number of readers can share a value, and the owner is one of them. Reading is all they can do, and the value lives as long as its owner.
+    explainedBy: many-readers

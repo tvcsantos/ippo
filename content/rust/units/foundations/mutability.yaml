@@ -1,0 +1,208 @@
+id: mutability
+title: Mutability
+summary: Decide which variables are allowed to change.
+minutes: 5
+concepts: [mutability]
+review: unreviewed
+
+steps:
+  - id: fixed-by-default
+    type: explanation
+    title: Variables stay the same unless you say so
+    body: |
+      In Rust, a variable normally keeps its first value. If you know that a value can't change, code is easier to follow.
+
+      When you do want to change it, write `mut` after `let`. It's short for **mutable**, which means "can change".
+
+      To change the value, use the name and `=` without another `let`.
+    snippet:
+      code: |
+        fn main() {
+            let mut score = 0;
+            score = score + 10;
+            println!("{score}");
+        }
+      expect: { output: '10' }
+    variants:
+      experienced:
+        title: Immutable by default
+        body: |
+          Bindings are immutable unless declared with `mut`, and the compiler enforces it. This makes every variable that can change easy to spot.
+
+          The compiler also warns about a `mut` that isn't needed. Shorthand such as `score += 10` works as you'd expect, but there is no `score++`.
+    comparisons:
+      kotlin:
+        body: "`let` is like `val`, and `let mut` is like `var`. Rust goes further: without `mut`, you can't change what is inside the value either."
+        code: |
+          val steps = mutableListOf(1)
+          steps.add(2) // Fine in Kotlin, even with val
+
+  - id: change-without-mut
+    type: multiple-choice
+    concepts: [mutability]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let level = 1;
+            level = 2;
+            println!("{level}");
+        }
+      expect: { error: E0384 }
+    options:
+      - id: prints-one
+        text: It prints `1`
+        feedback: Rust doesn't quietly skip a line. Look at how `level` was created.
+      - id: prints-two
+        text: It prints `2`
+        feedback: Look at how `level` was created. Is it allowed to change?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Is there a `mut` anywhere?
+    explanation: '`level` was created without `mut`, so giving it a second value is error **E0384**. `let mut level = 1;` would fix it.'
+    explainedBy: fixed-by-default
+
+  - id: allow-change
+    type: fill-code
+    concepts: [mutability]
+    difficulty: 1
+    prompt: Complete the code so that `lives` is allowed to change.
+    snippet:
+      code: |
+        fn main() {
+            let [[keyword]] lives = 3;
+            lives = lives - 1;
+            println!("{lives} left");
+        }
+      expect: { output: 2 left }
+    blanks:
+      keyword:
+        label: Keyword after let
+        accept: [mut]
+    hint: It's the first three letters of the word for "can change".
+    explanation: '`let mut lives` creates a variable that can be given a new value later.'
+    explainedBy: fixed-by-default
+
+  - id: follow-changes
+    type: predict-output
+    concepts: [mutability]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut water = 10;
+            water -= 4;
+            water += 1;
+            println!("{water}");
+        }
+      expect: { output: '7' }
+    hint: '`water -= 4` is a short way to write `water = water - 4`.'
+    explanation: 10 − 4 = 6, then 6 + 1 = 7.
+    explainedBy: fixed-by-default
+
+  - id: change-or-replace
+    type: explanation
+    title: Change it, or make a new one
+    body: |
+      You now know two ways to go on with a new value.
+
+      - `mut` changes the value of **one** variable. The new value must be the same kind, such as a number for a number.
+      - A second `let` creates a **new** variable. It can hold a different kind of value.
+
+      Use `mut` for something that keeps changing, such as a score.
+    snippet:
+      code: |
+        fn main() {
+            let mut count = 1;
+            count = 2;
+
+            let label = count;
+            let label = "two";
+            println!("{count} is {label}");
+        }
+      expect: { output: 2 is two }
+    variants:
+      experienced:
+        title: mut or shadowing
+        body: |
+          `mut` lets you assign again, but the type is fixed when the variable is created. Shadowing creates a new binding, so the type can differ.
+
+          Shadowing also leaves you with an immutable result: do the work in a few steps, and nothing can change it afterwards.
+
+  - id: change-the-type
+    type: multiple-choice
+    concepts: [mutability]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let mut answer = "four";
+            answer = 4;
+            println!("{answer}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: needs-mut
+        text: '`answer` is not allowed to change'
+        feedback: It has `mut`, so it can change. Compare the two values.
+      - id: different-type
+        text: "`answer` holds text, so it can't become a number"
+      - id: only-once
+        text: A variable can only be changed inside another block
+        feedback: Where the line is makes no difference. Compare the two values.
+    answer: different-type
+    hint: What kind of value does `answer` start with?
+    explanation: '`mut` lets the value change, but not its type. Writing `let answer = 4;` instead would work, because it creates a new variable.'
+    explainedBy: change-or-replace
+
+  - id: what-each-line-does
+    type: match-pairs
+    concepts: [mutability]
+    difficulty: 2
+    prompt: Match each line with what it does.
+    pairs:
+      - id: create-fixed
+        left: '`let x = 1;`'
+        right: Creates a variable that can't change
+      - id: create-mutable
+        left: '`let mut x = 1;`'
+        right: Creates a variable that can change
+      - id: change
+        left: '`x = 2;`'
+        right: Changes a variable that already exists
+    start: [change, create-fixed, create-mutable]
+    hint: Look for `let` first. Without it, nothing new is created.
+    explanation: '`let` always creates a variable, and `mut` makes it changeable. A plain `x = 2;` needs an existing `x` that was created with `mut`.'
+    explainedBy: fixed-by-default
+
+  - id: change-the-contents
+    type: multiple-choice
+    modes: [experienced, transition, refresher]
+    concepts: [mutability]
+    difficulty: 3
+    prompt: '`vec!` creates a list that can grow. What happens here?'
+    snippet:
+      code: |
+        fn main() {
+            let steps = vec![1, 2];
+            steps.push(3);
+            println!("{}", steps.len());
+        }
+      expect: { error: E0596 }
+    options:
+      - id: prints-three
+        text: It prints `3`
+        feedback: That's how it works in many languages, where only the variable is fixed. Rust is stricter.
+      - id: prints-two
+        text: It prints `2`
+        feedback: A call that changes nothing would be a nasty surprise. Rust doesn't do that.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Does `push` change the list?
+    explanation: Without `mut`, neither the variable nor the list it holds can change. `push` needs to change the list, so this is error **E0596**. `let mut steps` fixes it.
+    explainedBy: fixed-by-default

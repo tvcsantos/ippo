@@ -1,6 +1,41 @@
+# Unit 1: Foundations
+- id: variables
+  name: Variables
+  summary: A variable gives a value a name, so you can use it later.
+- id: mutability
+  name: Mutability
+  summary: Variables keep their value unless you mark them with `mut`.
+  prerequisites: [variables]
+- id: constants
+  name: Constants
+  summary: A constant is a named value that is fixed before the program runs.
+  prerequisites: [variables]
+- id: primitive-types
+  name: Primitive types
+  summary: Every value has a type, such as a whole number, a decimal or a character.
+  prerequisites: [variables]
+- id: functions
+  name: Functions
+  summary: A function is a named piece of code that can take values and return one.
+  prerequisites: [primitive-types]
+- id: expressions
+  name: Expressions and statements
+  summary: An expression gives a value. A statement does something and gives none.
+  prerequisites: [functions]
+- id: control-flow
+  name: Control flow
+  summary: Conditions and loops decide which code runs, and how often.
+  prerequisites: [mutability, expressions]
+
+# Unit 2: Ownership
+- id: stack-and-heap
+  name: Stack and heap
+  summary: Values of a fixed size live on the stack. Data that can grow lives on the heap.
+  prerequisites: [functions]
 - id: ownership
   name: Ownership
   summary: Every value has one owner, which decides how long the value lives.
+  prerequisites: [stack-and-heap]
 - id: moves
   name: Moves
   summary: Assigning or passing a value can hand its ownership to someone else.
@@ -9,3 +44,19 @@
   name: Copy and clone
   summary: Simple values are copied automatically. Others need an explicit clone.
   prerequisites: [moves]
+- id: borrowing
+  name: Borrowing
+  summary: A reference lets you use a value without owning it.
+  prerequisites: [moves]
+- id: shared-references
+  name: Immutable references
+  summary: Any number of `&` references can read a value at the same time.
+  prerequisites: [borrowing]
+- id: mutable-references
+  name: Mutable references
+  summary: One `&mut` reference at a time can change a value it doesn't own.
+  prerequisites: [mutability, shared-references]
+- id: slices
+  name: Slices
+  summary: A slice borrows part of some text or a list.
+  prerequisites: [shared-references]

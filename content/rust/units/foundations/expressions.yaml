@@ -1,0 +1,175 @@
+id: expressions
+title: Expressions and statements
+summary: See which code gives a value, and what one semicolon can change.
+minutes: 5
+concepts: [expressions]
+review: unreviewed
+
+steps:
+  - id: value-or-action
+    type: explanation
+    title: Code that gives a value
+    body: |
+      An **expression** is code that gives a value. `5 + 1` gives 6, and a call such as `double(4)` gives its result.
+
+      A **statement** does something and gives no value. `let x = 6;` is a statement.
+
+      In Rust, even a block in `{}` is an expression. Its value is its last line, if that line has no semicolon.
+    snippet:
+      code: |
+        fn main() {
+            let total = {
+                let price = 4;
+                price * 3
+            };
+            println!("{total}");
+        }
+      expect: { output: '12' }
+    variants:
+      experienced:
+        title: Rust is built on expressions
+        body: |
+          Almost everything is an expression, including blocks and `if`. A block evaluates to its final expression, so a function body follows the same rule.
+
+          `let` is a statement, so `let a = (let b = 1);` isn't valid. Variables from inside a block disappear when it ends, which keeps helper values out of the way.
+    comparisons:
+      kotlin:
+        body: A plain block isn't an expression in Kotlin, so you would write `run { ... }`. Its last line is the result, just like here.
+        code: |
+          val total = run {
+              val price = 4
+              price * 3
+          }
+
+  - id: block-value
+    type: predict-output
+    concepts: [expressions]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let area = {
+                let side = 5;
+                side * side
+            };
+            println!("{}", area + 1);
+        }
+      expect: { output: '26' }
+    hint: First work out the last line of the block.
+    explanation: The block's last line gives 5 × 5 = 25, so `area` is 25. Adding 1 gives 26.
+    explainedBy: value-or-action
+
+  - id: find-expressions
+    type: multiple-answer
+    concepts: [expressions]
+    difficulty: 2
+    prompt: Which of these give a value? Choose all that apply.
+    options:
+      - id: sum
+        text: '`2 + 3`'
+      - id: binding
+        text: '`let x = 2;`'
+        feedback: A `let` line creates a variable. It doesn't give a value itself.
+      - id: call
+        text: '`double(4)`, where `double` returns an `i32`'
+      - id: block
+        text: '`{ 7 }`'
+    answers: [sum, call, block]
+    hint: Could you write it on the right-hand side of `let y = ...`?
+    explanation: A sum, a call and a block can all give a value, so they are expressions. `let` is a statement.
+    explainedBy: value-or-action
+
+  - id: semicolon-drops
+    type: explanation
+    title: A semicolon drops the value
+    body: |
+      A semicolon turns an expression into a statement. Its value is thrown away.
+
+      So if the last line of a block ends in `;`, the block gives no useful value. Rust writes this empty value as `()` and calls it **unit**.
+
+      When Rust complains that it "expected `i32`, found `()`", look for a semicolon that shouldn't be there.
+    snippet:
+      code: |
+        fn main() {
+            let nothing = {
+                1 + 1;
+            };
+            println!("{nothing:?}");
+        }
+      expect: { output: () }
+    variants:
+      experienced:
+        title: Semicolons and unit
+        body: |
+          Adding `;` to an expression discards its value. A block without a final expression evaluates to `()`, the **unit** type, which has only that one value.
+
+          The error "expected `i32`, found `()`" nearly always means that there's a stray semicolon. The `{:?}` in the example prints a value in its debug form.
+    comparisons:
+      kotlin:
+        body: '`()` plays the role of `Unit`. In Kotlin, semicolons are optional and change nothing. In Rust, they change the result.'
+
+  - id: fix-the-block
+    type: multiple-choice
+    concepts: [expressions]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let price: i32 = {
+                let base = 4;
+                base + 1;
+            };
+            println!("{price}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: remove-inner
+        text: Remove the `;` after `base + 1`
+      - id: remove-outer
+        text: Remove the `;` after the closing `}`
+        feedback: That one ends the `let price` line, so it has to stay.
+      - id: remove-type
+        text: 'Remove `: i32`'
+        feedback: Then `price` would hold the empty value, which can't be printed like this.
+    answer: remove-inner
+    hint: Which line should give the block its value?
+    explanation: '`base + 1;` throws its value away, so the block gives `()` instead of an `i32`. Without the semicolon, the block gives 5.'
+    explainedBy: semicolon-drops
+
+  - id: finish-the-block
+    type: fill-code
+    concepts: [expressions]
+    difficulty: 1
+    prompt: Complete the block so that `total` is the sum of `a` and `b`.
+    snippet:
+      code: |
+        fn main() {
+            let total = {
+                let a = 2;
+                let b = 6;
+                [[last]]
+            };
+            println!("{total}");
+        }
+      expect: { output: '8' }
+    blanks:
+      last:
+        label: Last line of the block
+        accept: [a + b, b + a, (a + b), (b + a)]
+    hint: Add the two variables, and think about the end of the line.
+    explanation: '`a + b` without a semicolon becomes the value of the block.'
+    explainedBy: value-or-action
+
+  - id: semicolon-truth
+    type: true-false
+    modes: [experienced, transition, refresher]
+    concepts: [expressions]
+    difficulty: 2
+    prompt: Adding a semicolon to the last line of a function body can change what the function returns.
+    answer: true
+    feedback: Compare `{ 5 }` with `{ 5; }`.
+    hint: A function body is a block.
+    explanation: Without the semicolon, the last expression is returned. With it, the value is dropped and the body gives `()`.
+    explainedBy: semicolon-drops

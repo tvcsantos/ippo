@@ -1,0 +1,159 @@
+id: stack-and-heap
+title: Stack and heap
+summary: Find out where values are kept, and why some text can grow.
+minutes: 5
+concepts: [stack-and-heap]
+review: unreviewed
+
+steps:
+  - id: two-places
+    type: explanation
+    title: Two places for data
+    body: |
+      A running program keeps its data in two parts of memory.
+
+      The **stack** is like a neat pile of boxes. Each function call puts its variables on top, and they are removed when the call ends. It's fast, but the size of every box must be known in advance.
+
+      The **heap** is like a storage room. You ask for as much space as you need, and get a note saying where it is. It suits data that can grow, such as text that someone types.
+    variants:
+      experienced:
+        title: Stack and heap in Rust
+        body: |
+          Local variables live in the stack frame of their function, so their size must be known at compile time. Data whose size can change goes on the heap.
+
+          In Rust you can see which is which from the type. `i32`, tuples and arrays are stored in place. `String`, `Vec<T>` and `Box<T>` keep a small, fixed-size handle in place, and own a block of memory on the heap.
+    comparisons:
+      kotlin:
+        body: On the JVM, objects live on the heap and variables hold references to them. In Rust, a value is stored in place unless its type asks for the heap.
+
+  - id: stack-or-heap
+    type: multiple-answer
+    concepts: [stack-and-heap]
+    difficulty: 1
+    prompt: '`String` is text that can grow, and `Vec` is a list that can grow. Which of these types keep data on the heap? Choose all that apply.'
+    options:
+      - id: number
+        text: '`i32`'
+        feedback: An `i32` always has the same size, so it doesn't need the heap.
+      - id: string
+        text: '`String`'
+      - id: truth
+        text: '`bool`'
+        feedback: A `bool` is either `true` or `false`, so its size never changes.
+      - id: vector
+        text: '`Vec<i32>`'
+    answers: [string, vector]
+    hint: Which ones can get bigger while the program runs?
+    explanation: A `String` and a `Vec` can grow, so they keep their contents on the heap. An `i32` and a `bool` have a fixed size.
+    explainedBy: two-places
+
+  - id: text-that-grows
+    type: explanation
+    title: Two kinds of text
+    body: |
+      Text in quotes, such as `"tea"`, is built into your program and can't change. Its type is `&str`.
+
+      `String::from("tea")` copies that text to the heap and gives you a `String`, which can grow. `push_str` adds more text to the end.
+
+      The variable itself is small. It holds a note of where the text is and how long it is.
+    snippet:
+      code: |
+        fn main() {
+            let mut drink = String::from("tea");
+            drink.push_str("pot");
+            println!("{drink}");
+        }
+      expect: { output: teapot }
+    variants:
+      experienced:
+        title: String and &str
+        body: |
+          A `String` consists of three values: a pointer to the heap, a length and a capacity. Those three are what the variable holds. When the text outgrows its capacity, the `String` gets a larger block and copies the text over.
+
+          A literal such as `"tea"` is a `&str`: a pointer and a length that refer to text stored in the program itself.
+    comparisons:
+      kotlin:
+        body: Rust's `String` can change, so it is closer to Kotlin's `StringBuilder` than to its `String`.
+        code: |
+          val drink = StringBuilder("tea")
+          drink.append("pot")
+
+  - id: grow-the-text
+    type: predict-output
+    concepts: [stack-and-heap]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut word = String::from("step");
+            word.push_str("ping");
+            word.push_str(" stone");
+            println!("{word}");
+        }
+      expect: { output: stepping stone }
+    hint: Each `push_str` adds its text to the end, including any space.
+    explanation: The `String` starts as `step` and grows twice. The space comes from `" stone"`.
+    explainedBy: text-that-grows
+
+  - id: make-it-growable
+    type: fill-code
+    concepts: [stack-and-heap]
+    difficulty: 2
+    prompt: Complete the code so that `name` can grow.
+    snippet:
+      code: |
+        fn main() {
+            let mut name = [[text]];
+            name.push_str("po");
+            println!("{name}");
+        }
+      expect: { output: Ippo }
+    blanks:
+      text:
+        label: The text "Ip" as a String
+        accept:
+          - String::from("Ip")
+          - '"Ip".to_string()'
+          - '"Ip".to_owned()'
+    hint: Text in quotes can't grow by itself. Create a `String` from `"Ip"`.
+    explanation: '`String::from("Ip")` puts the text on the heap, where there is room for more. `"Ip".to_string()` does the same.'
+    explainedBy: text-that-grows
+
+  - id: wrong-kind-of-text
+    type: multiple-choice
+    concepts: [stack-and-heap]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let city: String = "Kyoto";
+            println!("{city}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: needs-mut
+        text: A `String` always needs `mut`
+        feedback: "`mut` is only needed if the text changes, and here it doesn't."
+      - id: not-a-string
+        text: Text in quotes is a `&str`, not a `String`
+      - id: too-long
+        text: The text is too long
+        feedback: A `String` can hold as much text as fits in memory.
+    answer: not-a-string
+    hint: Compare the type you asked for with the type of the value.
+    explanation: '`"Kyoto"` is a `&str`, and Rust doesn''t convert it for you. `String::from("Kyoto")` creates the `String`.'
+    explainedBy: text-that-grows
+
+  - id: handle-size
+    type: true-false
+    modes: [experienced, transition, refresher]
+    concepts: [stack-and-heap]
+    difficulty: 3
+    prompt: When the text in a `String` gets longer, the space that the variable takes up on the stack grows too.
+    answer: false
+    feedback: What does the variable itself contain, apart from the text?
+    hint: The size of everything on the stack must be known in advance.
+    explanation: The variable always holds a pointer, a length and a capacity. Only the block on the heap grows.
+    explainedBy: text-that-grows

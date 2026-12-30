@@ -1,0 +1,234 @@
+id: functions
+title: Functions
+summary: Name a piece of code, give it values and get a result back.
+minutes: 6
+concepts: [functions]
+review: unreviewed
+
+steps:
+  - id: define-and-call
+    type: explanation
+    title: Write once, use many times
+    body: |
+      A **function** is a piece of code with a name. You create one with `fn`, and run it by writing its name with `()`. That's known as **calling** it.
+
+      A function can receive values through its **parameters**. Each one needs a name and a type.
+
+      Here `count` is `3` during the first call and `5` during the second.
+    snippet:
+      code: |
+        fn show_steps(count: i32) {
+            println!("{count} steps");
+        }
+
+        fn main() {
+            show_steps(3);
+            show_steps(5);
+        }
+      expect: { output: "3 steps\n5 steps" }
+    variants:
+      experienced:
+        title: Defining functions
+        body: |
+          Parameter types are always required. The compiler never infers a function's signature, so you can rely on it without reading the body.
+
+          Names use `snake_case`, and functions can be defined in any order. There is no overloading, and there are no default or named arguments.
+    comparisons:
+      kotlin:
+        body: '`fn` is `fun`, and parameters look the same. Rust has no default values, named arguments or overloads, so different versions of a function need different names.'
+        code: |
+          fun showSteps(count: Int) {
+              println("$count steps")
+          }
+
+  - id: follow-the-calls
+    type: predict-output
+    concepts: [functions]
+    difficulty: 1
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn greet(name: &str) {
+            println!("Hi {name}");
+        }
+
+        fn main() {
+            greet("Aiko");
+            println!("and");
+            greet("Ren");
+        }
+      expect: { output: "Hi Aiko\nand\nHi Ren" }
+    hint: Start in `main`, and go through its lines one by one. `&str` is the type of text in quotes.
+    explanation: The program starts in `main`. Each call runs `greet` with a different name, and then `main` carries on with its next line.
+    explainedBy: define-and-call
+
+  - id: missing-argument
+    type: multiple-choice
+    modes: [scratch]
+    concepts: [functions]
+    difficulty: 1
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn show_sum(a: i32, b: i32) {
+            let sum = a + b;
+            println!("{sum}");
+        }
+
+        fn main() {
+            show_sum(4);
+        }
+      expect: { error: E0061 }
+    options:
+      - id: needs-two
+        text: '`show_sum` needs two values, but gets one'
+      - id: wrong-order
+        text: '`show_sum` must be written after `main`'
+        feedback: Functions can be written in any order. Look at the call itself.
+      - id: wrong-name
+        text: The value must be called `a`
+        feedback: You can pass any value of the right type. Count the parameters.
+    answer: needs-two
+    hint: Count the parameters, then count the values in the call.
+    explanation: '`show_sum` has two parameters, `a` and `b`, so every call must give it two values, such as `show_sum(4, 1)`.'
+    explainedBy: define-and-call
+
+  - id: return-a-value
+    type: explanation
+    title: Get a result back
+    body: |
+      A function can also give a value back. Write its type after `->`.
+
+      The last line of the function is the result, as long as it has **no semicolon**. The call is then replaced by that result, so you can store it in a variable.
+
+      `println!` can also show a result directly. Leave the `{}` empty and put the call after a comma.
+    snippet:
+      code: |
+        fn double(n: i32) -> i32 {
+            n * 2
+        }
+
+        fn main() {
+            let result = double(4);
+            println!("{result}");
+            println!("{}", double(5));
+        }
+      expect: { output: "8\n10" }
+    variants:
+      experienced:
+        title: Return values
+        body: |
+          The return type follows `->`. The final expression of the body, without a semicolon, is the return value. That's the usual style.
+
+          `return` exists too, and is mostly used to leave early. A function without `->` returns `()`, the empty tuple, called **unit**.
+    comparisons:
+      kotlin:
+        body: 'This is similar to `fun double(n: Int) = n * 2`. In Rust, even a body with several lines returns its last expression, so `return` is rare.'
+
+  - id: write-the-return-type
+    type: fill-code
+    concepts: [functions]
+    difficulty: 1
+    prompt: Complete the function so that it can return its result.
+    snippet:
+      code: |
+        fn add(a: i32, b: i32) [[returns]] {
+            a + b
+        }
+
+        fn main() {
+            let sum = add(2, 3);
+            println!("{sum}");
+        }
+      expect: { output: '5' }
+    blanks:
+      returns:
+        label: What add returns
+        accept: ['-> i32']
+    hint: You need an arrow and a type. Adding two `i32` values gives another `i32`.
+    explanation: '`-> i32` promises that `add` gives back a whole number. The line `a + b` has no semicolon, so it is the result.'
+    explainedBy: return-a-value
+
+  - id: stray-semicolon
+    type: multiple-choice
+    concepts: [functions]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn half(n: i32) -> i32 {
+            n / 2;
+        }
+
+        fn main() {
+            println!("{}", half(10));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: remove-semicolon
+        text: Remove the `;` after `n / 2`
+      - id: remove-arrow
+        text: Remove `-> i32`
+        feedback: Then `half` would return nothing, and there would be nothing to print.
+      - id: store-first
+        text: Store `half(10)` in a variable first
+        feedback: The problem is inside `half`, before anything is printed.
+    answer: remove-semicolon
+    hint: What makes a last line the result of a function?
+    explanation: The semicolon throws the value away, so `half` returns nothing although it promised an `i32`. Without the semicolon, `n / 2` is the result.
+    explainedBy: return-a-value
+
+  - id: use-results
+    type: reorder-code
+    concepts: [functions]
+    difficulty: 2
+    prompt: Put these lines in order so that the program prints `12`.
+    snippet:
+      code: |
+        fn add(a: i32, b: i32) -> i32 {
+            a + b
+        }
+
+        fn double(n: i32) -> i32 {
+            n * 2
+        }
+
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: '12' }
+    blocks:
+      - id: sum
+        code: let sum = add(2, 4);
+      - id: result
+        code: let result = double(sum);
+      - id: print
+        code: println!("{result}");
+    start: [result, print, sum]
+    hint: Which value does `double` need?
+    explanation: '`add(2, 4)` gives 6. `double` turns it into 12, which can then be printed.'
+    explainedBy: return-a-value
+
+  - id: leave-early
+    type: predict-output
+    modes: [experienced, transition, refresher]
+    concepts: [functions]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn capped(n: i32) -> i32 {
+            if n > 10 {
+                return 10;
+            }
+            n + 1
+        }
+
+        fn main() {
+            println!("{}", capped(4));
+            println!("{}", capped(40));
+        }
+      expect: { output: "5\n10" }
+    hint: '`return` leaves the function at once.'
+    explanation: 4 isn't above 10, so the last line returns 4 + 1. For 40, `return 10;` ends the call before the last line runs.
+    explainedBy: return-a-value
