@@ -16,9 +16,7 @@ export function OnboardingScreen() {
     <Page>
       <header className={styles.header}>
         <Koishi />
-        <h1>
-          Ippo <span lang="ja">一歩</span>
-        </h1>
+        <h1>Ippo</h1>
         <p>
           Learn {courses.length === 1 ? course.name : 'a programming language'}{' '}
           one small step at a time. It’s free, needs no account, and your
