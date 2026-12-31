@@ -15,7 +15,7 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before taking part. To rep
 
 ## Review a lesson without coding
 
-This is the most useful thing you can do. Claude, an AI model, drafted the first lessons. The Rust compiler has checked the examples, but it can't tell whether an explanation is clear, or even true. That needs people.
+This is the most useful thing you can do. Claude, an AI model, drafted the first lessons. The Rust compiler has checked the Rust examples, but it can't tell whether an explanation is clear, or even true. That needs people.
 
 You only need a browser and a free GitHub account.
 
@@ -23,6 +23,8 @@ You only need a browser and a free GitHub account.
 
 - **If you know Rust,** you can spot what's wrong or misleading.
 - **If you're learning Rust, or have never programmed,** you can spot what's confusing. Experts can't do this for you.
+- **If you know machine learning,** you can check the AI basics course, which no tool can check for you.
+- **If you're curious about AI but new to it,** you can tell us where that course loses you.
 - **If you know Kotlin,** you can check the comparisons, which no compiler has checked.
 
 ### 1. Choose a lesson
@@ -31,22 +33,22 @@ You only need a browser and a free GitHub account.
 
 You can also read everything at once in the lesson's file:
 
-1. Open the [Rust lessons](content/rust/units) and choose a unit, then a lesson.
+1. Open the [Rust lessons](content/rust/units) or the [AI basics lessons](content/ai/units), and choose a unit, then a lesson.
 2. Look near the top for `review: unreviewed`.
 3. Read the `steps` from top to bottom.
 
 What the words in the file mean:
 
-| In the file                | What the learner sees                              |
-| -------------------------- | -------------------------------------------------- |
-| `body`                     | The explanation for beginners                      |
-| `variants` → `experienced` | The explanation for people who can already program |
-| `comparisons` → `kotlin`   | An extra note for people who know Kotlin           |
-| `prompt`                   | The question                                       |
-| `answer`, `accept`         | The right answers                                  |
-| `feedback`                 | Shown after a wrong answer                         |
-| `hint`                     | Shown on request                                   |
-| `explanation`              | Shown after the right answer                       |
+| In the file                | What the learner sees                                           |
+| -------------------------- | --------------------------------------------------------------- |
+| `body`                     | The explanation for beginners                                   |
+| `variants` → `experienced` | The explanation for people who already know some of the subject |
+| `comparisons` → `kotlin`   | An extra note for people who know Kotlin                        |
+| `prompt`                   | The question                                                    |
+| `answer`, `accept`         | The right answers                                               |
+| `feedback`                 | Shown after a wrong answer                                      |
+| `hint`                     | Shown on request                                                |
+| `explanation`              | Shown after the right answer                                    |
 
 ### 2. Ask these questions
 

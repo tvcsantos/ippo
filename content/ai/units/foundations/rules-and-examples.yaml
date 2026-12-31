@@ -1,0 +1,155 @@
+id: rules-and-examples
+title: Rules and examples
+summary: Tell software that follows written rules from software that learned from examples.
+minutes: 5
+concepts: [rules-and-examples]
+review: unreviewed
+
+steps:
+  - id: two-ways
+    type: explanation
+    title: Two ways to teach a computer
+    body: |
+      Imagine a kettle that switches off at 100 degrees. Someone decided on that rule and wrote it down as a program. The kettle only follows it.
+
+      Now imagine sorting photos of cats and dogs. What rule would you write? "Pointed ears" fits many dogs too, and some cats hide their ears.
+
+      So people take another route. They give the computer many photos, each marked "cat" or "dog", and it finds patterns that tell them apart. This is called **machine learning**.
+    variants:
+      experienced:
+        title: Written rules or learned patterns
+        body: |
+          In conventional software, people write the logic that turns an input into an output. In **machine learning**, people choose a method and supply data, and the logic comes from fitting patterns in that data.
+
+          Most of what is called AI today is machine learning. The label is older and wider, though: a chess program built entirely from handwritten rules has also been called AI.
+
+  - id: who-decides
+    type: match-pairs
+    concepts: [rules-and-examples]
+    difficulty: 1
+    prompt: Match each program with where its behaviour comes from.
+    pairs:
+      - id: kettle
+        left: A kettle switches off at 100 degrees
+        right: A temperature limit that someone chose
+      - id: photos
+        left: An app tells cats from dogs
+        right: Many photos marked "cat" or "dog"
+      - id: ticket
+        left: A machine charges half price for under-12s
+        right: A price list that someone wrote
+    start: [photos, ticket, kettle]
+    hint: Which of these would be hard to describe in one sentence?
+    explanation: The kettle and the ticket machine follow rules that people wrote. The photo app found its own patterns in examples.
+    explainedBy: two-ways
+
+  - id: every-program-learns
+    type: true-false
+    concepts: [rules-and-examples]
+    difficulty: 1
+    prompt: Every program that makes a decision by itself has learned from examples.
+    answer: false
+    feedback: Think of a kettle that switches itself off.
+    hint: Could a person have written the decision down in advance?
+    explanation: Many programs decide things by following rules that people wrote. Working automatically isn't the same as learning.
+    explainedBy: two-ways
+
+  - id: spam-filter
+    type: multiple-choice
+    concepts: [rules-and-examples]
+    difficulty: 1
+    prompt: A team builds a spam filter with machine learning. What do they give the computer to learn from?
+    options:
+      - id: word-list
+        text: A list of forbidden words, written by the team
+        feedback: That would be a rule from the team. What could the computer find patterns in?
+      - id: marked-emails
+        text: Many emails, each marked "spam" or "not spam"
+      - id: definition
+        text: A precise definition of spam
+        feedback: A definition is hard to write, which is why the team chose another route.
+    answer: marked-emails
+    hint: Machine learning finds patterns by itself. Where could patterns of spam be found?
+    explanation: The marked emails are the examples. The computer looks for patterns that separate the two groups, so nobody has to write down what spam looks like.
+    explainedBy: two-ways
+
+  - id: which-to-choose
+    type: explanation
+    title: When to use which
+    body: |
+      Learning from examples isn't always better. It depends on the task.
+
+      If you can write the rule down exactly, do that. A ticket price must be right every time, and anyone can check the rule.
+
+      Examples help when a rule is hard to put into words, such as recognising a voice or a face. The price is certainty: a learned pattern usually fits, but it can be wrong.
+
+      Many products use both. A learned pattern might judge that an email looks like spam, and a written rule then moves it to another folder.
+    variants:
+      experienced:
+        title: Choosing between them
+        body: |
+          Prefer written rules when the logic is known, must be exact, or has to be easy to check. Prefer learning when the task is hard to specify but examples are available, as with speech or images.
+
+          Learned behaviour is judged by how often it's right, not proved correct. Real products often combine the two, with written rules acting on a learned prediction.
+
+  - id: good-for-learning
+    type: multiple-answer
+    concepts: [rules-and-examples]
+    difficulty: 2
+    prompt: Which of these tasks suit learning from examples better than written rules?
+    options:
+      - id: handwriting
+        text: Reading handwritten addresses
+      - id: birdsong
+        text: Recognising a bird by its song
+      - id: sales-tax
+        text: Adding 20% tax to a price
+        feedback: Try to write the tax calculation down in one line.
+      - id: leap-year
+        text: Working out whether a year is a leap year
+        feedback: The calendar already has an exact rule for leap years.
+    answers: [handwriting, birdsong]
+    hint: For each task, ask whether you could write exact instructions for a stranger.
+    explanation: Handwriting and birdsong vary too much for a short list of rules. Tax and leap years have exact rules, so learning them would only add mistakes.
+    explainedBy: which-to-choose
+
+  - id: wrong-on-a-photo
+    type: multiple-choice
+    concepts: [rules-and-examples]
+    difficulty: 2
+    prompt: An app that learned from thousands of photos calls a fluffy dog a cat. What is the most likely reason?
+    options:
+      - id: bad-rule
+        text: Someone wrote the wrong rule for fluffy dogs
+        feedback: Think about where this app's behaviour comes from.
+      - id: pattern-misfit
+        text: The patterns it found don't fit this photo well
+      - id: guessing
+        text: It picks an answer at random
+        feedback: The app did learn something from all those photos.
+    answer: pattern-misfit
+    hint: The app learned what cats and dogs usually look like.
+    explanation: Learned patterns fit most cases, not all of them. This dog probably looks more like the cats in the examples than the dogs.
+    explainedBy: which-to-choose
+
+  - id: parcel-service
+    type: multiple-choice
+    concepts: [rules-and-examples]
+    difficulty: 3
+    prompt: A parcel service reads handwritten postcodes from photos, then looks up the delivery price for each postcode in a fixed table. Which part should learn from examples?
+    options:
+      - id: both
+        text: Both parts
+        feedback: Would you accept a price that is only usually right?
+      - id: reading
+        text: Only reading the postcode
+      - id: price
+        text: Only finding the price
+        feedback: Look at which part already has exact instructions.
+      - id: neither
+        text: Neither part
+        feedback: Try to describe every way that people write the number 7.
+    answer: reading
+    hint: Look at the two parts separately. Which one has an exact rule?
+    explanation: Handwriting varies from person to person, so examples help there. The table already gives the exact price, so a written rule is the better choice.
+    explainedBy: which-to-choose

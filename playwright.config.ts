@@ -5,12 +5,12 @@ const address = (port: number) => `http://localhost:${port}${base}`;
 
 /** A small course with one exercise of each newer type. */
 export const samplesUrl = address(4174);
-/** The course that learners see. */
+/** The courses that learners see. */
 export const courseUrl = address(4175);
 
-/** Builds the app with a course, and serves it. */
+/** Builds the app with one course, or with all of them, and serves it. */
 function serve(
-  course: string,
+  course: string | undefined,
   output: string,
   port: number,
   build = `npm run build -- --outDir ${output}`,
@@ -18,7 +18,7 @@ function serve(
   return {
     // Vite allows one preview per project unless told otherwise.
     command: `${build} && npm run preview -- --outDir ${output} --port ${port} --strictPort --bypass-lock`,
-    env: { CONTENT_DIR: course },
+    env: { CONTENT_DIR: course ?? '' },
     url: address(port),
     reuseExistingServer: false,
   };
@@ -43,6 +43,6 @@ export default defineConfig({
     serve('tests/first-lesson', 'dist-first-lesson', 4173),
     serve('tests/samples', 'dist-samples', 4174),
     // The site as it is published, with the developer guide.
-    serve('content/rust', 'dist', 4175, 'npm run build:site'),
+    serve(undefined, 'dist', 4175, 'npm run build:site'),
   ],
 });

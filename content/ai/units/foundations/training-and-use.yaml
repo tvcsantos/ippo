@@ -1,0 +1,152 @@
+id: training-and-use
+title: Training and use
+summary: Tell when a model is learning from when it is only answering.
+minutes: 5
+concepts: [training-and-use]
+review: unreviewed
+
+steps:
+  - id: two-stages
+    type: explanation
+    title: First it learns, then it works
+    body: |
+      A model's life usually has two stages. During **training**, it sees examples and its parameters change. Then people start to use it, and the parameters stay as they are.
+
+      Think of a printed cookbook. Writing it took many attempts in the kitchen. Once it's printed, you can cook from it every day, and the pages don't change.
+
+      In the same way, a model that names birds doesn't get better because you show it a photo. It uses what it learned earlier. To teach it something new, people have to train it again.
+    variants:
+      experienced:
+        title: Training and inference
+        body: |
+          Using a trained model to get predictions is called **inference**. The parameters are only read, not changed, so the same model can serve many people at once.
+
+          Training a large model is a huge effort that happens now and then, while each single use costs little by comparison. Some systems do keep updating as data arrives, which is called **online learning**, but most models that people use today don't work that way.
+
+  - id: which-stage
+    type: match-pairs
+    concepts: [training-and-use]
+    difficulty: 1
+    prompt: Match each stage of a bird model with what happens in it.
+    pairs:
+      - id: training
+        left: Training
+        right: Its parameters change to reduce errors
+      - id: use
+        left: Use
+        right: It names the bird in a visitor's photo
+      - id: retraining
+        left: Training again
+        right: It learns a bird that it didn't know before
+    start: [use, retraining, training]
+    hint: In which stage does the model only answer?
+    explanation: Parameters change in training, and also when a model is trained again. In between, the model only uses them to answer.
+    explainedBy: two-stages
+
+  - id: each-photo-teaches
+    type: true-false
+    concepts: [training-and-use]
+    difficulty: 1
+    prompt: Each time someone uses a bird app, the model in it normally gets a little better.
+    answer: false
+    feedback: Think of a printed cookbook. What happens to it when you cook?
+    hint: When do a model's parameters change?
+    explanation: Using a model normally leaves its parameters as they are. It improves only when people train it again.
+    explainedBy: two-stages
+
+  - id: unknown-news
+    type: multiple-choice
+    concepts: [training-and-use]
+    difficulty: 1
+    prompt: A model finished training in spring. In autumn, someone asks it about a storm that happened in summer, and it has no other source of information. What should they expect?
+    options:
+      - id: knows
+        text: It knows about the storm, because others have asked about it
+        feedback: Does a question from someone else change the model?
+      - id: cannot-know
+        text: It can't have learned about the storm
+      - id: updates-itself
+        text: It trains itself overnight, so it knows a day later
+        feedback: Who decides when a model is trained again?
+    answer: cannot-know
+    hint: Which came first, the storm or the end of training?
+    explanation: The storm came after training ended, so it wasn't in any of the examples. The model may still give an answer that sounds right, so check it.
+    explainedBy: two-stages
+
+  - id: remembering-a-chat
+    type: explanation
+    title: But it remembered what I said!
+    body: |
+      You tell a chatbot your name, and ten messages later it still uses it. Did it learn?
+
+      Not in the way you might think. Each time you write, the earlier messages are usually given to the model again, together with the new one. They are part of its input. The parameters haven't changed.
+
+      Some apps also save notes about you and add them to later chats. That's a feature of the app around the model, and those notes are input too.
+
+      Your chats can still matter later. Some companies use them as examples when they train a new version, so look at the app's privacy settings before you share something personal.
+    variants:
+      experienced:
+        title: Context is input, not learning
+        body: |
+          Within a chat, the model gets the conversation so far as part of its input, called the **context**. A correction there can change the next answers without touching the parameters. In a new chat, that context is gone.
+
+          Memory features save text outside the model and add it to the context later. Separately, a provider may use saved chats to train a future version, depending on its policy and your settings.
+
+  - id: corrected-chatbot
+    type: multiple-choice
+    concepts: [training-and-use]
+    difficulty: 2
+    prompt: You correct a chatbot's mistake, and it answers correctly for the rest of the chat. What is the most likely reason?
+    options:
+      - id: in-input
+        text: Your correction is part of the input for its next answers
+      - id: parameters
+        text: Your correction changed its parameters straight away
+        feedback: In which stage do parameters change?
+      - id: everyone
+        text: It has now learned this for everyone who uses it
+        feedback: Would somebody else's chat contain your message?
+    answer: in-input
+    hint: What does the model get each time you send a message?
+    explanation: The model gets the earlier messages again, including your correction. Somebody else, in another chat, could still see the old mistake.
+    explainedBy: remembering-a-chat
+
+  - id: what-changes-parameters
+    type: multiple-answer
+    concepts: [training-and-use]
+    difficulty: 2
+    prompt: Which of these change a model's parameters?
+    options:
+      - id: first-training
+        text: Training it on a set of examples
+      - id: new-version
+        text: Training it again with newer examples
+      - id: long-question
+        text: Asking it a very long question
+        feedback: A question is input, however long it is.
+      - id: app-note
+        text: An app saving a note with your name
+        feedback: Where is that note kept, inside the model or around it?
+    answers: [first-training, new-version]
+    hint: Separate what goes into a model from what is changed in it.
+    explanation: Only training changes parameters. Questions and saved notes are input, which the model uses for an answer.
+    explainedBy: remembering-a-chat
+
+  - id: new-chat-next-month
+    type: multiple-choice
+    concepts: [training-and-use]
+    difficulty: 3
+    prompt: A chatbot didn't know about your town's new museum, so you told it. A month later, in a new chat, it knows about the museum. The app doesn't save notes. Which explanation is possible?
+    options:
+      - id: old-chat
+        text: It still has your message from the old chat in its input
+        feedback: This is a new chat, and the app doesn't save notes. What is in the input now?
+      - id: new-training
+        text: The company now uses a version trained on newer examples
+      - id: thought-about-it
+        text: It kept thinking about your message until it understood
+        feedback: What does a model do between two questions?
+    answer: new-training
+    hint: Your message is gone from the input. What else could have changed?
+    explanation: The input no longer contains your message, so the knowledge must come from somewhere else. A newer version, trained on examples that mention the museum, is one possibility. An app that searches the web is another.
+    explainedBy: remembering-a-chat

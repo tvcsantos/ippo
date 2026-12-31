@@ -175,7 +175,8 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [ ] Achievements, daily challenges and personal bests
 - [ ] More exercise types
 - [x] Let a course be about any subject
-- [ ] A first course that isn't about programming
+- [x] A first course that isn't about programming: AI basics, unit 1
+- [ ] AI basics unit 2, about language models
 - [ ] Exercise types for filling in words and ordering items, without code
 - [ ] A second programming language
 - [ ] Comparisons from languages other than Kotlin

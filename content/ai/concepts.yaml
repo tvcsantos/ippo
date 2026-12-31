@@ -1,0 +1,24 @@
+# Unit 1: Learning from examples
+- id: rules-and-examples
+  name: Rules and examples
+  summary: Some software follows rules that people wrote. Machine learning finds patterns in examples.
+- id: models
+  name: Models
+  summary: A model turns an input into a prediction, using numbers that were set by learning.
+  prerequisites: [rules-and-examples]
+- id: training
+  name: Training
+  summary: Training repeats three steps, predict, measure the error and adjust, until a model gets better.
+  prerequisites: [models]
+- id: training-data
+  name: Training data
+  summary: A model can only learn from the examples it gets, including their gaps and bias.
+  prerequisites: [training]
+- id: generalisation
+  name: Generalisation
+  summary: A good model also works on new examples, not only on the ones it was trained on.
+  prerequisites: [training-data]
+- id: training-and-use
+  name: Training and use
+  summary: A model learns during training. Using it doesn't normally change it.
+  prerequisites: [training]

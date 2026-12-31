@@ -11,7 +11,11 @@ export default defineConfig({
   base,
   plugins: [
     react(),
-    contentPlugin([process.env.CONTENT_DIR ?? 'content/rust']),
+    contentPlugin(
+      process.env.CONTENT_DIR
+        ? [process.env.CONTENT_DIR]
+        : ['content/rust', 'content/ai'],
+    ),
     VitePWA({
       // src/app/offline.ts registers it and decides when to update.
       injectRegister: false,

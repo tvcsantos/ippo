@@ -9,7 +9,7 @@
 
 # Ippo
 
-Ippo is a free web app for learning something new in short daily lessons, starting with the Rust programming language.
+Ippo is a free web app for learning something new in short daily lessons. You can start with the Rust programming language, or with how AI works.
 
 **[Open Ippo](https://tvcsantos.github.io/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tvcsantos.github.io/ippo/docs/)
 
@@ -21,7 +21,7 @@ Ippo is a free web app for learning something new in short daily lessons, starti
 </p>
 
 > [!NOTE]
-> Ippo is in early development. Rust is the only course so far, with 17 draft lessons that the community hasn't reviewed yet. See the [current limitations](docs/limitations.md).
+> Ippo is in early development. There are two courses so far, Rust with 17 draft lessons and AI basics with 7. The community hasn't reviewed them yet. See the [current limitations](docs/limitations.md).
 
 > **Why Ippo?** _Ippo_ (一歩) is Japanese for "one step". Mastering something comes from small, steady steps, so that's all Ippo asks of you each day.
 
@@ -31,7 +31,7 @@ Remember the last thing you were going to learn? The first evening went well. Th
 
 It happens with a programming language, the history of a place you're about to visit, or the music theory you always meant to pick up. Finding material is rarely the hard part. Finding the time is, and so is holding on to what you learned, or sitting through the basics you already know to reach the part you don't.
 
-Ippo turns that mountain into steps you can take over a coffee. You learn one idea, use it straight away, and meet it again before it fades. If you already know some of the subject, you can start further along. If you get something wrong, you find out why and try again. Rust is the first path, and Ippo is built so that others can follow.
+Ippo turns that mountain into steps you can take over a coffee. You learn one idea, use it straight away, and meet it again before it fades. If you already know some of the subject, you can start further along. If you get something wrong, you find out why and try again. Rust and AI basics are the first paths, and Ippo is built so that others can follow.
 
 ## Key features
 
@@ -44,12 +44,12 @@ Ippo turns that mountain into steps you can take over a coffee. You learn one id
 
 ## Quick start
 
-Finish your first Rust lesson in about five minutes. You only need a web browser, on a phone or a computer. You don't need to know how to program.
+Finish your first lesson in about five minutes. You only need a web browser, on a phone or a computer. You don't need to know how to program.
 
 1. **[Open Ippo](https://tvcsantos.github.io/ippo/).** There's nothing to install.
-2. **Choose how you want to learn.** Pick **From scratch** if you're new to programming. The other choices suit people who can already program or know some Rust, and you can switch later in **Settings**.
+2. **Choose what and how you want to learn.** Pick **Rust** or **AI basics**, then **From scratch** if you're new to the subject. The other choices suit people who already know some of it, and you can switch later in **Settings**.
 3. **Set a daily goal.** Leave it at **1 session**, which means one lesson or one review a day. Then choose **Start learning**.
-4. **Choose Start lesson.** Your first lesson is **Variables**. Read the short explanation and choose **Continue**.
+4. **Choose Start lesson.** In Rust it's **Variables**, and in AI basics it's **Rules and examples**. Read the short explanation and choose **Continue**.
 5. **Answer the questions.** Choose **Check answer** after each one. If you're stuck, **Show hint** helps without giving the answer away. After a mistake, choose **Try again**.
 
 When you see **Lesson complete**, you've taken your first step. You'll see what you practised and which questions deserve another look. Choose **Back to home**, and Ippo suggests what to do next.

@@ -1,0 +1,152 @@
+id: training
+title: How training works
+summary: Follow how a model improves by making predictions, measuring errors and adjusting.
+minutes: 6
+concepts: [training]
+review: unreviewed
+
+steps:
+  - id: small-corrections
+    type: explanation
+    title: Guess, compare, adjust
+    body: |
+      A model for a tea stall has two parameters: the cups it starts from, and the cups it takes away for every degree. Nobody knows the right numbers yet, so it begins with rough ones: 100 and 1.
+
+      Last year, the stall sold 80 cups on a day with 10 degrees. For that day, the model predicts 100 − 10 = 90 cups. That's 10 too many, and this difference is the **error**.
+
+      Now the computer adjusts a parameter a little, from 1 to 1.5. The prediction becomes 100 − 15 = 85 cups. It's still wrong, but only by 5.
+
+      Repeating this over many examples is called **training**.
+    variants:
+      experienced:
+        title: Predict, measure, adjust, repeat
+        body: |
+          **Training** starts with rough or random parameters and repeats a loop: predict, measure the **error** against the known answer, and adjust the parameters to reduce it.
+
+          The measure being reduced is called the **loss**. A common method, **gradient descent**, works out in which direction each parameter should move to lower the loss, then takes a small step that way. Some simple models can be solved directly, without a loop.
+
+  - id: parts-of-training
+    type: match-pairs
+    concepts: [training]
+    difficulty: 1
+    prompt: A model is learning to predict the price of a taxi ride. Match each part of training with what happens.
+    pairs:
+      - id: predict
+        left: Predict
+        right: The model says 12 euros
+      - id: measure
+        left: Measure the error
+        right: The real price was 15, so it's 3 too low
+      - id: adjust
+        left: Adjust
+        right: The parameters change a little
+    start: [adjust, predict, measure]
+    hint: You can only measure an error once there is a prediction.
+    explanation: The model predicts, the computer compares that with the real price, and then the parameters change so that the error gets smaller. After that, it starts again.
+    explainedBy: small-corrections
+
+  - id: find-the-error
+    type: multiple-choice
+    concepts: [training]
+    difficulty: 1
+    prompt: During training, a model predicts 70 cups of tea for a day when 76 were sold. What is the error?
+    options:
+      - id: too-low
+        text: 6 cups too low
+      - id: too-high
+        text: 6 cups too high
+        feedback: Compare the two numbers again. Which one is bigger?
+      - id: seventy
+        text: 70 cups
+        feedback: That's the prediction. How far is it from what really happened?
+    answer: too-low
+    hint: Compare the prediction with the real number.
+    explanation: The model said 70 and the real number was 76, so it was 6 too low. The error shows how far off a prediction is.
+    explainedBy: small-corrections
+
+  - id: programmer-corrects
+    type: true-false
+    concepts: [training]
+    difficulty: 1
+    prompt: During training, a person looks at each wrong prediction and types in better parameters.
+    answer: false
+    feedback: Imagine doing that for a model with billions of parameters.
+    hint: Who, or what, repeats the steps thousands of times?
+    explanation: The computer measures the error and adjusts the parameters by itself. People choose the examples and the method, not each number.
+    explainedBy: small-corrections
+
+  - id: many-small-steps
+    type: explanation
+    title: Why the steps are small
+    body: |
+      Why not fix each error completely, straight away? Because one day isn't the whole story. Perhaps it rained, or there was a festival next door.
+
+      If the model changed enough to match that one day perfectly, it could get worse for all the others. Small changes let every example pull a little, until the parameters suit most of them.
+
+      So training goes through the examples again and again. The error usually shrinks quickly at first, then more slowly. It rarely reaches zero, because real life doesn't follow a neat pattern.
+    variants:
+      experienced:
+        title: Step size and when to stop
+        body: |
+          The size of each adjustment is set by the **learning rate**. If it's too large, the parameters jump past good values. If it's too small, training takes very long.
+
+          In practice, each step usually uses the average error of a small batch of examples, which smooths out odd ones. Training stops when it no longer helps, or when the time or money runs out. Some error normally remains, because real data contains chance.
+
+  - id: one-odd-day
+    type: multiple-choice
+    concepts: [training]
+    difficulty: 2
+    prompt: A festival made a tea stall sell 300 cups on one day, instead of about 80. Why shouldn't training change the model to fit that day perfectly?
+    options:
+      - id: too-big
+        text: A model can't predict numbers as big as 300
+        feedback: A model can give any number that its calculation leads to.
+      - id: others-worse
+        text: Its predictions for ordinary days would get worse
+      - id: no-error
+        text: There was no error on that day
+        feedback: Compare what the model would predict with what was sold.
+    answer: others-worse
+    hint: Think about what the same parameters would predict the next day.
+    explanation: All days share the same parameters. Numbers that give 300 for the festival would be far too high on a normal day.
+    explainedBy: many-small-steps
+
+  - id: true-of-training
+    type: multiple-answer
+    concepts: [training]
+    difficulty: 2
+    prompt: Which of these normally happen during training?
+    options:
+      - id: parameters-change
+        text: The model's parameters change
+      - id: examples-repeat
+        text: The same examples are used more than once
+      - id: answers-change
+        text: The real answers are changed to match the predictions
+        feedback: The real answers show the model how far off it is. What would happen if they moved?
+      - id: error-zero
+        text: The error always reaches zero in the end
+        feedback: Remember that real life includes rain and festivals.
+    answers: [parameters-change, examples-repeat]
+    hint: Ask what is being improved, and what it's compared with.
+    explanation: Training adjusts the parameters, usually by going through the examples many times. The real answers stay fixed, and some error almost always remains.
+    explainedBy: many-small-steps
+
+  - id: next-adjustment
+    type: multiple-choice
+    concepts: [training]
+    difficulty: 3
+    prompt: A model predicts cups of tea as 100 minus 3 for every degree. At 10 degrees it predicts 70 cups, but 80 were sold. Which small change to the 3 reduces the error?
+    options:
+      - id: up
+        text: Raise it to 3.5
+        feedback: Work out the new prediction. Is it closer to 80?
+      - id: down
+        text: Lower it to 2.5
+      - id: keep
+        text: Keep it at 3 and try again
+        feedback: The same numbers give the same prediction.
+    answer: down
+    hint: The prediction is too low. Should the model take away more cups, or fewer?
+    explanation: With 2.5, the model predicts 100 − 25 = 75 cups, so the error falls from 10 to 5. With 3.5 it would predict 65, which is further away.
+    explainedBy: small-corrections

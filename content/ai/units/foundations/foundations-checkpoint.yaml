@@ -1,0 +1,140 @@
+id: foundations-checkpoint
+title: Unit 1 checkpoint
+summary: Bring everything from this unit together in a few new situations.
+minutes: 7
+concepts:
+  - rules-and-examples
+  - models
+  - training
+  - training-data
+  - generalisation
+  - training-and-use
+review: unreviewed
+
+steps:
+  - id: name-the-part
+    type: match-pairs
+    concepts: [models, training]
+    difficulty: 1
+    prompt: A model estimates how long a bike ride takes. Match each part with its example.
+    pairs:
+      - id: input
+        left: Input
+        right: A distance of 12 kilometres
+      - id: prediction
+        left: Prediction
+        right: About 48 minutes
+      - id: parameter
+        left: Parameter
+        right: 4 minutes for each kilometre, set by learning
+      - id: error
+        left: Error
+        right: 5 minutes less than the ride really took
+    start: [error, input, parameter, prediction]
+    hint: Start with what you would tell the model before a ride.
+    explanation: The distance goes in, and the model multiplies it by its parameter to get 12 × 4 = 48 minutes. The error shows how far that is from the real time.
+
+  - id: rule-or-examples
+    type: multiple-answer
+    concepts: [rules-and-examples]
+    difficulty: 1
+    prompt: A library is planning new software. Which parts suit learning from examples better than written rules?
+    options:
+      - id: late-fee
+        text: Charging 10 cents for each day a book is late
+        feedback: Could you write this calculation down exactly?
+      - id: suggest
+        text: Suggesting books that a reader may like
+      - id: old-handwriting
+        text: Reading handwritten cards from 1920
+      - id: borrowing-limit
+        text: Stopping anyone from borrowing more than 10 books
+        feedback: This one already is an exact rule.
+    answers: [suggest, old-handwriting]
+    hint: Which parts would be hard to explain in exact steps?
+    explanation: Taste and handwriting vary too much for a short list of rules. Fees and limits have exact rules, and they should be right every time.
+
+  - id: which-way
+    type: multiple-choice
+    concepts: [training, models]
+    difficulty: 2
+    prompt: A model predicts 4 minutes for each kilometre of a bike ride. In training, it sees a ride of 10 kilometres that took 50 minutes. What is a sensible adjustment?
+    options:
+      - id: slightly-up
+        text: Raise the 4 a little, for example to 4.2
+      - id: slightly-down
+        text: Lower the 4 a little, for example to 3.8
+        feedback: Work out the prediction for 10 kilometres. Was it too high or too low?
+      - id: all-the-way
+        text: Set it to 5, so that this ride fits perfectly
+        feedback: That fixes this ride. What about all the others?
+    answer: slightly-up
+    hint: Find the error first, then remember how big the steps in training are.
+    explanation: The model predicts 40 minutes, which is 10 too low, so the number should go up. A small step is enough, because this ride may have been unusual, for example with a strong wind.
+
+  - id: flat-rides
+    type: multiple-choice
+    concepts: [training-data]
+    difficulty: 2
+    prompt: A model for bike rides was trained only on rides in a flat city. In the mountains, its predictions are far too short. Why?
+    options:
+      - id: no-hills
+        text: Its examples never showed what hills do to a ride
+      - id: worn-out
+        text: Its parameters have worn out over time
+        feedback: Numbers don't wear out. Think about what the model saw in training.
+      - id: too-few-rides
+        text: It needs many more rides from the same city
+        feedback: Would those rides contain any hills?
+    answer: no-hills
+    hint: What is different in the mountains?
+    explanation: The training data has a gap. The model learned how long flat rides take, and nothing told it that climbing is slower.
+
+  - id: choose-a-model
+    type: multiple-choice
+    concepts: [generalisation]
+    difficulty: 2
+    prompt: Three models should recognise mushrooms in new photos. Judging by these results, which one would you choose?
+    options:
+      - id: memoriser
+        text: 100% on training data, 70% on test data
+        feedback: Which result says more about new photos?
+      - id: steady
+        text: 92% on training data, 90% on test data
+      - id: weak
+        text: 75% on training data, 74% on test data
+        feedback: The two results are close, but look at how high they are.
+    answer: steady
+    hint: Users will bring photos that the model has never seen.
+    explanation: The test result matters most, because it comes from photos the model didn't learn from. Even so, 90% means that 1 in 10 is wrong, so nobody should eat a mushroom because of it.
+
+  - id: overnight-learning
+    type: true-false
+    concepts: [training-and-use]
+    difficulty: 2
+    prompt: If 1,000 people tell a chatbot about a new café today, its parameters will normally contain that fact tomorrow.
+    answer: false
+    feedback: The number of people doesn't matter here. In which stage do parameters change?
+    hint: Are these people training the model, or using it?
+    explanation: Messages are input, and using a model doesn't normally change it. The café could get into the parameters only if the model is trained again with examples that mention it.
+
+  - id: school-model
+    type: multiple-choice
+    concepts: [training-data, generalisation]
+    difficulty: 3
+    prompt: A model predicts which pupils need extra help. It was trained on data from one school, and tested on other pupils from that same school, with 94% right. A different school wants to use it. What is the best advice?
+    options:
+      - id: go-ahead
+        text: Use it, because it was tested on pupils it hadn't seen
+        feedback: That's a good start. But where did those pupils come from?
+      - id: never
+        text: Don't use it, because a model never works for new people
+        feedback: The model did well on pupils it hadn't seen. What is still unknown?
+      - id: test-there
+        text: Test it on data from the new school first
+      - id: use-longer
+        text: Use it for a while, so that it gets used to the new school
+        feedback: Does using a model change it?
+    answer: test-there
+    hint: What do the training data and the test data have in common?
+    explanation: The test was fair for the first school, but both sets of data share its habits and its pupils. The new school may be different, and only examples from there can show how well the model does.

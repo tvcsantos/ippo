@@ -46,8 +46,14 @@ export async function finishRefresher(page: Page) {
   await expectHeading(page, 'Lesson complete');
 }
 
-export async function startCourse(page: Page, mode: string, url = './') {
+export async function startCourse(
+  page: Page,
+  mode: string,
+  url = './',
+  course?: string,
+) {
   await page.goto(url);
+  if (course) await page.getByRole('radio', { name: course }).check();
   await page.getByRole('radio', { name: mode }).check();
   await press(page, 'Start learning');
 }

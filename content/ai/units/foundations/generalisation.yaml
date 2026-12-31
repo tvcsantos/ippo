@@ -1,0 +1,150 @@
+id: generalisation
+title: The test of new examples
+summary: Tell a model that learned a pattern from one that memorised its examples.
+minutes: 6
+concepts: [generalisation]
+review: unreviewed
+
+steps:
+  - id: keep-some-back
+    type: explanation
+    title: Keep some examples back
+    body: |
+      Imagine a student who gets last year's exam to practise with, and then the same exam again on the day. Full marks wouldn't tell you much. Perhaps they understood the subject, or perhaps they remembered the answers.
+
+      Models have the same problem. So before training, people put some of the examples aside. The model never learns from them. Afterwards, they are used to check its predictions.
+
+      These examples are called **test data**. If the model does well on them, it has probably found a pattern that also works for new cases. This is called **generalisation**.
+    variants:
+      experienced:
+        title: Held-out data
+        body: |
+          A low training error only shows that a model fits the data it was trained on. To estimate its **generalisation**, how well it does on new inputs, you measure it on **test data** that played no part in training.
+
+          Often there is a third part, the **validation data**, for comparing versions of a model. If you choose between versions by their test result, the test is no longer a fair one.
+
+  - id: why-keep-back
+    type: multiple-choice
+    concepts: [generalisation]
+    difficulty: 1
+    prompt: A team has 1,000 photos of birds. They train a model on 800 and put 200 aside. What are the 200 for?
+    options:
+      - id: spare
+        text: They replace photos that get lost
+        feedback: The team has a use for them as soon as training ends.
+      - id: check
+        text: They show how well the model does on photos it hasn't seen
+      - id: harmful
+        text: They would have made the model worse
+        feedback: More varied photos usually help a model. What does the team gain by giving them up?
+    answer: check
+    hint: What is special about these photos, from the model's side?
+    explanation: The model never learned from the 200 photos, so it can't have memorised them. That makes them a fair test.
+    explainedBy: keep-some-back
+
+  - id: test-on-training
+    type: true-false
+    concepts: [generalisation]
+    difficulty: 1
+    prompt: The fairest way to test a model is with the same examples that it was trained on.
+    answer: false
+    feedback: Think of a student who gets the same exam twice.
+    hint: What could a model do with examples it already knows?
+    explanation: A model can do well on its training examples just by memorising them. Only new examples show whether it learned something more general.
+    explainedBy: keep-some-back
+
+  - id: learned-too-closely
+    type: explanation
+    title: When a model memorises
+    body: |
+      A model with many parameters can fit its training examples too closely. It then learns details that are only there by chance.
+
+      Suppose every dog in the training photos happens to be on grass. The model may learn "grass means dog". On those photos it's always right. Then someone shows it a cat in a garden.
+
+      This is called **overfitting**. The typical sign is a big gap: very good results on the training data, and much worse ones on new examples. More varied examples often help, and so does stopping the training earlier.
+    variants:
+      experienced:
+        title: Overfitting and underfitting
+        body: |
+          **Overfitting** means fitting noise or accidental details of the training data. Its sign is a large gap between training and test results. Common remedies are more varied data, a simpler model, or stopping earlier.
+
+          If the results are poor on both, the model is **underfitting**: it hasn't captured the pattern at all. Test data has limits too. If all dogs in it are on grass as well, it can't reveal that shortcut.
+
+  - id: two-results
+    type: multiple-choice
+    concepts: [generalisation]
+    difficulty: 2
+    prompt: A model gets 100% right on its training examples, but only 55% on new ones. What most likely happened?
+    options:
+      - id: too-short
+        text: It didn't train for long enough
+        feedback: Look at its result on the training examples. Is there anything left to learn from them?
+      - id: memorised
+        text: It learned the training examples too closely
+      - id: ready
+        text: It works well and is ready to use
+        feedback: Which of the two results tells you what users will see?
+    answer: memorised
+    hint: Compare the two results. What does the gap tell you?
+    explanation: A perfect result on known examples and a poor one on new ones is the typical sign of overfitting. The model picked up details that don't hold elsewhere.
+    explainedBy: learned-too-closely
+
+  - id: read-the-results
+    type: match-pairs
+    concepts: [generalisation]
+    difficulty: 2
+    prompt: Match each pair of results with what it suggests about the model.
+    pairs:
+      - id: overfit
+        left: 99% on training data, 60% on test data
+        right: It memorised details
+      - id: good
+        left: 93% on training data, 91% on test data
+        right: It found a general pattern
+      - id: poor
+        left: 58% on training data, 57% on test data
+        right: It hasn't learned much yet
+    start: [poor, overfit, good]
+    hint: Look at the gap first, then at how high the results are.
+    explanation: A big gap points to memorising. Two good results that are close together suggest a pattern that also works for new cases. Two poor results mean that the model missed the pattern.
+    explainedBy: learned-too-closely
+
+  - id: reduce-overfitting
+    type: multiple-answer
+    concepts: [generalisation]
+    difficulty: 2
+    prompt: In a model's training photos, every dog is on grass. Now it calls anything on grass a dog. Which steps could help?
+    options:
+      - id: dogs-elsewhere
+        text: Add photos of dogs indoors and on beaches
+      - id: others-on-grass
+        text: Add photos of cats and rabbits on grass
+      - id: more-dogs-grass
+        text: Add more photos of dogs on grass
+        feedback: What would these photos teach the model about grass?
+      - id: test-again
+        text: Test it on the training photos again
+        feedback: The model is already right about those photos.
+    answers: [dogs-elsewhere, others-on-grass]
+    hint: Which photos would prove "grass means dog" wrong?
+    explanation: Dogs without grass and grass without dogs both break the false pattern. The model then has to look for something that really belongs to dogs.
+    explainedBy: learned-too-closely
+
+  - id: leaked-test
+    type: multiple-choice
+    concepts: [generalisation]
+    difficulty: 3
+    prompt: A model gets 98% right on its test photos, but does badly once people use it. Then the team finds that most test photos were also in the training data. What went wrong?
+    options:
+      - id: not-new
+        text: The test didn't use new examples
+      - id: users-wrong
+        text: People used the model in the wrong way
+        feedback: That can happen, but look at what the team found out about the photos.
+      - id: score-too-low
+        text: The model should have scored 100%
+        feedback: Would a higher result on these photos have told the team more?
+    answer: not-new
+    hint: What must be true of test data for the result to mean something?
+    explanation: The model had already seen most of the test photos, so the 98% partly measured its memory. A fair test needs examples that were kept out of training.
+    explainedBy: keep-some-back

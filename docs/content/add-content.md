@@ -192,7 +192,7 @@ A course can be about any subject. This is the one kind of content that also nee
    ),
    ```
 
-4. **Check its structure:** add `content/go` to `check:content` in `package.json`.
+4. **Check its structure:** add `content/go` to `check:content` in `package.json`, and to the list in `tests/e2e/course.spec.ts`, which plays every lesson.
 5. **Check its examples,** if it's about programming. `tools/check-snippets.ts` only knows the Rust compiler, so don't add the new folder to `check:snippets` yet. Write a function like `checkRust` for the new language, choose it by the course's `id`, and install a pinned version of the compiler in `.github/workflows/checks.yml`.
 
 The app then lists the course in its catalogue, with separate settings and progress.

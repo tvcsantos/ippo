@@ -1,0 +1,11 @@
+id: foundations
+title: Learning from examples
+summary: Find out what a model is, how it learns and why it makes mistakes.
+lessons:
+  - rules-and-examples
+  - models
+  - training
+  - training-data
+  - generalisation
+  - training-and-use
+  - foundations-checkpoint

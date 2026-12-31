@@ -1,0 +1,12 @@
+formatVersion: 1
+id: ai
+name: AI basics
+summary: How computers learn from examples, and why they sometimes get things wrong.
+units: [foundations]
+placement:
+  - models/unseen-photo
+  - training/next-adjustment
+  - training-data/good-average
+  - generalisation/two-results
+  - training-and-use/corrected-chatbot
+  - training-and-use/new-chat-next-month

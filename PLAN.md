@@ -58,7 +58,7 @@ Ippo is an open-source web app for learning any subject in short daily lessons. 
 One application in one package, with boundaries between folders:
 
 ```text
-content/rust/        Course files (YAML)
+content/             Course files (YAML), one folder each
 src/domain/          Learning rules in plain TypeScript, no React
   content/           Schemas and types
   exercises/         Evaluators

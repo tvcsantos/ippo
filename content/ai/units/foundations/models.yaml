@@ -1,0 +1,150 @@
+id: models
+title: What a model is
+summary: Follow how a model turns an input into a prediction, even for something new.
+minutes: 6
+concepts: [models]
+review: unreviewed
+
+steps:
+  - id: input-to-prediction
+    type: explanation
+    title: Something goes in, a prediction comes out
+    body: |
+      A tea stall sells more on cold days. The owner wants to know how many cups to prepare, so a computer looks for a pattern in last year's sales.
+
+      It finds this one: start at 100 cups, and take away 2 for every degree. At 10 degrees, that gives 100 − 20 = 80 cups.
+
+      What the computer found is called a **model**. The temperature is its **input**, and the 80 cups are its **prediction**: a calculated guess, which can be wrong.
+    variants:
+      experienced:
+        title: A model is a function with learned numbers
+        body: |
+          A **model** is a function from an input to a **prediction**. Take a tea stall that expects `100 − 2 × degrees` cups. People chose the form of the calculation, and learning from past sales set the 100 and the 2.
+
+          Those learned numbers are called **parameters**. "Prediction" doesn't have to mean the future: a label such as "spam" is a prediction too.
+
+  - id: cups-at-twenty
+    type: multiple-choice
+    concepts: [models]
+    difficulty: 1
+    prompt: A tea stall's model starts at 100 cups and takes away 2 for every degree. How many cups does it predict at 20 degrees?
+    options:
+      - id: eighty
+        text: 80 cups
+        feedback: That takes away 1 cup for every degree. How many should it be?
+      - id: sixty
+        text: 60 cups
+      - id: ninety-eight
+        text: 98 cups
+        feedback: That takes away 2 cups only once. How many degrees are there?
+    answer: sixty
+    hint: First work out how many cups to take away in total.
+    explanation: 20 degrees take away 2 × 20 = 40 cups, and 100 − 40 = 60. The input is 20 degrees and the prediction is 60 cups.
+    explainedBy: input-to-prediction
+
+  - id: input-or-prediction
+    type: match-pairs
+    concepts: [models]
+    difficulty: 1
+    prompt: Match each input with the prediction that a model could make from it.
+    pairs:
+      - id: email
+        left: The text of an email
+        right: Spam, or not spam
+      - id: flat
+        left: The size and location of a flat
+        right: A monthly rent
+      - id: recording
+        left: A recording of birdsong
+        right: The name of a bird
+    start: [recording, email, flat]
+    hint: Ask what someone would want to find out from each input.
+    explanation: A model can take in text, numbers or sound, and its prediction can be a label, a number or a name. The pattern is the same each time, from an input to a prediction.
+    explainedBy: input-to-prediction
+
+  - id: certain-prediction
+    type: true-false
+    concepts: [models]
+    difficulty: 1
+    prompt: If a model predicts that a stall will sell 80 cups of tea, exactly 80 cups will be sold.
+    answer: false
+    feedback: Think about what else could change how much tea people buy.
+    hint: What does the word "prediction" tell you?
+    explanation: A prediction is a calculated guess. Rain, a holiday or a festival next door could change the real number.
+    explainedBy: input-to-prediction
+
+  - id: not-a-list
+    type: explanation
+    title: Numbers, not a list of answers
+    body: |
+      Suppose last year had no day with exactly 13 degrees. A list of old sales would have no answer. The model still does: 100 − 26 = 74 cups.
+
+      That's because a model isn't a list to look things up in. It keeps a few numbers, here 100 and 2, and calculates with them. These numbers are called **parameters**, and they were set by learning from the examples.
+
+      Larger models work on the same idea. The ones behind chatbots have billions of parameters, so nobody can read the pattern from them as you can here.
+    variants:
+      experienced:
+        title: Calculating, not looking up
+        body: |
+          A model doesn't search its examples when you use it. It calculates with its parameters, so it gives a prediction even for an input that it has never seen. Whether that prediction is any good is another question.
+
+          Models behind chatbots have billions of parameters. Large models can also memorise some of their examples, but that too is held in the parameters, not in a table of answers. Some products let a model search documents as well, which is a separate part around the model.
+
+  - id: unseen-photo
+    type: multiple-choice
+    concepts: [models]
+    difficulty: 2
+    prompt: You take a new photo of your cat, and a model labels it "cat". How can it do that with a photo it has never seen?
+    options:
+      - id: finds-copy
+        text: It finds the same photo among its examples
+        feedback: You only just took this photo, so there's no copy to find.
+      - id: calculates
+        text: It calculates a label from the photo, using numbers set by learning
+      - id: person
+        text: Someone added a rule for your cat
+        feedback: Nobody who built the model has met your cat.
+    answer: calculates
+    hint: What does a model keep from its examples?
+    explanation: The photo is a new input, but the calculation works for any photo. The numbers in it were set by learning from many other pictures.
+    explainedBy: not-a-list
+
+  - id: inside-the-model
+    type: multiple-answer
+    concepts: [models]
+    difficulty: 2
+    prompt: A model predicts cups of tea as 100 minus 2 for every degree. It learned this from last year's sales. Which of these are its parameters?
+    options:
+      - id: hundred
+        text: The 100 it starts from
+      - id: two
+        text: The 2 it takes away for every degree
+      - id: today
+        text: Today's temperature
+        feedback: Today's temperature is new every day. Did learning set it?
+      - id: predicted-cups
+        text: The number of cups it predicts
+        feedback: The number of cups comes out at the end. Look at what goes into working it out.
+    answers: [hundred, two]
+    hint: Which numbers stay the same, whatever the weather is today?
+    explanation: Learning set the 100 and the 2, and they stay the same from day to day. The temperature is the input, and the number of cups is the prediction.
+    explainedBy: not-a-list
+
+  - id: impossible-cups
+    type: multiple-choice
+    concepts: [models]
+    difficulty: 3
+    prompt: A model predicts cups of tea as 100 minus 2 for every degree. On a day with 60 degrees, it would predict −20 cups. What does this show?
+    options:
+      - id: broken
+        text: The model made a mistake in its calculation
+        feedback: Work it out yourself. 2 × 60 is 120.
+      - id: no-understanding
+        text: The model calculates without knowing what a cup of tea is
+      - id: refuses
+        text: A model can only be used with inputs from its examples
+        feedback: It did give a prediction here. Is it a sensible one?
+    answer: no-understanding
+    hint: The sum is right. So what's missing?
+    explanation: 100 − 120 is −20, so the calculation is correct. But the model only has its numbers, and nothing in them says that you can't sell fewer than 0 cups.
+    explainedBy: not-a-list

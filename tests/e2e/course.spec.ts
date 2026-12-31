@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { courseUrl } from '../../playwright.config.ts';
 import { handlerFor } from '../../src/domain/exercises/registry.ts';
-import { learningModes } from '../../src/domain/content/schema.ts';
+import { modesFor } from '../../src/domain/content/course.ts';
 import {
   resolveLesson,
   type ResolvedExercise,
 } from '../../src/domain/learning/resolve.ts';
-import { modeDescriptions } from '../../src/screens/modes.ts';
+import { modeDescriptionsFor } from '../../src/screens/modes.ts';
 import { loadCourse } from '../../tools/content/load.ts';
 import { expectHeading, press, startCourse } from '../support/app.ts';
 
@@ -73,42 +73,51 @@ async function expectToFit(page: Page, where: string) {
   expect(overflow, `${where} scrolls sideways`).toBe(0);
 }
 
-// Follows Ippo's own recommendations, so this also checks the lesson order.
-for (const mode of learningModes) {
-  test(`the whole course in the "${mode}" mode`, async ({ page }, {
-    project,
-  }) => {
-    test.skip(project.name !== 'phone', 'One narrow screen is enough');
-    test.setTimeout(120_000);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width: 360, height: 740 });
-    const { course } = await loadCourse('content/rust');
-    const context = {
-      mode,
-      ...(mode === 'transition' && { familiarLanguage: 'kotlin' }),
-    };
+const courses = await Promise.all(
+  ['content/rust', 'content/ai'].map(async (directory) => {
+    const { course } = await loadCourse(directory);
+    return course;
+  }),
+);
 
-    await startCourse(page, modeDescriptions[mode].name, courseUrl);
-    for (const lesson of course.units.flatMap((unit) => unit.lessons)) {
-      await expect(
-        page.getByRole('heading', { level: 2, name: lesson.title }),
-      ).toBeVisible();
-      await press(page, 'Start lesson');
-      for (const resolved of resolveLesson(lesson, context)) {
-        if (resolved.step.type !== 'explanation') {
-          await answer(page, resolved as ResolvedExercise);
-          await press(page, 'Check answer');
-          await expect(
-            page.getByText('Correct', { exact: true }),
-            resolved.ref,
-          ).toBeVisible();
+// Follows Ippo's own recommendations, so this also checks the lesson order.
+for (const course of courses) {
+  for (const mode of modesFor(course)) {
+    test(`the whole ${course.name} course in the "${mode}" mode`, async ({
+      page,
+    }, { project }) => {
+      test.skip(project.name !== 'phone', 'One narrow screen is enough');
+      test.setTimeout(120_000);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 360, height: 740 });
+      const context = {
+        mode,
+        ...(mode === 'transition' && { familiarLanguage: 'kotlin' }),
+      };
+
+      const { name } = modeDescriptionsFor(course)[mode];
+      await startCourse(page, name, courseUrl, course.name);
+      for (const lesson of course.units.flatMap((unit) => unit.lessons)) {
+        await expect(
+          page.getByRole('heading', { level: 2, name: lesson.title }),
+        ).toBeVisible();
+        await press(page, 'Start lesson');
+        for (const resolved of resolveLesson(lesson, context)) {
+          if (resolved.step.type !== 'explanation') {
+            await answer(page, resolved as ResolvedExercise);
+            await press(page, 'Check answer');
+            await expect(
+              page.getByText('Correct', { exact: true }),
+              resolved.ref,
+            ).toBeVisible();
+          }
+          await expectToFit(page, resolved.ref);
+          await press(page, 'Continue');
         }
-        await expectToFit(page, resolved.ref);
-        await press(page, 'Continue');
+        await expectHeading(page, 'Lesson complete');
+        await press(page, 'Back to home');
       }
-      await expectHeading(page, 'Lesson complete');
-      await press(page, 'Back to home');
-    }
-    await expect(page.getByText('You’re up to date')).toBeVisible();
-  });
+      await expect(page.getByText('You’re up to date')).toBeVisible();
+    });
+  }
 }

@@ -1,0 +1,150 @@
+id: training-data
+title: What the examples leave out
+summary: Spot gaps and bias in the examples that a model learns from.
+minutes: 6
+concepts: [training-data]
+review: unreviewed
+
+steps:
+  - id: only-the-examples
+    type: explanation
+    title: A model only knows its examples
+    body: |
+      Imagine an app that names birds from photos. It was trained on thousands of pictures, all taken in summer.
+
+      In winter, some birds have different feathers, and there may be snow behind them. The app starts to make mistakes. Nothing in it is broken. It just never had a chance to learn what winter looks like.
+
+      The examples used for training are called **training data**. Whatever is missing from them is a gap in what the model can learn.
+    variants:
+      experienced:
+        title: Coverage of the training data
+        body: |
+          A model fits the patterns in its **training data**. When the inputs it meets in use differ from that data, its predictions tend to get worse. This is called **distribution shift**.
+
+          A bird app trained only on summer photos is one example. The world can also move away from the data: prices rise and new words appear, while the model stays as it was.
+
+  - id: winter-birds
+    type: multiple-choice
+    concepts: [training-data]
+    difficulty: 1
+    prompt: A bird app was trained only on summer photos, and it makes many mistakes in winter. What would help most?
+    options:
+      - id: more-summer
+        text: Training it on many more summer photos
+        feedback: Would those photos show anything that the app hasn't seen?
+      - id: add-winter
+        text: Training it on winter photos as well
+      - id: same-longer
+        text: Training it for longer on the same photos
+        feedback: Repeating the photos doesn't add anything new to them.
+    answer: add-winter
+    hint: What has the app never had a chance to learn?
+    explanation: The gap is winter, so the app needs examples from winter. More of what it already has doesn't fill the gap.
+    explainedBy: only-the-examples
+
+  - id: find-the-gap
+    type: match-pairs
+    concepts: [training-data]
+    difficulty: 1
+    prompt: Match each set of training examples with the case that a model trained on it is most likely to get wrong.
+    pairs:
+      - id: day
+        left: Street photos taken in daylight
+        right: A street at night
+      - id: adults
+        left: Voice recordings of adults
+        right: A child speaking
+      - id: city
+        left: Rents of flats in a big city
+        right: A cottage in a village
+    start: [adults, city, day]
+    hint: For each set, ask who or what isn't in it.
+    explanation: Each model has a gap where its examples stop. Its predictions there are the least reliable.
+    explainedBy: only-the-examples
+
+  - id: more-is-enough
+    type: true-false
+    concepts: [training-data]
+    difficulty: 1
+    prompt: With enough training examples, it no longer matters what they show.
+    answer: false
+    feedback: Imagine a million photos, all taken in summer.
+    hint: Is a large collection always a varied one?
+    explanation: A million summer photos still say nothing about winter. The number of examples matters, but so does what they cover.
+    explainedBy: only-the-examples
+
+  - id: learned-habits
+    type: explanation
+    title: Unfair examples, unfair predictions
+    body: |
+      Training data can also contain something you don't want a model to learn.
+
+      Suppose a company trains a model on its past hiring decisions, so that it can sort new applications. For years, the managers mostly chose people from one university. The model finds that pattern and prefers the same university, even when others are just as good.
+
+      This is called **bias**: predictions that lean in one direction, often unfairly. The model doesn't mean any harm. It copies the pattern in the examples, whether that pattern is fair or not.
+    variants:
+      experienced:
+        title: Bias in, bias out
+        body: |
+          If past decisions were unfair, a model trained to reproduce them learns the unfairness too. That is one source of **bias**. Others are groups that are missing from the data, and labels that measure the wrong thing.
+
+          Removing a sensitive field often isn't enough. Other fields, such as a postcode, can stand in for it. These are called **proxies**, so results should be compared between groups as well.
+
+  - id: copied-pattern
+    type: multiple-choice
+    concepts: [training-data]
+    difficulty: 2
+    prompt: A model was trained on a company's past hiring decisions, and it prefers people from one university. What is the most likely reason?
+    options:
+      - id: opinion
+        text: The model has formed its own opinion of the university
+        feedback: Where does a model get its patterns from?
+      - id: past-choices
+        text: The company mostly chose people from there in the past
+      - id: proof
+        text: The model has shown that people from there work better
+        feedback: The examples show who was hired. Do they show who would have worked well?
+    answer: past-choices
+    hint: Think about what the examples were, exactly.
+    explanation: The model learned to repeat past decisions. It can't tell whether those decisions were good or fair.
+    explainedBy: learned-habits
+
+  - id: useful-questions
+    type: multiple-answer
+    concepts: [training-data]
+    difficulty: 2
+    prompt: A clinic wants to use a model that spots skin problems in photos. Which questions help to find gaps or bias in its training data?
+    options:
+      - id: skin-tones
+        text: Do the photos show many different skin tones?
+      - id: ages
+        text: Do the photos include people of all ages?
+      - id: speed
+        text: How quickly does the model answer?
+        feedback: Speed is useful to know, but does it tell you what the examples covered?
+      - id: app-colour
+        text: Is the app pleasant to look at?
+        feedback: The design of the app has no effect on what the model learned.
+    answers: [skin-tones, ages]
+    hint: Which questions are about the examples themselves?
+    explanation: If some skin tones or ages are rare in the photos, the model may miss problems in exactly those patients. Speed and design matter too, but they say nothing about the data.
+    explainedBy: learned-habits
+
+  - id: good-average
+    type: multiple-choice
+    concepts: [training-data]
+    difficulty: 3
+    prompt: A voice assistant understands 95 of every 100 requests. People with one regional accent say that it hardly ever understands them. How can both be true?
+    options:
+      - id: impossible
+        text: They can't both be true
+        feedback: Who made the 100 requests? Think about how many had that accent.
+      - id: speak-wrong
+        text: Those people aren't speaking clearly enough
+        feedback: The assistant was built to understand people. What might it not have heard before?
+      - id: few-in-average
+        text: People with that accent are only a small part of the 100
+    answer: few-in-average
+    hint: A result for everyone together can hide something about a few.
+    explanation: If few requests come from people with that accent, the overall result stays high even when most of theirs fail. A likely cause is that the accent was rare in the training data too. Checking each group separately makes this visible.
+    explainedBy: learned-habits
