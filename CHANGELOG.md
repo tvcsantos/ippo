@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.3.0](https://github.com/tvcsantos/ippo/compare/v0.2.0...v0.3.0) - 2026-12-31
+
+### ✨ Features
+
+- Add exercises for filling in text and ordering items ([56e4594](https://github.com/tvcsantos/ippo/commit/56e4594922f7ee6d9bc0198a8d35a5bba9a82048))
+- Add the AC and DC unit ([8e402e1](https://github.com/tvcsantos/ippo/commit/8e402e1939c70f2dd96a05ecf0aa9e65bfb8ef76))
+- Add the AI basics course ([597653a](https://github.com/tvcsantos/ippo/commit/597653a2c333ca1d54b128a8ce273b360c4de93b))
+- Add the electricity at home unit ([bd92f3e](https://github.com/tvcsantos/ippo/commit/bd92f3e0d660d9372fa314c56ae9b1deb518a93a))
+- Add the Electricity basics course ([46ce56d](https://github.com/tvcsantos/ippo/commit/46ce56d267c72578f0edaa4252172738fa3577b9))
+- Support images in lessons ([f3add2d](https://github.com/tvcsantos/ippo/commit/f3add2d529bc26e6c0c346eb9710fc308d2be7de))
+
 ## [0.2.0](https://github.com/tvcsantos/ippo/compare/v0.1.0...v0.2.0) - 2026-12-31
 
 ### ✨ Features
