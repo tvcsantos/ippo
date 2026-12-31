@@ -81,40 +81,36 @@ steps:
     explanation: A transformer needs changing magnetism, and a battery gives DC. An inverter can do this job, because it first turns DC into AC.
 
   - id: village-line
-    type: multiple-choice
+    type: fill-text
     concepts: [power-lines, transformers]
     difficulty: 3
     prompt: A village needs 2,000,000 W. How much current must its line carry at 20,000 V?
-    options:
-      - id: hundred
-        text: 100 A
-      - id: ten
-        text: 10 A
-        feedback: Check your answer. What is 20,000 × 10?
-      - id: thousands
-        text: About 8,700 A
-        feedback: That's the current at 230 V. Which voltage does the line use?
-    answer: hundred
+    text: The line carries [[amps]] A.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['100']
+    feedback: Multiply your answer by 20,000. Do you get 2,000,000?
     hint: Current is power divided by voltage.
     explanation: 2,000,000 ÷ 20,000 = 100 A. At 230 V it would be about 8,700 A, which would need enormously thick cables. A transformer near the homes lowers the voltage at the end.
 
   - id: journey-order
-    type: multiple-choice
+    type: order-items
     concepts: [power-lines, converting]
     difficulty: 2
-    prompt: Electricity travels from a power station to your phone's battery. Which order is right?
-    options:
-      - id: convert-first
-        text: Converted to DC, voltage raised, voltage lowered
-        feedback: What do the sockets at home give, AC or DC?
-      - id: lower-first
-        text: Voltage lowered, voltage raised, converted to DC
-        feedback: Which voltage wastes less energy on a long line?
-      - id: raise-lower-convert
-        text: Voltage raised, voltage lowered, converted to DC
-    answer: raise-lower-convert
+    prompt: Electricity travels from a power station to your phone's battery. Put the steps in order.
+    items:
+      - id: raise
+        text: A transformer raises the voltage
+      - id: long-line
+        text: A long power line carries the power
+      - id: lower
+        text: Transformers lower the voltage to 230 V
+      - id: charger
+        text: A charger turns the AC into low-voltage DC
+    start: [charger, long-line, raise, lower]
     hint: Start with what the long line needs, and end with what the battery needs.
-    explanation: Transformers raise the voltage for the journey and lower it for homes. The charger then lowers it further and turns AC into DC.
+    explanation: A high voltage wastes less energy on the long line. Near homes, transformers lower it, and the charger does the last step just before the battery.
 
   - id: speaker-adapter
     type: multiple-answer

@@ -79,3 +79,42 @@ steps:
     start: [clone, borrow, move]
     hint: Look for the line that leaves `a` unusable.
     explanation: Plain assignment moves a `String`. `.clone()` duplicates it, and `&` only borrows it.
+
+  - id: making-tea
+    type: order-items
+    concepts: [moves]
+    difficulty: 1
+    prompt: Put these steps in order to make tea.
+    items:
+      - id: boil
+        text: Boil the water
+      - id: warm
+        text: Warm the cup
+      - id: pour
+        text: Pour the water over the tea
+      - id: wait
+        text: Wait **three** minutes
+    alternatives: [[warm, boil, pour, wait]]
+    start: [wait, pour, warm, boil]
+    hint: What can you do only once the water is hot?
+    explanation: The cup can be warmed at any time before the water goes in.
+
+  - id: count-the-cups
+    type: fill-text
+    concepts: [moves]
+    difficulty: 1
+    prompt: One pot fills two and a half cups. Complete the sentence.
+    text: Two pots fill [[cups]] cups, and one pot fills [[one]] cups of [[drink]].
+    blanks:
+      cups:
+        label: Cups from two pots
+        accept: ['5']
+      one:
+        label: Cups from one pot
+        accept: ['2.5']
+      drink:
+        label: Drink
+        accept: [tea, green tea]
+    feedback: Read the question again, and look at each number.
+    hint: Two and a half has a decimal.
+    explanation: Twice 2.5 is 5.

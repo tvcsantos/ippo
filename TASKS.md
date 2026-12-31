@@ -181,6 +181,6 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] Electricity basics unit 2, about alternating and direct current
 - [x] Electricity basics unit 3, about electricity at home
 - [ ] An electronics course that builds on Electricity basics
-- [ ] Exercise types for filling in words and ordering items, without code
+- [x] Exercise types for filling in words and ordering items, without code
 - [ ] A second programming language
 - [ ] Comparisons from languages other than Kotlin

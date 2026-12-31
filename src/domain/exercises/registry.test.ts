@@ -3,13 +3,16 @@ import { describe, expect, it } from 'vitest';
 import { allLessons, isExercise } from '../content/course.ts';
 import {
   fillCodeSchema,
+  fillTextSchema,
   matchPairsSchema,
   multipleAnswerSchema,
   multipleChoiceSchema,
+  orderItemsSchema,
   predictOutputSchema,
   reorderCodeSchema,
   trueFalseSchema,
 } from '../content/schema.ts';
+import { sameText } from './normalise.ts';
 import { handlerFor } from './registry.ts';
 import { assembleCode } from './reorder.ts';
 
@@ -212,6 +215,115 @@ describe('match pairs', () => {
     ],
   ])('rejects %j', (change, message) => {
     expect(() => matchPairsSchema.parse({ ...source, ...change })).toThrow(
+      message,
+    );
+  });
+});
+
+describe('fill in the text', () => {
+  const source = {
+    ...base,
+    type: 'fill-text',
+    text: 'A [[kind]] battery gives [[volts]] V.',
+    blanks: {
+      kind: { label: 'Kind', accept: ['small', 'AA'] },
+      volts: { label: 'Volts', accept: ['1.5'] },
+    },
+    feedback: 'Look again',
+  };
+  const exercise = fillTextSchema.parse(source);
+  const handler = handlerFor(exercise);
+
+  it('needs every blank to be right', () => {
+    expect(handler.isAnswered(exercise, { kind: 'aa', volts: ' ' })).toBe(
+      false,
+    );
+    expect(
+      handler.evaluate(exercise, { kind: 'aa', volts: '1,5' }).correct,
+    ).toBe(true);
+    expect(handler.evaluate(exercise, { kind: 'aa', volts: '15' })).toEqual({
+      correct: false,
+      feedback: 'Look again',
+    });
+  });
+
+  it.each([
+    ['direct', ' Direct ', true],
+    ['direct', 'direct.', true],
+    ['green tea', 'Green  tea', true],
+    ["Ohm's law", 'ohm’s law', true],
+    ['direct', 'indirect', false],
+    ['2.5', '2,5', true],
+    ['2.5', '2.50', true],
+    ['0.2', '.2', true],
+    ['1000', '1,000', true],
+    ['1000', '1.000', true],
+    ['1000', '1 000', true],
+    ['1234.5', '1.234,5', true],
+    ['-5', '−5', true],
+    ['2.5', '25', false],
+    ['1000', '1,00', false],
+    ['6', 'six', false],
+    ['6', '', false],
+  ])('compares %j with %j', (accepted, typed, same) => {
+    expect(sameText(accepted, typed)).toBe(same);
+  });
+
+  it.each([
+    [{ text: 'No blanks' }],
+    [{ text: '[[kind]] and [[kind]] and [[volts]]' }],
+    [{ text: '[[kind]] and [[other]]' }],
+  ])('rejects %j', (change) => {
+    expect(() => fillTextSchema.parse({ ...source, ...change })).toThrow(
+      'exactly once',
+    );
+  });
+});
+
+describe('order items', () => {
+  const source = {
+    ...base,
+    type: 'order-items',
+    items: ['a', 'b', 'c'].map((id) => ({ id, text: `Step ${id}` })),
+    alternatives: [['b', 'a', 'c']],
+    start: ['c', 'b', 'a'],
+  };
+  const exercise = orderItemsSchema.parse(source);
+  const evaluate = (answer: string[]) =>
+    handlerFor(exercise).evaluate(exercise, answer);
+
+  it('accepts the listed orders, and counts what is in place', () => {
+    expect(evaluate(['a', 'b', 'c']).correct).toBe(true);
+    expect(evaluate(['b', 'a', 'c']).correct).toBe(true);
+    expect(evaluate(['c', 'b', 'a'])).toEqual({
+      correct: false,
+      feedback: expect.stringContaining('1 of 3') as string,
+    });
+    expect(evaluate(['c', 'a', 'b'])).toEqual({
+      correct: false,
+      feedback: expect.stringContaining('1 of 3') as string,
+    });
+  });
+
+  it('says when nothing is in place', () => {
+    const strict = orderItemsSchema.parse({
+      ...source,
+      alternatives: undefined,
+    });
+    expect(
+      handlerFor(strict).evaluate(strict, ['b', 'c', 'a']).feedback,
+    ).toContain('Nothing');
+  });
+
+  it.each([
+    [{ start: ['b', 'a', 'c'] }, 'already be correct'],
+    [{ start: ['a', 'b'] }, 'each item once'],
+    [
+      { items: source.items.map((item) => ({ ...item, text: 'same' })) },
+      'must differ',
+    ],
+  ])('rejects %j', (change, message) => {
+    expect(() => orderItemsSchema.parse({ ...source, ...change })).toThrow(
       message,
     );
   });

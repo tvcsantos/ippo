@@ -26,6 +26,8 @@ Handlers don't know about the interface, and don't save anything. The controls f
 | `predict-output`  | The text matches the program's output           | General                                                |
 | `reorder-code`    | The order is the usual one or an alternative    | General                                                |
 | `match-pairs`     | Every pair is right                             | How many pairs are right                               |
+| `fill-text`       | Every blank matches one of its accepted answers | From the exercise                                      |
+| `order-items`     | The order is the usual one or an alternative    | How many are in the right place                        |
 
 "General" means: "Look at the code once more, or use the hint if you're stuck."
 
@@ -33,6 +35,8 @@ Handlers don't know about the interface, and don't save anything. The controls f
 
 - **Code:** spaces only matter between two words. `vec![1, 2]` and `vec![ 1,2 ]` are the same, but `let x` and `letx` aren't.
 - **Output:** spaces at the end of a line, and blank lines at the start and end, are ignored. Everything else must match, including capital letters.
+- **Words:** capital letters, extra spaces and a full stop at the end are ignored. Spelling must match.
+- **Numbers:** `2.5` and `2,5` are the same, and so are `1000`, `1,000` and `1.000`. If a number could be read in two ways, either may be right.
 
 See `src/domain/exercises/normalise.ts`.
 

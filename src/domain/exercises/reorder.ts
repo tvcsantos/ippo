@@ -37,7 +37,9 @@ export function sameOrder(a: string[], b: string[]): boolean {
 }
 
 /** Every order the learner may answer with. The first is the usual one. */
-export function acceptedOrders(exercise: Reorderable): string[][] {
+export function acceptedOrders(
+  exercise: Pick<Reorderable, 'alternatives'> & { blocks: { id: string }[] },
+): string[][] {
   return [
     exercise.blocks.map((block) => block.id),
     ...(exercise.alternatives ?? []),

@@ -4,7 +4,7 @@ An exercise type has three parts: a schema, a handler that checks answers, and t
 
 First, check that an [existing type](/content/schema#exercise-types) can't do the job. "Find the error" works well as `multiple-choice`, for example.
 
-This page adds `short-answer`, where the learner types a word. It's an example, not part of Ippo.
+This page adds `short-answer`, where the learner types a word. It's a small example, not part of Ippo, where `fill-text` already does this job.
 
 ## 1. Schema
 

@@ -91,20 +91,16 @@ steps:
           An **overload** is too much current through a healthy circuit. A short circuit is a fault with a far larger current. A breaker is chosen to protect the cable, so fitting a larger one removes that protection.
 
   - id: hairdryer-current
-    type: multiple-choice
+    type: fill-text
     concepts: [power]
     difficulty: 2
     prompt: A 1,840 W hairdryer runs at 230 V. How much current does it take?
-    options:
-      - id: eight
-        text: 8 A
-      - id: eighty
-        text: 80 A
-        feedback: Check the size of your answer. 230 × 80 is much more than 1,840.
-      - id: eighth
-        text: 0.125 A
-        feedback: Check which number you divided by which.
-    answer: eight
+    text: It takes [[amps]] A.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['8']
+    feedback: Multiply your answer by 230. Do you get 1,840?
     hint: Which number, multiplied by 230, gives 1,840?
     explanation: Current is power divided by voltage, and 1,840 ÷ 230 = 8 A.
     explainedBy: too-much-at-once

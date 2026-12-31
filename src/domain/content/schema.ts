@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { blankParts } from '../exercises/blanks.ts';
 import {
   acceptedOrders,
   sameOrder,
@@ -282,6 +283,73 @@ export const matchPairsSchema = z
   );
 export type MatchPairs = z.infer<typeof matchPairsSchema>;
 
+/** Words or numbers to type into a sentence. */
+export const fillTextSchema = z
+  .strictObject({
+    ...exerciseBase,
+    type: z.literal('fill-text'),
+    /** Contains one [[blank-id]] marker per blank. */
+    text,
+    blanks: z.record(
+      idSchema,
+      z.strictObject({ label: text, accept: z.array(text).min(1) }),
+    ),
+    /** Shown after a wrong answer. */
+    feedback: text,
+  })
+  .refine(
+    (e) => {
+      const markers = blankParts(e.text).filter((_, index) => index % 2 === 1);
+      return (
+        markers.length > 0 &&
+        sameOrder(markers.toSorted(), Object.keys(e.blanks).toSorted())
+      );
+    },
+    {
+      path: ['text'],
+      message: 'Each blank must appear exactly once as [[blank-id]]',
+    },
+  );
+export type FillText = z.infer<typeof fillTextSchema>;
+
+const itemOrders = (e: {
+  items: { id: string }[];
+  alternatives?: string[][] | undefined;
+}) => acceptedOrders({ blocks: e.items, alternatives: e.alternatives });
+
+export const orderItemsSchema = z
+  .strictObject({
+    ...exerciseBase,
+    type: z.literal('order-items'),
+    /** In the correct order. */
+    items: z
+      .array(z.strictObject({ id: idSchema, text }))
+      .min(3)
+      .max(5),
+    /** Other orders that are also right. */
+    alternatives: z.array(z.array(idSchema)).optional(),
+    /** The order shown at first. */
+    start: z.array(idSchema),
+  })
+  .refine(
+    (e) =>
+      areDistinct(e.items.map((item) => item.id)) &&
+      areDistinct(e.items.map((item) => item.text)),
+    { path: ['items'], message: 'Items must differ from each other' },
+  )
+  .refine(
+    (e) =>
+      [e.start, ...(e.alternatives ?? [])].every((order) =>
+        isPermutation(order, e.items),
+      ),
+    { path: ['start'], message: 'Every order must list each item once' },
+  )
+  .refine((e) => !itemOrders(e).some((order) => sameOrder(order, e.start)), {
+    path: ['start'],
+    message: 'The starting order must not already be correct',
+  });
+export type OrderItems = z.infer<typeof orderItemsSchema>;
+
 export const exerciseSchema = z.discriminatedUnion('type', [
   multipleChoiceSchema,
   multipleAnswerSchema,
@@ -290,6 +358,8 @@ export const exerciseSchema = z.discriminatedUnion('type', [
   predictOutputSchema,
   reorderCodeSchema,
   matchPairsSchema,
+  fillTextSchema,
+  orderItemsSchema,
 ]);
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseType = Exercise['type'];

@@ -79,20 +79,16 @@ steps:
     explainedBy: side-by-side
 
   - id: add-the-currents
-    type: multiple-choice
+    type: fill-text
     concepts: [home-circuits]
     difficulty: 2
     prompt: At 230 V, a 1,150 W microwave and a 1,840 W air fryer run on the same circuit. How much current does the circuit carry?
-    options:
-      - id: eight
-        text: 8 A, the larger of the two
-        feedback: Both devices need their current at the same time.
-      - id: thirteen
-        text: 13 A
-      - id: three
-        text: 3 A, the difference between them
-        feedback: Do the two currents help each other, or do they both pass through the same wire?
-    answer: thirteen
+    text: The circuit carries [[amps]] A.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['13']
+    feedback: Work out the current of each device. Both pass through the same wires.
     hint: Work out each current first, by dividing watts by volts.
     explanation: The microwave takes 1,150 ÷ 230 = 5 A and the air fryer 1,840 ÷ 230 = 8 A. In the shared wires, they add up to 13 A.
     explainedBy: side-by-side

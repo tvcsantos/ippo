@@ -84,20 +84,19 @@ steps:
     explanation: With a similar resistance, over 150 times the voltage drives over 150 times the current, or even more. The body's resistance also falls at higher voltages.
 
   - id: heater-element
-    type: multiple-choice
+    type: fill-text
     concepts: [ohms-law, power]
     difficulty: 2
-    prompt: A camping heater has a resistance of 4 Ω and runs on a 12 V battery. What is its power?
-    options:
-      - id: three
-        text: 3 W
-        feedback: 12 ÷ 4 gives you another quantity first. Which one?
-      - id: forty-eight
-        text: 48 W
-        feedback: That multiplies volts by ohms. Which two quantities give power?
-      - id: thirty-six
-        text: 36 W
-    answer: thirty-six
+    prompt: A camping heater has a resistance of 4 Ω and runs on a 12 V battery. Work out its current and its power.
+    text: The current is [[amps]] A, so the power is [[watts]] W.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['3']
+      watts:
+        label: Power in watts
+        accept: ['36']
+    feedback: Check the current first, using voltage and resistance. The power comes from voltage and current.
     hint: You need two steps. Find the current first.
     explanation: The current is 12 ÷ 4 = 3 A, and the power is 12 × 3 = 36 W.
 

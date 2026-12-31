@@ -40,3 +40,36 @@
   border-color: var(--bad);
   background: var(--bad-soft);
 }
+
+/* Leaves room between lines for the frames of the blanks. */
+.sentence {
+  line-height: 2.75;
+}
+
+.sentence .blank {
+  max-width: 100%;
+  font-family: var(--body);
+  line-height: 1.5;
+}
+
+.block,
+.item {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+}
+
+.block {
+  overflow-x: auto;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--text-s);
+  line-height: 1.65;
+}
+
+@media (max-width: 30rem) {
+  .block {
+    font-size: var(--text-xs);
+  }
+}

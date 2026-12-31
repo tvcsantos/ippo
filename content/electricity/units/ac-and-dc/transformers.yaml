@@ -47,20 +47,16 @@ steps:
     explainedBy: two-coils
 
   - id: doorbell
-    type: multiple-choice
+    type: fill-text
     concepts: [transformers]
     difficulty: 2
     prompt: A doorbell transformer has 2,300 turns in its first coil, which is connected to 230 V. How many turns must the second coil have to give 12 V?
-    options:
-      - id: twelve
-        text: 12 turns
-        feedback: How many turns does this transformer have for each volt?
-      - id: twenty-three
-        text: 23 turns
-        feedback: Work out how many turns there are for one volt, then for 12.
-      - id: one-twenty
-        text: 120 turns
-    answer: one-twenty
+    text: The second coil needs [[turns]] turns.
+    blanks:
+      turns:
+        label: Number of turns
+        accept: ['120']
+    feedback: Work out how many turns there are for one volt, then for 12.
     hint: Start with the first coil. How many turns are there for each volt?
     explanation: 2,300 turns for 230 V is 10 turns for each volt. So 12 V needs 12 × 10 = 120 turns.
     explainedBy: two-coils
@@ -114,20 +110,16 @@ steps:
     explainedBy: nothing-for-free
 
   - id: current-out
-    type: multiple-choice
+    type: fill-text
     concepts: [transformers]
     difficulty: 3
     prompt: A transformer lowers 230 V to 11.5 V for a lamp that takes 4 A. Ignoring losses, how much current does the transformer take from the mains?
-    options:
-      - id: four
-        text: 4 A
-        feedback: Then the power going in would be 230 × 4 = 920 W. How much does the lamp use?
-      - id: eighty
-        text: 80 A
-        feedback: Which side has the higher voltage, and what does that mean for its current?
-      - id: fifth
-        text: 0.2 A
-    answer: fifth
+    text: It takes [[amps]] A.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['0.2']
+    feedback: The power is the same on both sides. How much does the lamp use?
     hint: Work out the power of the lamp first.
     explanation: The lamp uses 11.5 × 4 = 46 W, and 46 ÷ 230 = 0.2 A. The mains side has 20 times the voltage, so it needs only a twentieth of the current.
     explainedBy: nothing-for-free

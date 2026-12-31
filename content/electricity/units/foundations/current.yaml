@@ -117,20 +117,16 @@ steps:
     explainedBy: not-used-up
 
   - id: three-branches
-    type: multiple-choice
+    type: fill-text
     concepts: [current]
     difficulty: 3
     prompt: A wire carrying 5 A splits into three branches. One carries 2 A and another carries 0.5 A. How much does the third carry?
-    options:
-      - id: two-and-half
-        text: 2.5 A
-      - id: five-again
-        text: 5 A
-        feedback: Then the three branches together would carry more than the wire that feeds them.
-      - id: equal-share
-        text: About 1.7 A, an equal share
-        feedback: The first two branches already show that the shares aren't equal.
-    answer: two-and-half
+    text: The third branch carries [[amps]] A.
+    blanks:
+      amps:
+        label: Current in amperes
+        accept: ['2.5']
+    feedback: Together, the three branches must carry as much as the wire that feeds them.
     hint: What must the three branches add up to?
     explanation: The branches add up to the total, and 5 − 2 − 0.5 = 2.5 A. No charge appears or disappears where the wire splits.
     explainedBy: not-used-up

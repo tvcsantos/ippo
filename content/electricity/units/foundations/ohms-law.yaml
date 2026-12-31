@@ -87,20 +87,16 @@ steps:
           Ohm's law describes materials whose resistance doesn't depend on the voltage. A filament's resistance rises more than tenfold as it heats. Diodes and LEDs are **non-ohmic**: their current rises steeply above a certain voltage, so something else must limit it.
 
   - id: find-the-resistance
-    type: multiple-choice
+    type: fill-text
     concepts: [ohms-law]
     difficulty: 2
     prompt: A part takes 0.5 A from a 6 V battery. What is its resistance?
-    options:
-      - id: three
-        text: 3 Ω
-        feedback: Check it. Would 6 V across 3 Ω give 0.5 A?
-      - id: twelve
-        text: 12 Ω
-      - id: six-and-half
-        text: 6.5 Ω
-        feedback: The formula divides or multiplies. It never adds volts to amps.
-    answer: twelve
+    text: Its resistance is [[ohms]] Ω.
+    blanks:
+      ohms:
+        label: Resistance in ohms
+        accept: ['12']
+    feedback: Check your answer. Does 6 V, divided by it, give 0.5 A?
     hint: Dividing by a half gives a bigger number.
     explanation: Resistance is voltage divided by current, and 6 ÷ 0.5 = 12 Ω. To check, 6 V ÷ 12 Ω is 0.5 A.
     explainedBy: turn-it-around

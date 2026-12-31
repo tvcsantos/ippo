@@ -55,18 +55,6 @@
   visibility: hidden;
 }
 
-.code {
-  flex: 1;
-  align-self: center;
-  min-width: 0;
-  overflow-x: auto;
-  margin: 0;
-  padding: var(--space-2) var(--space-1);
-  font-family: var(--mono);
-  font-size: var(--text-s);
-  line-height: 1.65;
-}
-
 .buttons {
   display: grid;
   flex: none;
@@ -92,10 +80,4 @@
 .buttons button[aria-disabled='true'] {
   color: var(--line-strong);
   cursor: default;
-}
-
-@media (max-width: 30rem) {
-  .code {
-    font-size: var(--text-xs);
-  }
 }

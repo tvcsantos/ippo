@@ -177,6 +177,52 @@ test('true or false', async ({ page }) => {
   await expectCorrect(page);
 });
 
+test('order items with the keyboard', async ({ page }) => {
+  await open(page, 'Put these steps in order');
+  const rows = page
+    .getByRole('list', { name: 'Your order' })
+    .getByRole('listitem');
+  await expect(rows).toContainText(['Wait three', 'Pour', 'Warm', 'Boil']);
+  await press(page, 'Check answer');
+  await expect(page.getByText('Nothing is in the right place')).toBeVisible();
+  await press(page, 'Try again');
+
+  const down = (row: number) =>
+    rows.nth(row).getByRole('button', { name: 'Move down' });
+  await down(0).focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Enter');
+  await expect(down(3)).toBeFocused();
+  await down(0).focus();
+  for (let i = 0; i < 2; i++) await page.keyboard.press('Enter');
+  // Warming the cup first is right too.
+  await expect(rows).toContainText(['Warm', 'Boil', 'Pour', 'Wait three']);
+  await press(page, 'Check answer');
+  await expectCorrect(page);
+});
+
+test('fill in words and numbers', async ({ page }) => {
+  await open(page, 'One pot fills');
+  const blank = (name: string) => page.getByLabel(name, { exact: true });
+  const check = page.getByRole('button', { name: 'Check answer' });
+  await expect(blank('Cups from two pots')).toHaveAttribute(
+    'inputmode',
+    'decimal',
+  );
+  await expect(blank('Drink')).toHaveAttribute('inputmode', 'text');
+
+  await blank('Cups from two pots').fill('4');
+  await blank('Cups from one pot').fill('2,5');
+  await expect(check).toBeDisabled();
+  await blank('Drink').fill('Tea');
+  // Enter checks the answer, like the button.
+  await blank('Drink').press('Enter');
+  await expect(page.getByText('look at each number')).toBeVisible();
+  await press(page, 'Try again');
+  await blank('Cups from two pots').fill('5');
+  await press(page, 'Check answer');
+  await expectCorrect(page);
+});
+
 test('a drawing has a description and follows the theme', async ({ page }) => {
   await open(page, 'After calling');
   const drawing = page.getByRole('img', { name: 'Two separate cups of tea.' });

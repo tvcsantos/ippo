@@ -54,8 +54,10 @@ Courses that aren't about programming don't have the `transition` mode.
 | `predict-output`  | Following a program step by step            |
 | `reorder-code`    | When the order of the lines matters         |
 | `match-pairs`     | Telling similar things apart                |
+| `fill-text`       | Recalling a word, or working out a number   |
+| `order-items`     | Steps that must happen in a certain order   |
 
-The three about code, `fill-code`, `predict-output` and `reorder-code`, are only for programming courses.
+The three about code, `fill-code`, `predict-output` and `reorder-code`, are only for programming courses. The others suit every course.
 
 - **Wrong options** should be mistakes that real learners make.
 - **Feedback** says where to look again, without giving the answer away.

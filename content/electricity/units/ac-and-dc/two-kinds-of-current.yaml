@@ -66,6 +66,24 @@ steps:
     explanation: The current flows one way around the loop, then the other, many times each second.
     explainedBy: one-way-or-both
 
+  - id: name-both-kinds
+    type: fill-text
+    concepts: [ac-and-dc]
+    difficulty: 2
+    prompt: Complete the sentence with the names of the two kinds of current.
+    text: A battery gives [[battery]] current, and a wall socket gives [[socket]] current.
+    blanks:
+      battery:
+        label: Kind of current from a battery
+        accept: [direct, DC]
+      socket:
+        label: Kind of current from a wall socket
+        accept: [alternating, AC]
+    feedback: Which of the two keeps changing direction? Check the spelling too.
+    hint: You can also use the two-letter names.
+    explanation: A battery always pushes the same way, so its current is direct. The push of a socket keeps changing direction, so its current alternates.
+    explainedBy: one-way-or-both
+
   - id: like-a-saw
     type: explanation
     title: Why back and forth still works

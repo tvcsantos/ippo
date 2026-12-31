@@ -96,6 +96,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await press(page, 'Show answer');
       await press(page, 'Continue');
       await expectAccessible(page, 'match pairs');
+      const side = (name: string) =>
+        page.getByRole('list', { name }).getByRole('button');
+      for (let pair = 0; pair < 3; pair++) {
+        await side('Items').nth(pair).click();
+        await side('Matches').nth(pair).click();
+      }
+      await press(page, 'Check answer');
+      await press(page, 'Show answer');
+      await press(page, 'Continue');
+      await expectAccessible(page, 'order items');
+      await press(page, 'Check answer');
+      await press(page, 'Show answer');
+      await press(page, 'Continue');
+      await expectAccessible(page, 'fill in the text');
     });
   });
 }

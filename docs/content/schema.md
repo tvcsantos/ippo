@@ -24,7 +24,7 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 | `units`         | Yes      | Unit IDs in order                                           |
 | `placement`     | No       | Exercises for the placement quiz, as `lesson-id/step-id`    |
 
-Leave out `codeLanguage` if the course isn't about programming. The app then describes the modes in general words and doesn't offer `transition`. Such a course can't have snippets or comparisons, so `fill-code`, `predict-output` and `reorder-code` aren't available.
+Leave out `codeLanguage` if the course isn't about programming. The app then describes the modes in general words and doesn't offer `transition`. Such a course can't have snippets or comparisons, so `fill-code`, `predict-output` and `reorder-code` aren't available. Use `fill-text` and `order-items` instead.
 
 ## Concepts
 
@@ -283,6 +283,50 @@ From 3 to 5 `pairs`. `start` is the order of the right-hand side at first, which
   start: [truth, whole, decimal]
   hint: Start with the value that isn't a number.
   explanation: Rust chooses `i32` for whole numbers and `f64` for decimals, unless you say otherwise.
+```
+
+### `fill-text`
+
+Words or numbers to type into a sentence, for any course. `text` has a `[[blank-id]]` for each blank, and each needs a `label` for screen readers and every answer to `accept`. The first is shown as the solution. `feedback` appears after a wrong answer.
+
+```yaml
+- id: work-out-the-current
+  type: fill-text
+  concepts: [ohms-law]
+  difficulty: 1
+  prompt: A 12 V battery is connected to a part with 8 Ω. How large is the current?
+  text: The current is [[amps]] A.
+  blanks:
+    amps:
+      label: Current in amperes
+      accept: ['1.5']
+  feedback: Multiply your answer by 8. Do you get 12?
+  hint: Divide the push by what holds it back.
+  explanation: 12 ÷ 8 = 1.5 A.
+```
+
+Capital letters and extra spaces don't matter. Write a number in quotes, with a point for decimals and nothing between the thousands, such as `'1500.5'`. Learners can type it in other ways, such as `1500,5` or `1,500.5`. Put units in the sentence, not in the blank.
+
+### `order-items`
+
+From 3 to 5 `items` for any course, listed in the right order. `start` is the order shown first. If another order is also right, list it in `alternatives`.
+
+```yaml
+- id: order-the-tea
+  type: order-items
+  concepts: [tea]
+  difficulty: 1
+  prompt: Put the steps for making tea in order.
+  items:
+    - id: boil
+      text: Boil the water
+    - id: pour
+      text: Pour it over the tea
+    - id: wait
+      text: Wait three minutes
+  start: [wait, boil, pour]
+  hint: What needs hot water?
+  explanation: The water must be hot before you pour it, and the tea needs time after that.
 ```
 
 ## Rules across files

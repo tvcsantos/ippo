@@ -7,7 +7,7 @@ Ippo is in early development. This is what to expect for now.
 - **The lessons are drafts.** The compiler confirms that the Rust examples do what they say. Nobody but the author has reviewed the teaching yet, and the app says so.
 - **Comparisons cover only Kotlin**, and no compiler checks their code.
 - **There are only three courses so far,** Rust, AI basics and Electricity basics. AI basics has one unit, about how models learn. It doesn't explain chatbots in depth yet. Electricity basics has three units. It explains how the wiring in a home protects you, with European values, but it isn't a guide to doing electrical work.
-- **Courses that aren't about programming have fewer kinds of exercise.** They can't have code, and three of the seven exercise types need it.
+- **Courses that aren't about programming have fewer kinds of exercise.** They can't have code, and three of the nine exercise types need it.
 - **Images are drawings only.** Lessons can have SVG drawings, but no photos. Only Electricity basics has some so far.
 - **The app and lessons are only in English.**
 - **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.

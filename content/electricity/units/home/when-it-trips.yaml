@@ -46,6 +46,25 @@ steps:
     explanation: With everything unplugged, you can tell the two apart. If it stays on, plug the devices in one at a time until you find the faulty one.
     explainedBy: find-the-cause
 
+  - id: steps-after-tripping
+    type: order-items
+    concepts: [staying-safe]
+    difficulty: 2
+    prompt: A breaker has tripped. Put the steps for finding the cause in order.
+    items:
+      - id: look
+        text: See which switch in the fuse box is off
+      - id: unplug
+        text: Unplug everything on its circuit
+      - id: reset
+        text: Switch it on once
+      - id: one-by-one
+        text: Plug the devices in again, one at a time
+    start: [reset, one-by-one, look, unplug]
+    hint: What must you know before you can unplug the right things?
+    explanation: First find out which circuit it is, then remove its devices. If the switch then stays on, plug them in one at a time, and the faulty one shows itself.
+    explainedBy: find-the-cause
+
   - id: nothing-plugged-in
     type: multiple-choice
     concepts: [staying-safe]

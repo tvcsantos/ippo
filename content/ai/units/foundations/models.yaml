@@ -24,20 +24,16 @@ steps:
           Those learned numbers are called **parameters**. "Prediction" doesn't have to mean the future: a label such as "spam" is a prediction too.
 
   - id: cups-at-twenty
-    type: multiple-choice
+    type: fill-text
     concepts: [models]
     difficulty: 1
     prompt: A tea stall's model starts at 100 cups and takes away 2 for every degree. How many cups does it predict at 20 degrees?
-    options:
-      - id: eighty
-        text: 80 cups
-        feedback: That takes away 1 cup for every degree. How many should it be?
-      - id: sixty
-        text: 60 cups
-      - id: ninety-eight
-        text: 98 cups
-        feedback: That takes away 2 cups only once. How many degrees are there?
-    answer: sixty
+    text: It predicts [[cups]] cups.
+    blanks:
+      cups:
+        label: Number of cups
+        accept: ['60']
+    feedback: First work out how many cups 20 degrees take away.
     hint: First work out how many cups to take away in total.
     explanation: 20 degrees take away 2 × 20 = 40 cups, and 100 − 40 = 60. The input is 20 degrees and the prediction is 60 cups.
     explainedBy: input-to-prediction

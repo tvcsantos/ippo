@@ -6,9 +6,11 @@ import type {
   ExerciseOf,
 } from '../../domain/exercises/registry.ts';
 import { FillCodeInput } from './FillCodeInput.tsx';
+import { FillTextInput } from './FillTextInput.tsx';
 import { MatchPairsInput } from './MatchPairsInput.tsx';
 import { MultipleAnswerInput } from './MultipleAnswerInput.tsx';
 import { MultipleChoiceInput } from './MultipleChoiceInput.tsx';
+import { OrderItemsInput } from './OrderItemsInput.tsx';
 import { PredictOutputInput } from './PredictOutputInput.tsx';
 import { ReorderCodeInput } from './ReorderCodeInput.tsx';
 import { TrueFalseInput } from './TrueFalseInput.tsx';
@@ -33,6 +35,8 @@ const inputs: {
   'predict-output': PredictOutputInput,
   'reorder-code': ReorderCodeInput,
   'match-pairs': MatchPairsInput,
+  'fill-text': FillTextInput,
+  'order-items': OrderItemsInput,
 };
 
 /** Shows the right controls for an exercise type. */

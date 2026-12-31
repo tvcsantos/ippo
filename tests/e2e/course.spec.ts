@@ -10,6 +10,22 @@ import { modeDescriptionsFor } from '../../src/screens/modes.ts';
 import { loadCourse } from '../../tools/content/load.ts';
 import { expectHeading, press, startCourse } from '../support/app.ts';
 
+async function putInOrder(
+  page: Page,
+  list: string,
+  start: string[],
+  items: { id: string }[],
+) {
+  const order = [...start];
+  const rows = page.getByRole('list', { name: list }).getByRole('listitem');
+  for (const [target, { id }] of items.entries()) {
+    for (let row = order.indexOf(id); row > target; row--) {
+      await rows.nth(row).getByRole('button', { name: 'Move up' }).click();
+      order.splice(row - 1, 0, ...order.splice(row, 1));
+    }
+  }
+}
+
 /** Gives the right answer through the real controls. */
 async function answer(page: Page, { step }: ResolvedExercise) {
   const solution = handlerFor(step).solution(step);
@@ -34,25 +50,17 @@ async function answer(page: Page, { step }: ResolvedExercise) {
         .fill(step.snippet.expect.output);
       break;
     case 'fill-code':
+    case 'fill-text':
       for (const { label, accept } of Object.values(step.blanks)) {
         await page.getByLabel(label, { exact: true }).fill(accept[0] ?? '');
       }
       break;
-    case 'reorder-code': {
-      const order = [...step.start];
-      const rows = page.getByRole('list', { name: 'Code blocks' });
-      for (const [target, { id }] of step.blocks.entries()) {
-        for (let row = order.indexOf(id); row > target; row--) {
-          await rows
-            .getByRole('listitem')
-            .nth(row)
-            .getByRole('button', { name: 'Move up' })
-            .click();
-          order.splice(row - 1, 0, ...order.splice(row, 1));
-        }
-      }
+    case 'reorder-code':
+      await putInOrder(page, 'Code blocks', step.start, step.blocks);
       break;
-    }
+    case 'order-items':
+      await putInOrder(page, 'Your order', step.start, step.items);
+      break;
     case 'match-pairs': {
       const side = (name: string) =>
         page.getByRole('list', { name }).getByRole('button');

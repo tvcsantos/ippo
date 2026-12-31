@@ -64,6 +64,25 @@ steps:
     explanation: The model said 70 and the real number was 76, so it was 6 too low. The error shows how far off a prediction is.
     explainedBy: small-corrections
 
+  - id: one-round
+    type: order-items
+    concepts: [training]
+    difficulty: 1
+    prompt: A model is learning to predict how long a bus ride takes. Put one round of its training in order.
+    items:
+      - id: example
+        text: Take a ride from last year as an example
+      - id: predict
+        text: Predict how long that ride took
+      - id: compare
+        text: Compare the prediction with the real time
+      - id: adjust
+        text: Adjust the parameters a little
+    start: [adjust, compare, example, predict]
+    hint: What do you need before you can measure an error?
+    explanation: The model needs an example to predict from, and a prediction to compare. Only the error shows in which direction to adjust. Then the next round begins.
+    explainedBy: small-corrections
+
   - id: programmer-corrects
     type: true-false
     concepts: [training]
