@@ -2,6 +2,8 @@
 
 Thank you for helping. You don't need to be an expert, and you don't need to write code.
 
+Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before taking part. To report a conduct concern privately, follow the [reporting instructions](CODE_OF_CONDUCT.md#reporting-an-issue).
+
 | You'd like to                             | Start here                                                                                        |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Say whether a lesson is correct and clear | [Review a lesson](#review-a-lesson-without-coding)                                                |
@@ -101,10 +103,12 @@ Issues are public. Don't attach a backup file, because it contains your learning
 ## Change the code
 
 1. For anything bigger than a small fix, open an issue first, so that nobody does work that doesn't fit.
-2. Follow the [setup](README.md#setup), and read the [architecture overview](docs/architecture/overview.md). `npm run docs:dev` opens the whole guide.
+2. Follow the [development setup](README.md#development), and read the [architecture overview](docs/architecture/overview.md). `npm run docs:dev` opens the whole guide.
 3. Make the change, with a test for new behaviour.
-4. Run `npm run format`, then `npm run check`.
-5. Open a pull request that says what changes for the learner, and why.
+4. Run `npm run format`, then `npm run check`. The [development guide](docs/contributing/development.md#run-every-check) says what it needs.
+5. Open a pull request that says what changes for the learner, and why. Mention any checks you couldn't run.
+
+The [plan](PLAN.md), [tasks](TASKS.md) and [product requirements](PRD.md) explain where Ippo is going.
 
 Some rules keep Ippo what it is:
 

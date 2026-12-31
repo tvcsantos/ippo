@@ -1,129 +1,102 @@
-# Ippo (一歩)
+![Ippo. Small steps. Big skills.](docs/images/banner.png)
 
-**Small steps. Big skills.**
+<p align="center">
+  <a href="https://github.com/tvcsantos/ippo/actions/workflows/checks.yml"><img alt="Status of the checks on main" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/ippo/checks.yml?branch=main&label=checks"></a>
+  <a href="https://github.com/tvcsantos/ippo/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tvcsantos/ippo"></a>
+  <a href="https://github.com/tvcsantos/ippo/releases/latest"><img alt="Release date" src="https://img.shields.io/github/release-date/tvcsantos/ippo"></a>
+  <a href="LICENSE"><img alt="Code licence" src="https://img.shields.io/github/license/tvcsantos/ippo?label=code%20licence"></a>
+</p>
 
-Ippo is a free, open-source web app for learning anything in short daily lessons. It starts with a programming language, Rust, and is built for any subject. _Ippo_ is Japanese for "one step".
+# Ippo
+
+Ippo is a free web app for learning something new in short daily lessons, starting with the Rust programming language.
+
+**[Open Ippo](https://tvcsantos.github.io/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tvcsantos.github.io/ippo/docs/)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-dark.png">
+    <img alt="An Ippo exercise asking why a short Rust program doesn't compile. The chosen answer is wrong, so Ippo explains the mistake and offers another try, the answer or a hint." src="docs/images/lesson-light.png" width="640">
+  </picture>
+</p>
 
 > [!NOTE]
-> Ippo is in early development. The first two Rust units, with 17 lessons, are drafted and waiting for community review.
+> Ippo is in early development. Rust is the only course so far, with 17 draft lessons that the community hasn't reviewed yet. See the [current limitations](docs/limitations.md).
 
-**[Open Ippo](https://tvcsantos.github.io/ippo/)** · [Developer guide](https://tvcsantos.github.io/ippo/docs/) · [Contributing](CONTRIBUTING.md)
+> **Why Ippo?** _Ippo_ (一歩) is Japanese for "one step". Mastering something comes from small, steady steps, so that's all Ippo asks of you each day.
 
-## Vision
+## Motivation
 
-- **A few minutes a day.** Each lesson teaches one idea, and reviews bring it back before you forget it.
-- **It starts where you are.** The same course adapts to complete beginners, people with experience, and anyone who wants a refresher. In programming courses, it can also compare with a language you know.
-- **Mistakes are part of learning.** They never block you. You get an explanation and another try.
-- **Free, and yours.** There are no accounts, ads or tracking, and your progress stays on your device. Ippo has no server, so it costs nothing to run.
+Remember the last thing you were going to learn? The first evening went well. Then came a busy week, and when you opened the book again, chapter three made no sense because chapter two had slipped away. So you went back to page one, again.
 
-## Technology
+It happens with a programming language, the history of a place you're about to visit, or the music theory you always meant to pick up. Finding material is rarely the hard part. Finding the time is, and so is holding on to what you learned, or sitting through the basics you already know to reach the part you don't.
 
-| Part            | Choice                                             |
-| --------------- | -------------------------------------------------- |
-| App             | React, TypeScript and Vite                         |
-| Lessons         | YAML files, checked with Zod and the Rust compiler |
-| Progress        | IndexedDB, in the browser                          |
-| Offline use     | A service worker made by `vite-plugin-pwa`         |
-| Tests           | Vitest, Testing Library, Playwright and axe        |
-| Developer guide | VitePress                                          |
+Ippo turns that mountain into steps you can take over a coffee. You learn one idea, use it straight away, and meet it again before it fades. If you already know some of the subject, you can start further along. If you get something wrong, you find out why and try again. Rust is the first path, and Ippo is built so that others can follow.
 
-[Architecture](docs/architecture/overview.md) explains how they fit together.
+## Key features
 
-## Setup
+- **Remember what you learned last week.** Ippo brings ideas back when you're about to forget them, so you don't have to return to page one after a busy week.
+- **Fit learning into a spare moment.** Most lessons and reviews take under 10 minutes. Stop halfway through one when your train arrives, and pick it up at the same step later.
+- **Skip what you already know.** Answer a few questions first, and Ippo suggests where to start. If you know Kotlin, you can also see how Rust compares.
+- **Learn from a wrong answer.** Mix up two names in a program and Ippo tells you where to look. You never run out of tries, and you can practise your mistakes later.
+- **Keep going without a connection.** After your first visit, your lessons also work on a plane or in a tunnel.
+- **Keep your learning to yourself.** There's nothing to pay, no account to create, and no ads or tracking. Your progress stays on your device.
 
-You need [Node.js](https://nodejs.org) 24 or later.
+## Quick start
+
+Finish your first Rust lesson in about five minutes. You only need a web browser, on a phone or a computer. You don't need to know how to program.
+
+1. **[Open Ippo](https://tvcsantos.github.io/ippo/).** There's nothing to install.
+2. **Choose how you want to learn.** Pick **From scratch** if you're new to programming. The other choices suit people who can already program or know some Rust, and you can switch later in **Settings**.
+3. **Set a daily goal.** Leave it at **1 session**, which means one lesson or one review a day. Then choose **Start learning**.
+4. **Choose Start lesson.** Your first lesson is **Variables**. Read the short explanation and choose **Continue**.
+5. **Answer the questions.** Choose **Check answer** after each one. If you're stuck, **Show hint** helps without giving the answer away. After a mistake, choose **Try again**.
+
+When you see **Lesson complete**, you've taken your first step. You'll see what you practised and which questions deserve another look. Choose **Back to home**, and Ippo suggests what to do next.
+
+> [!TIP]
+> Your progress is saved only in this browser. To keep a copy or move to another device, choose **Download backup** in **Settings**.
+
+Something not working, or an answer marked wrong that shouldn't be? Check the [current limitations](docs/limitations.md) or [report a problem](CONTRIBUTING.md#report-a-problem). To run your own copy of Ippo, see [hosting](docs/contributing/development.md#host-your-own-copy).
+
+## Development
+
+You'll need Git and [Node.js](https://nodejs.org) 24 or later.
+
+### Set up the project
 
 ```bash
-npm install
+git clone https://github.com/tvcsantos/ippo.git
+cd ippo
+npm ci
+```
+
+### Test and build
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Every command should finish without errors. The built app is then in `dist/`.
+
+### Run locally
+
+```bash
 npm run dev
 ```
 
-Then open <http://localhost:5173>.
+Open the address it prints, usually <http://localhost:5173>. You should see the welcome screen, and your changes appear as you save them.
 
-| To do this                            | Run                   |
-| ------------------------------------- | --------------------- |
-| Try a course with the newer exercises | `npm run dev:samples` |
-| Read the developer guide              | `npm run docs:dev`    |
-| Fix formatting                        | `npm run format`      |
-| Redraw the app icons                  | `npm run icons`       |
-
-The icons come from `public/icon.svg` and `tools/icons/icon-full.svg`.
-
-## Testing
-
-`npm run check` runs everything below. It also needs [Rust](https://rustup.rs), and the browsers that Playwright uses:
-
-```bash
-npx playwright install chromium webkit
-```
-
-| Check                               | Command                  |
-| ----------------------------------- | ------------------------ |
-| Formatting                          | `npm run format:check`   |
-| Code problems                       | `npm run lint`           |
-| Types                               | `npm run typecheck`      |
-| Learning rules, storage and tools   | `npm test`               |
-| Structure of the lessons            | `npm run check:content`  |
-| Rust examples, in the real compiler | `npm run check:snippets` |
-| Developer guide, including links    | `npm run docs:build`     |
-| Whole app in Chromium and WebKit    | `npm run test:e2e`       |
-
-The Rust version is pinned in `tools/rust-version.txt`, because error codes can change between versions. Another version works, with a warning.
-
-The browser tests build the app first. Most use the frozen course in `tests/first-lesson`, so editing a lesson doesn't break them. One completes the whole real course in every mode.
-
-GitHub Actions runs the same checks for every pull request.
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
-The result is a folder of static files, `dist`. Offline use only works in this build, not with `npm run dev`.
-
-To host Ippo under a sub-path, set `BASE_PATH`, with a slash at both ends:
-
-```bash
-BASE_PATH=/ippo/ npm run build
-```
-
-## Deployment
-
-Any static host works, as long as it uses HTTPS. Browsers need that for offline use and installing. Addresses inside the app start with `#`, so the host needs no special rules.
-
-Every push to `main` is published on GitHub Pages once all checks pass. The app is at `/ippo/` and the developer guide at `/ippo/docs/`. The `deploy` job in `.github/workflows/checks.yml` does this.
-
-To build the same site on your computer:
-
-```bash
-BASE_PATH=/ippo/ npm run build:site
-```
-
-To publish your own copy, choose **GitHub Actions** as the source under **Settings → Pages** in your repository, and change `BASE_PATH` in the workflow to its name.
-
-> [!IMPORTANT]
-> A browser ties saved progress to the site's address. If the address changes, learners need to export a backup from the old one first.
-
-## Limitations
-
-- **Progress lives in one browser.** Clearing its data deletes your progress, and nothing syncs. You can export a backup and import it on another device, where the two histories are combined.
-- **Ippo doesn't run your code.** Exercises are checked against the answers in the lesson, so a correct but unexpected answer can be marked wrong.
-- **The lessons are drafts.** The compiler confirms that the Rust examples do what they say. Nobody but the author has reviewed the teaching yet, and the app says so.
-- **Comparisons cover only Kotlin**, and no compiler checks their code.
-- **Rust is the only course so far.** Courses on other subjects work, but nobody has written one yet. They can't have code, and three of the seven exercise types need it.
-- **The app and lessons are only in English.**
-- **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.
+The [development guide](docs/contributing/development.md) covers the remaining checks, which also need Rust and test browsers, as well as hosting. To go further, read about the [architecture](docs/architecture/overview.md) or [write a lesson](docs/content/add-content.md).
 
 ## Contributing
 
-You can help without writing code: [review a lesson](CONTRIBUTING.md#review-a-lesson-without-coding). The [contributing guide](CONTRIBUTING.md) covers everything else.
+Thanks for helping improve Ippo! Before you get started, take a look at our [contributing guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md). You can help without writing code.
 
-The [plan](PLAN.md), [tasks](TASKS.md) and [product requirements](PRD.md) explain where Ippo is going.
+## Licence
 
-## Licences
-
-- The code is under the [MIT licence](LICENSE).
-- The lessons in `content/` are under [CC BY-SA 4.0](content/LICENSE). You can reuse and adapt them if you give credit and share your version under the same licence.
-- The Zen Maru Gothic font is under the [SIL Open Font License](public/zen-maru-gothic-license.txt).
+Ippo's code is available under the [MIT License](LICENSE). The lessons in `content/` are under [CC BY-SA 4.0](content/LICENSE), and the Zen Maru Gothic font is under the [SIL Open Font License](public/zen-maru-gothic-license.txt).

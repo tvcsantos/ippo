@@ -2,7 +2,7 @@
 
 Lessons are text files in [YAML](https://learnxinyminutes.com/yaml/). To add one you only edit files in `content/`, never the app.
 
-You need the project running on your computer. See the setup in the [README](https://github.com/tvcsantos/ippo#setup).
+You need the project running on your computer. See the setup in the [README](https://github.com/tvcsantos/ippo#development).
 
 ## The files
 

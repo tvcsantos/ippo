@@ -53,11 +53,16 @@ export default defineConfig({
       {
         text: 'Code',
         items: [
+          { text: 'Development', link: '/contributing/development' },
           {
             text: 'Add an exercise type',
             link: '/contributing/add-exercise-type',
           },
         ],
+      },
+      {
+        text: 'About Ippo',
+        items: [{ text: 'Current limitations', link: '/limitations' }],
       },
     ],
   },
