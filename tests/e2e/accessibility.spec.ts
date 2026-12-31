@@ -69,8 +69,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await visit(page, 'Settings');
       await expectAccessible(page, 'settings');
       await visit(page, 'Home');
-      await page.getByRole('link', { name: 'Languages' }).click();
-      await expectAccessible(page, 'languages');
+      await page.getByRole('link', { name: 'Courses' }).click();
+      await expectAccessible(page, 'courses');
     });
 
     test('a finished lesson passes the axe checks', async ({ page }) => {

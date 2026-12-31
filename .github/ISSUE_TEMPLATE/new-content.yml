@@ -1,5 +1,5 @@
 name: New content
-description: Suggest a lesson, an exercise, a comparison or a language.
+description: Suggest a lesson, an exercise, a comparison or a course on any subject.
 title: 'Content: '
 labels: [enhancement]
 body:
@@ -14,7 +14,7 @@ body:
         - A lesson
         - An exercise
         - A comparison with another language
-        - A new language
+        - A new course
         - Something else
     validations:
       required: true

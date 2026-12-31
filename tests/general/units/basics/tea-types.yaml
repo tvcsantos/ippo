@@ -1,0 +1,49 @@
+id: tea-types
+title: Types of tea
+summary: Tell green tea from black tea.
+minutes: 3
+concepts: [tea-types]
+review: unreviewed
+
+steps:
+  - id: one-plant
+    type: explanation
+    title: One plant, many teas
+    body: |
+      Green and black tea come from the same plant.
+
+      What differs is **oxidation**: how long the leaves react with the air before they are dried.
+    variants:
+      experienced:
+        body: Green and black tea differ in oxidation, not in the plant.
+
+  - id: same-plant
+    type: true-false
+    concepts: [tea-types]
+    difficulty: 1
+    prompt: Green and black tea come from different plants.
+    answer: false
+    feedback: Think about what happens after the leaves are picked.
+    hint: The difference is in how the leaves are treated.
+    explanation: Both come from the same plant. Black tea is oxidised for longer.
+    explainedBy: one-plant
+
+  - id: match-the-tea
+    type: match-pairs
+    concepts: [tea-types]
+    difficulty: 1
+    prompt: Match each tea with how much it is oxidised.
+    pairs:
+      - id: green
+        left: Green
+        right: Hardly at all
+      - id: oolong
+        left: Oolong
+        right: Partly
+      - id: black
+        left: Black
+        right: Fully
+    start: [black, green, oolong]
+    hint: The colour of the leaves is a clue.
+    explanation: More oxidation gives darker leaves, from green to oolong to black.
+    explainedBy: one-plant

@@ -2,4 +2,5 @@ formatVersion: 1
 id: rust
 name: Exercise samples
 summary: One exercise of each newer type, for testing. Not part of the app.
+codeLanguage: rust
 units: [samples]

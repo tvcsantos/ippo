@@ -174,5 +174,8 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [ ] Rust units 3 to 8
 - [ ] Achievements, daily challenges and personal bests
 - [ ] More exercise types
+- [x] Let a course be about any subject
+- [ ] A first course that isn't about programming
+- [ ] Exercise types for filling in words and ordering items, without code
 - [ ] A second programming language
 - [ ] Comparisons from languages other than Kotlin

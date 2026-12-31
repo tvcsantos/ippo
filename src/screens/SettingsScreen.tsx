@@ -14,7 +14,7 @@ import { StepHeading } from '../ui/StepHeading.tsx';
 import { GoalField } from './GoalField.tsx';
 import {
   initialModeChoice,
-  languageSettings,
+  courseSettings,
   ModeFields,
 } from './ModeFields.tsx';
 import { ImportBackup } from './settings/ImportBackup.tsx';
@@ -48,7 +48,7 @@ export function SettingsScreen({ course, settings }: SettingsScreenProps) {
               void store.updatePreferences({
                 languages: {
                   ...preferences.languages,
-                  [course.id]: languageSettings(mode, familiar),
+                  [course.id]: courseSettings(mode, familiar),
                 },
               });
             }}

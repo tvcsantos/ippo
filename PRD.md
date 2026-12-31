@@ -2,39 +2,41 @@
 
 ## 1. Product vision
 
-Build an application called **Ippo**, a gamified microlearning platform for learning and mastering programming languages.
+Build an application called **Ippo**, a gamified microlearning platform for learning and mastering any subject. Programming languages are the first subject, not the limit.
 
-Ippo (一歩) is a Japanese word meaning "one step". Its philosophy is that mastering a programming language comes from taking small, consistent steps every day.
+Ippo (一歩) is a Japanese word meaning "one step". Its philosophy is that mastering something comes from taking small, consistent steps every day.
 
 **Tagline:** Small steps. Big skills.
 
-The application should capture the engagement, accessibility and learning experience of Duolingo while establishing its own original identity, specifically designed for programming languages and software development.
+The application should capture the engagement, accessibility and learning experience of Duolingo while establishing its own original identity.
 
-Ippo should not simply teach people how to program. It should help people become fluent in programming languages, regardless of their existing programming experience.
+Any subject that can be taught in short lessons and practised with exercises belongs in Ippo, such as programming, history, music theory or a natural language. Courses share one learning engine: mastery, reviews, modes and gamification work the same way in all of them. Where a subject needs something of its own, such as compiled code examples, it adds to the engine without shaping it for everyone else.
+
+Ippo should not simply present facts. It should help people become fluent in a subject, regardless of what they already know.
 
 ## 2. Target audience
 
 The application should accommodate:
 
-- Beginners learning their first programming language.
-- Experienced developers learning a new programming language.
-- Developers transitioning from one programming language to another.
-- Developers refreshing or improving existing knowledge.
+- Beginners who are new to a subject.
+- People with some experience who want to go further without repeating the basics.
+- People moving from something related that they already know, such as one programming language to another.
+- People refreshing or improving existing knowledge.
 - Anyone looking to build a consistent daily learning habit.
 
-Do not assume that learning a new programming language means learning programming from scratch.
+Do not assume that starting a new course means starting from scratch.
 
 ## 3. Product principles
 
 - Learning first, gamification second.
 - Small, consistent learning sessions are more valuable than occasional lengthy sessions.
 - Active participation is preferable to passive reading.
-- Teach users how to think in a language, not just memorise its syntax.
+- Teach users how to think in a subject, not just memorise its facts or syntax.
 - Reward consistency rather than speed.
 - Make mistakes meaningful learning opportunities.
 - Respect the learner's existing knowledge.
 - Give users control over their learning experience.
-- Keep the platform extensible across programming languages and potentially other technical subjects.
+- Keep the learning engine independent of any subject.
 - Avoid unnecessary dependencies, subscriptions and external services.
 
 ## 4. Onboarding
@@ -43,26 +45,28 @@ Create a welcoming and concise onboarding experience.
 
 Allow users to:
 
-1. Select the programming language they want to learn.
+1. Select the course they want to take.
 2. Select their preferred learning mode.
-3. Identify their existing programming knowledge and familiar languages, where relevant.
+3. Identify their existing knowledge, and familiar programming languages where relevant.
 4. Optionally complete a placement assessment.
 5. Establish a daily learning goal.
 6. Begin their first personalised lesson.
 
 Users should be able to skip optional onboarding steps and change their preferences later.
 
-Support learning multiple programming languages simultaneously, with independent learning preferences and progress for each language.
+Support taking multiple courses simultaneously, with independent learning preferences and progress for each one.
 
 ## 5. Personalised learning modes
 
-Ippo must allow users to choose how they want to learn each programming language.
+Ippo must allow users to choose how they want to take each course.
+
+From Scratch, an experienced mode and Refresher apply to every subject. Language Transition applies only to programming languages for now. The app describes each mode in words that suit the subject. The lists below that mention code show how a mode applies to programming courses.
 
 ### 5.1. From Scratch
 
-For users learning their first programming language.
+For users who are new to the subject. Assume little or no previous knowledge, and cover the fundamentals.
 
-Cover programming fundamentals alongside language-specific concepts:
+In a programming course, cover programming fundamentals alongside language-specific concepts:
 
 - Variables and data types.
 - Control flow.
@@ -72,13 +76,11 @@ Cover programming fundamentals alongside language-specific concepts:
 - Basic debugging.
 - Language-specific syntax.
 
-Assume little or no previous programming experience.
+### 5.2. Experienced
 
-### 5.2. Experienced Developer
+For users who already know the basics. Use concise explanations and skip the fundamentals. In programming courses, this mode is called Experienced Developer, and is for users who can program but are new to the language.
 
-For users who already understand programming and want to learn a new language.
-
-Focus on:
+In a programming course, focus on:
 
 - Language-specific syntax and semantics.
 - Type systems.
@@ -124,7 +126,7 @@ Where comparative content is unavailable for a particular language pair, fall ba
 
 ### 5.4. Refresher
 
-For users who already know the target language and want to reinforce or improve their existing knowledge.
+For users who already know the subject and want to reinforce or improve their existing knowledge.
 
 Focus on:
 
@@ -134,11 +136,11 @@ Focus on:
 - Weak knowledge areas.
 - Practical challenges.
 - Spaced repetition.
-- Language-specific best practices.
+- Best practices.
 
 ### 5.5. Learning mode requirements
 
-- Learning modes must be configurable independently for each enrolled programming language.
+- Learning modes must be configurable independently for each course.
 - Users must be able to change their learning mode at any time.
 - Changing learning modes must not discard relevant learning progress.
 - Offer an optional placement assessment to recommend a suitable starting point.
@@ -151,14 +153,14 @@ Focus on:
 
 Organise learning content into a structured hierarchy:
 
-- **Language:** Rust, Kotlin, Go, Python, TypeScript, Java, Swift, etc.
+- **Course:** One subject, such as Rust, music theory or European history.
 - **Unit:** A major topic or subject area.
 - **Lesson:** A small, focused learning session.
 - **Exercise:** An interactive question or challenge.
 
 Additionally, define reusable concepts that can be associated with multiple lessons and exercises.
 
-Examples of concepts include:
+Examples of concepts in a programming course include:
 
 - Ownership.
 - Immutability.
@@ -181,17 +183,22 @@ Build an extensible exercise engine capable of supporting multiple exercise form
 
 ### Exercise types
 
-Support:
+For every subject, support:
 
 - Multiple-choice questions.
 - Multiple-answer questions.
 - True or false questions.
+- Match concepts with their definitions.
+- Fill in the missing words.
+- Put items in order.
+
+For programming courses, also support:
+
 - Fill in the missing code.
 - Predict the output of a code snippet.
 - Identify compilation errors.
 - Identify and fix bugs.
 - Rearrange code blocks.
-- Match concepts with their definitions.
 - Match code snippets with their behaviour.
 - Translate code between programming languages.
 - Complete partially implemented functions.
@@ -214,7 +221,7 @@ Each exercise should support, where applicable:
 - Relevant learning modes.
 - Comparative language context.
 
-Provide syntax highlighting appropriate to the programming language.
+In programming courses, provide syntax highlighting appropriate to the language.
 
 ### Feedback
 
@@ -225,7 +232,7 @@ Feedback should:
 - Clearly indicate whether the answer is correct.
 - Explain why the correct answer is correct.
 - Explain relevant mistakes or misconceptions.
-- Provide supporting code examples when useful.
+- Provide supporting examples when useful.
 - Encourage the learner to understand rather than memorise.
 
 Do not reveal the correct answer prematurely.
@@ -296,21 +303,21 @@ Display:
 - Continue learning action.
 - Daily challenge.
 - Recommended review session.
-- Progress across enrolled languages.
+- Progress across enrolled courses.
 
 The primary action should always make it easy to resume learning.
 
-### 10.2. Language catalogue
+### 10.2. Course catalogue
 
 Allow users to:
 
-- Discover available programming languages.
+- Discover available courses.
 - Explore course descriptions.
 - View covered topics.
-- Select a language.
+- Select a course.
 - Configure a learning mode.
-- Enrol in multiple languages.
-- Switch between enrolled languages.
+- Enrol in multiple courses.
+- Switch between enrolled courses.
 
 Only advertise courses that contain actual learning content.
 
@@ -341,7 +348,7 @@ The learning path should adapt to the selected learning mode and the user's exis
 Provide a distraction-free interactive learning experience featuring:
 
 - Concise explanations.
-- Syntax-highlighted code examples.
+- Examples, with syntax highlighting for code.
 - Interactive exercises.
 - Answer interactions.
 - Hints.
@@ -362,7 +369,7 @@ Allow users to practise:
 
 - Weak concepts.
 - Previous mistakes.
-- Specific language topics.
+- Specific topics.
 - Random exercises.
 - Daily challenges.
 - Concepts selected through spaced repetition.
@@ -373,8 +380,7 @@ Users should be able to practise previously unlocked content without restriction
 
 Provide optional assessments to:
 
-- Determine existing programming knowledge.
-- Identify familiarity with a target language.
+- Determine existing knowledge of the subject.
 - Recommend a suitable learning path.
 - Identify strengths and weaknesses.
 - Allow users to skip already mastered material.
@@ -388,7 +394,7 @@ Display:
 - Total XP.
 - Current and longest streaks.
 - Learning activity history.
-- Enrolled languages.
+- Enrolled courses.
 - Concept mastery.
 - Progress over time.
 
@@ -398,8 +404,8 @@ Allow users to configure:
 
 - Daily learning goals.
 - Learning preferences.
-- Learning modes per language.
-- Familiar programming languages.
+- Learning modes per course.
+- Familiar programming languages, for programming courses.
 - Appearance.
 - Accessibility preferences.
 - Notification preferences.
@@ -418,7 +424,7 @@ The design should be:
 - Welcoming.
 - Accessible.
 - Mobile-first.
-- Suitable for casual learners and professional developers.
+- Suitable for casual learners and professionals.
 
 Draw inspiration from Japanese minimalism and the philosophy of incremental progress.
 
@@ -496,7 +502,7 @@ Course content must not be hardcoded into UI components.
 
 The content model should support:
 
-- Programming language metadata.
+- Course metadata, including the code language where there is one.
 - Units.
 - Lessons.
 - Exercises.
@@ -507,13 +513,13 @@ The content model should support:
 - Hints.
 - Evaluation rules.
 - Learning mode applicability.
-- Comparative language examples.
+- Comparative language examples, for programming courses.
 
-Each programming language should have a single core curriculum that can support multiple learning modes.
+Each course should have a single core curriculum that can support multiple learning modes.
 
 Language Transition mode should be implemented through optional comparative content and learning strategies rather than separate duplicated courses for every possible language pair.
 
-Adding a new programming language, unit, lesson or exercise should not require modifying the core application logic.
+Adding a new course on any subject, unit, lesson or exercise should not require modifying the core application logic.
 
 Adding a fundamentally new exercise interaction may require extending the exercise engine.
 
@@ -567,7 +573,7 @@ Do not simulate successful code execution or claim that code has been compiled o
 Persist the information required to resume and personalise the learning experience:
 
 - User preferences.
-- Enrolled languages.
+- Enrolled courses.
 - Selected learning modes.
 - Familiar languages.
 - Lesson progress.
@@ -599,9 +605,9 @@ Focus on delivering a polished, functional learning experience before introducin
 The MVP must include:
 
 - User onboarding.
-- Language selection.
+- Course selection.
 - All four learning modes.
-- Independent learning preferences per language.
+- Independent learning preferences per course.
 - Interactive learning paths.
 - At least six functional exercise types.
 - Immediate answer feedback.
@@ -621,7 +627,7 @@ Provide meaningful functionality rather than static screens, placeholder interac
 
 ## 17. Initial course content
 
-Use Rust as the first fully supported programming language.
+Use Rust as the first complete course.
 
 Rust provides a meaningful opportunity to demonstrate how Ippo can teach language-specific concepts to both beginners and experienced developers.
 
@@ -705,13 +711,16 @@ Include optional Kotlin-to-Rust comparative content to demonstrate Language Tran
 
 Ensure the same Rust curriculum remains usable without Kotlin knowledge.
 
-Implement other programming languages through the same content architecture when sufficient course material becomes available.
+Add other courses, on programming and other subjects, through the same content architecture when sufficient course material becomes available.
 
 ## 18. Future capabilities
 
 Design the application to accommodate future capabilities without making them mandatory for the MVP:
 
+- Courses on subjects other than programming.
 - Additional programming languages.
+- Comparisons with related knowledge in other subjects.
+- Images and audio in lessons.
 - Community-contributed courses.
 - Course authoring tools.
 - Sandboxed multi-language code execution.
@@ -787,7 +796,7 @@ Provide clear project documentation covering:
 - Course content schema.
 - Persistence.
 - Testing.
-- How to add a programming language.
+- How to add a course.
 - How to create a lesson.
 - How to create an exercise.
 - How to add comparative language content.
@@ -827,7 +836,7 @@ Do not stop after creating a project scaffold, architecture proposal or visual p
 Ippo is successful when a user can:
 
 - Open the application on a desktop or mobile device.
-- Select a programming language.
+- Select a course on a subject that interests them.
 - Choose how they want to learn.
 - Follow a personalised learning path.
 - Complete short, interactive lessons.

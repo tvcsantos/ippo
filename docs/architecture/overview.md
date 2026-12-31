@@ -17,7 +17,7 @@ learner's actions ──▶ events, saved on the device ──▶ progress ─�
 
 | Folder         | Contains                                                                 |
 | -------------- | ------------------------------------------------------------------------ |
-| `content/`     | Lessons, one folder per language                                         |
+| `content/`     | Lessons, one folder per course                                           |
 | `src/domain/`  | All the rules: content schema, checking answers, mastery, reviews and XP |
 | `src/storage/` | Saving events and settings in IndexedDB                                  |
 | `src/app/`     | Addresses, sessions, offline use and links between the other parts       |

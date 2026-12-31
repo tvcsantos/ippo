@@ -1,10 +1,15 @@
-import { findExercise, isExercise } from '../../src/domain/content/course.ts';
-import { familiarLanguages } from '../../src/domain/content/languages.ts';
 import {
-  learningModes,
-  type Concept,
-  type Course,
-  type Lesson,
+  findExercise,
+  isExercise,
+  modesFor,
+} from '../../src/domain/content/course.ts';
+import { familiarLanguages } from '../../src/domain/content/languages.ts';
+import type {
+  Concept,
+  Course,
+  LearningMode,
+  Lesson,
+  Step,
 } from '../../src/domain/content/schema.ts';
 
 /** Finds problems that involve more than one part of a course. */
@@ -25,7 +30,10 @@ export function findProblems(course: Course): string[] {
     ]),
     ...cycles(course.concepts),
     ...orderProblems(course.concepts, lessons),
-    ...lessons.flatMap((lesson) => lessonProblems(lesson, concepts)),
+    ...lessons.flatMap((lesson) =>
+      lessonProblems(lesson, concepts, modesFor(course)),
+    ),
+    ...(course.codeLanguage === undefined ? codeProblems(lessons) : []),
     ...course.placement
       .filter((ref) => !findExercise(course, ref))
       .map((ref) => `placement quiz: unknown exercise "${ref}"`),
@@ -36,7 +44,31 @@ export function findProblems(course: Course): string[] {
   ];
 }
 
-function lessonProblems(lesson: Lesson, concepts: Set<string>): string[] {
+/** Code needs a language, and comparisons need a language to compare with. */
+function codeProblems(lessons: Lesson[]): string[] {
+  return lessons.flatMap((lesson) =>
+    lesson.steps
+      .filter((step) => hasCode(step) || step.comparisons)
+      .map(
+        (step) =>
+          `step "${lesson.id}/${step.id}": code and comparisons need a "codeLanguage" in course.yaml`,
+      ),
+  );
+}
+
+function hasCode(step: Step): boolean {
+  if ('snippet' in step && step.snippet) return true;
+  return (
+    step.type === 'explanation' &&
+    Object.values(step.variants ?? {}).some((variant) => variant?.snippet)
+  );
+}
+
+function lessonProblems(
+  lesson: Lesson,
+  concepts: Set<string>,
+  modes: LearningMode[],
+): string[] {
   const where = `lesson "${lesson.id}"`;
   const exercises = lesson.steps.filter(isExercise);
   const explanations = new Set(
@@ -46,7 +78,7 @@ function lessonProblems(lesson: Lesson, concepts: Set<string>): string[] {
   return [
     ...duplicates(`step in ${where}`, lesson.steps),
     ...unknown(where, lesson.concepts, concepts),
-    ...learningModes
+    ...modes
       .filter(
         (mode) => !exercises.some((e) => !e.modes || e.modes.includes(mode)),
       )

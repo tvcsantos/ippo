@@ -8,8 +8,8 @@ import styles from './OnboardingScreen.module.css';
 import { ImportBackup } from './settings/ImportBackup.tsx';
 
 export function OnboardingScreen() {
-  const [language, setLanguage] = useState(courses[0]?.id ?? '');
-  const course = findCourse(language);
+  const [courseId, setCourseId] = useState(courses[0]?.id ?? '');
+  const course = findCourse(courseId);
   if (!course) return null;
 
   return (
@@ -18,18 +18,18 @@ export function OnboardingScreen() {
         <Koishi />
         <h1>Ippo</h1>
         <p>
-          Learn {courses.length === 1 ? course.name : 'a programming language'}{' '}
-          one small step at a time. It’s free, needs no account, and your
-          progress stays on this device.
+          Learn {courses.length === 1 ? course.name : 'anything'} one small step
+          at a time. It’s free, needs no account, and your progress stays on
+          this device.
         </p>
       </header>
       {courses.length > 1 && (
-        <div className={styles.language}>
+        <div className={styles.course}>
           <ChoiceGroup
             legend="What do you want to learn?"
-            name="language"
-            value={language}
-            onChange={setLanguage}
+            name="course"
+            value={courseId}
+            onChange={setCourseId}
             options={courses.map(({ id, name, summary }) => ({
               id,
               label: name,

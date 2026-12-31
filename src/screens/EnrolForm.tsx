@@ -8,7 +8,7 @@ import styles from './EnrolForm.module.css';
 import { GoalField, type Goal } from './GoalField.tsx';
 import {
   initialModeChoice,
-  languageSettings,
+  courseSettings,
   ModeFields,
 } from './ModeFields.tsx';
 
@@ -27,7 +27,7 @@ export function EnrolForm({ course, firstVisit = false }: EnrolFormProps) {
   const { mode, familiar } = choice;
 
   const enrol = (chosen: LearningMode, withQuiz = false) => {
-    const settings = languageSettings(chosen, familiar);
+    const settings = courseSettings(chosen, familiar);
     if (firstVisit) {
       void store.record({ type: 'goal-changed', sessionsPerDay: goal });
     }

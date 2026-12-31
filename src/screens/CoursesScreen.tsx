@@ -6,17 +6,17 @@ import { Button } from '../ui/Button.tsx';
 import { Card } from '../ui/Card.tsx';
 import { Page } from '../ui/Page.tsx';
 import { StepHeading } from '../ui/StepHeading.tsx';
-import styles from './LanguagesScreen.module.css';
+import styles from './CoursesScreen.module.css';
 import { repositoryUrl } from '../app/links.ts';
 
 /** Every course with content. New course folders appear by themselves. */
-export function LanguagesScreen() {
+export function CoursesScreen() {
   const store = useProgressStore();
   const { preferences } = useProgress();
   return (
     <Page>
       <div className={styles.list}>
-        <StepHeading>Languages</StepHeading>
+        <StepHeading>Courses</StepHeading>
         {courses.map((course) => {
           const lessons = allLessons(course).length;
           const settings = preferences.languages[course.id];
@@ -33,7 +33,7 @@ export function LanguagesScreen() {
                 variant={current ? 'secondary' : 'primary'}
                 onClick={() => {
                   if (!settings) {
-                    openRoute({ name: 'enrol', language: course.id });
+                    openRoute({ name: 'enrol', course: course.id });
                     return;
                   }
                   if (!current) {
@@ -50,7 +50,7 @@ export function LanguagesScreen() {
           );
         })}
         <p className={styles.soft}>
-          Missing a language?{' '}
+          Missing a subject?{' '}
           <a href={repositoryUrl}>Help write a course on GitHub.</a>
         </p>
       </div>

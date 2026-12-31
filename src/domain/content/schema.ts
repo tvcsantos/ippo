@@ -311,11 +311,13 @@ export const conceptSchema = z.strictObject({
 });
 export type Concept = z.infer<typeof conceptSchema>;
 
-export const languageSchema = z.strictObject({
+export const courseSchema = z.strictObject({
   formatVersion: z.literal(1),
   id: idSchema,
   name: text,
   summary: text,
+  /** Colours the code. Only courses about programming have one. */
+  codeLanguage: idSchema.optional(),
   units: z.array(idSchema).min(1),
   /** Exercises for the placement quiz, such as "moves/keep-both". */
   placement: z.array(z.string()).default([]),
@@ -332,6 +334,8 @@ export interface Course {
   id: string;
   name: string;
   summary: string;
+  /** Missing when the course isn't about programming. */
+  codeLanguage?: string | undefined;
   concepts: Concept[];
   units: Unit[];
   /** Empty when the course has no placement quiz yet. */

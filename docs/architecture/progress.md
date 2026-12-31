@@ -7,7 +7,7 @@ Everything a learner does is saved as an **event**. Events are only ever added, 
 | Event               | Recorded when                          | Main details                                               |
 | ------------------- | -------------------------------------- | ---------------------------------------------------------- |
 | `goal-changed`      | The daily goal is set                  | Sessions per day: 1, 2 or 3                                |
-| `session-started`   | A lesson, review or quiz begins        | Language, mode, and the lesson or list of exercises        |
+| `session-started`   | A lesson, review or quiz begins        | Course, mode, and the lesson or list of exercises          |
 | `exercise-answered` | An answer is checked                   | Exercise, concepts, correct or not, attempt, and help used |
 | `step-completed`    | A step is finished                     | Session and step                                           |
 | `session-completed` | The last step is finished              | Session                                                    |
@@ -43,7 +43,7 @@ This has three benefits:
 
 - **Rules can change.** A new formula applies to the whole history, with nothing to convert.
 - **Devices can be combined.** Joining two histories means joining two lists.
-- **Modes can change freely.** Mastery belongs to a language and concept, not to a mode.
+- **Modes can change freely.** Mastery belongs to a course and concept, not to a mode.
 
 ## Permanent IDs
 
@@ -51,7 +51,7 @@ Events refer to exercises as `lesson-id/step-id`, and to concepts by ID. That's 
 
 ## Settings
 
-Settings aren't events, because only the latest value matters. They include the language, the mode for each language, the theme, motion, text size, and whether to show XP and streaks. See `src/domain/progress/preferences.ts`.
+Settings aren't events, because only the latest value matters. They include the current course, the mode for each course, the theme, motion, text size, and whether to show XP and streaks. See `src/domain/progress/preferences.ts`.
 
 ## Storage
 

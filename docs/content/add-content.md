@@ -8,7 +8,7 @@ You need the project running on your computer. See the setup in the [README](htt
 
 | File                                      | Contains                                     |
 | ----------------------------------------- | -------------------------------------------- |
-| `content/rust/language.yaml`              | The units in order, and the placement quiz   |
+| `content/rust/course.yaml`                | The units in order, and the placement quiz   |
 | `content/rust/concepts.yaml`              | Every concept, and the concepts it builds on |
 | `content/rust/units/<unit>/unit.yaml`     | The lessons in order                         |
 | `content/rust/units/<unit>/<lesson>.yaml` | One lesson, named after its `id`             |
@@ -43,7 +43,7 @@ lessons:
   - shadowing
 ```
 
-To start a new unit, create a folder with its own `unit.yaml`, and add the unit to `language.yaml`.
+To start a new unit, create a folder with its own `unit.yaml`, and add the unit to `course.yaml`.
 
 ### 3. Write the lesson
 
@@ -140,11 +140,11 @@ Add a step to an existing lesson. Its `id` must be new within that lesson, and i
 
 The schema has [an example of every type](./schema#exercise-types).
 
-To put an exercise in the placement quiz, add `lesson-id/step-id` to `placement` in `language.yaml`.
+To put an exercise in the placement quiz, add `lesson-id/step-id` to `placement` in `course.yaml`.
 
 ## Add a comparison
 
-Comparisons help people who know another language. They can go on any step, under the ID of that language:
+Comparisons help people who know another programming language. They can go on any step, under the ID of that language:
 
 ```yaml
 comparisons:
@@ -164,19 +164,22 @@ These languages are available: `kotlin`, `java`, `python`, `javascript`, `typesc
 
 Learners can choose any language in the list. With one that has no comparisons, they get the standard explanations.
 
-## Add a language
+## Add a course
 
-This is the one kind of content that also needs small changes to the project. Please [suggest it](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) first, because a course is a lot of work and needs reviewers.
+A course can be about any subject. This is the one kind of content that also needs small changes to the project. Please [suggest it](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) first, because a course is a lot of work and needs reviewers.
 
-1. **Create the folder**, such as `content/go`, with `language.yaml`, `concepts.yaml` and at least one unit. Its `id` must be a name that [Shiki](https://shiki.style/languages) knows, such as `go`.
+1. **Create the folder**, such as `content/go`, with `course.yaml`, `concepts.yaml` and at least one unit. Its `id` is permanent, like every other.
 
    ```yaml
    formatVersion: 1
    id: go
    name: Go
    summary: A small language for fast and reliable services.
+   codeLanguage: go
    units: [foundations]
    ```
+
+   `codeLanguage` is a name that [Shiki](https://shiki.style/languages) knows. Leave it out if the course isn't about programming. `tests/general` is a small example of such a course, and the [schema](./schema#course) says what it can contain.
 
 2. **Try it on its own** with `CONTENT_DIR=content/go npm run dev`.
 3. **Add it to the app** in `vite.config.ts`, next to Rust:
@@ -190,6 +193,6 @@ This is the one kind of content that also needs small changes to the project. Pl
    ```
 
 4. **Check its structure:** add `content/go` to `check:content` in `package.json`.
-5. **Check its examples.** `tools/check-snippets.ts` only knows the Rust compiler, so don't add the new folder to `check:snippets` yet. Write a function like `checkRust` for the new language, choose it by the course's `id`, and install a pinned version of the compiler in `.github/workflows/checks.yml`.
+5. **Check its examples,** if it's about programming. `tools/check-snippets.ts` only knows the Rust compiler, so don't add the new folder to `check:snippets` yet. Write a function like `checkRust` for the new language, choose it by the course's `id`, and install a pinned version of the compiler in `.github/workflows/checks.yml`.
 
-The app then lists the language in its catalogue, with separate settings and progress.
+The app then lists the course in its catalogue, with separate settings and progress.

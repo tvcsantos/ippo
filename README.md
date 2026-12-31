@@ -2,7 +2,7 @@
 
 **Small steps. Big skills.**
 
-Ippo is a free, open-source web app for learning programming languages in short daily lessons, starting with Rust. _Ippo_ is Japanese for "one step".
+Ippo is a free, open-source web app for learning anything in short daily lessons. It starts with a programming language, Rust, and is built for any subject. _Ippo_ is Japanese for "one step".
 
 > [!NOTE]
 > Ippo is in early development. The first two Rust units, with 17 lessons, are drafted and waiting for community review.
@@ -12,7 +12,7 @@ Ippo is a free, open-source web app for learning programming languages in short 
 ## Vision
 
 - **A few minutes a day.** Each lesson teaches one idea, and reviews bring it back before you forget it.
-- **It starts where you are.** The same course adapts to complete beginners, experienced developers, people coming from another language, and anyone who wants a refresher.
+- **It starts where you are.** The same course adapts to complete beginners, people with experience, and anyone who wants a refresher. In programming courses, it can also compare with a language you know.
 - **Mistakes are part of learning.** They never block you. You get an explanation and another try.
 - **Free, and yours.** There are no accounts, ads or tracking, and your progress stays on your device. Ippo has no server, so it costs nothing to run.
 
@@ -112,6 +112,7 @@ To publish your own copy, choose **GitHub Actions** as the source under **Settin
 - **Ippo doesn't run your code.** Exercises are checked against the answers in the lesson, so a correct but unexpected answer can be marked wrong.
 - **The lessons are drafts.** The compiler confirms that the Rust examples do what they say. Nobody but the author has reviewed the teaching yet, and the app says so.
 - **Comparisons cover only Kotlin**, and no compiler checks their code.
+- **Rust is the only course so far.** Courses on other subjects work, but nobody has written one yet. They can't have code, and three of the seven exercise types need it.
 - **The app and lessons are only in English.**
 - **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.
 

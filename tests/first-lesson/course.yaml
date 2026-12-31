@@ -2,6 +2,7 @@ formatVersion: 1
 id: rust
 name: Rust
 summary: A small frozen course for the browser tests. Not part of the app.
+codeLanguage: rust
 units: [ownership]
 placement:
   - moves/use-after-move

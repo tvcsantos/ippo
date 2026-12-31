@@ -13,6 +13,8 @@ Every mode uses the same course. `src/domain/learning/resolve.ts` adapts it:
 | `transition`  | Language transition   | All steps for this mode                     | As above, plus comparisons |
 | `refresher`   | Refresher             | Exercises only, with "Remind me" on request | The `experienced` variant  |
 
+These are the names in programming courses. In courses on other subjects, `experienced` is called "Some experience", and `transition` isn't offered. See `src/screens/modes.ts`.
+
 If a variant is missing, the main text appears. If a comparison is missing, nothing appears in its place.
 
 ## Mastery

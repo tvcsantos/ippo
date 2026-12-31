@@ -1,0 +1,5 @@
+formatVersion: 1
+id: tea
+name: Tea
+summary: A small course that isn't about programming, for testing. Not part of the app.
+units: [basics]

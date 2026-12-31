@@ -19,6 +19,7 @@ export const course: Course = {
   id: 'rust',
   name: 'Rust',
   summary: 'Summary',
+  codeLanguage: 'rust',
   concepts: [
     { id: 'a', prerequisites: [] },
     { id: 'b', prerequisites: ['a'] },

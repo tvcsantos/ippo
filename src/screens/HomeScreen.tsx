@@ -13,7 +13,7 @@ import { Stones } from '../ui/Stones.tsx';
 import { NextStepCard } from './home/NextStepCard.tsx';
 import { Suggestions } from './home/Suggestions.tsx';
 import styles from './HomeScreen.module.css';
-import { modeDescriptions } from './modes.ts';
+import { modeDescriptionsFor } from './modes.ts';
 
 interface HomeScreenProps {
   course: Course;
@@ -32,8 +32,8 @@ export function HomeScreen({ course, settings }: HomeScreenProps) {
         <div>
           <StepHeading>{course.name}</StepHeading>
           <p>
-            {modeDescriptions[settings.mode].name} ·{' '}
-            <a href={routeHash({ name: 'languages' })}>Languages</a>
+            {modeDescriptionsFor(course)[settings.mode].name} ·{' '}
+            <a href={routeHash({ name: 'courses' })}>Courses</a>
           </p>
         </div>
         <Koishi mood={reached ? 'happy' : 'calm'} size={80} />

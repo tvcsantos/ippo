@@ -1,6 +1,13 @@
-import type { Course, Exercise, Lesson, Step } from './schema.ts';
+import {
+  learningModes,
+  type Course,
+  type Exercise,
+  type LearningMode,
+  type Lesson,
+  type Step,
+} from './schema.ts';
 
-/** Identifies a step within a language, such as "moves/keep-both". */
+/** Identifies a step within a course, such as "moves/keep-both". */
 export function stepRef(lessonId: string, stepId: string): string {
   return `${lessonId}/${stepId}`;
 }
@@ -25,6 +32,13 @@ export function findExercise(course: Course, ref: string) {
     .filter(isExercise)
     .find((step) => step.id === stepId);
   return lesson && exercise ? { lesson, exercise } : undefined;
+}
+
+/** Comparisons are between programming languages, so other courses skip them. */
+export function modesFor(course: Course): LearningMode[] {
+  return learningModes.filter(
+    (mode) => mode !== 'transition' || course.codeLanguage !== undefined,
+  );
 }
 
 /** Languages with at least one comparison in the course. */

@@ -4,8 +4,8 @@ import { expect, test } from 'vitest';
 import { z } from 'zod';
 import {
   conceptSchema,
+  courseSchema,
   exerciseSchema,
-  languageSchema,
   lessonSchema,
   unitSchema,
 } from '../../src/domain/content/schema.ts';
@@ -20,13 +20,13 @@ async function examples(page: string): Promise<unknown[]> {
 }
 
 test('the guide to adding content has valid examples', async () => {
-  const [concepts, unit, lesson, exercises, comparison, language, ...rest] =
+  const [concepts, unit, lesson, exercises, comparison, newCourse, ...rest] =
     await examples('add-content');
   z.array(conceptSchema).parse(concepts);
   unitSchema.parse(unit);
   lessonSchema.parse(lesson);
   z.array(exerciseSchema).parse(exercises);
-  languageSchema.parse(language);
+  courseSchema.parse(newCourse);
   expect(comparison).toHaveProperty('comparisons.kotlin.body');
   expect(rest).toEqual([]);
 });

@@ -23,7 +23,7 @@ Learners share one lesson, and see a version of it that suits them.
 
 | Mode          | What they see                                                         |
 | ------------- | --------------------------------------------------------------------- |
-| `scratch`     | The main text. Write it for someone who has never programmed.         |
+| `scratch`     | The main text. Write it for someone who is new to the subject.        |
 | `experienced` | The `experienced` variant: shorter, more precise, with the real terms |
 | `transition`  | The same as `experienced`, plus comparisons with a language they know |
 | `refresher`   | Only the exercises. The explanation opens on request.                 |
@@ -31,6 +31,8 @@ Learners share one lesson, and see a version of it that suits them.
 - Give every explanation an `experienced` variant, unless the main text suits everyone.
 - Use `modes` to keep a step out of the others, for example a hard exercise that beginners shouldn't get.
 - Comparisons are extras. The lesson must make sense without them.
+
+Courses that aren't about programming don't have the `transition` mode.
 
 ## Text
 
@@ -51,6 +53,8 @@ Learners share one lesson, and see a version of it that suits them.
 | `predict-output`  | Following a program step by step            |
 | `reorder-code`    | When the order of the lines matters         |
 | `match-pairs`     | Telling similar things apart                |
+
+The three about code, `fill-code`, `predict-output` and `reorder-code`, are only for programming courses.
 
 - **Wrong options** should be mistakes that real learners make.
 - **Feedback** says where to look again, without giving the answer away.

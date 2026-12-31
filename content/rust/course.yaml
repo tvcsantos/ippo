@@ -2,6 +2,7 @@ formatVersion: 1
 id: rust
 name: Rust
 summary: A fast language that catches memory mistakes before your program runs.
+codeLanguage: rust
 units: [foundations, ownership]
 placement:
   - constants/constant-from-variable

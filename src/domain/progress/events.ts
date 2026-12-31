@@ -24,6 +24,7 @@ export const progressEventSchema = z.discriminatedUnion('type', [
     ...base,
     type: z.literal('session-started'),
     sessionId: z.string().min(1),
+    /** The course's ID. The name is older than courses on other subjects. */
     language: z.string(),
     mode: learningModeSchema,
     familiarLanguage: z.string().optional(),

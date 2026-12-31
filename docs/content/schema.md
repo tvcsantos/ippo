@@ -10,18 +10,21 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 - **Text:** can't be empty. `` `code` `` and `**bold**` work. An empty line starts a new paragraph in longer texts, such as `body` and `explanation`.
 - **Mode:** `scratch`, `experienced`, `transition` or `refresher`.
 
-## Language
+## Course
 
-`language.yaml`
+`course.yaml`
 
-| Field           | Required | Meaning                                                  |
-| --------------- | -------- | -------------------------------------------------------- |
-| `formatVersion` | Yes      | Always `1`                                               |
-| `id`            | Yes      | Also the name used to colour the code                    |
-| `name`          | Yes      | Shown to learners                                        |
-| `summary`       | Yes      | One sentence for the catalogue                           |
-| `units`         | Yes      | Unit IDs in order                                        |
-| `placement`     | No       | Exercises for the placement quiz, as `lesson-id/step-id` |
+| Field           | Required | Meaning                                                     |
+| --------------- | -------- | ----------------------------------------------------------- |
+| `formatVersion` | Yes      | Always `1`                                                  |
+| `id`            | Yes      | Permanent, and different from every other course            |
+| `name`          | Yes      | Shown to learners                                           |
+| `summary`       | Yes      | One sentence for the catalogue                              |
+| `codeLanguage`  | No       | The language of the code, such as `rust`, by its Shiki name |
+| `units`         | Yes      | Unit IDs in order                                           |
+| `placement`     | No       | Exercises for the placement quiz, as `lesson-id/step-id`    |
+
+Leave out `codeLanguage` if the course isn't about programming. The app then describes the modes in general words and doesn't offer `transition`. Such a course can't have snippets or comparisons, so `fill-code`, `predict-output` and `reorder-code` aren't available.
 
 ## Concepts
 
@@ -29,7 +32,7 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 
 | Field           | Required | Meaning                       |
 | --------------- | -------- | ----------------------------- |
-| `id`            | Yes      | Unique in the language        |
+| `id`            | Yes      | Unique in the course          |
 | `name`          | Yes      | Shown in practice and profile |
 | `summary`       | Yes      | One sentence                  |
 | `prerequisites` | No       | Concepts to learn first       |
@@ -49,15 +52,15 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 
 `units/<unit>/<lesson>.yaml`
 
-| Field      | Required | Meaning                                                 |
-| ---------- | -------- | ------------------------------------------------------- |
-| `id`       | Yes      | The same as the file's name, and unique in the language |
-| `title`    | Yes      | Shown on the path                                       |
-| `summary`  | Yes      | What the learner will be able to do                     |
-| `minutes`  | Yes      | From 3 to 10                                            |
-| `concepts` | Yes      | Every concept used by its exercises                     |
-| `review`   | Yes      | `unreviewed` or `reviewed`                              |
-| `steps`    | Yes      | Explanations and exercises in order                     |
+| Field      | Required | Meaning                                               |
+| ---------- | -------- | ----------------------------------------------------- |
+| `id`       | Yes      | The same as the file's name, and unique in the course |
+| `title`    | Yes      | Shown on the path                                     |
+| `summary`  | Yes      | What the learner will be able to do                   |
+| `minutes`  | Yes      | From 3 to 10                                          |
+| `concepts` | Yes      | Every concept used by its exercises                   |
+| `review`   | Yes      | `unreviewed` or `reviewed`                            |
+| `steps`    | Yes      | Explanations and exercises in order                   |
 
 ## Every step
 
@@ -279,5 +282,6 @@ The check also reports:
 - concepts that depend on each other in a circle
 - a lesson that comes before one it builds on
 - a lesson file that isn't listed in `unit.yaml`
-- a lesson without an exercise for one of the modes
+- a lesson without an exercise for one of the course's modes
 - a comparison with a language that Ippo doesn't know
+- code or a comparison in a course without a `codeLanguage`

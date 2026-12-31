@@ -11,16 +11,16 @@ export type MainScreen = (typeof mainScreens)[number];
 
 /** Hash-based addresses work on any static host without server rules. */
 export type Route =
-  | { name: MainScreen | 'languages' }
-  | { name: 'enrol'; language: string }
+  | { name: MainScreen | 'courses' }
+  | { name: 'enrol'; course: string }
   | { name: 'session'; id: string };
 
 export function parseRoute(hash: string): Route {
   const [name, id, ...rest] = hash.replace(/^#?\/?/, '').split('/');
   if (rest.length === 0) {
     if (name === 'session' && id) return { name, id };
-    if (name === 'languages') {
-      return id ? { name: 'enrol', language: id } : { name };
+    if (name === 'courses') {
+      return id ? { name: 'enrol', course: id } : { name };
     }
     const screen = mainScreens.find((other) => other === name);
     if (screen && !id) return { name: screen };
@@ -35,7 +35,7 @@ export function routeHash(route: Route): string {
     case 'session':
       return `#/session/${route.id}`;
     case 'enrol':
-      return `#/languages/${route.language}`;
+      return `#/courses/${route.course}`;
     default:
       return `#/${route.name}`;
   }

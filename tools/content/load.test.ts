@@ -112,7 +112,7 @@ it.each([
   ],
   [
     'an unknown placement exercise',
-    'language.yaml',
+    'course.yaml',
     'moves/second-call',
     'moves/gone',
     'placement quiz: unknown exercise "moves/gone"',
@@ -145,6 +145,19 @@ it('reports every problem at once', async () => {
   expect(error).toBeInstanceOf(ContentError);
   expect((error as ContentError).problems.join('\n')).toMatch(
     /concepts\.yaml[^]*moves\.yaml/,
+  );
+});
+
+it('accepts a course that is not about programming', async () => {
+  const { course } = await loadCourse('tests/general');
+  expect(course.codeLanguage).toBeUndefined();
+  expect(await highlightCourse(course)).toEqual({});
+});
+
+it('rejects code in a course without a code language', async () => {
+  await change('course.yaml', 'codeLanguage: rust\n', '');
+  await expect(loadCourse(directory)).rejects.toThrow(
+    'step "moves/follow-the-move": code and comparisons need a "codeLanguage"',
   );
 });
 

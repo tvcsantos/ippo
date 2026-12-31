@@ -25,7 +25,7 @@ export default defineConfig({
       manifest: {
         name: 'Ippo',
         short_name: 'Ippo',
-        description: 'Learn programming languages one small step at a time.',
+        description: 'Learn anything one small step at a time.',
         display: 'standalone',
         background_color: '#f2f4f5',
         theme_color: '#f2f4f5',

@@ -6,7 +6,7 @@ Thank you for helping. You don't need to be an expert, and you don't need to wri
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Say whether a lesson is correct and clear | [Review a lesson](#review-a-lesson-without-coding)                                                |
 | Report a mistake or a problem             | [Report a problem](#report-a-problem)                                                             |
-| Suggest a lesson or a language            | [Fill in the content form](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) |
+| Suggest a lesson or a course              | [Fill in the content form](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) |
 | Write a lesson, exercise or comparison    | [Add content](docs/content/add-content.md)                                                        |
 | Fix or improve the app                    | [Change the code](#change-the-code)                                                               |
 | Add a new kind of question                | [Add an exercise type](docs/contributing/add-exercise-type.md)                                    |
@@ -79,7 +79,7 @@ If you found nothing wrong, please say so. That counts too.
 
 ### When a lesson becomes reviewed
 
-A lesson changes to `review: reviewed` when someone who knows the language, and didn't write it, has found it correct, and the problems that were raised are fixed. Ippo then stops labelling it "Not yet reviewed by the community".
+A lesson changes to `review: reviewed` when someone who knows the subject, and didn't write it, has found it correct, and the problems that were raised are fixed. Ippo then stops labelling it "Not yet reviewed by the community".
 
 ## Fix a small mistake on GitHub
 

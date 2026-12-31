@@ -100,7 +100,7 @@ test('the catalogue and problem reports lead to the right places', async ({
   page,
 }) => {
   await startCourse(page, 'Refresher');
-  await page.getByRole('link', { name: 'Languages' }).click();
+  await page.getByRole('link', { name: 'Courses' }).click();
   await press(page, 'Continue Rust');
   await press(page, 'Start lesson');
   await expect(page.getByText('Not yet reviewed')).toBeVisible();

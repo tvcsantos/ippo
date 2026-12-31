@@ -11,7 +11,7 @@ import type { LearnerContext } from './domain/learning/resolve.ts';
 import type { Session } from './domain/progress/derive.ts';
 import { EnrolScreen } from './screens/EnrolScreen.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
-import { LanguagesScreen } from './screens/LanguagesScreen.tsx';
+import { CoursesScreen } from './screens/CoursesScreen.tsx';
 import { OnboardingScreen } from './screens/OnboardingScreen.tsx';
 import { PathScreen } from './screens/PathScreen.tsx';
 import { PracticeScreen } from './screens/PracticeScreen.tsx';
@@ -56,8 +56,8 @@ const screenTitles: Record<Route['name'], string> = {
   practice: 'Practice',
   profile: 'Profile',
   settings: 'Settings',
-  languages: 'Languages',
-  enrol: 'New language',
+  courses: 'Courses',
+  enrol: 'New course',
   // Shown when the session no longer exists, which opens home.
   session: 'Home',
 };
@@ -128,11 +128,11 @@ function MainScreen({ route, course, settings }: MainScreenProps) {
       return <ProfileScreen course={course} />;
     case 'settings':
       return <SettingsScreen course={course} settings={settings} />;
-    case 'languages':
-      return <LanguagesScreen />;
+    case 'courses':
+      return <CoursesScreen />;
     case 'enrol': {
-      const chosen = findCourse(route.language);
-      return chosen ? <EnrolScreen course={chosen} /> : <LanguagesScreen />;
+      const chosen = findCourse(route.course);
+      return chosen ? <EnrolScreen course={chosen} /> : <CoursesScreen />;
     }
     default:
       return <HomeScreen course={course} settings={settings} />;

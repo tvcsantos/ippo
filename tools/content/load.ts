@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import {
   conceptSchema,
-  languageSchema,
+  courseSchema,
   lessonSchema,
   unitSchema,
   type Course,
@@ -28,7 +28,7 @@ export interface LoadedCourse {
   files: string[];
 }
 
-/** Reads and validates one language folder. */
+/** Reads and validates one course folder. */
 export async function loadCourse(directory: string): Promise<LoadedCourse> {
   const files: string[] = [];
   const problems: string[] = [];
@@ -59,11 +59,11 @@ export async function loadCourse(directory: string): Promise<LoadedCourse> {
     return undefined;
   }
 
-  const language = await read(['language.yaml'], languageSchema);
+  const details = await read(['course.yaml'], courseSchema);
   const concepts = await read(['concepts.yaml'], z.array(conceptSchema));
   const units: Unit[] = [];
 
-  for (const unitId of language?.units ?? []) {
+  for (const unitId of details?.units ?? []) {
     const unit = await read(['units', unitId, 'unit.yaml'], unitSchema);
     if (!unit) continue;
     checkId(`units/${unitId}/unit.yaml`, unitId, unit.id);
@@ -95,11 +95,19 @@ export async function loadCourse(directory: string): Promise<LoadedCourse> {
   }
 
   // References can only be checked once every file could be read.
-  if (problems.length > 0 || !language || !concepts) {
+  if (problems.length > 0 || !details || !concepts) {
     throw new ContentError(problems);
   }
-  const { id, name, summary, placement } = language;
-  const course = { id, name, summary, concepts, units, placement };
+  const { id, name, summary, codeLanguage, placement } = details;
+  const course = {
+    id,
+    name,
+    summary,
+    codeLanguage,
+    concepts,
+    units,
+    placement,
+  };
   const found = findProblems(course);
   if (found.length > 0) throw new ContentError(found);
   return { course, files };

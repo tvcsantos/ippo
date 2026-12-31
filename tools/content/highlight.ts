@@ -20,11 +20,14 @@ const theme = createCssVariablesTheme({ variablePrefix: '--code-' });
 
 /** Highlights every piece of code in a course ahead of time. */
 export async function highlightCourse(course: Course): Promise<Highlights> {
+  const { codeLanguage } = course;
+  // The validator makes sure that these courses contain no code.
+  if (codeLanguage === undefined) return {};
   const steps = course.units.flatMap((unit) =>
     unit.lessons.flatMap((lesson) => lesson.steps),
   );
   const languages = new Set([
-    course.id,
+    codeLanguage,
     ...steps.flatMap((step) => Object.keys(step.comparisons ?? {})),
   ]);
   const highlighter = await createHighlighter({
@@ -73,15 +76,15 @@ export async function highlightCourse(course: Course): Promise<Highlights> {
 
   for (const step of steps) {
     if (step.type === 'reorder-code') {
-      addBlocks(course.id, step);
+      addBlocks(codeLanguage, step);
     } else if (step.type === 'fill-code') {
-      add(course.id, step.snippet.code, step.blanks);
+      add(codeLanguage, step.snippet.code, step.blanks);
     } else if ('snippet' in step && step.snippet) {
-      add(course.id, step.snippet.code);
+      add(codeLanguage, step.snippet.code);
     }
     if (step.type === 'explanation') {
       for (const variant of Object.values(step.variants ?? {})) {
-        if (variant?.snippet) add(course.id, variant.snippet.code);
+        if (variant?.snippet) add(codeLanguage, variant.snippet.code);
       }
     }
     for (const [lang, comparison] of Object.entries(step.comparisons ?? {})) {

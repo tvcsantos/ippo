@@ -4,7 +4,7 @@ This plan covers the first public release. [PRD.md](PRD.md) describes the full p
 
 ## 1. What we are building
 
-Ippo is an open-source web app for learning programming languages in short daily lessons, starting with Rust. Anyone can open a link and start learning without an account. It can be added to a phone or desktop and works offline.
+Ippo is an open-source web app for learning any subject in short daily lessons. Programming languages come first, starting with Rust. Anyone can open a link and start learning without an account. It can be added to a phone or desktop and works offline.
 
 **Hard rule: it costs nothing to run.** There is no server, paid service, app store or custom domain.
 
@@ -13,6 +13,7 @@ Ippo is an open-source web app for learning programming languages in short daily
 | Topic         | Decision                                              |
 | ------------- | ----------------------------------------------------- |
 | Audience      | Anyone who wants to learn; open to contributors       |
+| Subjects      | Any; the first release only has Rust                  |
 | Devices       | Phone and desktop equally                             |
 | App type      | Installable web app (PWA); installing is optional     |
 | Stack         | React, TypeScript, Vite                               |
@@ -40,7 +41,8 @@ Ippo is an open-source web app for learning programming languages in short daily
 
 **Later**
 
-- Rust units 3 to 8, then other languages
+- Rust units 3 to 8, then other courses, on programming and other subjects
+- Exercise types for filling in words and ordering items, without code
 - Achievements, daily challenges, personal bests
 - Remaining exercise types, including writing code freely
 - Code execution, accounts, sync, leaderboards, notifications, AI features
@@ -92,7 +94,7 @@ Progress is stored as an **append-only list of events**, such as "exercise answe
 
 - **Import merges safely.** It combines two histories and drops duplicate IDs, so using a phone and a desktop loses nothing.
 - **Rules can improve.** Changing a formula means recalculating, not migrating.
-- **Modes can change freely.** Mastery belongs to a language and concept, not to a mode.
+- **Modes can change freely.** Mastery belongs to a course and concept, not to a mode.
 
 Preferences are stored separately, and the most recent change wins on import. Export files carry a format version and are fully validated before anything is written.
 
@@ -102,9 +104,9 @@ Browsers may delete stored data. Ippo will request persistent storage, encourage
 
 ## 5. Course content
 
-Each language has metadata, a concept list with prerequisites, units and lessons. A lesson is an ordered list of steps, each an explanation, a code example or an exercise.
+Each course has metadata, a concept list with prerequisites, units and lessons. A lesson is an ordered list of steps, each an explanation, a code example or an exercise.
 
-There is **one curriculum per language**. Modes select and adapt steps:
+There is **one curriculum per course**. Modes select and adapt steps:
 
 | Mode                  | How it adapts the course                                               |
 | --------------------- | ---------------------------------------------------------------------- |
@@ -112,6 +114,8 @@ There is **one curriculum per language**. Modes select and adapt steps:
 | Experienced Developer | Skips fundamentals; uses concise explanations                          |
 | Language Transition   | Experienced path plus comparisons with the familiar language           |
 | Refresher             | Starts with exercises; shows explanations after mistakes or on request |
+
+These are the names in programming courses. In other subjects, Experienced Developer is called Some Experience, and there is no Language Transition.
 
 Comparisons are optional additions to a step, keyed by source language. If one is missing, the standard explanation appears. Kotlin is the first source language.
 
@@ -196,3 +200,4 @@ We target WCAG 2.2 AA and design for a 360 px wide screen first. Code scrolls in
 
 1. **Licences:** MIT for the code and CC BY-SA 4.0 for the lessons in `content/`.
 2. **Mascot:** Koishi (小石, "pebble"), a small mossy stone that matches the stepping stones.
+3. **Any subject:** the goal grew from programming languages to any subject after the first release. A course about programming names its `codeLanguage`; any other course leaves it out, and can't contain code or comparisons. Saved progress still calls a course a `language`, because renaming it would break existing progress and backups for no benefit to learners.

@@ -5,8 +5,8 @@ it.each<Route>([
   { name: 'home' },
   { name: 'path' },
   { name: 'settings' },
-  { name: 'languages' },
-  { name: 'enrol', language: 'rust' },
+  { name: 'courses' },
+  { name: 'enrol', course: 'rust' },
   { name: 'session', id: 'abc123' },
 ])('opens its own address: %o', (route) => {
   expect(parseRoute(routeHash(route))).toEqual(route);

@@ -26,7 +26,10 @@ interface SessionScreenProps {
 export function SessionScreen({ course, session }: SessionScreenProps) {
   return (
     <HighlightsContext
-      value={{ language: course.id, code: highlights[course.id] ?? {} }}
+      value={{
+        language: course.codeLanguage ?? '',
+        code: highlights[course.id] ?? {},
+      }}
     >
       {session.completed && session.start.content.kind === 'placement' ? (
         <PlacementResult course={course} session={session} />

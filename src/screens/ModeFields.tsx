@@ -1,16 +1,12 @@
-import { comparisonLanguages } from '../domain/content/course.ts';
+import { comparisonLanguages, modesFor } from '../domain/content/course.ts';
 import {
   familiarLanguages,
   languageName,
 } from '../domain/content/languages.ts';
-import {
-  learningModes,
-  type Course,
-  type LearningMode,
-} from '../domain/content/schema.ts';
+import type { Course, LearningMode } from '../domain/content/schema.ts';
 import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
 import { SelectField } from '../ui/SelectField.tsx';
-import { modeDescriptions } from './modes.ts';
+import { modeDescriptionsFor } from './modes.ts';
 
 export interface ModeChoice {
   mode: LearningMode | null;
@@ -20,7 +16,7 @@ export interface ModeChoice {
 export const initialModeChoice: ModeChoice = { mode: null, familiar: 'kotlin' };
 
 /** The settings to save for a course. */
-export function languageSettings(mode: LearningMode, familiar: string) {
+export function courseSettings(mode: LearningMode, familiar: string) {
   return { mode, ...(mode === 'transition' && { familiarLanguage: familiar }) };
 }
 
@@ -33,6 +29,7 @@ interface ModeFieldsProps {
 /** Chooses how to learn a course. */
 export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
   const { mode, familiar } = value;
+  const descriptions = modeDescriptionsFor(course);
   const compared = comparisonLanguages(course);
   return (
     <>
@@ -43,10 +40,10 @@ export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
         onChange={(next) => {
           onChange({ ...value, mode: next });
         }}
-        options={learningModes.map((id) => ({
+        options={modesFor(course).map((id) => ({
           id,
-          label: modeDescriptions[id].name,
-          description: modeDescriptions[id].description,
+          label: descriptions[id].name,
+          description: descriptions[id].description,
         }))}
       />
       {mode === 'transition' && (
