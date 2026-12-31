@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.4.0](https://github.com/tvcsantos/ippo/compare/v0.3.0...v0.4.0) - 2026-12-31
+
+### ✨ Features
+
+- Add the digital logic unit and bullet lists in lessons ([c3b113f](https://github.com/tvcsantos/ippo/commit/c3b113f0a4a1a30b7d1542f484c76ca99042fc41))
+- Add the Electronics basics course ([f9a24e0](https://github.com/tvcsantos/ippo/commit/f9a24e027e8c35825acef91cb2e55127ad5ea862))
+- Add the transistors and switching unit ([aab5c43](https://github.com/tvcsantos/ippo/commit/aab5c43c362e2e3828a4aad8a10cc6eaedbe69ff))
+
 ## [0.3.0](https://github.com/tvcsantos/ippo/compare/v0.2.0...v0.3.0) - 2026-12-31
 
 ### ✨ Features
