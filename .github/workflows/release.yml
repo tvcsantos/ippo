@@ -1,0 +1,94 @@
+# Two-stage release: prepare writes the new version, changelog and release
+# notes without touching git; the job checks and builds the bumped tree; only
+# then does finalize commit, push and tag. A failed check leaves nothing
+# committed, pushed or tagged.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Preview the release without writing or pushing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # Push the release commit and tag, create the GitHub release
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    # Releases only come from main, even if started from another branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Full history for commit analysis
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Installed once for both stages: finalize reads the written version
+      # back through the plugin to check it against the plan.
+      - name: Install Versu plugin
+        run: npm i -g @versu/plugin-node@4
+
+      # Tag naming is set here only: finalize reuses it from the release state.
+      - name: Prepare release
+        id: prepare
+        uses: versuhq/versu@v6
+        with:
+          mode: prepare
+          dry-run: ${{ inputs.dry-run == true }}
+          strip-module-prefix: true
+          tag-version-prefix: v
+
+      # Versu has already updated package.json and package-lock.json. The
+      # formatted changelog goes into the release commit with them.
+      - name: Install dependencies and format the changelog
+        if: steps.prepare.outputs.bumped == 'true' && inputs.dry-run != true
+        run: |
+          npm ci
+          npx prettier --write CHANGELOG.md
+
+      # Build outputs must be git-ignored, or finalize commits them.
+      - name: Check and build the release
+        if: steps.prepare.outputs.bumped == 'true' && inputs.dry-run != true
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run check:content
+          npm run build:site
+
+      # Skipped on dry runs (a dry-run prepare saves no state) and when
+      # nothing was bumped.
+      - name: Finalize release
+        if: steps.prepare.outputs.bumped == 'true' && inputs.dry-run != true
+        uses: versuhq/versu@v6
+        with:
+          mode: finalize
+          create-releases: true
+          release-name: Ippo {version}
+
+      - name: Summary
+        if: steps.prepare.outputs.bumped == 'true'
+        env:
+          CHANGED: ${{ steps.prepare.outputs.changed-modules }}
+          DRY_RUN: ${{ inputs.dry-run == true }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then title="Would release"; else title="Released"; fi
+          echo "### $title" >> "$GITHUB_STEP_SUMMARY"
+          echo "$CHANGED" | jq -r '.[] | "- \(.name): \(.from) → \(.to)"' >> "$GITHUB_STEP_SUMMARY"
