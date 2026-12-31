@@ -1,0 +1,133 @@
+id: earthing
+title: What the earth wire does
+summary: Explain how an earth wire protects you from a broken device.
+minutes: 6
+concepts: [earthing]
+review: unreviewed
+
+steps:
+  - id: live-case
+    type: explanation
+    title: When the case becomes live
+    body: |
+      Inside a washing machine, a live wire works loose and touches the metal case. The machine may even keep running. What happens when you touch it?
+
+      Without an earth wire, the whole case is now at 230 V. It waits for someone to give it a path to the ground, and that could be you.
+
+      With an earth wire, the path is already there, and it has very little resistance. A large current flows through it at once, and a breaker or another safety switch cuts the power. The machine goes off before anyone has to touch it.
+    image:
+      file: earth-fault.svg
+      alt: A loose live wire touches the metal case of a machine. The current goes through the case and back along the earth wire.
+      caption: The earth wire gives the fault a safe path.
+    variants:
+      experienced:
+        title: Clearing an earth fault
+        body: |
+          When a live conductor touches an earthed case, the fault current flows through the **protective earth**. It must be large enough to trip the protection quickly, typically within 0.4 seconds for sockets at 230 V. Until then, the earth connection keeps the voltage of the case lower.
+
+          In some supply systems, the earth path goes through the actual soil. Its resistance is too high to trip a breaker, so an RCD is essential there.
+
+  - id: without-earth
+    type: multiple-choice
+    concepts: [earthing]
+    difficulty: 2
+    prompt: A live wire touches the metal case of a machine that has no earth connection. Nobody is touching it. What happens?
+    options:
+      - id: trips
+        text: The breaker trips at once
+        feedback: Is there a complete path for a large current?
+      - id: waits
+        text: Nothing you can see, but the case is at about 230 V
+      - id: drains
+        text: The electricity drains away through the air
+        feedback: Is air a conductor or an insulator?
+    answer: waits
+    hint: Look for a complete loop. Is there one before somebody touches the case?
+    explanation: Without a path, no fault current flows, so nothing trips. The danger stays invisible until a person completes the path.
+    explainedBy: live-case
+
+  - id: why-low-resistance
+    type: multiple-choice
+    concepts: [earthing]
+    difficulty: 2
+    prompt: Why must the earth wire have a very low resistance?
+    options:
+      - id: large-current
+        text: So that a fault causes a current large enough to cut the power quickly
+      - id: save-energy
+        text: So that the device uses less energy
+        feedback: How much current flows in the earth wire while the device works normally?
+      - id: keep-out
+        text: So that no current can ever enter it
+        feedback: Which would keep current out, a low resistance or a high one?
+    answer: large-current
+    hint: Use Ohm's law with 230 V and a small resistance.
+    explanation: With 230 V, a low resistance gives a large current, and that makes the protection react at once. It also gives the current a much better path than your body.
+    explainedBy: live-case
+
+  - id: double-insulation
+    type: explanation
+    title: Why some plugs have no earth
+    body: |
+      A phone charger or a hairdryer often has a plug without an earth contact. Is that dangerous?
+
+      No, if it's built for it. Such devices have **double insulation**: two layers of protection between the live parts and your hands, usually with a plastic case. A symbol on the label shows it, a small square inside a larger one.
+
+      A device with an earth contact in its plug **needs** it. Never remove that contact, tape over it, or use an adapter that leaves it out. The device would seem to work normally, but its protection would be gone.
+    variants:
+      experienced:
+        title: Class I and class II
+        body: |
+          **Class I** devices have basic insulation and an earthed case. **Class II** devices have double or reinforced insulation and no earth, marked with a square inside a square. **Class III** devices run on a very low, safe voltage.
+
+          A missing earth on a class I device goes unnoticed, because nothing changes in normal use. The same is true of old sockets that have an earth contact with no wire behind it, so an electrician should test them.
+
+  - id: double-square
+    type: true-false
+    concepts: [earthing]
+    difficulty: 1
+    prompt: A hairdryer marked with a square inside a square must be plugged into an earthed socket to be safe.
+    answer: false
+    feedback: What does that symbol tell you about the way it's built?
+    hint: It has two layers of something.
+    explanation: The symbol means double insulation. Two layers keep the live parts away from you, so it needs no earth. It still must be kept away from water.
+    explainedBy: double-insulation
+
+  - id: earth-or-not
+    type: match-pairs
+    concepts: [earthing]
+    difficulty: 2
+    prompt: Match each device with its usual protection.
+    pairs:
+      - id: washing-machine
+        left: A washing machine with a metal case
+        right: An earth wire joined to the case
+      - id: phone-charger
+        left: A plastic phone charger
+        right: Two layers of insulation
+      - id: torch
+        left: A torch with two AA batteries
+        right: None needed, because the voltage is very low
+    start: [phone-charger, torch, washing-machine]
+    hint: Ask which one could put 230 V on metal that you touch.
+    explanation: Large metal cases are earthed, and small plastic devices are double insulated. 3 V can't drive a dangerous current through your body.
+    explainedBy: double-insulation
+
+  - id: cut-off-contact
+    type: multiple-choice
+    concepts: [earthing]
+    difficulty: 3
+    prompt: Someone uses an adapter without an earth contact, so that a metal toaster's plug fits an old socket. The toaster works perfectly. What is the problem?
+    options:
+      - id: no-problem
+        text: There is none, because the toaster works
+        feedback: The earth wire does nothing while all is well. When is it needed?
+      - id: more-power
+        text: The toaster now uses more energy
+        feedback: The earth wire carries no current in normal use, so what would change?
+      - id: silent-danger
+        text: If a live wire touches the case, the breaker won't notice
+    answer: silent-danger
+    hint: Imagine a fault inside, and look for the path of the current.
+    explanation: In normal use, you can't tell that the earth is missing. After a fault, the case would stay at 230 V, ready to give someone a shock. The old socket should be replaced by an electrician.
+    explainedBy: double-insulation

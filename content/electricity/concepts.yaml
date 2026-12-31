@@ -52,3 +52,29 @@
   name: Adapter labels
   summary: The label on an adapter says what it accepts, and what it gives to a device.
   prerequisites: [converting, power]
+
+# Unit 3: Electricity at home
+- id: three-wires
+  name: Live, neutral and earth
+  summary: Live and neutral carry the current. Earth is there for safety, and normally carries none.
+  prerequisites: [ac-and-dc]
+- id: home-circuits
+  name: Circuits at home
+  summary: A home is split into several circuits, each with its own limit.
+  prerequisites: [three-wires, power]
+- id: breakers
+  name: Fuses and breakers
+  summary: They cut off a circuit when its current is too large for the wires.
+  prerequisites: [home-circuits, resistance]
+- id: earthing
+  name: Earthing
+  summary: The earth wire keeps metal cases safe to touch when something breaks inside.
+  prerequisites: [breakers]
+- id: rcds
+  name: RCDs
+  summary: An RCD cuts the power when some of the current leaks away, for example through a person.
+  prerequisites: [earthing, current]
+- id: staying-safe
+  name: Staying safe
+  summary: Find out why the power went off, know when to call an electrician, and help in an emergency.
+  prerequisites: [rcds]

@@ -2,14 +2,14 @@ formatVersion: 1
 id: electricity
 name: Electricity basics
 summary: What voltage, current and power mean, and what happens when you plug something in.
-units: [foundations, ac-and-dc]
+units: [foundations, ac-and-dc, home]
 placement:
   - ohms-law/find-the-current
-  - power/hairdryer-current
   - energy/most-energy
-  - two-kinds-of-current/sort-the-sources
   - frequency/changes-each-second
   - transformers/doorbell
   - power-lines/ten-times-the-voltage
-  - converting/what-a-charger-does
   - adapter-labels/replacement-adapter
+  - breakers/slow-or-instant
+  - earthing/without-earth
+  - rcds/which-device-reacts

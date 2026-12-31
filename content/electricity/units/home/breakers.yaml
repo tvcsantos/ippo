@@ -1,0 +1,133 @@
+id: breakers
+title: Fuses and breakers
+summary: Tell an overload from a short circuit, and know what a breaker protects.
+minutes: 6
+concepts: [breakers]
+review: unreviewed
+
+steps:
+  - id: too-much-current
+    type: explanation
+    title: Cutting off in time
+    body: |
+      Wires in a wall can't tell you when they get too hot. Something has to watch the current and cut it off.
+
+      A **fuse** is a thin piece of wire that melts when the current is too large. It works once, then you replace it.
+
+      A **breaker** is a switch that turns itself off. This is called **tripping**. Once the problem is solved, you can switch it on again.
+
+      Both protect the **wires**, and so the home from fire. That's why the number on them must suit the wires. A 32 A breaker on wires made for 16 A would let them overheat without ever tripping.
+    variants:
+      experienced:
+        title: Overcurrent protection
+        body: |
+          **Fuses** melt, and **miniature circuit breakers** (MCBs) switch off mechanically. Either is chosen so that its rated current is no higher than what the cable can carry.
+
+          Fuses aren't outdated: they're cheap, fast at very large currents, and still common before the meter. British plugs contain one, to protect the thinner cable of the device.
+
+  - id: what-is-protected
+    type: multiple-choice
+    concepts: [breakers]
+    difficulty: 1
+    prompt: What does the 16 A breaker of a circuit mainly protect?
+    options:
+      - id: wires
+        text: The wires in the wall, from overheating
+      - id: person
+        text: Anyone who touches a live wire
+        feedback: Much less than 1 A through the body can kill. Would this breaker notice that?
+      - id: bill
+        text: You, from a high electricity bill
+        feedback: It lets 16 A flow for as long as you like. What happens above that?
+    answer: wires
+    hint: What gets hot when the current is too large?
+    explanation: The breaker acts when there's more current than the wires can safely carry. A dangerous shock takes far less current, so it needs another kind of protection.
+    explainedBy: too-much-current
+
+  - id: bigger-breaker
+    type: true-false
+    concepts: [breakers]
+    difficulty: 2
+    prompt: If a 16 A breaker keeps tripping, putting in a 25 A breaker is a good solution.
+    answer: false
+    feedback: The breaker would change. Would the wires?
+    hint: What was the 16 A chosen for?
+    explanation: The wires were made for 16 A. A larger breaker would let them overheat inside the wall. Use fewer devices on that circuit, or ask an electrician to find the cause.
+    explainedBy: too-much-current
+
+  - id: slow-and-fast
+    type: explanation
+    title: Two reasons to trip
+    body: |
+      A breaker watches for two different problems.
+
+      An **overload** is too many devices at once, for example 20 A on a 16 A circuit. The wires warm up slowly, so the breaker may wait for minutes. Inside, a strip of metal bends as it gets warm, until it releases the switch.
+
+      A **short circuit** is live touching neutral directly. The current jumps to hundreds of amps, and there's no time to wait. A small electromagnet pulls the switch open within about a hundredth of a second.
+
+      So the timing gives you a clue. If the breaker trips after a while, think of an overload. If it trips at once, think of a fault.
+    variants:
+      experienced:
+        title: Thermal and magnetic tripping
+        body: |
+          A breaker combines a **thermal** release, a bimetal strip for overloads, with a **magnetic** one for short circuits. A small overload can last a long time: at 1.13 times the rating, a standard breaker must hold for an hour, and at 1.45 times it must trip within an hour.
+
+          The letter before the rating says when the magnet acts. That's 3 to 5 times the rated current for type B, and 5 to 10 times for type C, which tolerates the rush when a motor starts.
+
+  - id: slow-or-instant
+    type: multiple-choice
+    concepts: [breakers]
+    difficulty: 2
+    prompt: A heater, an iron and a kettle run on one circuit. After about ten minutes, its breaker trips. What is the most likely reason?
+    options:
+      - id: short
+        text: A short circuit in one of them
+        feedback: How long does a breaker wait when hundreds of amps flow?
+      - id: overload
+        text: An overload
+      - id: old-breaker
+        text: The breaker has used up its energy
+        feedback: A breaker doesn't store energy. What was getting warmer during those minutes?
+    answer: overload
+    hint: Look at the time it took, and at the kind of devices.
+    explanation: Three devices that make heat need a lot of current together. The strip in the breaker warmed up slowly and then released the switch.
+    explainedBy: slow-and-fast
+
+  - id: match-the-problem
+    type: match-pairs
+    concepts: [breakers]
+    difficulty: 2
+    prompt: Match each situation on a 16 A circuit with what the breaker does.
+    pairs:
+      - id: normal
+        left: Devices take 12 A together
+        right: Stays on
+      - id: overload
+        left: Devices take 24 A together
+        right: Trips after a while
+      - id: short
+        left: Live and neutral touch in a damaged cable
+        right: Trips almost instantly
+    start: [short, normal, overload]
+    hint: Compare each current with 16 A. How far above it is it?
+    explanation: 12 A is within the limit. 24 A heats the wires over time, so the breaker trips after a delay. A short circuit is far more current, so it must be cut at once.
+    explainedBy: slow-and-fast
+
+  - id: trips-at-once
+    type: multiple-choice
+    concepts: [breakers]
+    difficulty: 3
+    prompt: A breaker trips the moment you plug in an old lamp, although nothing else is on. What should you do?
+    options:
+      - id: hold
+        text: Switch the breaker on again and hold it there
+        feedback: The breaker is protecting you from something. Has the cause gone away?
+      - id: unplug
+        text: Unplug the lamp and don't use it until it's repaired
+      - id: other-circuit
+        text: Plug the lamp into another circuit
+        feedback: Would the fault stay behind in the first socket, or come with the lamp?
+    answer: unplug
+    hint: One small lamp can't be an overload. What else trips a breaker at once?
+    explanation: A lamp needs very little current, so this is probably a short circuit in the lamp or its cable. It would trip the next breaker too, and could start a fire.
+    explainedBy: slow-and-fast

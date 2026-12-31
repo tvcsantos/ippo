@@ -1,0 +1,137 @@
+id: live-neutral-earth
+title: Live, neutral and earth
+summary: Say what each of the three wires behind a socket is for.
+minutes: 6
+concepts: [three-wires]
+review: unreviewed
+
+steps:
+  - id: three-jobs
+    type: explanation
+    title: Three wires, three jobs
+    body: |
+      A circuit needs two wires, one there and one back. So why do most sockets have three?
+
+      The **live** wire brings the push. In Europe, it's at about 230 V compared with the ground you stand on.
+
+      The **neutral** wire completes the loop. It's connected to the ground near the supply, so its voltage normally stays close to zero.
+
+      The **earth** wire is for safety. It connects the metal case of a device to the ground. Normally, no current flows in it.
+    image:
+      file: three-wires.svg
+      alt: Three wires join a socket to a metal lamp. The live and neutral wires are drawn as solid lines. The earth wire is dashed, because it normally carries no current.
+      caption: Live and neutral carry the current. Earth waits for a fault.
+    variants:
+      experienced:
+        title: Line, neutral and protective earth
+        body: |
+          The **live** wire, or line, alternates at about 230 V to earth. The **neutral** is the return, and is earthed at the supply, so it normally stays near 0 V. The **protective earth** carries current only during a fault, apart from tiny leakage currents.
+
+          Many homes get three live wires, called **phases**, whose waves are shifted by a third of a cycle. There are 230 V between each phase and neutral, and 400 V between two phases.
+
+  - id: match-the-wires
+    type: match-pairs
+    concepts: [three-wires]
+    difficulty: 1
+    prompt: Match each wire with its job.
+    pairs:
+      - id: live
+        left: Live
+        right: Brings the push of about 230 V
+      - id: neutral
+        left: Neutral
+        right: Completes the loop back to the supply
+      - id: earth
+        left: Earth
+        right: Keeps metal cases safe if something breaks
+    start: [earth, live, neutral]
+    hint: Two of them form the circuit. What is left for the third?
+    explanation: Current flows through live and neutral while a device works. Earth is needed only when something goes wrong.
+    explainedBy: three-jobs
+
+  - id: earth-current
+    type: multiple-choice
+    concepts: [three-wires]
+    difficulty: 1
+    prompt: A kettle works normally and takes 9 A. About how much current flows in its earth wire?
+    options:
+      - id: nine
+        text: 9 A
+        feedback: Which two wires form the loop?
+      - id: third
+        text: 3 A, because three wires share it
+        feedback: The wires don't share the work equally. What is each one for?
+      - id: none
+        text: Practically none
+    answer: none
+    hint: When is the earth wire needed?
+    explanation: The 9 A flow through the live and neutral wires. The earth wire only carries current when there's a fault.
+    explainedBy: three-jobs
+
+  - id: colours-and-switches
+    type: explanation
+    title: Colours, and what "off" means
+    body: |
+      In modern European cables, live is usually brown, neutral is blue, and earth is green and yellow. Older homes can have other colours, and people make mistakes. So a colour is a clue, never proof that a wire is safe.
+
+      A light switch should break the live wire. Then the lamp has no push when it's off. If someone put the switch in the neutral wire, the lamp would still go out, but the parts inside would stay at 230 V.
+
+      That's why a switched-off lamp isn't safe to repair. Even to change a bulb, first turn off its circuit at the fuse box, or unplug the lamp.
+
+      Work on the wiring itself is for an electrician.
+    variants:
+      experienced:
+        title: Colour codes and switching the live
+        body: |
+          The European code is brown, black or grey for live conductors, blue for neutral, and green-yellow for earth. Older installations and other countries differ, so electricians test that a circuit is dead before they touch it.
+
+          Switches belong in the live conductor. With a switched neutral, the lampholder stays live when off. Plugs that fit both ways round, common in much of Europe, mean that a device can't know which contact is live. That's one reason to unplug it, and not just switch it off.
+
+  - id: colour-proof
+    type: true-false
+    concepts: [three-wires]
+    difficulty: 1
+    prompt: If a wire in your wall is blue, you can be sure that it's safe to touch.
+    answer: false
+    feedback: How old could the wiring be, and who might have installed it?
+    hint: Is the colour a promise, or only a convention?
+    explanation: Blue is normally neutral, but old wiring and mistakes exist. Neutral also carries current, and can become dangerous when something is broken.
+    explainedBy: colours-and-switches
+
+  - id: wrong-switch
+    type: multiple-choice
+    concepts: [three-wires]
+    difficulty: 3
+    prompt: A lamp's switch was installed in the neutral wire by mistake. The switch is off and the lamp is dark. What is true?
+    options:
+      - id: still-live
+        text: Parts inside the lamp are still at about 230 V
+      - id: safe
+        text: The lamp is safe to touch inside, because no current flows
+        feedback: No current flows for now. What would happen if your body completed a path to the ground?
+      - id: glows
+        text: The lamp must still glow a little
+        feedback: Is the loop through the lamp complete?
+    answer: still-live
+    hint: Which wire still reaches the lamp?
+    explanation: The loop is broken, so the lamp is dark. But the live wire still reaches it, and anyone who touches it gives the current a path to the ground.
+    explainedBy: colours-and-switches
+
+  - id: changing-a-bulb
+    type: multiple-choice
+    concepts: [three-wires]
+    difficulty: 2
+    prompt: You want to change the bulb in a ceiling lamp. What is the safest way to start?
+    options:
+      - id: wall-switch
+        text: Turn it off at the wall switch only
+        feedback: Can you be sure which wire that switch breaks?
+      - id: fuse-box
+        text: Turn off its circuit at the fuse box
+      - id: rubber-gloves
+        text: Leave it on and wear rubber gloves
+        feedback: Gloves can have holes. Is there a way to remove the danger itself?
+    answer: fuse-box
+    hint: Which choice removes the voltage, whatever mistakes were made in the wiring?
+    explanation: Turning off the circuit removes the push from the lamp, even if its switch was installed in the wrong wire. Then check that the lamp stays dark, and let the bulb cool down.
+    explainedBy: colours-and-switches

@@ -1,0 +1,135 @@
+id: rcds
+title: The switch that protects you
+summary: Explain how an RCD notices a dangerous leak, and what it can't do.
+minutes: 6
+concepts: [rcds]
+review: unreviewed
+
+steps:
+  - id: compare-the-currents
+    type: explanation
+    title: What goes out must come back
+    body: |
+      A shock at home can kill with less than 0.1 A. A 16 A breaker would never notice such a small current. So what protects a person?
+
+      An **RCD** does, short for residual current device. It compares the current that goes out through live with the current that comes back through neutral. Normally, they're the same.
+
+      If some is missing, it's leaking away somewhere, perhaps through a person to the ground. When about 0.03 A is missing, the RCD cuts the power within a fraction of a second.
+
+      You may still feel a shock. But it's normally cut off before it can stop your heart.
+    image:
+      file: rcd.svg
+      alt: An RCD sends 10 A to a device through the live wire. Only 9.97 A comes back through the neutral wire. The missing 0.03 A flows from the device to the ground.
+      caption: The RCD notices that 0.03 A is missing.
+    variants:
+      experienced:
+        title: Residual current
+        body: |
+          In an **RCD**, live and neutral pass through the same magnetic core in opposite directions, so their fields cancel. A difference, the **residual current**, creates a field that releases the switch.
+
+          For protecting people, the rating is usually 30 mA. The device must trip somewhere between 15 and 30 mA, within 0.3 seconds at 30 mA and much faster at larger currents. An **RCBO** combines an RCD and a breaker in one unit.
+
+  - id: how-it-knows
+    type: multiple-choice
+    concepts: [rcds]
+    difficulty: 1
+    prompt: How does an RCD know that something is wrong?
+    options:
+      - id: too-large
+        text: The current is larger than the wires can carry
+        feedback: That's what a breaker watches for. What does an RCD compare?
+      - id: difference
+        text: Less current comes back than goes out
+      - id: senses-people
+        text: It senses when a person comes close to a wire
+        feedback: It only measures current. Which two currents does it look at?
+    answer: difference
+    hint: What should be true of the currents in live and neutral?
+    explanation: In a healthy circuit, all the current that goes out comes back. A difference means that some is taking another path.
+    explainedBy: compare-the-currents
+
+  - id: leak-size
+    type: multiple-choice
+    concepts: [rcds]
+    difficulty: 2
+    prompt: A circuit has an RCD that trips at 0.03 A. 6.00 A goes out through live, and 5.95 A comes back through neutral. What does the RCD do?
+    options:
+      - id: stays-on
+        text: It stays on, because 6 A is a normal current
+        feedback: An RCD doesn't judge the size of the current. Work out what is missing.
+      - id: trips
+        text: It trips
+      - id: waits
+        text: It waits until the wires get warm
+        feedback: Which device reacts to warmth?
+    answer: trips
+    hint: Subtract the two currents.
+    explanation: 0.05 A is missing, which is more than 0.03 A. It could be flowing through a person, so the RCD cuts the power at once.
+    explainedBy: compare-the-currents
+
+  - id: limits
+    type: explanation
+    title: What an RCD can't do
+    body: |
+      An RCD isn't a replacement for a breaker. With too many devices on a circuit, all the current still comes back, so the RCD sees nothing wrong. A home needs both.
+
+      It also can't help if you touch live and neutral at the same time. The current then goes out and comes back through you, just as it would through a lamp.
+
+      And it can fail without a sign. That's why it has a **test button**, which creates a small leak on purpose. Press it as often as the instructions say, usually every few months. The power should go off at once. If it doesn't, call an electrician.
+    variants:
+      experienced:
+        title: Limits and testing
+        body: |
+          An RCD without overcurrent protection reacts neither to an overload nor to a short circuit between live and neutral. It also doesn't limit the size of a shock, only how long it lasts.
+
+          The **test button** checks the mechanism, not the earth connection of the home, which needs a measurement. Old homes may have no RCD at all, or only one rated at 300 mA, which protects against fire but not people. Adding a 30 mA one is among the most useful upgrades.
+
+  - id: which-device-reacts
+    type: match-pairs
+    concepts: [rcds]
+    difficulty: 2
+    prompt: A circuit has a 16 A breaker and a 0.03 A RCD. Match each problem with what cuts the power.
+    pairs:
+      - id: overload
+        left: Three heaters run at once
+        right: The breaker, after a while
+      - id: leak
+        left: A person touches a live wire while standing on the ground
+        right: The RCD, almost at once
+      - id: both-wires
+        left: A person holds live in one hand and neutral in the other, and stands on dry wood
+        right: Probably neither
+    start: [both-wires, overload, leak]
+    hint: For each one, ask whether the current is too large, and whether some of it is missing.
+    explanation: Heaters take too much current, but all of it comes back. A shock to the ground makes some go missing. Between live and neutral, a body looks just like another device, so nothing protects it.
+    explainedBy: limits
+
+  - id: rcd-overload
+    type: true-false
+    concepts: [rcds]
+    difficulty: 1
+    prompt: An RCD without a built-in breaker trips when too many devices run on one circuit.
+    answer: false
+    feedback: Is any current missing when many devices run?
+    hint: Remember which two currents it compares.
+    explanation: The current is large, but as much comes back as goes out. Only a breaker or a fuse reacts to an overload.
+    explainedBy: limits
+
+  - id: test-button
+    type: multiple-choice
+    concepts: [rcds]
+    difficulty: 2
+    prompt: You press the test button of an RCD while the power is on, and nothing happens. What does this mean?
+    options:
+      - id: no-leaks
+        text: All is well, because there are no leaks
+        feedback: What does the button create on purpose?
+      - id: may-not-protect
+        text: It may not protect you, so an electrician should check it soon
+      - id: press-longer
+        text: You have to wait until the wires are warm
+        feedback: How quickly should an RCD react to a leak?
+    answer: may-not-protect
+    hint: What should happen when the button makes a small leak?
+    explanation: The button imitates a leak, so a working RCD must cut the power at once. If it doesn't, it might not react to a real shock either.
+    explainedBy: limits

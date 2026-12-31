@@ -1,0 +1,136 @@
+id: home-checkpoint
+title: Unit 3 checkpoint
+summary: Decide what happens, and what to do, in a few situations at home.
+minutes: 8
+concepts:
+  - three-wires
+  - home-circuits
+  - breakers
+  - earthing
+  - rcds
+  - staying-safe
+review: unreviewed
+
+steps:
+  - id: who-protects-what
+    type: match-pairs
+    concepts: [breakers, earthing, rcds]
+    difficulty: 1
+    prompt: Match each part with how it protects.
+    pairs:
+      - id: breaker
+        left: Breaker
+        right: Cuts the power when the current is too large for the wires
+      - id: rcd
+        left: RCD
+        right: Cuts the power when some of the current goes missing
+      - id: earth
+        left: Earth wire
+        right: Gives a fault in a metal case a path to the ground
+      - id: insulation
+        left: Double insulation
+        right: Puts two layers between you and the live parts
+    start: [earth, insulation, breaker, rcd]
+    hint: Two of these are switches. What does each of them watch?
+    explanation: They work as a team. Insulation keeps the danger away, the earth wire gives a fault a path, and the two switches cut the power.
+
+  - id: normal-currents
+    type: multiple-choice
+    concepts: [three-wires]
+    difficulty: 1
+    prompt: An iron works normally, and 8 A flows in its live wire. What flows in the other two?
+    options:
+      - id: none-neutral
+        text: Nothing in neutral, and 8 A in earth
+        feedback: Which wire completes the loop in normal use?
+      - id: split
+        text: 4 A in neutral and 4 A in earth
+        feedback: An RCD would trip if half the current went missing.
+      - id: all-neutral
+        text: 8 A in neutral, and practically nothing in earth
+    answer: all-neutral
+    hint: What goes out must come back. Through which wire?
+    explanation: Live and neutral form the loop, so they carry the same current. Earth only carries current when there's a fault.
+
+  - id: winter-evening
+    type: multiple-choice
+    concepts: [home-circuits, breakers]
+    difficulty: 2
+    prompt: A 16 A circuit at 230 V feeds the living room. A 2,300 W heater and a 230 W television are on. You add a 1,840 W vacuum cleaner. What happens?
+    options:
+      - id: fine
+        text: Nothing, because each device takes less than 16 A
+        feedback: They share the same wires. What do the currents add up to?
+      - id: trips-later
+        text: The breaker will probably trip after a while
+      - id: rcd-trips
+        text: The RCD trips, because the current is too large
+        feedback: Is any of the current missing?
+    answer: trips-later
+    hint: Work out the three currents and add them up.
+    explanation: The devices take 10, 1 and 8 A, so 19 A in total. That's a small overload, so the breaker allows it for a while and then trips.
+
+  - id: wet-garden
+    type: multiple-choice
+    concepts: [rcds, staying-safe]
+    difficulty: 2
+    prompt: After heavy rain, the RCD trips whenever an outdoor lamp is plugged in. What is the most likely cause?
+    options:
+      - id: overload
+        text: The lamp needs too much current
+        feedback: Which device reacts to too much current?
+      - id: leak
+        text: Water in the lamp lets some current leak to the ground
+      - id: power-cut
+        text: The rain has caused a power cut in the street
+        feedback: Would the RCD stay on without the lamp?
+    answer: leak
+    hint: What does an RCD notice, and what does water do?
+    explanation: Water with dirt in it conducts, so some current takes a path to the ground. Leave the lamp unplugged, and have it repaired or replaced.
+
+  - id: old-kitchen
+    type: multiple-answer
+    concepts: [breakers, earthing, rcds]
+    difficulty: 3
+    prompt: You move into an old flat. Which of these should an electrician look at?
+    options:
+      - id: no-rcd
+        text: There's no RCD in the fuse box
+      - id: two-hole
+        text: The kitchen sockets have no earth contact
+      - id: big-breaker
+        text: Someone replaced a 16 A breaker with a 32 A one, but kept the old wires
+      - id: two-circuits
+        text: The oven has a circuit of its own
+        feedback: Is it good or bad to give a powerful device its own wires?
+    answers: [no-rcd, two-hole, big-breaker]
+    hint: For each one, ask which protection is missing.
+    explanation: Without an RCD, nothing cuts a small, deadly leak. Without earth, metal cases can stay live. And a breaker that's too large lets the wires overheat. An oven with its own circuit is good practice.
+
+  - id: kettle-shock
+    type: multiple-choice
+    concepts: [earthing, rcds]
+    difficulty: 3
+    prompt: A live wire comes loose inside a metal kettle. The kettle is earthed, and the circuit has a breaker and an RCD. When is the power cut?
+    options:
+      - id: when-touched
+        text: When someone touches the kettle
+        feedback: Does the current have to wait for a person to find a path?
+      - id: at-once
+        text: As soon as the wire touches the metal
+      - id: when-hot
+        text: When the wires in the wall get warm
+        feedback: That's how an overload is noticed. Is this one?
+    answer: at-once
+    hint: Which path to the ground is already there?
+    explanation: The earth wire gives the current a path right away. It leaves through live and doesn't come back through neutral, so the RCD trips, and the large current can trip the breaker too.
+
+  - id: true-safety
+    type: true-false
+    concepts: [staying-safe]
+    difficulty: 2
+    prompt: In a home with breakers, earth and an RCD, it's safe to repair a socket without turning off the power.
+    answer: false
+    feedback: What happens if you touch live and neutral at the same time?
+    hint: Is there a shock that none of them can notice?
+    explanation: These protections reduce the danger, but don't remove it. An RCD doesn't notice current between live and neutral, and any device can fail. Leave work on sockets to an electrician.

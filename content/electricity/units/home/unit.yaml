@@ -1,0 +1,11 @@
+id: home
+title: Electricity at home
+summary: Learn how the wiring in a home works, and what protects it and you.
+lessons:
+  - live-neutral-earth
+  - home-circuits
+  - breakers
+  - earthing
+  - rcds
+  - when-it-trips
+  - home-checkpoint

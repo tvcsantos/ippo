@@ -1,0 +1,135 @@
+id: when-it-trips
+title: When the power goes off
+summary: Find the cause safely, and know when to stop and call for help.
+minutes: 7
+concepts: [staying-safe]
+review: unreviewed
+
+steps:
+  - id: find-the-cause
+    type: explanation
+    title: Finding the cause
+    body: |
+      Half your home goes dark. First, look at the fuse box. Which switch is off, a breaker or the RCD? If none is, ask your neighbours, because it may be a power cut.
+
+      If one has tripped, unplug everything on the circuits it feeds. Then switch it on once.
+
+      **It stays on?** One of the devices was the cause, or there were too many. Plug them in one at a time. If the power goes off again with a certain device, stop using that device.
+
+      **It trips again with nothing plugged in?** Then the fault may be in the wiring. Leave it off and call an electrician.
+
+      Never tape or hold a switch in the "on" position.
+    variants:
+      experienced:
+        title: Narrowing it down
+        body: |
+          Note what tripped. A breaker points to an overload or a short circuit, and an RCD to a leak to earth. Unplug the loads, since switching them off may leave neutral connected, and reset once.
+
+          If an RCD feeds several circuits, turn off their breakers, reset the RCD, then switch the breakers on one by one. RCDs may also trip from many small leaks that add up, or from moisture, for example in an outdoor socket after rain. If it trips with nothing plugged in, stop and call an electrician.
+
+  - id: first-step
+    type: multiple-choice
+    concepts: [staying-safe]
+    difficulty: 1
+    prompt: The RCD has tripped and you don't know why. What is a good next step?
+    options:
+      - id: keep-trying
+        text: Switch it on again and again until it stays on
+        feedback: Each time, the fault comes back. How could you find it?
+      - id: unplug-all
+        text: Unplug the devices on its circuits, then switch it on once
+      - id: replace
+        text: Replace it with one that trips less easily
+        feedback: It may have tripped for a good reason. Who does it protect?
+    answer: unplug-all
+    hint: How can you find out whether a device or the wiring is the cause?
+    explanation: With everything unplugged, you can tell the two apart. If it stays on, plug the devices in one at a time until you find the faulty one.
+    explainedBy: find-the-cause
+
+  - id: nothing-plugged-in
+    type: multiple-choice
+    concepts: [staying-safe]
+    difficulty: 2
+    prompt: You unplugged everything on a circuit, but its breaker trips again as soon as you switch it on. What now?
+    options:
+      - id: wait
+        text: Wait an hour and keep using it if it stays on
+        feedback: Even if it stays on later, would the cause be gone?
+      - id: open-socket
+        text: Unscrew the sockets and look for a loose wire
+        feedback: Who should work on the wiring in the walls?
+      - id: electrician
+        text: Leave it off and call an electrician
+    answer: electrician
+    hint: If no device is connected, what is left on that circuit?
+    explanation: The fault is probably in the wiring, a socket or a lamp that's fixed in place. An electrician has the tools to find it safely.
+    explainedBy: find-the-cause
+
+  - id: warning-signs
+    type: explanation
+    title: Warning signs and emergencies
+    body: |
+      Some signs shouldn't wait: a burning smell, a socket that is warm, brown or crackles, or a tingle when you touch a device. If it's safe, switch off that circuit and call an electrician.
+
+      **If something electrical burns,** switch off the power if you can do so safely. Never use water while it could still be on. If the fire isn't tiny, get out and call the fire service.
+
+      **If someone is getting a shock,** don't touch them, or the current may flow through you too. Switch off the power first. Then call the emergency number, 112 in the EU. If they aren't breathing normally, start chest compressions. The operator will guide you.
+
+      Even if they seem fine, a doctor should check them, because a shock can disturb the heart.
+    variants:
+      experienced:
+        title: Act on signs, and cut the power first
+        body: |
+          Heat, discolouration, crackling and tingling point to a loose connection or an earth fault. A loose connection can overheat **without** tripping anything, because the current may be perfectly normal.
+
+          In an emergency, cut the power before you touch anyone or use an extinguisher, unless it's marked as suitable for live equipment. If you can't switch off low-voltage mains, some first-aid guides describe pushing the source away with something dry that doesn't conduct. Stay well away from high-voltage lines, because the current can jump through the air. Call 112 in the EU, and have the person checked by a doctor even if they feel well.
+
+  - id: shock-first-action
+    type: multiple-choice
+    concepts: [staying-safe]
+    difficulty: 2
+    prompt: Someone at home is getting a shock and can't let go of a faulty device. What do you do first?
+    options:
+      - id: pull
+        text: Pull them away by the arm
+        feedback: What could the current do when you touch them?
+      - id: power-off
+        text: Switch off the power
+      - id: water
+        text: Pour water on the device
+        feedback: Does water make things safer when the power is on?
+    answer: power-off
+    hint: You can't help anyone if you get a shock too.
+    explanation: Once the power is off, it's safe to touch them. Then call the emergency number, and start chest compressions if they aren't breathing normally.
+    explainedBy: warning-signs
+
+  - id: serious-signs
+    type: multiple-answer
+    concepts: [staying-safe]
+    difficulty: 1
+    prompt: Which of these are reasons to stop using something and have it checked?
+    options:
+      - id: brown-socket
+        text: A socket has brown marks around its holes
+      - id: tingle
+        text: You feel a tingle when you touch the washing machine
+      - id: warm-charger
+        text: A phone charger is slightly warm while it charges
+        feedback: Every conversion loses a little energy. Where does it go?
+      - id: smell
+        text: The fuse box smells of burning
+    answers: [brown-socket, tingle, smell]
+    hint: Which of these would never happen in normal use?
+    explanation: Brown marks and burning smells come from something overheating, and a tingle means that current is leaking. A slightly warm charger is normal, but one that's too hot to hold isn't.
+    explainedBy: warning-signs
+
+  - id: warm-socket
+    type: true-false
+    concepts: [staying-safe]
+    difficulty: 3
+    prompt: If a socket gets hot but no breaker trips, there's no danger.
+    answer: false
+    feedback: What does a breaker measure? Is that the only way for something to get hot?
+    hint: Think of a loose wire in the socket. What happens to the resistance there?
+    explanation: A loose contact has extra resistance, so it gets hot even with a normal current. The breaker sees nothing unusual, but the socket could start a fire. Stop using it and call an electrician.
+    explainedBy: warning-signs

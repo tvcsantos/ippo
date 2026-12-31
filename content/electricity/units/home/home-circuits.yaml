@@ -1,0 +1,136 @@
+id: home-circuits
+title: Circuits in a home
+summary: Work out what shares a circuit, and how much it can carry.
+minutes: 6
+concepts: [home-circuits]
+review: unreviewed
+
+steps:
+  - id: many-circuits
+    type: explanation
+    title: One home, many circuits
+    body: |
+      All the electricity in a home arrives at one place, the **fuse box**. There, it splits into several circuits. One may feed the kitchen sockets, another the lights, and a large oven usually has its own.
+
+      Why split it? If one circuit has a problem, only that part goes dark. And each circuit can have wires that suit its job.
+
+      Each circuit has its own switch in the fuse box, with a number such as 16 A. That's the largest current its wires should carry all the time. In Europe, sockets often have 16 A and lights 10 A, but it varies.
+    image:
+      file: home-circuits.svg
+      alt: The grid feeds a fuse box. Three circuits leave it, each through its own switch. Kitchen sockets have 16 A, the oven has 32 A and the lights have 10 A.
+      caption: Each circuit has its own limit.
+    variants:
+      experienced:
+        title: The distribution board
+        body: |
+          The supply enters a **distribution board**, or consumer unit, through a main switch and often the meter. It branches into circuits, each protected according to the size of its cable: often 1.5 mm² copper for 10 A and 2.5 mm² for 16 A. How the cable is laid matters too.
+
+          The whole home also has a limit, set by the supply or by the contract. In some countries, a smart meter cuts the power if you go over it for too long.
+
+  - id: why-split
+    type: multiple-answer
+    concepts: [home-circuits]
+    difficulty: 1
+    prompt: Why is a home split into several circuits?
+    options:
+      - id: only-part
+        text: A fault turns off only one part of the home
+      - id: suitable-wires
+        text: Each circuit can have wires that suit what it feeds
+      - id: less-voltage
+        text: Each circuit gets a smaller part of the 230 V
+        feedback: What voltage do you find at every socket?
+      - id: free-energy
+        text: The meter counts less energy
+        feedback: Does it matter to a kettle which circuit it's on?
+    answers: [only-part, suitable-wires]
+    hint: Think of a fault in the kitchen, and of an oven compared with a lamp.
+    explanation: Separate circuits keep a problem in one place, and let an oven have thicker wires than a lamp. The voltage and the energy used stay the same.
+    explainedBy: many-circuits
+
+  - id: side-by-side
+    type: explanation
+    title: Side by side
+    body: |
+      In unit 1, two bulbs in a single loop went out together. At home, that doesn't happen, because each device has its own path between live and neutral. This is called connecting them **in parallel**.
+
+      Every device gets the full 230 V, and you can switch each one on its own.
+
+      But their currents add up in the shared wires. A 2,300 W kettle takes 10 A and a 920 W toaster takes 4 A. Together, the circuit carries 14 A.
+
+      An extension lead doesn't add capacity. Six sockets on one lead still share the limit of that lead, and of the circuit behind it.
+    variants:
+      experienced:
+        title: Parallel loads
+        body: |
+          Loads are connected **in parallel**: the same voltage across each one, and currents that add up. More devices in parallel mean a lower total resistance, so more current.
+
+          An extension lead has its own rating, often lower when it's rolled up, because a coiled cable can't lose its heat. Don't plug one lead into another. The first one then carries the current of both.
+
+  - id: lamp-fails
+    type: true-false
+    concepts: [home-circuits]
+    difficulty: 1
+    prompt: When the bulb in one lamp burns out, the other lamps on the same circuit at home normally stay on.
+    answer: true
+    feedback: Does each lamp have its own path between live and neutral?
+    hint: Compare it with two bulbs in a single loop.
+    explanation: The lamps are connected in parallel, so each has its own path. A gap in one doesn't break the others.
+    explainedBy: side-by-side
+
+  - id: add-the-currents
+    type: multiple-choice
+    concepts: [home-circuits]
+    difficulty: 2
+    prompt: At 230 V, a 1,150 W microwave and a 1,840 W air fryer run on the same circuit. How much current does the circuit carry?
+    options:
+      - id: eight
+        text: 8 A, the larger of the two
+        feedback: Both devices need their current at the same time.
+      - id: thirteen
+        text: 13 A
+      - id: three
+        text: 3 A, the difference between them
+        feedback: Do the two currents help each other, or do they both pass through the same wire?
+    answer: thirteen
+    hint: Work out each current first, by dividing watts by volts.
+    explanation: The microwave takes 1,150 ÷ 230 = 5 A and the air fryer 1,840 ÷ 230 = 8 A. In the shared wires, they add up to 13 A.
+    explainedBy: side-by-side
+
+  - id: six-sockets
+    type: multiple-choice
+    concepts: [home-circuits]
+    difficulty: 2
+    prompt: A wall socket is on a 16 A circuit. You plug in an extension lead with six sockets, marked 16 A. How much can the six devices take together?
+    options:
+      - id: ninety-six
+        text: 96 A, which is 16 A for each socket
+        feedback: All that current would have to come through one plug. What can it carry?
+      - id: sixteen
+        text: 16 A
+      - id: thirty-two
+        text: 32 A, which is the lead plus the circuit
+        feedback: The current passes through both, one after the other. Do their limits add up?
+    answer: sixteen
+    hint: Follow the current back from the devices to the wall.
+    explanation: Everything passes through the lead's one cable and the circuit behind it. Neither may carry more than 16 A, however many sockets there are. Other devices on the same circuit count too.
+    explainedBy: side-by-side
+
+  - id: which-circuit
+    type: multiple-choice
+    concepts: [home-circuits]
+    difficulty: 3
+    prompt: A 2,300 W heater runs on a 16 A circuit, and you also want to run a 2,070 W kettle. All sockets are at 230 V. What is the best solution?
+    options:
+      - id: other-circuit
+        text: Plug the kettle into a socket on another circuit
+      - id: other-socket
+        text: Use another socket on the same circuit
+        feedback: Would the current in the shared wires change?
+      - id: extension
+        text: Plug both into a thick extension lead
+        feedback: The lead may cope. What about the wires in the wall?
+    answer: other-circuit
+    hint: Add up the two currents, then ask which wires carry them.
+    explanation: The heater takes 10 A and the kettle 9 A, so together they need 19 A. That's too much for one 16 A circuit, but fine when split over two.
+    explainedBy: many-circuits
