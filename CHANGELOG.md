@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.4.1](https://github.com/tvcsantos/ippo/compare/v0.4.0...v0.4.1) - 2026-12-31
+
+### 📝 Documentation
+
+- Describe practice sessions, releases and running single tests ([0253d68](https://github.com/tvcsantos/ippo/commit/0253d6851ea126a454b1b043a48d280b7b289fd6))
+
 ## [0.4.0](https://github.com/tvcsantos/ippo/compare/v0.3.0...v0.4.0) - 2026-12-31
 
 ### ✨ Features
