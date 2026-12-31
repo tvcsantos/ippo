@@ -1,0 +1,140 @@
+id: logic-checkpoint
+title: Unit 3 checkpoint
+summary: Use levels, gates, binary numbers and memory to solve new problems.
+minutes: 8
+concepts:
+  - digital-levels
+  - logic-gates
+  - combined-gates
+  - binary-numbers
+  - binary-adding
+  - memory
+review: unreviewed
+
+steps:
+  - id: which-building-block
+    type: match-pairs
+    concepts: [logic-gates, combined-gates, binary-adding, memory]
+    difficulty: 1
+    prompt: Match each job with the part that does it.
+    pairs:
+      - id: compare
+        left: Notice that two bits are different
+        right: XOR gate
+      - id: both
+        left: Check that two conditions are both true
+        right: AND gate
+      - id: store
+        left: Keep a bit until the next tick
+        right: Flip-flop
+      - id: add
+        left: Add two bits and a carry
+        right: Full adder
+    start: [store, add, both, compare]
+    hint: Which of these listens to a clock?
+    explanation: Gates decide, adders are gates put together, and a flip-flop remembers.
+
+  - id: heating-rule
+    type: multiple-choice
+    concepts: [logic-gates]
+    difficulty: 2
+    prompt: A heater should run if it's cold and no window is open. The signals are "cold" and "window open", and each is 1 when it's true. Which circuit is right?
+    options:
+      - id: or
+        text: Cold OR (NOT window open)
+        feedback: Would it also heat on a warm day with all windows closed?
+      - id: not-cold
+        text: (NOT cold) AND window open
+        feedback: Try a cold day with closed windows. What comes out?
+      - id: and-not
+        text: Cold AND (NOT window open)
+    answer: and-not
+    hint: Say the rule aloud, and replace the words one by one.
+    explanation: Both conditions must be true at the same time, so it's an AND. The second one is "no window is open", which needs a NOT.
+
+  - id: nand-then-not
+    type: fill-text
+    concepts: [combined-gates]
+    difficulty: 2
+    prompt: Inputs of 1 and 1 go into a NAND gate. Its output goes to both inputs of a second NAND gate.
+    text: The first gate gives [[first]], and the second gives [[second]]. Together, they work like an [[name]] gate.
+    blanks:
+      first:
+        label: Output of the first gate
+        accept: ['0']
+      second:
+        label: Output of the second gate
+        accept: ['1']
+      name:
+        label: Name of the gate they form
+        accept: [AND]
+    feedback: Take one gate at a time. What does a NAND do if both of its inputs are the same signal?
+    hint: The second gate just turns the first result around.
+    explanation: The first gives 0, and the second turns it into 1. A NAND that is turned around again is an AND.
+
+  - id: enough-bits
+    type: fill-text
+    concepts: [binary-numbers]
+    difficulty: 3
+    prompt: A lift has 20 floors, and each needs its own binary number. How many bits do you need at least?
+    text: You need at least [[bits]] bits.
+    blanks:
+      bits:
+        label: Number of bits
+        accept: ['5']
+    feedback: How many values does your number of bits have? Is that enough for 20, and would one bit less do?
+    hint: Double from 2 until you reach 20 or more.
+    explanation: Four bits have only 16 values, and five have 32. So five are needed, and some values stay unused.
+
+  - id: add-two-numbers
+    type: fill-text
+    concepts: [binary-adding, binary-numbers]
+    difficulty: 2
+    prompt: Add the binary numbers `110` and `011`.
+    text: In binary, the result is [[bits]]. As an ordinary number, that's [[number]].
+    blanks:
+      bits:
+        label: Result in binary
+        accept: ['1001']
+      number:
+        label: Ordinary number
+        accept: ['9']
+    feedback: Read both numbers first. Then check whether your binary result has the same value as their sum.
+    hint: Go from right to left. The first place has no carry.
+    explanation: From the right, 0 + 1 = 1, then 1 + 1 = 0 carry 1, then 1 + 0 + 1 = 0 carry 1. That's `1001`, and 6 + 3 = 9.
+
+  - id: missed-input
+    type: multiple-choice
+    concepts: [digital-levels, memory]
+    difficulty: 3
+    prompt: A flip-flop takes in a signal at each tick. It's wired correctly, but stores 1 at some ticks and 0 at others, although the signal stays at a steady 2.4 V. The chip needs 3.5 V for high and 1.5 V for low. What's the reason?
+    options:
+      - id: clock
+        text: The clock is too slow
+        feedback: The signal doesn't change. Would a faster clock read it more clearly?
+      - id: undefined
+        text: The voltage is neither high nor low
+      - id: forgets
+        text: The flip-flop forgets its bit between two ticks
+        feedback: What does a flip-flop do between two ticks, as long as it has power?
+    answer: undefined
+    hint: Compare the voltage with both limits.
+    explanation: 2.4 V lies between the limits, where the chip may read either value. The signal has to be brought clearly above 3.5 V or below 1.5 V.
+
+  - id: press-to-count
+    type: order-items
+    concepts: [memory, binary-adding, digital-levels]
+    difficulty: 3
+    prompt: A counter shows how often a button was pressed. Put what happens after a press in order.
+    items:
+      - id: level
+        text: The input changes to a clear level
+      - id: add
+        text: An adder works out the old number plus one
+      - id: store
+        text: At the next tick, flip-flops store the new number
+      - id: show
+        text: The display shows the stored number
+    start: [store, show, add, level]
+    hint: Which part needs the result of another before it can start?
+    explanation: The press gives a clear level, the adder prepares the next number, and the clock decides when it's stored. This loop of calculating and storing is the heart of every computer.

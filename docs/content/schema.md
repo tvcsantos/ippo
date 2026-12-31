@@ -7,7 +7,7 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 ## Common values
 
 - **ID:** lowercase words joined by hyphens, such as `use-after-move`. Permanent once published.
-- **Text:** can't be empty. `` `code` `` and `**bold**` work. An empty line starts a new paragraph in longer texts, such as `body` and `explanation`.
+- **Text:** can't be empty. `` `code` `` and `**bold**` work. In longer texts, such as `body` and `explanation`, an empty line starts a new paragraph, and lines that start with `- ` make a list.
 - **Mode:** `scratch`, `experienced`, `transition` or `refresher`.
 
 ## Course

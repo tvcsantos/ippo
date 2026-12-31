@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import styles from './RichText.module.css';
+import { textBlocks } from './textBlocks.ts';
 
 interface RichTextProps {
   text: string;
@@ -7,17 +8,22 @@ interface RichTextProps {
   inline?: boolean;
 }
 
-/** Course text with paragraphs, `code` and **bold**. */
+/** Course text with paragraphs, lists, `code` and **bold**. */
 export function RichText({ text, inline = false }: RichTextProps) {
   if (inline) return formatInline(text);
   return (
     <div className={styles.text}>
-      {text
-        .trim()
-        .split(/\n\s*\n/)
-        .map((paragraph, index) => (
-          <p key={index}>{formatInline(paragraph)}</p>
-        ))}
+      {textBlocks(text).map((block, index) =>
+        typeof block === 'string' ? (
+          <p key={index}>{formatInline(block)}</p>
+        ) : (
+          <ul key={index} className={styles.list}>
+            {block.map((item, itemIndex) => (
+              <li key={itemIndex}>{formatInline(item)}</li>
+            ))}
+          </ul>
+        ),
+      )}
     </div>
   );
 }

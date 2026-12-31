@@ -14,9 +14,7 @@ steps:
 
       Another kind of transistor needs almost no current for its signal, the **MOSFET**. Its legs have other names:
 
-      - The **gate** receives the signal.
-      - The **drain** is where the large current goes in.
-      - The **source** is where it comes out.
+      The **gate** receives the signal. The large current goes in at the **drain**, and comes out at the **source**.
 
       The gate is separated from the rest by a very thin layer that doesn't conduct. So it isn't a current that opens the MOSFET, but the **voltage** between gate and source.
 

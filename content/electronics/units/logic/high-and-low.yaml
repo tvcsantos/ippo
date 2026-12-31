@@ -1,0 +1,136 @@
+id: high-and-low
+title: Only high and low
+summary: Explain why digital circuits use two levels, and tell whether a voltage counts.
+minutes: 6
+concepts: [digital-levels]
+review: unreviewed
+
+steps:
+  - id: two-levels
+    type: explanation
+    title: Two levels are enough
+    body: |
+      A microphone gives a voltage that can have any value. Such a signal is called **analogue**. Each disturbance on the way changes it a little, and nobody can tell afterwards what belonged to it.
+
+      A **digital** signal has only two levels, high and low. People also call them **1 and 0**.
+
+      Take a chip that runs on 5 V. It may read everything above 3.5 V as high, and everything below 1.5 V as low. If a disturbance turns 5 V into 4.6 V, it's still clearly high. The next chip sends out a clean 5 V again, and the disturbance is gone.
+
+      One signal with two possible values carries one **bit**.
+    image:
+      file: digital-levels.svg
+      alt: A graph of a slightly shaky voltage. The area above 3.5 volts is marked as high, and the area below 1.5 volts as low. The signal starts low, rises quickly through the area between them, stays high, and falls again.
+      caption: The signal is shaky, but always clearly high or low.
+    variants:
+      experienced:
+        title: Logic levels and noise margins
+        body: |
+          A digital input defines `V_IL`, the highest voltage it accepts as low, and `V_IH`, the lowest it accepts as high. For many 5 V CMOS parts, these are 30% and 70% of the supply, so 1.5 V and 3.5 V.
+
+          Outputs are specified to be better than that. The difference is the **noise margin**. Each gate restores the level, so noise doesn't add up along a chain, as it would in an analogue one.
+
+  - id: disturbed-signal
+    type: multiple-choice
+    concepts: [digital-levels]
+    difficulty: 1
+    prompt: A chip reads everything above 3.5 V as high, and everything below 1.5 V as low. On the way to it, a signal of 5 V drops to 4.2 V. What does the chip read?
+    options:
+      - id: high
+        text: High
+      - id: low
+        text: Low, because the signal lost voltage
+        feedback: Compare 4.2 V with the two limits.
+      - id: between
+        text: Something a little below high
+        feedback: How many levels does a digital input tell apart?
+    answer: high
+    hint: Which of the two limits matters here?
+    explanation: 4.2 V is above 3.5 V, so it counts fully as high. The lost 0.8 V make no difference.
+    explainedBy: two-levels
+
+  - id: digital-advantage
+    type: true-false
+    concepts: [digital-levels]
+    difficulty: 1
+    prompt: A small disturbance on a digital signal always changes the information a little.
+    answer: false
+    feedback: What does the chip read as long as the voltage stays above the upper limit?
+    hint: Think about 5 V that becomes 4.6 V.
+    explanation: As long as the voltage stays on the right side of the limit, the bit is exactly the same. That's the great strength of digital signals.
+    explainedBy: two-levels
+
+  - id: in-between
+    type: explanation
+    title: No one's land
+    body: |
+      What does the chip read at 2.5 V? That lies between the two limits, and the answer is that **nobody knows**. It may read high or low, and change its mind from one moment to the next.
+
+      That's fine while a signal passes through quickly on its way from low to high. It must not stay there.
+
+      You'll meet this when you connect two chips with different supplies. One runs on 3.3 V, so its high is only about 3.3 V. The other runs on 5 V and wants at least 3.5 V. It may work on your desk and fail on a cold day.
+
+      The other direction is worse. A 5 V signal can **damage** a chip made for 3.3 V. Small parts called level shifters translate between the two.
+    variants:
+      experienced:
+        title: The undefined region and level shifting
+        body: |
+          Between `V_IL` and `V_IH`, the result is undefined, and a CMOS input stage draws extra current because both of its transistors conduct partly. **Schmitt trigger** inputs have two different thresholds, one for rising and one for falling signals, and so handle slow edges well.
+
+          For 3.3 V to 5 V, use an input with TTL levels, where 2 V already counts as high, or a **level shifter**. For 5 V to 3.3 V, check whether the input is 5 V tolerant. If not, a voltage divider is enough for slow signals.
+
+  - id: sort-the-voltage
+    type: match-pairs
+    concepts: [digital-levels]
+    difficulty: 2
+    prompt: A chip reads below 1.5 V as low and above 3.5 V as high. Match each voltage with what the chip reads.
+    pairs:
+      - id: low
+        left: 0.4 V
+        right: Low
+      - id: unclear
+        left: 2.8 V
+        right: It isn't certain
+      - id: high
+        left: 3.9 V
+        right: High
+    start: [high, low, unclear]
+    hint: Compare each voltage with both limits.
+    explanation: 0.4 V is below the lower limit, and 3.9 V is above the upper one. 2.8 V lies between them, where nothing is promised.
+    explainedBy: in-between
+
+  - id: works-sometimes
+    type: multiple-choice
+    concepts: [digital-levels]
+    difficulty: 3
+    prompt: A sensor with a 3.3 V output is connected to a 5 V chip that needs at least 3.5 V for high. It works most of the time, but sometimes the chip misses a signal. Why?
+    options:
+      - id: too-much
+        text: The sensor's voltage is too high for the chip
+        feedback: Which of the two voltages is larger?
+      - id: bouncing
+        text: The sensor's contact bounces
+        feedback: That would give extra signals. Compare the sensor's high with what the chip needs.
+      - id: not-high-enough
+        text: The sensor's high lies in the area where nothing is certain
+    answer: not-high-enough
+    hint: Is 3.3 V above the upper limit?
+    explanation: 3.3 V is below 3.5 V, so the chip may read it as high, but doesn't have to. A level shifter makes it reliable.
+    explainedBy: in-between
+
+  - id: how-many-values
+    type: fill-text
+    concepts: [digital-levels]
+    difficulty: 1
+    prompt: Complete the sentence about digital signals.
+    text: One wire carries one [[unit]], which can have [[count]] different values.
+    blanks:
+      unit:
+        label: What one wire carries
+        accept: [bit]
+      count:
+        label: Number of values
+        accept: ['2', two]
+    feedback: What is the smallest piece of digital information called? And which levels are there?
+    hint: The word has three letters. The values are also called 1 and 0.
+    explanation: A bit is either 1 or 0, so high or low. More wires can carry more bits at the same time.
+    explainedBy: two-levels

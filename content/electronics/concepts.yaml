@@ -48,3 +48,29 @@
   name: Dimming with pulses
   summary: Switching quickly on and off controls the average power, and wastes little.
   prerequisites: [mosfets]
+
+# Unit 3: Digital logic
+- id: digital-levels
+  name: Digital levels
+  summary: Digital circuits know only high and low, so small disturbances don't matter.
+  prerequisites: [pull-resistors]
+- id: logic-gates
+  name: Logic gates
+  summary: AND, OR and NOT gates turn high and low inputs into one output.
+  prerequisites: [digital-levels, transistors]
+- id: combined-gates
+  name: Combining gates
+  summary: NAND, NOR and XOR are built from other gates, and NAND alone can build them all.
+  prerequisites: [logic-gates]
+- id: binary-numbers
+  name: Binary numbers
+  summary: Each place in a binary number is worth twice as much as the one to its right.
+  prerequisites: [digital-levels]
+- id: binary-adding
+  name: Adding with gates
+  summary: An XOR gate gives the sum of two bits, and an AND gate the carry.
+  prerequisites: [combined-gates, binary-numbers]
+- id: memory
+  name: Memory and clocks
+  summary: A flip-flop stores one bit, and takes in a new one only at the tick of a clock.
+  prerequisites: [combined-gates]

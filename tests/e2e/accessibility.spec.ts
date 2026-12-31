@@ -210,36 +210,38 @@ test('the focused control is always easy to see', async ({
   page,
   browserName,
 }) => {
+  const look = () =>
+    page.evaluate(() => {
+      const control = document.activeElement;
+      if (!control || control === document.body) return undefined;
+      const outlined = [control, control.closest('label')].some(
+        (el) => el && getComputedStyle(el).outlineStyle !== 'none',
+      );
+      // A fixed bar must not cover it.
+      // A link can wrap, so look at its first line.
+      const [box] = (control.closest('label') ?? control).getClientRects();
+      if (!box) return undefined;
+      const top = document.elementFromPoint(
+        box.x + box.width / 2,
+        box.y + box.height / 2,
+      );
+      const uncovered =
+        control.contains(top) ||
+        Boolean(control.closest('label')?.contains(top));
+      return { name: control.outerHTML.slice(0, 120), outlined, uncovered };
+    });
+
   await startCourse(page, 'From scratch');
   for (const screen of ['Path', 'Practice', 'Profile', 'Settings', 'Home']) {
     await visit(page, screen);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     for (let i = 0; i < 12; i++) {
       await page.keyboard.press(nextControl(browserName));
-      const focus = await page.evaluate(() => {
-        const control = document.activeElement;
-        if (!control || control === document.body) return undefined;
-        const outlined = [control, control.closest('label')].some(
-          (el) => el && getComputedStyle(el).outlineStyle !== 'none',
-        );
-        // A fixed bar must not cover it.
-        // A link can wrap, so look at its first line.
-        const [box] = (control.closest('label') ?? control).getClientRects();
-        if (!box) return undefined;
-        const top = document.elementFromPoint(
-          box.x + box.width / 2,
-          box.y + box.height / 2,
-        );
-        const uncovered =
-          control.contains(top) ||
-          Boolean(control.closest('label')?.contains(top));
-        return { name: control.outerHTML.slice(0, 120), outlined, uncovered };
-      });
-      if (focus) {
-        expect(focus, screen).toMatchObject({
-          outlined: true,
-          uncovered: true,
-        });
+      if (await look()) {
+        // Safari's engine scrolls to a control shortly after focusing it.
+        await expect
+          .poll(look, { message: screen, timeout: 1000 })
+          .toMatchObject({ outlined: true, uncovered: true });
       }
     }
   }

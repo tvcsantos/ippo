@@ -1,0 +1,144 @@
+id: combining-gates
+title: Combining gates
+summary: Work out what NAND, NOR and XOR do, and why NAND is so useful.
+minutes: 7
+concepts: [combined-gates]
+review: unreviewed
+
+steps:
+  - id: gates-with-a-twist
+    type: explanation
+    title: Three more gates
+    body: |
+      Some combinations are so common that they have names of their own.
+
+      **NAND** is an AND followed by a NOT. It gives 0 only if both inputs are 1, and 1 in every other case.
+
+      **NOR** is an OR followed by a NOT. It gives 1 only if both inputs are 0.
+
+      **XOR** means "exclusive or". It gives 1 if the inputs are **different**. Imagine a light on the stairs, with one switch at the top and one at the bottom. Whichever switch you flip, the light changes. That's an XOR.
+    variants:
+      experienced:
+        title: NAND, NOR, XOR and XNOR
+        body: |
+          **NAND** and **NOR** are inverted AND and OR. **XOR** is 1 when an odd number of inputs are 1, and its inverse **XNOR** is 1 when two inputs are equal, so it compares bits.
+
+          De Morgan's laws connect them: NAND is the same as an OR with both inputs inverted, and NOR is the same as an AND with both inputs inverted.
+
+  - id: name-the-gate
+    type: match-pairs
+    concepts: [combined-gates]
+    difficulty: 1
+    prompt: Match each gate with its behaviour.
+    pairs:
+      - id: nand
+        left: NAND
+        right: Gives 0 only if both inputs are 1
+      - id: nor
+        left: NOR
+        right: Gives 1 only if both inputs are 0
+      - id: xor
+        left: XOR
+        right: Gives 1 if the inputs are different
+    start: [xor, nand, nor]
+    hint: An N at the start stands for NOT.
+    explanation: NAND and NOR turn the result of AND and OR around. XOR checks whether the inputs differ.
+    explainedBy: gates-with-a-twist
+
+  - id: xor-both
+    type: multiple-choice
+    concepts: [combined-gates]
+    difficulty: 2
+    prompt: Both inputs of a gate are 1. For which gate is the output 1?
+    options:
+      - id: nand
+        text: NAND
+        feedback: What would an AND gate give? Now turn that around.
+      - id: xor
+        text: XOR
+        feedback: Are the two inputs different?
+      - id: or
+        text: OR
+    answer: or
+    hint: Try the inputs on each gate, one after the other.
+    explanation: OR is happy with one or two inputs that are 1. AND would give 1, so NAND gives 0. XOR gives 0 too, because the inputs are equal.
+    explainedBy: gates-with-a-twist
+
+  - id: one-gate-for-all
+    type: explanation
+    title: One gate to build them all
+    body: |
+      How do you make a gate from transistors? Put two of them in a row between the output and ground, and a resistor between the output and plus.
+
+      If both transistors are on, they connect the output to ground, so it's 0. If only one of them is off, the way is blocked, and the resistor pulls the output up to 1. That's a **NAND**.
+
+      Now for the surprise: from NAND gates alone, you can build **every other gate**. Connect both inputs of a NAND together, and it becomes a NOT. Put that behind another NAND, and you have an AND.
+
+      So a factory that can make one kind of gate very well could, in principle, make a whole computer.
+    image:
+      file: nand-gate.svg
+      alt: From plus 5 V, a resistor leads to a point that is the output. From the same point, transistor A and transistor B follow in a row down to ground.
+      caption: Only when both transistors are on is the output pulled down to 0.
+    variants:
+      experienced:
+        title: NAND in silicon, and why it's universal
+        body: |
+          With a resistor as pull-up, current flows all the time while the output is low. **CMOS** replaces the resistor with P-channel MOSFETs, which are on exactly when the N-channel ones are off. So almost no current flows except while switching.
+
+          NAND is **functionally complete**, and so is NOR. A CMOS NAND takes four transistors, while an AND takes six, because it's a NAND plus an inverter.
+
+  - id: nand-output
+    type: fill-text
+    concepts: [combined-gates]
+    difficulty: 2
+    prompt: A NAND gate is built from two transistors in a row and a resistor to plus. Work out its output in two cases.
+    text: If only transistor A is on, the output is [[one]]. If both are on, the output is [[both]].
+    blanks:
+      one:
+        label: Output if only one transistor is on
+        accept: ['1']
+      both:
+        label: Output if both transistors are on
+        accept: ['0']
+    feedback: In which case is there an open way from the output to ground?
+    hint: Without a way to ground, the resistor wins.
+    explanation: One transistor that's off blocks the way, so the resistor pulls the output up to 1. Only with both on is the output connected to ground.
+    explainedBy: one-gate-for-all
+
+  - id: joined-inputs
+    type: multiple-choice
+    concepts: [combined-gates]
+    difficulty: 2
+    prompt: You connect both inputs of a NAND gate to the same signal. What does it do now?
+    options:
+      - id: turns-around
+        text: It turns the signal around
+      - id: passes
+        text: It passes the signal on unchanged
+        feedback: Try it with 1. What does a NAND give if both inputs are 1?
+      - id: always-one
+        text: It always gives 1
+        feedback: That's true while the signal is 0. What about when it's 1?
+    answer: turns-around
+    hint: Only two cases are left. Both inputs are 0, or both are 1.
+    explanation: With 0 and 0, a NAND gives 1. With 1 and 1, it gives 0. So it behaves like a NOT gate.
+    explainedBy: one-gate-for-all
+
+  - id: alarm-with-differences
+    type: multiple-choice
+    concepts: [combined-gates]
+    difficulty: 3
+    prompt: A machine has two sensors that measure the same thing, so they should always agree. A warning light should turn on if they don't. Which gate do you use?
+    options:
+      - id: nand
+        text: NAND
+        feedback: What happens if both sensors give 0? They agree then.
+      - id: nor
+        text: NOR
+        feedback: When does a NOR give 1? Do the sensors agree in that case?
+      - id: xor
+        text: XOR
+    answer: xor
+    hint: Which gate compares its inputs?
+    explanation: XOR gives 1 exactly when its inputs are different. It stays 0 if both sensors say 0, and if both say 1.
+    explainedBy: gates-with-a-twist

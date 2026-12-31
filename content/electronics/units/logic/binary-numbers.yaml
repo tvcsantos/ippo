@@ -1,0 +1,135 @@
+id: binary-numbers
+title: Counting with two digits
+summary: Read binary numbers, and tell how many values fit into some bits.
+minutes: 7
+concepts: [binary-numbers]
+review: unreviewed
+
+steps:
+  - id: places-that-double
+    type: explanation
+    title: Places that double
+    body: |
+      A wire can only be 0 or 1. How does a computer store the number 11?
+
+      It uses several wires, and gives each a different worth. You know this from ordinary numbers. In 352, the 3 is worth three hundreds, because of its place. There, each place is worth **ten times** as much as the one to its right.
+
+      In **binary**, each place is worth **twice** as much. From right to left, that's 1, 2, 4, 8, 16 and so on.
+
+      To read a binary number, add up the places that have a 1. So `1011` is 8 + 2 + 1 = 11.
+    image:
+      file: binary-places.svg
+      alt: Four boxes with the digits 1, 0, 1 and 1. Above them is what each place is worth, 8, 4, 2 and 1. Below is the sum, 8 plus 2 plus 1 equals 11.
+      caption: Add up the places that have a 1.
+    variants:
+      experienced:
+        title: Base 2
+        body: |
+          In base 2, digit `n` from the right, starting at zero, has the weight `2ⁿ`. The rightmost bit is the **least significant**, and the leftmost the **most significant**.
+
+          Long binary numbers are hard to read, so people group four bits into one **hexadecimal** digit, from 0 to F. `1011` is B, and `1111 0010` is F2. In code, the prefixes `0b` and `0x` are common.
+
+  - id: read-binary
+    type: fill-text
+    concepts: [binary-numbers]
+    difficulty: 1
+    prompt: Which ordinary number is the binary number `110`?
+    text: It is [[number]].
+    blanks:
+      number:
+        label: Ordinary number
+        accept: ['6']
+    feedback: From right to left, the places are worth 1, 2 and 4. Which of them have a 1?
+    hint: The place on the far right has a 0, so it adds nothing.
+    explanation: The places for 4 and 2 have a 1, and 4 + 2 = 6.
+    explainedBy: places-that-double
+
+  - id: write-binary
+    type: fill-text
+    concepts: [binary-numbers]
+    difficulty: 2
+    prompt: How do you write 9 as a binary number?
+    text: In binary, 9 is [[bits]].
+    blanks:
+      bits:
+        label: Binary number
+        accept: ['1001']
+    feedback: Read your answer back. Do the places with a 1 add up to 9?
+    hint: What is the largest place that fits into 9? And what's left over?
+    explanation: 8 fits into 9, and 1 is left over. So the places for 8 and 1 get a 1, and those for 4 and 2 get a 0.
+    explainedBy: places-that-double
+
+  - id: how-much-fits
+    type: explanation
+    title: How much fits?
+    body: |
+      With one bit, you can tell two values apart. Each further bit **doubles** that. Two bits have 4 values, three have 8, and four have 16.
+
+      Eight bits are called a **byte**, and have 256 values. Counting starts at 0, so the largest number is 255 and not 256.
+
+      What happens if you add 1 to 255 in a byte? There's no place left for the next digit, so the byte starts again at **0**. That's called an **overflow**, like an old mileage counter that jumps from 999 to 000.
+
+      Bits can also stand for other things. If people agree on a meaning, 256 values can be letters, or the brightness of one dot in a photo.
+    variants:
+      experienced:
+        title: Ranges and overflow
+        body: |
+          `n` bits have `2ⁿ` values, so unsigned numbers go from 0 to `2ⁿ − 1`. For signed ones, **two's complement** gives the top bit a negative weight, so a byte goes from −128 to 127. The same adder then works for both.
+
+          **Overflow** wraps around in hardware, usually with a flag that software can check. The bits themselves have no type. What they mean depends only on how they're used.
+
+  - id: values-in-bits
+    type: fill-text
+    concepts: [binary-numbers]
+    difficulty: 2
+    prompt: A sensor sends its reading with 10 bits. A byte, with 8 bits, has 256 values.
+    text: With 10 bits, there are [[values]] values, and the largest number is [[largest]].
+    blanks:
+      values:
+        label: Number of values
+        accept: ['1024']
+      largest:
+        label: Largest number
+        accept: ['1023']
+    feedback: Each extra bit doubles the number of values. And where does counting start?
+    hint: From 8 to 10 bits, you double twice.
+    explanation: 256 × 2 × 2 = 1,024 values. The first of them is 0, so the largest number is 1,023.
+    explainedBy: how-much-fits
+
+  - id: add-a-zero
+    type: multiple-choice
+    concepts: [binary-numbers]
+    difficulty: 3
+    prompt: You write a 0 at the right end of a binary number, so `101` becomes `1010`. What happens to its value?
+    options:
+      - id: ten-times
+        text: It becomes ten times as large
+        feedback: That's how it works with ordinary numbers. What is each place worth here?
+      - id: doubles
+        text: It doubles
+      - id: same
+        text: It stays the same, because 0 is nothing
+        feedback: The 0 itself adds nothing. But what happens to the places of the other digits?
+    answer: doubles
+    hint: Read both numbers, and compare them.
+    explanation: Each digit moves one place to the left, where it's worth twice as much. So 5 becomes 10.
+    explainedBy: places-that-double
+
+  - id: byte-overflow
+    type: multiple-choice
+    concepts: [binary-numbers]
+    difficulty: 2
+    prompt: A game stores the number of coins in one byte. A player has 255 coins and finds one more. What does the byte contain now?
+    options:
+      - id: zero
+        text: '0'
+      - id: more
+        text: '256'
+        feedback: How many bits does 256 need? Try to write it in binary.
+      - id: stays
+        text: '255'
+        feedback: The circuit does add 1. What becomes of the digit that doesn't fit?
+    answer: zero
+    hint: In a full byte, all eight bits are 1.
+    explanation: 256 needs a ninth bit, and the byte has no place for it. All eight remaining bits are 0. Programs have to check for this.
+    explainedBy: how-much-fits

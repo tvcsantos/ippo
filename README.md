@@ -21,7 +21,7 @@ Ippo is a free web app for learning something new in short daily lessons. You ca
 </p>
 
 > [!NOTE]
-> Ippo is in early development. There are four courses so far, Rust with 17 draft lessons, AI basics with 7, Electricity basics with 22 and Electronics basics with 14. The community hasn't reviewed them yet. See the [current limitations](docs/limitations.md).
+> Ippo is in early development. There are four courses so far, Rust with 17 draft lessons, AI basics with 7, Electricity basics with 22 and Electronics basics with 21. The community hasn't reviewed them yet. See the [current limitations](docs/limitations.md).
 
 > **Why Ippo?** _Ippo_ (一歩) is Japanese for "one step". Mastering something comes from small, steady steps, so that's all Ippo asks of you each day.
 

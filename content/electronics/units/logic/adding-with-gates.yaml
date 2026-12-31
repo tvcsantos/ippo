@@ -1,0 +1,140 @@
+id: adding-with-gates
+title: Gates that add
+summary: Follow how a few gates add two binary numbers.
+minutes: 7
+concepts: [binary-adding]
+review: unreviewed
+
+steps:
+  - id: one-plus-one
+    type: explanation
+    title: One plus one
+    body: |
+      How can gates calculate? Start with the smallest sum there is, two single bits.
+
+      0 + 0 = 0, and 0 + 1 = 1. But 1 + 1 = 2, which is `10` in binary. You write down 0 and **carry** 1 to the next place, just like you carry when you add 7 and 5 on paper.
+
+      So there are two results, the **sum** and the **carry**. Look at when each is 1.
+
+      The sum is 1 if the two bits are different. That's what an XOR gate does. The carry is 1 only if both bits are 1. That's an AND gate.
+
+      Two gates, and you have a circuit that adds. It's called a **half adder**.
+    image:
+      file: half-adder.svg
+      alt: Two inputs, A and B, each go to both an XOR gate and an AND gate. The XOR gate gives the sum, and the AND gate gives the carry.
+      caption: Both gates get the same two bits.
+    variants:
+      experienced:
+        title: The half adder
+        body: |
+          A **half adder** computes `sum = A XOR B` and `carry = A AND B`. It's "half" because it has no input for a carry from the place before.
+
+          The pattern is worth remembering: XOR is addition without carry, or addition modulo 2. That's why it also appears in checksums, in error correction and in encryption.
+
+  - id: sum-and-carry
+    type: fill-text
+    concepts: [binary-adding]
+    difficulty: 1
+    prompt: Both inputs of a half adder are 1.
+    text: The sum is [[sum]], and the carry is [[carry]].
+    blanks:
+      sum:
+        label: Sum
+        accept: ['0']
+      carry:
+        label: Carry
+        accept: ['1']
+    feedback: Write 2 as a binary number. Which digit goes to the next place?
+    hint: The XOR gate gives the sum. Are its inputs different?
+    explanation: 1 + 1 is `10` in binary. The 0 is the sum in this place, and the 1 is carried to the next.
+    explainedBy: one-plus-one
+
+  - id: which-gate-for-carry
+    type: multiple-choice
+    concepts: [binary-adding]
+    difficulty: 1
+    prompt: Why does the carry come from an AND gate?
+    options:
+      - id: different
+        text: Because a carry appears if the bits are different
+        feedback: Try 0 + 1. Does anything have to be carried?
+      - id: any
+        text: Because a carry appears if at least one bit is 1
+        feedback: Try 1 + 0. Does the result fit into one place?
+      - id: both
+        text: Because a carry appears only if both bits are 1
+    answer: both
+    hint: Which of the four possible sums doesn't fit into one digit?
+    explanation: Only 1 + 1 is too large for one binary digit. Both bits must be 1 for that, and an AND gate checks exactly this.
+    explainedBy: one-plus-one
+
+  - id: chain-of-adders
+    type: explanation
+    title: Place by place
+    body: |
+      Larger numbers have more places. From the second place on, there are **three** bits to add: one from each number, and the carry from the place before.
+
+      A circuit for three bits is called a **full adder**. You can build it from two half adders and an OR gate. The first adds the two bits, the second adds the carry. If either of them has a carry, it goes on to the next place.
+
+      Put eight of these in a row, each passing its carry to the next, and you can add two bytes.
+
+      Try it with 3 + 1, so `11` + `01`. On the right, 1 + 1 gives 0, carry 1. In the next place, 1 + 0 and the carry give 0, carry 1 again. The result is `100`, which is 4.
+    variants:
+      experienced:
+        title: Full adders and carry chains
+        body: |
+          A **full adder** computes `sum = A XOR B XOR C_in`, and its carry is 1 when at least two of the three inputs are. Chained, they form a **ripple-carry adder**. Its delay grows with the number of bits, because the last place may have to wait for the first.
+
+          Fast processors use **carry-lookahead** or prefix adders, which work out the carries in parallel. To subtract, invert all bits of the second number and set the first carry to 1. That's two's complement at work.
+
+  - id: full-adder-ones
+    type: fill-text
+    concepts: [binary-adding]
+    difficulty: 2
+    prompt: A full adder gets three bits, and all of them are 1.
+    text: The sum is [[sum]], and the carry is [[carry]].
+    blanks:
+      sum:
+        label: Sum
+        accept: ['1']
+      carry:
+        label: Carry
+        accept: ['1']
+    feedback: Add the three bits as ordinary numbers. How do you write the result in binary?
+    hint: Three in binary has two digits.
+    explanation: 1 + 1 + 1 = 3, which is `11` in binary. So this place keeps a 1, and another 1 is carried.
+    explainedBy: chain-of-adders
+
+  - id: order-of-adding
+    type: order-items
+    concepts: [binary-adding]
+    difficulty: 2
+    prompt: A circuit adds the binary numbers `01` and `11`. Put the steps in order.
+    items:
+      - id: first
+        text: Add the two bits on the far right
+      - id: carry
+        text: Pass the carry to the next place
+      - id: second
+        text: Add the next two bits and the carry
+      - id: last
+        text: Write the last carry in front of the result
+    start: [second, last, first, carry]
+    hint: Where do you start when you add numbers on paper?
+    explanation: Each place needs the carry from the place on its right, so the circuit starts there. The last carry becomes the first digit of `100`.
+    explainedBy: chain-of-adders
+
+  - id: add-binary
+    type: fill-text
+    concepts: [binary-adding]
+    difficulty: 3
+    prompt: Add the binary numbers `101` and `011`. Give the result in binary.
+    text: The result is [[bits]].
+    blanks:
+      bits:
+        label: Result in binary
+        accept: ['1000']
+    feedback: Check with ordinary numbers. What are the two numbers, and does your result match their sum?
+    hint: Go from right to left. There's a carry in every place.
+    explanation: Each place gives 0 and carries 1, so the result is `1000`. In ordinary numbers, that's 5 + 3 = 8.
+    explainedBy: chain-of-adders

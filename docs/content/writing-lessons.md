@@ -40,7 +40,7 @@ Courses that aren't about programming don't have the `transition` mode.
 - Explain **why** a rule exists, not only what it is.
 - Use small, concrete examples, such as tea, steps and cities. Avoid `foo` and `bar`.
 - Never call something "easy", "simple" or "obvious". It doesn't help someone who is stuck.
-- Use `**bold**` for a new term, once, and backticks for code. Lists, links and other Markdown don't work in lessons.
+- Use `**bold**` for a new term, once, and backticks for code. Start each line with `- ` for a short list. Links and other Markdown don't work in lessons.
 - Add an [image](./add-content#add-an-image) when a drawing explains something faster than words. The text must still make sense without it.
 
 ## Exercises

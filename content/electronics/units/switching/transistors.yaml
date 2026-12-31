@@ -14,9 +14,7 @@ steps:
 
       It uses a **transistor**, a switch that is worked by electricity and not by a finger. The common type in this lesson has three legs:
 
-      - The **base** receives the signal.
-      - The **collector** is where the large current goes in.
-      - The **emitter** is where it comes out.
+      The **base** receives the signal. The large current goes in at the **collector**, and comes out at the **emitter**.
 
       A small current into the base lets a large one flow from collector to emitter. Without it, the switch is open.
     image:

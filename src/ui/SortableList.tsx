@@ -39,6 +39,19 @@ interface SortableListProps {
   verdict: 'correct' | 'wrong' | undefined;
 }
 
+/** The drag after the pointer has moved to this height. */
+function dragTo(drag: Drag, clientY: number): Drag {
+  const offset = clientY - drag.startY;
+  const position = (drag.middles[drag.from] ?? 0) + offset;
+  const to = drag.middles.filter(
+    (middle, index) =>
+      index !== drag.from &&
+      // Moving past the middle of a neighbour swaps places with it.
+      (index < drag.from ? middle < position : middle <= position),
+  ).length;
+  return { ...drag, offset, to };
+}
+
 /** A list that can be put in order by dragging or with buttons. */
 export function SortableList({
   label,
@@ -92,20 +105,15 @@ export function SortableList({
   };
 
   const continueDrag = (event: ReactPointerEvent) => {
-    if (!drag) return;
-    const offset = event.clientY - drag.startY;
-    const position = (drag.middles[drag.from] ?? 0) + offset;
-    const to = drag.middles.filter(
-      (middle, index) =>
-        index !== drag.from &&
-        // Moving past the middle of a neighbour swaps places with it.
-        (index < drag.from ? middle < position : middle <= position),
-    ).length;
-    setDrag({ ...drag, offset, to });
+    if (drag) setDrag(dragTo(drag, event.clientY));
   };
 
-  const endDrag = () => {
-    if (drag) move(drag.from, drag.to);
+  const endDrag = (event: ReactPointerEvent) => {
+    if (!drag) return;
+    // The last movement may not have been rendered yet, so work out the
+    // place again from where the pointer was released.
+    const { from, to } = dragTo(drag, event.clientY);
+    move(from, to);
     setDrag(null);
   };
 

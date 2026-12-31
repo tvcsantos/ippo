@@ -1,0 +1,136 @@
+id: logic-gates
+title: Logic gates
+summary: Predict what AND, OR and NOT gates do, and choose the right one.
+minutes: 6
+concepts: [logic-gates]
+review: unreviewed
+
+steps:
+  - id: three-gates
+    type: explanation
+    title: Circuits that decide
+    body: |
+      A microwave may only run if the door is closed **and** someone pressed start. How can a circuit check that?
+
+      It uses a **logic gate**. A gate has one or more inputs and one output, and all of them are either 1 or 0. There are three basic kinds.
+
+      **AND** gives 1 only if both inputs are 1.
+
+      **OR** gives 1 if at least one input is 1. Both is fine too.
+
+      **NOT** has one input and turns it around. It makes 1 from 0, and 0 from 1.
+
+      Inside, gates are made of transistors that switch each other.
+    image:
+      file: logic-gates.svg
+      alt: Three symbols. The AND gate has a flat back and a round front. The OR gate has a curved back and a pointed front. The NOT gate is a triangle with a small circle at its tip. AND gives 1 if both inputs are 1, OR if any is 1, and NOT if its input is 0.
+      caption: The inputs are on the left, and the output is on the right.
+    variants:
+      experienced:
+        title: Basic gates and Boolean algebra
+        body: |
+          Gates implement Boolean functions. AND is written `A · B`, OR is `A + B`, and NOT is a bar over the letter. If you know a programming language, these are `&&`, `||` and `!`.
+
+          The shapes in the drawing are the traditional American ones. The IEC symbols are rectangles marked `&` for AND, `≥1` for OR and `1` for NOT. In both families, a small circle stands for an inversion.
+
+  - id: match-the-gate
+    type: match-pairs
+    concepts: [logic-gates]
+    difficulty: 1
+    prompt: Match each gate with when its output is 1.
+    pairs:
+      - id: and
+        left: AND
+        right: When both inputs are 1
+      - id: or
+        left: OR
+        right: When at least one input is 1
+      - id: not
+        left: NOT
+        right: When its input is 0
+    start: [not, or, and]
+    hint: Read the names of the gates as ordinary words.
+    explanation: The names say what the gates do. AND wants one input and the other, OR wants one or the other, and NOT gives what the input is not.
+    explainedBy: three-gates
+
+  - id: or-with-both
+    type: true-false
+    concepts: [logic-gates]
+    difficulty: 1
+    prompt: If both inputs of an OR gate are 1, its output is 0.
+    answer: false
+    feedback: What is the least that an OR gate asks for? Is that the case here?
+    hint: It says "at least one".
+    explanation: An OR gate needs at least one input that is 1, and two are more than enough.
+    explainedBy: three-gates
+
+  - id: every-case
+    type: explanation
+    title: Writing down every case
+    body: |
+      How can you be sure what a circuit does? With digital signals, you can simply **try everything**. Two inputs have only four combinations: 0 and 0, 0 and 1, 1 and 0, 1 and 1.
+
+      A list of all combinations with their outputs is called a **truth table**. For AND, the outputs are 0, 0, 0, 1. For OR, they're 0, 1, 1, 1.
+
+      Each further input doubles the number of combinations. Three inputs have eight, and four have sixteen.
+
+      Gates can follow each other. Then you work from left to right, and note the value on each wire. A small circle at an input or output means NOT.
+    variants:
+      experienced:
+        title: Truth tables
+        body: |
+          A function of `n` inputs has `2ⁿ` rows in its **truth table**, and so it's fully specified. Two circuits with the same truth table are logically equivalent, whatever is inside.
+
+          Any table can be turned into gates. For each row with output 1, AND the inputs, inverted where they're 0, and OR all of these together. This **sum of products** is correct, but seldom the smallest solution.
+
+  - id: count-combinations
+    type: fill-text
+    concepts: [logic-gates]
+    difficulty: 2
+    prompt: A circuit has 5 inputs. How many rows does its truth table have?
+    text: It has [[rows]] rows.
+    blanks:
+      rows:
+        label: Number of rows
+        accept: ['32']
+    feedback: Four inputs have sixteen combinations. What does one more input do to that number?
+    hint: Start at two for one input, and double for each further one.
+    explanation: Each input doubles the number, so it goes 2, 4, 8, 16, 32.
+    explainedBy: every-case
+
+  - id: follow-the-values
+    type: fill-text
+    concepts: [logic-gates]
+    difficulty: 2
+    prompt: Input A is 1 and input B is 0. B first goes through a NOT gate. Its output and A then go into an AND gate.
+    text: The NOT gate gives [[first]], and the AND gate gives [[second]].
+    blanks:
+      first:
+        label: Output of the NOT gate
+        accept: ['1']
+      second:
+        label: Output of the AND gate
+        accept: ['1']
+    feedback: Go step by step. What does the NOT gate make of 0? Then look at both inputs of the AND gate.
+    hint: Write the value on each wire before you go on.
+    explanation: NOT turns 0 into 1. Now both inputs of the AND gate are 1, so its output is 1 too.
+    explainedBy: every-case
+
+  - id: car-warning
+    type: multiple-choice
+    concepts: [logic-gates]
+    difficulty: 3
+    prompt: A car should beep when the engine is on and the seat belt isn't fastened. One signal is 1 when the engine is on, and another is 1 when the belt is fastened. Which gates do you need?
+    options:
+      - id: just-and
+        text: An AND gate for both signals
+        feedback: When would it beep then? Think of a driver who does everything right.
+      - id: not-and
+        text: A NOT gate for the belt, then an AND gate
+      - id: not-or
+        text: A NOT gate for the belt, then an OR gate
+        feedback: Would the car also beep while it's parked, with nobody in it?
+    answer: not-and
+    hint: Say the condition aloud, and listen for the names of the gates.
+    explanation: The beep needs "engine on" and "not fastened". The NOT gate turns the belt signal around, and the AND gate checks both.
+    explainedBy: three-gates

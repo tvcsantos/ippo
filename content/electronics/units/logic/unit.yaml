@@ -1,0 +1,11 @@
+id: logic
+title: Digital logic
+summary: See how switches that are only on or off can decide, calculate and remember.
+lessons:
+  - high-and-low
+  - logic-gates
+  - combining-gates
+  - binary-numbers
+  - adding-with-gates
+  - memory
+  - logic-checkpoint

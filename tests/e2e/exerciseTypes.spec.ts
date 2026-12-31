@@ -155,6 +155,34 @@ test('reorder code by dragging', async ({ page }, { project }) => {
   await expectCorrect(page);
 });
 
+test('a dragged line lands where it was released', async ({ page }) => {
+  await open(page, 'Put these lines in order');
+  // A slow device can release before the last movement was rendered.
+  await order(page)
+    .nth(0)
+    .locator('[data-drag-handle]')
+    .evaluate(async (handle) => {
+      handle.setPointerCapture = () => undefined;
+      const rows = handle.closest('ol')?.children ?? [];
+      const last = rows[rows.length - 1]?.getBoundingClientRect();
+      if (!last) throw new Error('Nothing to drag');
+      const startY = handle.getBoundingClientRect().y;
+      const endY = last.y + last.height;
+      const fire = (type: string, clientY: number) =>
+        handle.dispatchEvent(
+          new PointerEvent(type, { bubbles: true, clientY, pointerId: 1 }),
+        );
+      const rendered = () => new Promise((resolve) => setTimeout(resolve, 100));
+      fire('pointerdown', startY);
+      await rendered();
+      fire('pointermove', (startY + endY) / 2);
+      await rendered();
+      fire('pointermove', endY);
+      fire('pointerup', endY);
+    });
+  await expectOrder(page, ['let third', 'let second', 'let first', 'println!']);
+});
+
 test('multiple answer', async ({ page }) => {
   await open(page, 'Which of these types');
   await page.getByRole('checkbox', { name: 'i32' }).check();

@@ -1,0 +1,132 @@
+id: memory
+title: Circuits that remember
+summary: Explain how gates store a bit, and what the clock is for.
+minutes: 7
+concepts: [memory]
+review: unreviewed
+
+steps:
+  - id: output-feeds-input
+    type: explanation
+    title: An output that feeds itself
+    body: |
+      The gates so far forget at once. Change an input, and the output follows. How can a circuit **remember** that you pressed a button, after you've let go?
+
+      The trick is to lead an output back to an input. Take two NOT gates in a ring. If the first gives 1, the second gives 0, and that makes the first give 1. The ring holds itself in this state. The opposite state is just as stable.
+
+      Add a way to push it from one state to the other, and you have a **latch**, a memory for **one bit**.
+
+      It keeps the bit for as long as it has power. Switch off, and it's gone. That's why your computer loses unsaved work in a power cut.
+    variants:
+      experienced:
+        title: Feedback and latches
+        body: |
+          Two cross-coupled inverters are **bistable**. Replace them with NOR or NAND gates, and you get an **SR latch** with inputs to set and reset it. A fast memory cell, **SRAM**, is two cross-coupled inverters plus two access transistors, so six in all.
+
+          **DRAM** stores a bit as charge on a tiny capacitor instead. That's smaller, but it leaks, so it has to be refreshed every few dozen milliseconds. **Flash** traps charge on an insulated layer, and so keeps it without power.
+
+  - id: what-makes-memory
+    type: multiple-choice
+    concepts: [memory]
+    difficulty: 1
+    prompt: What lets a circuit made of gates remember a bit?
+    options:
+      - id: larger
+        text: Especially large transistors
+        feedback: Size doesn't change what a gate does. How are the gates connected?
+      - id: feedback
+        text: An output that leads back to an input
+      - id: battery
+        text: A small battery inside each gate
+        feedback: Where does the power for a gate come from? And does power alone hold a value?
+    answer: feedback
+    hint: Think of the two NOT gates in a ring.
+    explanation: The output keeps confirming the input that made it, so the state holds itself, even after the push from outside is over.
+    explainedBy: output-feeds-input
+
+  - id: power-cut
+    type: true-false
+    concepts: [memory]
+    difficulty: 1
+    prompt: A latch keeps its bit when its power is switched off.
+    answer: false
+    feedback: What keeps the ring of gates in its state?
+    hint: Can a gate give a 1 without a supply?
+    explanation: The gates hold each other, and they need power for that. Storage that lasts, as in a memory card, works differently.
+    explainedBy: output-feeds-input
+
+  - id: at-the-tick
+    type: explanation
+    title: Everyone moves at the tick
+    body: |
+      Gates need a little time. While an adder is still working, its output may be wrong for a moment. How does the next part know when the result is ready?
+
+      Computers use a **clock**, a signal that goes up and down at a steady rate. Think of a drum in a rowing boat, where everyone pulls at the beat.
+
+      A **flip-flop** is a memory for one bit that listens to this clock. At the moment the clock rises, it takes in the value at its input. Until the next rise, it **ignores** everything else.
+
+      So the gates calculate between two ticks, and at the tick, flip-flops store the result. A processor at 3 GHz does this three billion times each second.
+    image:
+      file: flip-flop.svg
+      alt: Three signals over time. The clock rises four times. The data goes high before the second rise, and low before the third. The stored value follows only at those two rises. A short pulse of the data between the third and the fourth rise has no effect.
+      caption: The stored value changes only when the clock rises. The short pulse is ignored.
+    variants:
+      experienced:
+        title: Edge-triggered flip-flops
+        body: |
+          A **D flip-flop** samples its input at the clock edge. The input must be stable for a short time before the edge, the **setup time**, and after it, the **hold time**. Otherwise, the output may hang between the levels for a while, which is called **metastability**.
+
+          The longest path through the gates between two flip-flops, plus the setup time, limits the clock rate. Several flip-flops that share a clock form a **register**.
+
+  - id: at-the-rise
+    type: multiple-choice
+    concepts: [memory]
+    difficulty: 2
+    prompt: A flip-flop has stored 0. Between two rises of the clock, its input goes to 1 for a moment, and back to 0. What does it store after the next rise?
+    options:
+      - id: zero
+        text: '0'
+      - id: one
+        text: '1, because the input was 1 for a moment'
+        feedback: When does the flip-flop look at its input?
+      - id: unclear
+        text: You can't tell
+        feedback: You know the value of the input at the moment of the rise. What is it?
+    answer: zero
+    hint: Only one moment counts.
+    explanation: At the rise, the input is 0 again, so 0 is stored. Whatever happens between the rises is ignored.
+    explainedBy: at-the-tick
+
+  - id: one-tick
+    type: order-items
+    concepts: [memory]
+    difficulty: 2
+    prompt: A processor adds two stored numbers. Put what happens in order.
+    items:
+      - id: out
+        text: The clock rises, and flip-flops give out the two numbers
+      - id: work
+        text: The gates of the adder work, and the output is briefly wrong
+      - id: settle
+        text: The output settles on the right sum
+      - id: store
+        text: The clock rises again, and other flip-flops store the sum
+    start: [settle, store, work, out]
+    hint: What must be true before the result may be stored?
+    explanation: The gates work between the two rises. If the clock is too fast, the second rise comes before the sum has settled, and a wrong value is stored.
+    explainedBy: at-the-tick
+
+  - id: blink-divider
+    type: fill-text
+    concepts: [memory]
+    difficulty: 3
+    prompt: A flip-flop is connected so that it changes to the opposite value at every rise of the clock. The clock rises 8 times each second, and the flip-flop controls an LED. How often does the LED go on each second?
+    text: The LED goes on [[times]] times each second.
+    blanks:
+      times:
+        label: Times each second
+        accept: ['4']
+    feedback: Write down the stored value after each rise. After how many rises does the pattern repeat?
+    hint: One rise turns the LED on. What does the next one do?
+    explanation: It takes two rises to go on and off once, so the LED goes on 8 ÷ 2 = 4 times. Several of these in a row can count, because each halves the rate again.
+    explainedBy: at-the-tick

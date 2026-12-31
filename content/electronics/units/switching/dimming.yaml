@@ -69,9 +69,11 @@ steps:
     body: |
       Couldn't you open the transistor only halfway? You could, but look at the heat. The power a part turns into heat is its voltage times its current.
 
-      - **Fully off:** no current flows, so there's no heat.
-      - **Fully on:** a lot of current flows, but the transistor takes hardly any voltage. There's little heat.
-      - **Half open:** it takes a good part of the voltage while current flows. With 6 V and 1 A, that's 6 W, enough to burn your finger.
+      **Fully off:** no current flows, so there's no heat.
+
+      **Fully on:** a lot of current flows, but the transistor takes hardly any voltage. There's little heat.
+
+      **Half open:** it takes a good part of the voltage while current flows. With 6 V and 1 A, that's 6 W, enough to burn your finger.
 
       PWM uses only the first two. The transistor passes through the middle so quickly that it hardly warms up.
 
