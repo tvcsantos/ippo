@@ -1,0 +1,130 @@
+id: diodes
+title: Diodes
+summary: Predict when a diode lets current through, and what it's good for.
+minutes: 5
+concepts: [diodes]
+review: unreviewed
+
+steps:
+  - id: one-way
+    type: explanation
+    title: A one-way street
+    body: |
+      Some parts would be damaged if someone put the battery in the wrong way round. How do you prevent that?
+
+      You add a **diode**. It lets current through in one direction, and blocks it in the other. The symbol helps you remember: the triangle is an arrow that shows the way, and the bar is a wall for anything coming back.
+
+      On a real diode, a **stripe** marks the end with the bar.
+    image:
+      file: diode-directions.svg
+      alt: Two diodes with current coming from the left. The first diode's triangle points right, and the current continues. The second points left, with its bar towards the current, and nothing gets through.
+      caption: The triangle points the way.
+    variants:
+      experienced:
+        title: Anode, cathode and bias
+        body: |
+          A **diode** conducts when its **anode** is positive compared with its **cathode**, which is called forward bias. In reverse, only a tiny leakage current flows. The stripe marks the cathode, the bar in the symbol.
+
+          The blocking has a limit. Above the rated reverse voltage, an ordinary diode breaks down and may be destroyed. A **Zener diode** is made to do this safely at a certain voltage.
+
+  - id: which-end
+    type: multiple-choice
+    concepts: [diodes]
+    difficulty: 1
+    prompt: A diode has a stripe at one end. Which end must be on the plus side for current to flow?
+    options:
+      - id: stripe
+        text: The end with the stripe
+        feedback: The stripe stands for the bar in the symbol. On which side of the bar does the arrow start?
+      - id: other
+        text: The end without the stripe
+      - id: either
+        text: It doesn't matter
+        feedback: That's true for a resistor. What is special about a diode?
+    answer: other
+    hint: Current flows from plus, along the arrow, towards the bar.
+    explanation: Current goes in at the triangle and comes out at the bar. The stripe marks the bar, so it belongs on the minus side.
+    explainedBy: one-way
+
+  - id: reversed-battery
+    type: multiple-choice
+    concepts: [diodes]
+    difficulty: 2
+    prompt: A toy has a diode in the wire that comes from the plus end of its battery, with the arrow pointing into the toy. What happens if a child puts the battery in backwards?
+    options:
+      - id: nothing-flows
+        text: No current flows, and the toy is safe
+      - id: runs-backwards
+        text: The toy's motor turns the other way
+        feedback: For that, current would have to pass the diode against its arrow.
+      - id: diode-turns
+        text: The diode adapts, and the toy works normally
+        feedback: The diode can't turn around. What does it do with current from the wrong side?
+    answer: nothing-flows
+    hint: Which way would the current now want to flow through the diode?
+    explanation: The current would have to go against the arrow, so the diode blocks it. The toy just doesn't work until the battery is turned around.
+    explainedBy: one-way
+
+  - id: small-toll
+    type: explanation
+    title: It takes a small toll
+    body: |
+      A diode isn't a perfect wire, even in the right direction. It needs a small push before it opens. An ordinary diode takes about **0.7 V** for itself, almost whatever the current is.
+
+      With a 5 V supply, 5 − 0.7 = 4.3 V remain for the rest of the circuit.
+
+      Once it's open, a diode hardly limits the current. So something else has to, such as a resistor or the device behind it.
+
+      Diodes also turn AC into DC. One diode lets only half of each wave through. Four of them, arranged cleverly, can use both halves. You'll find such a group in many power supplies.
+    variants:
+      experienced:
+        title: Forward voltage and rectifiers
+        body: |
+          The **forward voltage** of a silicon diode is roughly 0.6 to 0.7 V at small currents, and may reach 1 V or more at high ones. A **Schottky diode** drops only about 0.2 to 0.4 V, which wastes less in battery circuits. The current rises exponentially with the voltage, so a diode never limits it.
+
+          One diode makes a half-wave **rectifier**. Four in a **bridge** use both half-waves, but the current always passes through two of them, so about 1.4 V is lost.
+
+  - id: what-remains
+    type: fill-text
+    concepts: [diodes]
+    difficulty: 1
+    prompt: A circuit is fed from 9 V through one ordinary diode, which takes 0.7 V. How much voltage remains for the circuit?
+    text: The circuit gets [[volts]] V.
+    blanks:
+      volts:
+        label: Voltage in volts
+        accept: ['8.3']
+    feedback: The diode takes its share first. What must the two add up to?
+    hint: Subtract what the diode takes for itself.
+    explanation: The voltages in a loop add up, so 9 − 0.7 = 8.3 V remain.
+    explainedBy: small-toll
+
+  - id: diode-as-limiter
+    type: true-false
+    concepts: [diodes]
+    difficulty: 2
+    prompt: A diode connected directly to a strong 9 V supply, in its open direction, limits the current by itself.
+    answer: false
+    feedback: The diode takes about 0.7 V. What holds back the rest?
+    hint: What would a resistor do that a diode doesn't?
+    explanation: An open diode hardly holds current back. Without a resistor or another part in the loop, the current becomes very large and destroys the diode.
+    explainedBy: small-toll
+
+  - id: ac-through-a-diode
+    type: multiple-choice
+    concepts: [diodes]
+    difficulty: 3
+    prompt: You connect a small AC supply to a lamp through one diode. What does the lamp get?
+    options:
+      - id: smooth-dc
+        text: Steady DC, like from a battery
+        feedback: What happens during the half of the wave that is blocked?
+      - id: full-ac
+        text: The full AC, only 0.7 V lower
+        feedback: Does current get through the diode in both directions?
+      - id: pulses
+        text: Pulses that all go in the same direction
+    answer: pulses
+    hint: Imagine the wave, and cut away everything that flows against the arrow.
+    explanation: The diode blocks every second half of the wave. What's left always flows the same way, but it comes in pulses with gaps between them.
+    explainedBy: small-toll

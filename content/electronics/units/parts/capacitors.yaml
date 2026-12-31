@@ -1,0 +1,141 @@
+id: capacitors
+title: Capacitors
+summary: Explain how a capacitor stores charge, and what that's useful for.
+minutes: 6
+concepts: [capacitors]
+review: unreviewed
+
+steps:
+  - id: a-small-tank
+    type: explanation
+    title: A small tank for charge
+    body: |
+      Unplug some chargers, and their light stays on for a moment. Where does that energy come from?
+
+      It comes from a **capacitor**. Inside are two sheets of metal, very close together but not touching. Connect a battery, and charge collects on them: plus on one side, minus on the other. The capacitor keeps it when you take the battery away.
+
+      It fills quickly at first, then more and more slowly, until it has the same voltage as the battery. After that, no more current flows.
+
+      Its size, the **capacitance**, is measured in **farads**. One farad is a lot, so you'll often see microfarads, written µF. That's a millionth of a farad.
+    image:
+      file: capacitor-charging.svg
+      alt: A graph over time. The voltage of the capacitor rises steeply at first, then more and more slowly, until it almost reaches a dashed line, the voltage of the battery.
+      caption: Fast at first, then slower and slower.
+    variants:
+      experienced:
+        title: Charge, voltage and energy
+        body: |
+          A **capacitor** has two conductors with an insulator, the **dielectric**, between them. Its charge is `Q = C × V`, and its energy `½ × C × V²`. Typical values go from picofarads to thousands of microfarads.
+
+          Charging through a resistor follows an exponential curve. Compared with a battery of the same size, a capacitor stores far less energy, but it can take and give it much faster.
+
+  - id: full-capacitor
+    type: multiple-choice
+    concepts: [capacitors]
+    difficulty: 1
+    prompt: A capacitor has been connected to a 9 V battery for a long time. What is true?
+    options:
+      - id: keeps-flowing
+        text: Current keeps flowing through it, as through a wire
+        feedback: Do the two sheets of metal touch each other?
+      - id: full
+        text: It has 9 V, and practically no current flows any more
+      - id: empty
+        text: It has used up the charge, and is empty again
+        feedback: Where would the charge have gone while the battery is still connected?
+    answer: full
+    hint: When does a tank stop filling?
+    explanation: It fills until its voltage matches that of the battery. Then nothing pushes more charge into it, and the gap between the sheets stops any steady flow.
+    explainedBy: a-small-tank
+
+  - id: fill-over-time
+    type: order-items
+    concepts: [capacitors]
+    difficulty: 2
+    prompt: An empty capacitor is connected to a battery through a resistor. Put what happens in order.
+    items:
+      - id: large-current
+        text: The current is at its largest
+      - id: slower
+        text: The capacitor's voltage rises, and the current gets smaller
+      - id: equal
+        text: The capacitor has almost the voltage of the battery
+      - id: disconnect
+        text: The battery is removed, and the capacitor keeps its charge for a while
+    start: [equal, disconnect, slower, large-current]
+    hint: When is the difference between the battery and the capacitor greatest?
+    explanation: At the start, the empty capacitor offers nothing against the battery's push. As its voltage rises, less push is left over, so the current fades away.
+    explainedBy: a-small-tank
+
+  - id: timing-and-smoothing
+    type: explanation
+    title: Slowing down and smoothing out
+    body: |
+      How long does it take to fill? That depends on the capacitor, and on the resistor in front of it. Multiply the two:
+
+      **ohms × farads = seconds**
+
+      With 10,000 Ω and 100 µF, which is 0.0001 F, that's 1 second. After this time, the capacitor is about two thirds full. After five times as long, it's practically full. Circuits use this to blink a light or to wait a moment.
+
+      Capacitors also **smooth** a voltage. When it drops for an instant, the capacitor gives some of its charge and fills the gap. That's how a power supply turns pulses into steady DC.
+
+      Take care: some capacitors have a plus and a minus side, and can burst if you swap them. And the ones in mains devices can give you a dangerous shock long after unplugging.
+    variants:
+      experienced:
+        title: Time constants, smoothing and blocking DC
+        body: |
+          `τ = R × C` is the **time constant**. After one τ, the capacitor has reached about 63% of the final voltage, and after five more than 99%.
+
+          Large capacitors smooth supplies, and small ones of around 100 nF sit next to every chip, to deliver short bursts of current. A capacitor blocks steady DC but lets changes through, which is used to pass on a sound signal without its DC part. **Electrolytic** capacitors are polarised, and fail if reversed or run above their rated voltage.
+
+  - id: how-long
+    type: fill-text
+    concepts: [capacitors]
+    difficulty: 2
+    prompt: A capacitor of 0.001 F is charged through a resistor of 2,000 Ω. How long does it take until it's about two thirds full?
+    text: It takes about [[seconds]] seconds.
+    blanks:
+      seconds:
+        label: Time in seconds
+        accept: ['2']
+    feedback: Which two values decide the time, and how do you combine them?
+    hint: Ohms and farads together give seconds.
+    explanation: 2,000 × 0.001 = 2 seconds. It's practically full after five times as long, about 10 seconds.
+    explainedBy: timing-and-smoothing
+
+  - id: blink-slower
+    type: multiple-answer
+    concepts: [capacitors]
+    difficulty: 2
+    prompt: A circuit blinks a light, and its speed depends on how fast a capacitor fills through a resistor. Which changes make it blink more slowly?
+    options:
+      - id: larger-resistor
+        text: A larger resistor
+      - id: larger-capacitor
+        text: A larger capacitor
+      - id: smaller-capacitor
+        text: A smaller capacitor
+        feedback: Does a smaller tank take more time to fill, or less?
+    answers: [larger-resistor, larger-capacitor]
+    hint: Think of filling a tank through a pipe.
+    explanation: A larger tank takes longer to fill, and so does a narrower pipe. The time is the resistance multiplied by the capacitance.
+    explainedBy: timing-and-smoothing
+
+  - id: smooth-the-pulses
+    type: multiple-choice
+    concepts: [capacitors]
+    difficulty: 3
+    prompt: A power supply gives pulses with short gaps between them. A large capacitor is connected across its output, side by side with the device. What does it do during a gap?
+    options:
+      - id: blocks
+        text: It blocks the current, so that the device rests
+        feedback: The capacitor filled up during the pulse. What can it do with that charge?
+      - id: stores
+        text: It takes in charge from the device
+        feedback: Which of the two has charge stored at that moment?
+      - id: feeds
+        text: It feeds the device with charge from the last pulse
+    answer: feeds
+    hint: What did the capacitor collect during the pulse?
+    explanation: It fills up during each pulse and gives charge back in the gaps. The voltage then dips only a little, and doesn't fall to zero.
+    explainedBy: timing-and-smoothing

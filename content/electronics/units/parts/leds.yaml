@@ -1,0 +1,140 @@
+id: leds
+title: LEDs
+summary: Choose a resistor so that an LED shines and survives.
+minutes: 7
+concepts: [leds]
+review: unreviewed
+
+steps:
+  - id: light-from-a-diode
+    type: explanation
+    title: A diode that shines
+    body: |
+      The small lights on routers, keyboards and chargers are **LEDs**, short for light-emitting diodes. Like every diode, an LED works in one direction only. On a new one, the **longer leg** goes to the plus side.
+
+      An LED takes more voltage for itself than an ordinary diode, and it depends on the colour. Red needs about 2 V, and blue or white about 3 V. Below that, the LED stays dark.
+
+      Above that, the current rises very quickly. Connect a red LED directly to 9 V, and it flashes once and is dead. So an LED needs a **resistor** in its loop.
+    image:
+      file: led-circuit.svg
+      alt: A 9 V battery, a resistor and an LED form one loop. Arrows show the current leaving the plus side of the battery, passing the resistor, then the LED, and returning.
+      caption: The resistor keeps the current small.
+    variants:
+      experienced:
+        title: Forward voltage by colour
+        body: |
+          An **LED** emits light when forward biased. Its forward voltage follows the energy of the light: about 1.8 to 2.2 V for red, and about 2.8 to 3.4 V for blue and white. White LEDs are usually blue ones with a phosphor layer.
+
+          Current rises steeply with voltage, and the forward voltage falls as the LED warms up, so control the current, not the voltage. Small indicator LEDs are often rated for 20 mA, but modern ones are bright at 1 to 5 mA. Many tolerate only about 5 V in reverse.
+
+  - id: why-a-resistor
+    type: multiple-choice
+    concepts: [leds]
+    difficulty: 1
+    prompt: Why does an LED need a resistor?
+    options:
+      - id: brighter
+        text: To make it brighter
+        feedback: A resistor reduces the current. Does that give more light?
+      - id: limits
+        text: To keep the current small enough
+      - id: direction
+        text: To make the current flow in the right direction
+        feedback: Which part already takes care of the direction?
+    answer: limits
+    hint: What happens to an LED that's connected directly to 9 V?
+    explanation: An open LED hardly holds current back. The resistor does, so that the LED isn't destroyed.
+    explainedBy: light-from-a-diode
+
+  - id: dark-led
+    type: multiple-answer
+    concepts: [leds]
+    difficulty: 2
+    prompt: A white LED with a resistor stays dark. Which of these could be the reason?
+    options:
+      - id: backwards
+        text: Its longer leg is on the minus side
+      - id: too-low
+        text: The only supply is one 1.5 V battery
+      - id: resistor-side
+        text: The resistor comes after the LED and not before it
+        feedback: In a single loop, is the current different before and after the LED?
+    answers: [backwards, too-low]
+    hint: What does an LED need, besides a small current?
+    explanation: An LED blocks current the wrong way round, and a white one needs about 3 V. The resistor can go on either side, because the current is the same everywhere in the loop.
+    explainedBy: light-from-a-diode
+
+  - id: three-steps
+    type: explanation
+    title: Choosing the resistor
+    body: |
+      How large should the resistor be? Take a 5 V supply and a red LED that needs 2 V. You want a current of 10 mA, which is 0.01 A.
+
+      **First, find the voltage that's left.** The LED takes 2 V, so 5 − 2 = 3 V remain for the resistor.
+
+      **Then use Ohm's law.** 3 ÷ 0.01 = 300 Ω.
+
+      **Last, choose a part you can buy.** Resistors come in standard values, and 300 Ω may not be in your box. Take the next larger one, such as 330 Ω. The current is then a little smaller, which is the safe side.
+    variants:
+      experienced:
+        title: R = (V − V_LED) ÷ I
+        body: |
+          The resistor gets the supply voltage minus the forward voltage: `R = (V − V_LED) ÷ I`. Round up to the next standard value, and check the power, `(V − V_LED) × I`. For 5 V, a red LED and 10 mA, that's 300 Ω and 0.03 W.
+
+          Don't connect LEDs in parallel with one shared resistor, because small differences make one take most of the current. In series, one resistor is enough if the supply covers the sum of the forward voltages. Lamps use **constant-current drivers**, which waste less.
+
+  - id: order-the-steps
+    type: order-items
+    concepts: [leds]
+    difficulty: 1
+    prompt: You want to choose a resistor for an LED. Put the steps in order.
+    items:
+      - id: look-up
+        text: Look up the LED's voltage and a suitable current
+      - id: subtract
+        text: Subtract the LED's voltage from the supply voltage
+      - id: divide
+        text: Divide the result by the current
+      - id: round-up
+        text: Take the next larger standard value
+    start: [divide, round-up, look-up, subtract]
+    hint: Ohm's law needs the voltage across the resistor. How do you get it?
+    explanation: The resistor gets only what the LED leaves over, so subtract first. Then Ohm's law gives the resistance, and rounding up keeps the current on the safe side.
+    explainedBy: three-steps
+
+  - id: choose-the-resistor
+    type: fill-text
+    concepts: [leds]
+    difficulty: 2
+    prompt: A red LED takes 2 V and should get 0.01 A. The supply is a 9 V battery. How large should the resistor be?
+    text: The resistor gets [[volts]] V, so it needs [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Voltage across the resistor
+        accept: ['7']
+      ohms:
+        label: Resistance in ohms
+        accept: ['700']
+    feedback: Find the voltage first. How much does the LED leave for the resistor?
+    hint: Dividing by 0.01 is the same as multiplying by 100.
+    explanation: 9 − 2 = 7 V remain for the resistor, and 7 ÷ 0.01 = 700 Ω. In practice, you'd take a standard value such as 750 or 820 Ω.
+    explainedBy: three-steps
+
+  - id: change-the-battery
+    type: multiple-choice
+    concepts: [leds]
+    difficulty: 3
+    prompt: A red LED that takes 2 V works well at 5 V with a 300 Ω resistor. Someone connects the same circuit to 12 V. What happens to the current?
+    options:
+      - id: same
+        text: It stays the same, because the resistor is the same
+        feedback: Work out the voltage across the resistor in both cases.
+      - id: more-than-triple
+        text: It becomes more than three times as large
+      - id: doubles
+        text: It becomes a little more than twice as large, like the voltage
+        feedback: The LED keeps its 2 V. Who gets all of the extra voltage?
+    answer: more-than-triple
+    hint: Compare what is left for the resistor at 5 V and at 12 V.
+    explanation: The resistor's voltage rises from 3 V to 10 V, so the current goes from 10 mA to about 33 mA. That's too much for many small LEDs.
+    explainedBy: three-steps

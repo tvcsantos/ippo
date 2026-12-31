@@ -1,0 +1,138 @@
+id: reading-circuits
+title: Reading a circuit diagram
+summary: Recognise the common symbols, and tell which parts are connected.
+minutes: 6
+concepts: [schematics]
+review: unreviewed
+
+steps:
+  - id: one-symbol-each
+    type: explanation
+    title: A map of the connections
+    body: |
+      Electricity at home brings energy to your devices. **Electronics** uses small currents to do something clever with it: to blink, measure, amplify or calculate.
+
+      To describe a circuit, people draw a **circuit diagram**. Each part has its own symbol, and lines show the wires between them.
+
+      In the battery symbol, the longer line is plus. The diagram gives values too, such as 9 V or 220 Ω.
+    image:
+      file: symbols.svg
+      alt: Six symbols. A battery is a long line beside a short one. A resistor is a rectangle. A switch is a gap with a raised arm. A diode is a triangle that points at a bar. An LED is a diode with two small arrows leaving it. A capacitor is two equal lines with a gap.
+      caption: Six symbols that you'll meet again and again.
+    variants:
+      experienced:
+        title: Schematic symbols
+        body: |
+          A **schematic** shows parts as symbols and connections as lines. Each part usually has a name and a value, such as R1, 220 Ω.
+
+          There are two families of symbols. The international ones (IEC) draw a resistor as a rectangle, and the American ones as a zigzag. For a battery cell, the longer line is plus in both.
+
+  - id: symbol-names
+    type: match-pairs
+    concepts: [schematics]
+    difficulty: 1
+    prompt: Match each symbol in a circuit diagram with its part.
+    pairs:
+      - id: resistor
+        left: A rectangle
+        right: Resistor
+      - id: battery
+        left: A long line beside a short one
+        right: Battery
+      - id: diode
+        left: A triangle that points at a bar
+        right: Diode
+      - id: capacitor
+        left: Two equal lines with a gap between them
+        right: Capacitor
+    start: [diode, capacitor, resistor, battery]
+    hint: One of them looks like an arrow, for a part where direction matters.
+    explanation: The triangle of the diode shows which way current can flow. The battery has two different lines because plus and minus aren't the same.
+    explainedBy: one-symbol-each
+
+  - id: longer-line
+    type: true-false
+    concepts: [schematics]
+    difficulty: 1
+    prompt: In the symbol of a battery, the longer line is the plus side.
+    answer: true
+    feedback: One side has more of something. Which one would you draw longer?
+    hint: Draw a plus sign. It needs more line than a minus.
+    explanation: The longer line is plus, and the shorter one is minus.
+    explainedBy: one-symbol-each
+
+  - id: connections-not-places
+    type: explanation
+    title: Connections, not places
+    body: |
+      A diagram isn't a picture. A wire can be drawn long or short, straight or with corners, and the circuit stays the same. Only one thing counts: **what is connected to what**.
+
+      Where wires join, there's a dot. If two lines cross without a dot, they don't touch.
+
+      Many diagrams also have a **ground** symbol, a line with shorter lines below it. It marks the point that all voltages are compared with, usually the minus side of the battery. All ground symbols in a diagram are connected to each other.
+
+      When you build circuits, use batteries or a USB supply, **never the mains**. And never join plus and minus directly, because a battery can get hot enough to burn you.
+    variants:
+      experienced:
+        title: Topology, junctions and ground
+        body: |
+          Only the connections matter, not the layout. Everything joined by plain wire is one **node**, and has the same voltage. A dot marks a junction, and lines that cross without one aren't connected.
+
+          **Ground** is the reference for 0 V. In a battery circuit, it's just a name for a node, with no link to the actual earth. Work with low voltages only. Lithium batteries deserve extra care, because a short circuit can set them on fire.
+
+  - id: crossing-lines
+    type: multiple-choice
+    concepts: [schematics]
+    difficulty: 2
+    prompt: In a circuit diagram, two lines cross each other, and there's no dot. What does this mean?
+    options:
+      - id: joined
+        text: The two wires are joined there
+        feedback: What would the diagram show if they were joined?
+      - id: switch
+        text: There's a switch between them
+        feedback: A switch has its own symbol, with a raised arm.
+      - id: separate
+        text: The wires pass each other without touching
+    answer: separate
+    hint: What does a dot stand for?
+    explanation: A dot marks a place where wires join. Without it, one line just had to cross the other on paper.
+    explainedBy: connections-not-places
+
+  - id: same-circuit
+    type: multiple-choice
+    concepts: [schematics]
+    difficulty: 2
+    prompt: Two diagrams show a battery, a switch and a lamp in one loop. In the second, the lamp is drawn on the left and the wires are longer. What is different about the circuit?
+    options:
+      - id: nothing
+        text: Nothing
+      - id: dimmer
+        text: The lamp is dimmer, because the wires are longer
+        feedback: Is a diagram a picture of real distances?
+      - id: reversed
+        text: The current has to flow the other way
+        feedback: Compare what each part is connected to in both diagrams.
+    answer: nothing
+    hint: List the connections of each part in both diagrams.
+    explanation: The same parts are connected in the same way, so it's the same circuit. A diagram doesn't show where parts really are.
+    explainedBy: connections-not-places
+
+  - id: ground-symbols
+    type: multiple-choice
+    concepts: [schematics]
+    difficulty: 3
+    prompt: A diagram shows the minus side of a battery going to a ground symbol. A lamp somewhere else also ends in a ground symbol, and its other side goes to plus. Does the lamp light up?
+    options:
+      - id: no-loop
+        text: No, because no line leads from the lamp back to the battery
+        feedback: Look at how each of the two ends is marked.
+      - id: needs-earth
+        text: Only if both are connected to the soil outside
+        feedback: In a battery circuit, "ground" is a name. What does it stand for?
+      - id: lights
+        text: Yes
+    answer: lights
+    hint: What do all ground symbols in one diagram have in common?
+    explanation: All ground symbols are connected to each other, so the loop is complete. They save the drawing from being covered in lines.
+    explainedBy: connections-not-places

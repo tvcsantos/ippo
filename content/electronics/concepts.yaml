@@ -1,0 +1,24 @@
+# Unit 1: Parts and circuits
+- id: schematics
+  name: Circuit diagrams
+  summary: A circuit diagram shows what is connected to what, with one symbol for each part.
+- id: resistors
+  name: Resistors
+  summary: A resistor limits the current. In a row, resistances add up.
+  prerequisites: [schematics]
+- id: voltage-dividers
+  name: Voltage dividers
+  summary: Resistors in a row share the voltage in proportion to their resistance.
+  prerequisites: [resistors]
+- id: diodes
+  name: Diodes
+  summary: A diode lets current through in one direction only.
+  prerequisites: [schematics]
+- id: leds
+  name: LEDs
+  summary: An LED is a diode that gives light, and needs something to limit its current.
+  prerequisites: [diodes, voltage-dividers]
+- id: capacitors
+  name: Capacitors
+  summary: A capacitor stores a little charge, and fills or empties over time.
+  prerequisites: [resistors]

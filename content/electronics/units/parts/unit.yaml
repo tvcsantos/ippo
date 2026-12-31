@@ -1,0 +1,11 @@
+id: parts
+title: Parts and circuits
+summary: Read a circuit diagram, and meet the parts you find in almost every device.
+lessons:
+  - reading-circuits
+  - resistors
+  - voltage-dividers
+  - diodes
+  - leds
+  - capacitors
+  - parts-checkpoint

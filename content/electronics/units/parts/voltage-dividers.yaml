@@ -1,0 +1,136 @@
+id: voltage-dividers
+title: Sharing a voltage
+summary: Work out how resistors in a row split a voltage between them.
+minutes: 6
+concepts: [voltage-dividers]
+review: unreviewed
+
+steps:
+  - id: shares-add-up
+    type: explanation
+    title: The shares add up
+    body: |
+      Two resistors in a row are connected to a 9 V battery. How much of the 9 V does each one get?
+
+      Think of a staircase between two floors. However you divide the steps, their heights add up to the full height. In the same way, the voltages across the parts of a loop **add up to the voltage of the battery**.
+
+      The same current flows through both resistors, so the larger one needs more push. With 1,000 Ω and 2,000 Ω, the second gets twice as much as the first: 3 V and 6 V.
+    image:
+      file: divider.svg
+      alt: A 9 V battery is connected to two resistors in a row. The upper one has 1,000 ohms and 3 V across it. The lower one has 2,000 ohms and 6 V across it.
+      caption: 3 V and 6 V add up to 9 V.
+    variants:
+      experienced:
+        title: Kirchhoff's voltage law
+        body: |
+          The voltages around a closed loop add up to zero, so the drops across the parts equal the supply. This is **Kirchhoff's voltage law**.
+
+          In series, the current is the same everywhere, so each voltage is proportional to its resistance: `V₂ = V × R₂ ÷ (R₁ + R₂)`. Two resistors used like this are called a **voltage divider**.
+
+  - id: equal-resistors
+    type: multiple-choice
+    concepts: [voltage-dividers]
+    difficulty: 1
+    prompt: Two equal resistors are connected in a row to a 6 V battery. What is the voltage across each one?
+    options:
+      - id: six
+        text: 6 V
+        feedback: Then the two would add up to 12 V.
+      - id: three
+        text: 3 V
+      - id: twelve
+        text: 12 V
+        feedback: Can one part get more than the battery gives?
+    answer: three
+    hint: What must the two voltages add up to?
+    explanation: Equal resistors take equal shares, and 3 + 3 = 6 V.
+    explainedBy: shares-add-up
+
+  - id: share-five-volts
+    type: fill-text
+    concepts: [voltage-dividers]
+    difficulty: 2
+    prompt: A resistor of 1,000 Ω and one of 4,000 Ω are connected in a row to 5 V. What is the voltage across each?
+    text: The 1,000 Ω resistor gets [[small]] V, and the 4,000 Ω resistor gets [[large]] V.
+    blanks:
+      small:
+        label: Voltage across the 1,000 ohm resistor
+        accept: ['1']
+      large:
+        label: Voltage across the 4,000 ohm resistor
+        accept: ['4']
+    feedback: Check two things. Do your voltages add up to 5 V? And is one four times the other?
+    hint: Work out the current through both first, using the total resistance.
+    explanation: The total is 5,000 Ω, so the current is 5 ÷ 5,000 = 0.001 A. That makes 1 V across 1,000 Ω and 4 V across 4,000 Ω.
+    explainedBy: shares-add-up
+
+  - id: turning-a-knob
+    type: explanation
+    title: From a knob to a sensor
+    body: |
+      The point between the two resistors is useful. Compared with the minus side of the battery, its voltage is the share of the lower resistor. Change one resistor, and that voltage changes. A circuit that works like this is called a **voltage divider**.
+
+      Turn the knob on an old radio, and you move a contact along a resistor. One part gets longer and the other shorter. That's how the knob sets the volume.
+
+      Some resistors react to the world. One kind has less resistance in bright light, another when it's warm. Put it in a voltage divider, and light or warmth becomes a voltage that a chip can measure.
+
+      A voltage divider isn't a power supply, though. Connect a motor to the middle, and its current upsets the shares.
+    variants:
+      experienced:
+        title: Potentiometers, sensors and loading
+        body: |
+          A **potentiometer** is a resistor with a sliding contact, so it's an adjustable divider. A **light-dependent resistor** or a **thermistor** in a divider turns light or temperature into a voltage for an analogue input.
+
+          A load in parallel with the lower resistor reduces its effective resistance, and so the output voltage. This is called **loading**. As a rule of thumb, the load should have at least ten times the resistance of the lower resistor. For real power, use a regulator.
+
+  - id: light-sensor
+    type: multiple-choice
+    concepts: [voltage-dividers]
+    difficulty: 3
+    prompt: A light sensor and a fixed resistor share 5 V, with the sensor on the plus side. The sensor's resistance falls in bright light. What happens to the voltage across the fixed resistor when the sun comes out?
+    options:
+      - id: rises
+        text: It rises
+      - id: falls
+        text: It falls
+        feedback: Which of the two gets a smaller share when the sensor's resistance falls?
+      - id: stays
+        text: It stays the same, because this resistor didn't change
+        feedback: The two share 5 V. If one share changes, what about the other?
+    answer: rises
+    hint: First ask what happens to the sensor's own share.
+    explanation: The sensor has less resistance, so it takes a smaller share of the 5 V. The rest is across the fixed resistor, so its voltage rises.
+    explainedBy: turning-a-knob
+
+  - id: divider-uses
+    type: multiple-answer
+    concepts: [voltage-dividers]
+    difficulty: 2
+    prompt: Which of these are good uses for a voltage divider made of two resistors?
+    options:
+      - id: volume
+        text: Setting the volume with a knob
+      - id: temperature
+        text: Turning temperature into a voltage that a chip can measure
+      - id: motor
+        text: Running a 3 V motor from a 12 V battery
+        feedback: The motor takes a large current. What does that do to the shares?
+    answers: [volume, temperature]
+    hint: Which of these need only a signal, and which needs real power?
+    explanation: A divider is good at giving a voltage that something measures or follows. A motor's current would upset the shares, and the resistors would waste a lot of energy as heat.
+    explainedBy: turning-a-knob
+
+  - id: three-in-a-loop
+    type: fill-text
+    concepts: [voltage-dividers]
+    difficulty: 2
+    prompt: Three resistors are connected in a row to a 12 V battery. There are 5 V across the first and 4 V across the second. What is the voltage across the third?
+    text: The third resistor gets [[volts]] V.
+    blanks:
+      volts:
+        label: Voltage in volts
+        accept: ['3']
+    feedback: Add up all three voltages. Do you get the voltage of the battery?
+    hint: Think of the staircase. How much of the height is left?
+    explanation: The voltages in a loop add up to that of the battery, and 12 − 5 − 4 = 3 V.
+    explainedBy: shares-add-up

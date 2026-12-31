@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M6 80H18M62 80H78M122 80H134" />
+  <rect x="18" y="70" width="44" height="20" />
+  <rect x="78" y="70" width="44" height="20" />
+  <path d="M180 80H200M200 48V112M200 48H226M270 48H296M200 112H226M270 112H296M296 48V112M296 80H314" />
+  <rect x="226" y="38" width="44" height="20" />
+  <rect x="226" y="102" width="44" height="20" />
+  <text x="40" y="60" fill="currentColor" stroke="none" text-anchor="middle">100 Ω</text>
+  <text x="100" y="60" fill="currentColor" stroke="none" text-anchor="middle">100 Ω</text>
+  <text x="248" y="30" fill="currentColor" stroke="none" text-anchor="middle">100 Ω</text>
+  <text x="248" y="94" fill="currentColor" stroke="none" text-anchor="middle">100 Ω</text>
+  <text x="70" y="156" fill="currentColor" stroke="none" text-anchor="middle">Together 200 Ω</text>
+  <text x="248" y="156" fill="currentColor" stroke="none" text-anchor="middle">Together 50 Ω</text>
+</svg>

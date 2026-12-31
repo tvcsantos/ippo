@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M60 84V22H190V40M190 78V102M190 140V158H60V96" />
+  <path d="M42 84H78M50 96H70" />
+  <rect x="180" y="40" width="20" height="38" />
+  <rect x="180" y="102" width="20" height="38" />
+  <text x="36" y="78" fill="currentColor" stroke="none" text-anchor="middle">+</text>
+  <text x="88" y="95" fill="currentColor" stroke="none" text-anchor="start">9 V</text>
+  <text x="210" y="56" fill="currentColor" stroke="none" text-anchor="start">1,000 Ω</text>
+  <text x="210" y="74" fill="var(--accent, #2d4b96)" stroke="none" text-anchor="start">3 V</text>
+  <text x="210" y="118" fill="currentColor" stroke="none" text-anchor="start">2,000 Ω</text>
+  <text x="210" y="136" fill="var(--accent, #2d4b96)" stroke="none" text-anchor="start">6 V</text>
+</svg>

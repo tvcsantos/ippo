@@ -1,0 +1,143 @@
+id: parts-checkpoint
+title: Unit 1 checkpoint
+summary: Use all the parts from this unit together in a few new circuits.
+minutes: 8
+concepts:
+  - schematics
+  - resistors
+  - voltage-dividers
+  - diodes
+  - leds
+  - capacitors
+review: unreviewed
+
+steps:
+  - id: which-part
+    type: match-pairs
+    concepts: [resistors, diodes, leds, capacitors]
+    difficulty: 1
+    prompt: Match each job with the part that does it.
+    pairs:
+      - id: resistor
+        left: Keep a current small
+        right: Resistor
+      - id: diode
+        left: Block current from a battery that's in backwards
+        right: Diode
+      - id: led
+        left: Show that a device is on
+        right: LED
+      - id: capacitor
+        left: Bridge a short gap in the supply
+        right: Capacitor
+    start: [capacitor, led, resistor, diode]
+    hint: Which part stores something, and which one works in one direction only?
+    explanation: A resistor limits, a diode gives direction, an LED shines, and a capacitor stores.
+
+  - id: works-both-ways
+    type: multiple-answer
+    concepts: [resistors, diodes, leds]
+    difficulty: 1
+    prompt: Which of these work the same whichever way round you connect them?
+    options:
+      - id: resistor
+        text: A resistor
+      - id: led
+        text: An LED
+        feedback: Why does an LED have one longer leg?
+      - id: switch
+        text: A simple on-off switch
+      - id: diode
+        text: A diode
+        feedback: What does the stripe on it tell you?
+    answers: [resistor, switch]
+    hint: Which of them have a mark for plus or minus?
+    explanation: A resistor and a switch have no plus or minus side. Diodes and LEDs work in one direction only.
+
+  - id: total-and-current
+    type: fill-text
+    concepts: [resistors]
+    difficulty: 2
+    prompt: A 9 V battery is connected to resistors of 200 Ω and 250 Ω in a row. Work out the total resistance and the current.
+    text: The total is [[ohms]] Ω, so the current is [[milliamps]] mA.
+    blanks:
+      ohms:
+        label: Total resistance in ohms
+        accept: ['450']
+      milliamps:
+        label: Current in milliamps
+        accept: ['20']
+    feedback: Find the total first. Then divide the volts by it, and turn amperes into milliamps.
+    hint: There are 1,000 mA in 1 A.
+    explanation: 200 + 250 = 450 Ω, and 9 ÷ 450 = 0.02 A, which is 20 mA.
+
+  - id: dead-indicator
+    type: multiple-choice
+    concepts: [leds, schematics]
+    difficulty: 2
+    prompt: In a circuit diagram, a 5 V supply, a 330 Ω resistor and a red LED form one loop. The triangle of the LED points towards the plus side of the supply. What will you see?
+    options:
+      - id: dark
+        text: The LED stays dark
+      - id: normal
+        text: The LED lights up normally
+        feedback: Which way does current flow from plus? Compare it with the triangle.
+      - id: burns
+        text: The LED burns out at once
+        feedback: How much current gets through against the arrow?
+    answer: dark
+    hint: The triangle is an arrow for the current.
+    explanation: Current from plus arrives at the bar, so the LED blocks it. Turn the LED around, and it lights up.
+
+  - id: two-leds
+    type: fill-text
+    concepts: [leds, voltage-dividers]
+    difficulty: 3
+    prompt: Two red LEDs and a resistor are connected in one loop with a 9 V battery. Each LED takes 2 V, and the current should be 0.01 A.
+    text: The resistor gets [[volts]] V, so it needs [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Voltage across the resistor
+        accept: ['5']
+      ohms:
+        label: Resistance in ohms
+        accept: ['500']
+    feedback: All the voltages in the loop add up to 9 V. Did you count both LEDs?
+    hint: First find out how much the two LEDs take together.
+    explanation: The LEDs take 2 + 2 = 4 V, so 5 V remain for the resistor, and 5 ÷ 0.01 = 500 Ω. The same current lights both LEDs.
+
+  - id: fading-light
+    type: multiple-choice
+    concepts: [capacitors, leds]
+    difficulty: 2
+    prompt: You switch off a device, and its small LED fades out over two seconds. What is the most likely reason?
+    options:
+      - id: led-stores
+        text: The LED is still hot and keeps glowing
+        feedback: An old bulb glows because it's hot. Is that how an LED gives light?
+      - id: wire-stores
+        text: The wires still have to empty
+        feedback: Which part in a circuit is made to store charge?
+      - id: capacitor-empties
+        text: A capacitor in the device is slowly emptying through it
+    answer: capacitor-empties
+    hint: Which part can give current for a moment without a supply?
+    explanation: The capacitor was full, and now feeds the LED. Its voltage falls, so the light fades until there's too little voltage left.
+
+  - id: from-ac-to-smooth
+    type: order-items
+    concepts: [diodes, capacitors, leds]
+    difficulty: 3
+    prompt: A small power supply turns low-voltage AC into light from an LED. Put its parts in the order in which the energy passes them.
+    items:
+      - id: ac-source
+        text: The AC source gives a wave in both directions
+      - id: diodes
+        text: Diodes make all the pulses go the same way
+      - id: capacitor
+        text: A capacitor smooths the pulses
+      - id: resistor-led
+        text: A resistor limits the steady current for the LED
+    start: [capacitor, resistor-led, ac-source, diodes]
+    hint: What would happen to a capacitor with a plus side if it got AC directly?
+    explanation: First the direction, then the smoothing. The capacitor can only collect charge once all the pulses go the same way, and the LED then gets a steady, limited current.

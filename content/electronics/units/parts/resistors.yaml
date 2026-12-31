@@ -1,0 +1,138 @@
+id: resistors
+title: Resistors
+summary: Combine resistors, and choose one for the current you want.
+minutes: 6
+concepts: [resistors]
+review: unreviewed
+
+steps:
+  - id: limit-the-current
+    type: explanation
+    title: Holding the current back
+    body: |
+      Most electronic parts can only take a tiny current. Too much destroys them. So how do you keep it small?
+
+      You add a **resistor**, a part made to hold current back. How much current flows follows Ohm's law, voltage divided by resistance. With 5 V across 1,000 Ω, it's 5 ÷ 1,000 = 0.005 A, or 5 mA.
+
+      Large values are written with a k for thousand. So 1,000 Ω is 1 kΩ, and 4,700 Ω is 4.7 kΩ.
+
+      It doesn't matter which way round you connect a resistor.
+    variants:
+      experienced:
+        title: Values, tolerance and power
+        body: |
+          `I = V ÷ R` gives the current through a resistor. Volts divided by kilohms conveniently gives milliamps.
+
+          Resistors come in standard values, such as 100, 220, 330 and 470, with a **tolerance** of often 1% or 5%. Coloured rings show both. They also have a **power rating**, often 0.25 W for small ones. Above that, they overheat, so check `P = V × I`.
+
+  - id: nine-milliamps
+    type: fill-text
+    concepts: [resistors]
+    difficulty: 1
+    prompt: There are 9 V across a resistor of 1,000 Ω. How much current flows? Remember that 1 A is 1,000 mA.
+    text: The current is [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Current in milliamps
+        accept: ['9']
+    feedback: Divide volts by ohms to get amperes. Then turn them into milliamps.
+    hint: First work out the amperes. It's a very small number.
+    explanation: 9 ÷ 1,000 = 0.009 A, which is 9 mA.
+    explainedBy: limit-the-current
+
+  - id: match-the-values
+    type: match-pairs
+    concepts: [resistors]
+    difficulty: 1
+    prompt: Match each value with another way to write it.
+    pairs:
+      - id: one-k
+        left: 1 kΩ
+        right: 1,000 Ω
+      - id: two-k
+        left: 2.2 kΩ
+        right: 2,200 Ω
+      - id: tenth-k
+        left: 0.47 kΩ
+        right: 470 Ω
+      - id: twenty-two-k
+        left: 22 kΩ
+        right: 22,000 Ω
+    start: [twenty-two-k, tenth-k, one-k, two-k]
+    hint: The k means "times a thousand".
+    explanation: Multiply the number before the k by 1,000. So 0.47 kΩ is 470 Ω.
+    explainedBy: limit-the-current
+
+  - id: rows-and-branches
+    type: explanation
+    title: In a row, or side by side
+    body: |
+      You need 320 Ω, but only have resistors of 100 Ω and 220 Ω. Connect them **in series**, one after the other. The current must pass through both, so the resistances add up: 100 + 220 = 320 Ω.
+
+      You can also connect them **in parallel**, side by side. Now the current has two paths, so more can flow. The total is smaller than either resistor alone. Two equal ones side by side give half the value, so two of 100 Ω make 50 Ω.
+
+      Think of doors. Two doors one after the other slow people down more. Two doors side by side let more people through.
+    image:
+      file: series-parallel.svg
+      alt: On the left, two resistors of 100 ohms follow each other on one wire, and make 200 ohms. On the right, the wire splits into two branches with 100 ohms each, and they make 50 ohms.
+      caption: The same two resistors, connected in two ways.
+    variants:
+      experienced:
+        title: Series and parallel
+        body: |
+          In **series**, `R = R₁ + R₂`, and the current is the same in both. In **parallel**, `1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂`, and the voltage is the same across both. For two resistors, that gives `R₁ × R₂ ÷ (R₁ + R₂)`.
+
+          The total in parallel is always below the smallest one. Both ways also spread the heat over several parts.
+
+  - id: two-in-a-row
+    type: fill-text
+    concepts: [resistors]
+    difficulty: 1
+    prompt: A resistor of 330 Ω and one of 150 Ω are connected one after the other. What is their total resistance?
+    text: Together, they have [[ohms]] Ω.
+    blanks:
+      ohms:
+        label: Total resistance in ohms
+        accept: ['480']
+    feedback: The current must pass through both of them. What does that do to the resistance?
+    hint: Each one holds the current back a bit more.
+    explanation: In series, resistances add up, and 330 + 150 = 480 Ω.
+    explainedBy: rows-and-branches
+
+  - id: side-by-side-total
+    type: multiple-choice
+    concepts: [resistors]
+    difficulty: 2
+    prompt: Two resistors of 1,000 Ω are connected side by side. What is their total resistance?
+    options:
+      - id: two-thousand
+        text: 2,000 Ω
+        feedback: That's for one after the other. Does a second path make it harder or easier for the current?
+      - id: same
+        text: 1,000 Ω
+        feedback: One path alone has 1,000 Ω. What does the second path add?
+      - id: half
+        text: 500 Ω
+    answer: half
+    hint: With the same voltage, how much current flows through each one? And in total?
+    explanation: Each path carries as much current as one resistor alone, so twice as much flows in total. That's the same as half the resistance.
+    explainedBy: rows-and-branches
+
+  - id: too-much-current
+    type: multiple-choice
+    concepts: [resistors]
+    difficulty: 3
+    prompt: A circuit has a 100 Ω resistor, and the current is twice as large as you want. You have one more resistor of 100 Ω. What do you do?
+    options:
+      - id: parallel
+        text: Connect it side by side with the first
+        feedback: Would that give the current more paths, or fewer?
+      - id: series
+        text: Connect it in a row with the first
+      - id: replace
+        text: Take out the first and use the new one
+        feedback: Both have the same value. What would change?
+    answer: series
+    hint: What must happen to the resistance if the current should halve?
+    explanation: Half the current needs twice the resistance, and two of 100 Ω in a row make 200 Ω. Side by side, they would make 50 Ω, and the current would double.
+    explainedBy: rows-and-branches
