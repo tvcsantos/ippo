@@ -36,6 +36,20 @@ export const snippetSchema = z.strictObject({
 });
 export type Snippet = z.infer<typeof snippetSchema>;
 
+/** A drawing from the course's `images` folder. */
+export const imageSchema = z.strictObject({
+  file: z
+    .string()
+    .regex(
+      /^[a-z0-9]+(-[a-z0-9]+)*\.svg$/,
+      'Use an SVG file named in lowercase words separated by hyphens',
+    ),
+  /** Says what the drawing shows, for learners who can't see it. */
+  alt: text,
+  caption: text.optional(),
+});
+export type Image = z.infer<typeof imageSchema>;
+
 /** Optional notes keyed by the language the learner already knows. */
 const comparisonSchema = z.strictObject({
   body: text,
@@ -54,6 +68,7 @@ const stepBase = {
 const explanationText = {
   title: text,
   body: text,
+  image: imageSchema.optional(),
   snippet: snippetSchema.optional(),
 };
 
@@ -75,6 +90,7 @@ const exerciseBase = {
   concepts: z.array(idSchema).min(1),
   difficulty: z.int().min(1).max(3),
   prompt: text,
+  image: imageSchema.optional(),
   hint: text,
   /** Shown once the learner has the answer. */
   explanation: text,

@@ -82,27 +82,39 @@ A program, and what the real compiler must do with it.
 
 `error` means the program must fail to compile with exactly that code.
 
+## Image
+
+A drawing for an explanation or an exercise. [Add an image](./add-content#add-an-image) says what the file can contain.
+
+| Field     | Required | Meaning                                                 |
+| --------- | -------- | ------------------------------------------------------- |
+| `file`    | Yes      | The name of an SVG file in the course's `images` folder |
+| `alt`     | Yes      | What the drawing shows, for learners who can't see it   |
+| `caption` | No       | A short text under the drawing                          |
+
 ## Explanation
 
-| Field      | Required | Meaning                                                |
-| ---------- | -------- | ------------------------------------------------------ |
-| `title`    | Yes      | The idea in a few words                                |
-| `body`     | Yes      | The text                                               |
-| `snippet`  | No       | An example                                             |
-| `variants` | No       | A different `title`, `body` or `snippet` for each mode |
+| Field      | Required | Meaning                                                         |
+| ---------- | -------- | --------------------------------------------------------------- |
+| `title`    | Yes      | The idea in a few words                                         |
+| `body`     | Yes      | The text                                                        |
+| `image`    | No       | An [image](#image)                                              |
+| `snippet`  | No       | An example                                                      |
+| `variants` | No       | A different `title`, `body`, `image` or `snippet` for each mode |
 
 A variant only needs the fields that change. A mode without its own variant uses `experienced`, except `scratch`, which uses the main text.
 
 ## Every exercise
 
-| Field         | Required | Meaning                                        |
-| ------------- | -------- | ---------------------------------------------- |
-| `concepts`    | Yes      | What it tests. The lesson must list these too  |
-| `difficulty`  | Yes      | From 1 to 3                                    |
-| `prompt`      | Yes      | The question                                   |
-| `hint`        | Yes      | Help with the thinking, on request             |
-| `explanation` | Yes      | Why the answer is right, shown afterwards      |
-| `explainedBy` | No       | The explanation in this lesson that teaches it |
+| Field         | Required | Meaning                                                 |
+| ------------- | -------- | ------------------------------------------------------- |
+| `concepts`    | Yes      | What it tests. The lesson must list these too           |
+| `difficulty`  | Yes      | From 1 to 3                                             |
+| `prompt`      | Yes      | The question                                            |
+| `image`       | No       | An [image](#image) between the question and the answers |
+| `hint`        | Yes      | Help with the thinking, on request                      |
+| `explanation` | Yes      | Why the answer is right, shown afterwards               |
+| `explainedBy` | No       | The explanation in this lesson that teaches it          |
 
 ## Exercise types
 
@@ -285,3 +297,4 @@ The check also reports:
 - a lesson without an exercise for one of the course's modes
 - a comparison with a language that Ippo doesn't know
 - code or a comparison in a course without a `codeLanguage`
+- an image that is missing, isn't used, or contains something that isn't allowed

@@ -86,6 +86,7 @@ function resolveExplanation(
       ...step,
       title: variant?.title ?? step.title,
       body: variant?.body ?? step.body,
+      image: variant?.image ?? step.image,
       snippet: variant?.snippet ?? step.snippet,
     },
     comparison: comparisonFor(step, context),

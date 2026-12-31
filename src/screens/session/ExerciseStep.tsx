@@ -4,6 +4,7 @@ import { handlerFor, type Answer } from '../../domain/exercises/registry.ts';
 import type { ResolvedExercise } from '../../domain/learning/resolve.ts';
 import { Button } from '../../ui/Button.tsx';
 import { ExerciseInput } from '../../ui/exercises/ExerciseInput.tsx';
+import { LessonImage } from '../../ui/LessonImage.tsx';
 import { RichText } from '../../ui/RichText.tsx';
 import { StepHeading } from '../../ui/StepHeading.tsx';
 import { ComparisonNote } from './ComparisonNote.tsx';
@@ -81,6 +82,7 @@ export function ExerciseStep({
       <StepHeading>
         <RichText text={step.prompt} inline />
       </StepHeading>
+      {step.image && <LessonImage image={step.image} />}
       <ExerciseInput
         exercise={step}
         answer={answer}

@@ -11,6 +11,9 @@ import {
   type Lesson,
   type Unit,
 } from '../../src/domain/content/schema.ts';
+import type { Images } from '../../src/domain/content/images.ts';
+import { allLessons } from '../../src/domain/content/course.ts';
+import { findImageProblem } from './images.ts';
 import { findProblems } from './validate.ts';
 
 /** Lists everything wrong with a course, so it can be fixed in one go. */
@@ -25,6 +28,7 @@ export class ContentError extends Error {
 
 export interface LoadedCourse {
   course: Course;
+  images: Images;
   files: string[];
 }
 
@@ -108,9 +112,52 @@ export async function loadCourse(directory: string): Promise<LoadedCourse> {
     units,
     placement,
   };
-  const found = findProblems(course);
+  const {
+    images,
+    paths,
+    problems: imageProblems,
+  } = await loadImages(directory, course);
+  const found = [...findProblems(course), ...imageProblems];
   if (found.length > 0) throw new ContentError(found);
-  return { course, files };
+  return { course, images, files: [...files, ...paths] };
+}
+
+/** Reads the drawings that a course uses, and reports any it doesn't. */
+async function loadImages(directory: string, course: Course) {
+  const folder = join(directory, 'images');
+  const images: Images = {};
+  const problems: string[] = [];
+  const used = new Map<string, string>();
+  for (const lesson of allLessons(course)) {
+    for (const step of lesson.steps) {
+      const variants =
+        step.type === 'explanation' ? Object.values(step.variants ?? {}) : [];
+      for (const { image } of [step, ...variants]) {
+        if (image) used.set(image.file, `${lesson.id}/${step.id}`);
+      }
+    }
+  }
+  const present = await readdir(folder).catch((error: unknown): string[] => {
+    // A course without drawings has no folder for them.
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  });
+  for (const [file, step] of used) {
+    if (!present.includes(file)) {
+      problems.push(`step "${step}": images/${file} not found`);
+      continue;
+    }
+    const svg = await readFile(join(folder, file), 'utf8');
+    const problem = findImageProblem(svg);
+    if (problem) problems.push(`images/${file}: ${problem}`);
+    images[file] = svg.trim();
+  }
+  for (const file of present) {
+    if (file.startsWith('.') || used.has(file)) continue;
+    problems.push(`images/${file}: no step uses it`);
+  }
+  const paths = [...used.keys()].map((file) => join(folder, file));
+  return { images, paths, problems };
 }
 
 /** Describes an issue, naming list items by their ID where they have one. */

@@ -12,6 +12,7 @@ You need the project running on your computer. See the setup in the [README](htt
 | `content/rust/concepts.yaml`              | Every concept, and the concepts it builds on |
 | `content/rust/units/<unit>/unit.yaml`     | The lessons in order                         |
 | `content/rust/units/<unit>/<lesson>.yaml` | One lesson, named after its `id`             |
+| `content/rust/images/<name>.svg`          | Drawings, if the course has any              |
 
 ::: warning IDs are permanent
 Learners' saved progress refers to the `id` of lessons, steps and concepts. Never change one once it's published.
@@ -141,6 +142,30 @@ Add a step to an existing lesson. Its `id` must be new within that lesson, and i
 The schema has [an example of every type](./schema#exercise-types).
 
 To put an exercise in the placement quiz, add `lesson-id/step-id` to `placement` in `course.yaml`.
+
+## Add an image
+
+Explanations and exercises can have one drawing each. Save it as an SVG file in the course's `images` folder, such as `content/electricity/images/open-switch.svg`, and name it in the step:
+
+```yaml
+image:
+  file: open-switch.svg
+  alt: A battery and a bulb joined by two wires. An open switch leaves a gap, and the bulb is off.
+  caption: An open switch breaks the loop.
+```
+
+- `alt` says what the drawing shows, for people who can't see it. It's required. On an exercise, it mustn't give the answer away.
+- `caption` is optional, and appears under the drawing.
+- Draw for a narrow phone. With a `viewBox` about 320 wide, text of size 14 stays readable.
+- Don't rely on colour alone to tell things apart. Add a label or another shape.
+
+The drawing becomes part of the page, so that it follows the light or dark theme and works offline. That's why only some SVG is allowed:
+
+- **Shapes and text:** `g`, `path`, `line`, `polyline`, `polygon`, `rect`, `circle`, `ellipse`, `text` and `tspan`, inside one `svg` with a `viewBox`.
+- **Colours:** `none`, `currentColor` for the colour of the text, or a colour from the app, such as `var(--accent, #2d4b96)`. The part after the comma is only used when you open the file outside Ippo. `src/domain/content/images.ts` lists them all.
+- **Not allowed:** scripts, styles, IDs, links, comments and `&`.
+
+Drawing programs often add things that aren't allowed. `npm run check:content` names the first one it finds. Photos and other formats aren't supported.
 
 ## Add a comparison
 

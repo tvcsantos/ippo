@@ -26,9 +26,13 @@ export function contentPlugin(directories: string[]): Plugin {
           courses.map(async (c) => [c.id, await highlightCourse(c)] as const),
         ),
       );
+      const images = Object.fromEntries(
+        loaded.map(({ course, images }) => [course.id, images]),
+      );
       return [
         `export const courses = ${JSON.stringify(courses)};`,
         `export const highlights = ${JSON.stringify(highlights)};`,
+        `export const images = ${JSON.stringify(images)};`,
       ].join('\n');
     },
   };

@@ -176,3 +176,17 @@ test('true or false', async ({ page }) => {
   await press(page, 'Check answer');
   await expectCorrect(page);
 });
+
+test('a drawing has a description and follows the theme', async ({ page }) => {
+  await open(page, 'After calling');
+  const drawing = page.getByRole('img', { name: 'Two separate cups of tea.' });
+  await expect(drawing).toBeVisible();
+  await expect(page.getByText('A cup and its clone.')).toBeVisible();
+
+  const accent = drawing.locator('path').nth(1);
+  const colour = () => accent.evaluate((path) => getComputedStyle(path).stroke);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(colour).toBe('rgb(45, 75, 150)');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(colour).toBe('rgb(166, 188, 245)');
+});

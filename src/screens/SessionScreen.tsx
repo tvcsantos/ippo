@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
-import { highlights } from 'virtual:content';
+import { highlights, images } from 'virtual:content';
 import { reportProblemUrl } from '../app/links.ts';
 import { useProgressStore } from '../app/progressContext.ts';
 import { sessionSteps } from '../app/sessions.ts';
@@ -10,6 +10,7 @@ import type { Course } from '../domain/content/schema.ts';
 import type { Session } from '../domain/progress/derive.ts';
 import { Button } from '../ui/Button.tsx';
 import { HighlightsContext } from '../ui/highlightsContext.ts';
+import { ImagesContext } from '../ui/imagesContext.ts';
 import { Page } from '../ui/Page.tsx';
 import { Stones } from '../ui/Stones.tsx';
 import { ExerciseStep } from './session/ExerciseStep.tsx';
@@ -25,20 +26,22 @@ interface SessionScreenProps {
 
 export function SessionScreen({ course, session }: SessionScreenProps) {
   return (
-    <HighlightsContext
-      value={{
-        language: course.codeLanguage ?? '',
-        code: highlights[course.id] ?? {},
-      }}
-    >
-      {session.completed && session.start.content.kind === 'placement' ? (
-        <PlacementResult course={course} session={session} />
-      ) : session.completed ? (
-        <SessionSummary course={course} session={session} />
-      ) : (
-        <Player course={course} session={session} />
-      )}
-    </HighlightsContext>
+    <ImagesContext value={images[course.id] ?? {}}>
+      <HighlightsContext
+        value={{
+          language: course.codeLanguage ?? '',
+          code: highlights[course.id] ?? {},
+        }}
+      >
+        {session.completed && session.start.content.kind === 'placement' ? (
+          <PlacementResult course={course} session={session} />
+        ) : session.completed ? (
+          <SessionSummary course={course} session={session} />
+        ) : (
+          <Player course={course} session={session} />
+        )}
+      </HighlightsContext>
+    </ImagesContext>
   );
 }
 

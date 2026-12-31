@@ -27,6 +27,10 @@ steps:
     type: true-false
     concepts: [moves]
     difficulty: 1
+    image:
+      file: two-cups.svg
+      alt: Two separate cups of tea.
+      caption: A cup and its `clone`.
     prompt: After calling `first.clone()`, you can still use `first`.
     answer: true
     feedback: Think about whether `clone` takes the value or only reads it.

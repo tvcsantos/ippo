@@ -1,6 +1,7 @@
 import type { ResolvedExplanation } from '../../domain/learning/resolve.ts';
 import { Button } from '../../ui/Button.tsx';
 import { CodeBlock } from '../../ui/CodeBlock.tsx';
+import { LessonImage } from '../../ui/LessonImage.tsx';
 import { RichText } from '../../ui/RichText.tsx';
 import { StepHeading } from '../../ui/StepHeading.tsx';
 import { ComparisonNote } from './ComparisonNote.tsx';
@@ -38,6 +39,7 @@ export function ExplanationBody({
   return (
     <>
       <RichText text={step.body} />
+      {step.image && <LessonImage image={step.image} />}
       {step.snippet && <CodeBlock code={step.snippet.code} />}
       {comparison && familiarLanguage && (
         <ComparisonNote comparison={comparison} language={familiarLanguage} />

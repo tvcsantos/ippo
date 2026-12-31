@@ -38,8 +38,9 @@ That makes every rule testable without a browser, including what happens after 3
 1. `tools/content/load.ts` reads the YAML files and checks each one against `src/domain/content/schema.ts`.
 2. `tools/content/validate.ts` checks everything that involves several files, such as references and the order of lessons.
 3. `tools/content/highlight.ts` colours the code. The phone doesn't have to do this, and downloads no highlighter.
-4. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`.
-5. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
+4. `tools/content/images.ts` checks the drawings. They become part of the page, so it allows only shapes, text and the app's own colours.
+5. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`.
+6. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
 
 ## A session
 

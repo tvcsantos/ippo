@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Course } from '../../src/domain/content/schema.ts';
 import { highlightCourse } from './highlight.ts';
 import { ContentError, loadCourse } from './load.ts';
@@ -146,6 +146,53 @@ it('reports every problem at once', async () => {
   expect((error as ContentError).problems.join('\n')).toMatch(
     /concepts\.yaml[^]*moves\.yaml/,
   );
+});
+
+describe('drawings', () => {
+  const svg = '<svg viewBox="0 0 1 1"><path d="M0 0H1" /></svg>\n';
+  const image = '    image: { file: tea.svg, alt: A cup of tea. }\n';
+  const add = (step: string) =>
+    change(lesson, `- id: ${step}\n`, `- id: ${step}\n${image}`);
+  const save = async (text: string) => {
+    await mkdir(join(directory, 'images'));
+    await writeFile(join(directory, 'images', 'tea.svg'), text);
+  };
+
+  it('come with the course', async () => {
+    await add('one-owner');
+    await save(svg);
+    const { images, files } = await loadCourse(directory);
+    expect(images).toEqual({ 'tea.svg': svg.trim() });
+    expect(files).toContain(join(directory, 'images', 'tea.svg'));
+  });
+
+  it('must exist', async () => {
+    await add('who-owns');
+    await expect(loadCourse(directory)).rejects.toThrow(
+      'step "moves/who-owns": images/tea.svg not found',
+    );
+  });
+
+  it('must be used', async () => {
+    await save(svg);
+    await expect(loadCourse(directory)).rejects.toThrow(
+      'images/tea.svg: no step uses it',
+    );
+  });
+
+  it('must be safe', async () => {
+    await add('one-owner');
+    await save('<svg viewBox="0 0 1 1"><script /></svg>');
+    await expect(loadCourse(directory)).rejects.toThrow(
+      "images/tea.svg: <script> isn't allowed",
+    );
+  });
+
+  it('must be described', async () => {
+    await add('one-owner');
+    await change(lesson, ', alt: A cup of tea.', '');
+    await expect(loadCourse(directory)).rejects.toThrow('image > alt');
+  });
 });
 
 it('accepts a course that is not about programming', async () => {
