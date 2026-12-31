@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="13">
+  <rect x="8" y="12" width="304" height="84" rx="8" />
+  <g stroke="var(--accent, #2d4b96)" stroke-width="2">
+    <path d="M150 42Q155 32 160 42T170 42" />
+    <path d="M118 70H138M118 76H122M126 76H130M134 76H138" />
+    <path d="M60 126Q65 116 70 126T80 126" />
+    <path d="M60 154H80M60 160H64M68 160H72M76 160H80" />
+  </g>
+  <text x="20" y="46" fill="currentColor" stroke="none" text-anchor="start">Input</text>
+  <text x="72" y="46" fill="currentColor" stroke="none" text-anchor="start">100–240 V</text>
+  <text x="178" y="46" fill="currentColor" stroke="none" text-anchor="start">50/60 Hz</text>
+  <text x="268" y="46" fill="currentColor" stroke="none" text-anchor="start">0.5 A</text>
+  <text x="20" y="78" fill="currentColor" stroke="none" text-anchor="start">Output</text>
+  <text x="72" y="78" fill="currentColor" stroke="none" text-anchor="start">9 V</text>
+  <text x="150" y="78" fill="currentColor" stroke="none" text-anchor="start">2 A</text>
+  <text x="92" y="130" fill="currentColor" stroke="none" text-anchor="start">Alternating current, AC</text>
+  <text x="92" y="161" fill="currentColor" stroke="none" text-anchor="start">Direct current, DC</text>
+</svg>

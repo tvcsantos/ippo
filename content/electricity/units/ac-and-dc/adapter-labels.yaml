@@ -1,0 +1,145 @@
+id: adapter-labels
+title: Reading an adapter's label
+summary: Check whether an adapter suits a device, and whether it works abroad.
+minutes: 7
+concepts: [adapter-labels]
+review: unreviewed
+
+steps:
+  - id: input-and-output
+    type: explanation
+    title: What goes in, and what comes out
+    body: |
+      Turn over any power adapter and you'll find two important lines. **Input** says what it accepts from the socket. **Output** says what it gives to the device.
+
+      A small wave stands for AC. A straight line above a broken one stands for DC.
+
+      To replace a lost adapter, compare its output with what the device needs:
+
+      **The voltage must be the same,** and so must the kind of current.
+
+      **The amps must be at least as high.** They say how much the adapter can give, and the device takes only what it needs.
+
+      **The plug must fit, with plus and minus in the same places.** A small drawing on the label often shows them.
+    image:
+      file: adapter-label.svg
+      alt: The label of an adapter. Input is 100 to 240 V AC, 50 or 60 Hz, 0.5 A. Output is 9 V DC, 2 A. Below, a wave is explained as AC, and a straight line above a broken line as DC.
+      caption: The two symbols tell AC from DC.
+    variants:
+      experienced:
+        title: Matching an adapter to a device
+        body: |
+          Match the output **voltage**, the kind of current and the **polarity** of the plug. The rated **current** must be at least what the device draws, since it's a maximum, not something the adapter forces through.
+
+          USB-C is different. The device and the charger agree on a voltage first, starting from 5 V, so one charger can serve a phone and a laptop. A charger with too little power then usually charges slowly, or not at all.
+
+  - id: read-the-output
+    type: multiple-choice
+    concepts: [adapter-labels]
+    difficulty: 1
+    prompt: The output line of an adapter says 12 V DC, 3 A. What does the 3 A mean?
+    options:
+      - id: always
+        text: It always pushes 3 A into any device
+        feedback: The adapter offers a voltage. What decides how much current then flows?
+      - id: at-most
+        text: It can give up to 3 A
+      - id: from-socket
+        text: It takes 3 A from the socket
+        feedback: That would be on the other line of the label.
+    answer: at-most
+    hint: The voltage is the push. Who decides how much flows?
+    explanation: The device takes the current it needs, and 3 A is the most that this adapter can supply safely.
+    explainedBy: input-and-output
+
+  - id: replacement-adapter
+    type: multiple-choice
+    concepts: [adapter-labels]
+    difficulty: 2
+    prompt: A router needs 12 V DC and 1 A. Four adapters have a plug that fits, with plus and minus in the right places. Which one can you use?
+    options:
+      - id: too-weak
+        text: 12 V DC, 0.5 A
+        feedback: The voltage is right. Can it give as much current as the router needs?
+      - id: too-high
+        text: 19 V DC, 1 A
+        feedback: Compare the push with what the router is made for.
+      - id: good
+        text: 12 V DC, 2 A
+      - id: wrong-kind
+        text: 12 V AC, 1 A
+        feedback: Both numbers are right. Look at the kind of current.
+    answer: good
+    hint: One number must match exactly, and the other must be high enough.
+    explanation: The voltage and the kind of current match, and 2 A is more than enough. The router will still take only about 1 A.
+    explainedBy: input-and-output
+
+  - id: more-amps-danger
+    type: true-false
+    concepts: [adapter-labels]
+    difficulty: 2
+    prompt: A phone that normally charges at 5 V and 1 A will be damaged by a good charger that can give 5 V and 3 A.
+    answer: false
+    feedback: Does the charger decide how much current flows, or the phone?
+    hint: What do the amps on an adapter's label tell you?
+    explanation: The voltage is the same, so the phone takes only the current it needs. The extra amps are simply not used.
+    explainedBy: input-and-output
+
+  - id: going-abroad
+    type: explanation
+    title: Taking devices abroad
+    body: |
+      Sockets don't give the same voltage everywhere. The input line tells you whether a device can cope.
+
+      "100–240 V, 50/60 Hz" means it works almost anywhere. Most chargers for phones and laptops say this. You only need a **plug adapter**, which changes the shape of the plug.
+
+      "230 V" alone means it's made for places with about 230 V. In a country with 120 V, a hairdryer would be weak. The other way round is dangerous: a 120 V hairdryer at 230 V would try to use almost four times its normal power, and could catch fire.
+
+      A plug adapter doesn't change the voltage. That takes a **voltage converter**, and a powerful device needs a large one.
+    variants:
+      experienced:
+        title: Input ranges and travel
+        body: |
+          Switching power supplies usually accept 100–240 V at 50 or 60 Hz, so a **plug adapter** is enough. It only changes the shape of the contacts.
+
+          Heating devices often have a single voltage. Power in a fixed resistance follows `P = V² ÷ R`, so a 120 V device at 230 V would use about 3.7 times its rated power. At half the voltage, a 230 V one gives roughly a quarter. A **voltage converter** must be rated for the full power of the device.
+
+  - id: travel-list
+    type: multiple-answer
+    concepts: [adapter-labels]
+    difficulty: 2
+    prompt: You travel from Europe to a country with 120 V and 60 Hz. Which of these will work normally with only a plug adapter?
+    options:
+      - id: laptop
+        text: A laptop adapter with input 100–240 V, 50/60 Hz
+      - id: kettle
+        text: A travel kettle with input 220–240 V
+        feedback: Is 120 V within the range on its label?
+      - id: phone-charger
+        text: A phone charger with input 100–240 V, 50/60 Hz
+      - id: hairdryer
+        text: A hairdryer with input 230 V, 50 Hz
+        feedback: Compare its label with the voltage of the country.
+    answers: [laptop, phone-charger]
+    hint: Is the voltage of the country inside the range on each label?
+    explanation: The two chargers accept anything from 100 to 240 V. The kettle and the hairdryer would get only about half the voltage they need, so they'd hardly get hot.
+    explainedBy: going-abroad
+
+  - id: imported-heater
+    type: multiple-choice
+    concepts: [adapter-labels]
+    difficulty: 3
+    prompt: A friend brings a 120 V curling iron to Europe and uses it in a 230 V socket with a plug adapter. What is likely to happen?
+    options:
+      - id: converts
+        text: It works normally, because the plug adapter lowers the voltage
+        feedback: What does a plug adapter change?
+      - id: weak
+        text: It stays almost cold
+        feedback: Is the push higher or lower than it was made for?
+      - id: overheats
+        text: It gets far too hot, and may burn out or cause a fire
+    answer: overheats
+    hint: The resistance stays about the same. What does almost twice the voltage do?
+    explanation: Almost twice the voltage drives almost twice the current. Both numbers grow, so the power is nearly four times what the iron was made for.
+    explainedBy: going-abroad

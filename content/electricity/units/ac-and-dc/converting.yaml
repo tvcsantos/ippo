@@ -1,0 +1,134 @@
+id: converting
+title: From AC to DC
+summary: Know what a charger really does, and which way each converter works.
+minutes: 5
+concepts: [converting]
+review: unreviewed
+
+steps:
+  - id: inside-a-charger
+    type: explanation
+    title: What a charger does
+    body: |
+      Your phone has a battery and many chips, and they all need DC at a low voltage. The socket gives AC at 230 V. The small block between them has two jobs.
+
+      It **lowers the voltage**, for example from 230 V to 5 V. And it **converts AC to DC**, using parts that let current through in only one direction.
+
+      Laptops, televisions, routers and LED lamps need DC inside as well. Some come with a block on the cable, while others have the converter built in.
+
+      Never open one of these blocks. Some parts inside can hold a dangerous charge even after you unplug it.
+    variants:
+      experienced:
+        title: Rectifiers and power supplies
+        body: |
+          **Diodes** pass current in one direction only. Arranged as a **rectifier**, they turn AC into pulsing DC, and a **capacitor** smooths it.
+
+          Modern chargers rectify the mains first, then switch it on and off many thousands of times a second. At such a high frequency, a tiny transformer is enough, which is why they're so small and light. The capacitor on the mains side can hold over 300 V after unplugging, so never open one.
+
+  - id: what-a-charger-does
+    type: multiple-answer
+    concepts: [converting]
+    difficulty: 1
+    prompt: Which of these does a phone charger do with the electricity from a socket?
+    options:
+      - id: lowers
+        text: It lowers the voltage
+      - id: converts
+        text: It converts AC to DC
+      - id: stores
+        text: It stores enough energy for a full charge
+        feedback: Where is the energy kept once you've unplugged the phone?
+      - id: raises-frequency
+        text: It gives the phone AC with a higher frequency
+        feedback: Which kind of current does a battery need?
+    answers: [lowers, converts]
+    hint: Compare what a socket gives with what a phone needs.
+    explanation: A socket gives AC at 230 V, and a phone needs DC at a low voltage. The battery that stores the energy is in the phone.
+    explainedBy: inside-a-charger
+
+  - id: needs-dc-inside
+    type: multiple-answer
+    concepts: [converting]
+    difficulty: 2
+    prompt: Which of these need DC inside, even though they're plugged into an AC socket?
+    options:
+      - id: router
+        text: An internet router
+      - id: television
+        text: A television
+      - id: simple-toaster
+        text: The glowing wires of a toaster
+        feedback: These only have to get hot. Does the direction matter for that?
+      - id: led-lamp
+        text: An LED lamp
+    answers: [router, television, led-lamp]
+    hint: Which ones contain chips or LEDs?
+    explanation: Chips and LEDs need current in one direction. A glowing wire gets hot with either kind.
+    explainedBy: inside-a-charger
+
+  - id: the-other-way
+    type: explanation
+    title: And from DC to AC
+    body: |
+      Sometimes it has to go the other way. Solar panels on a roof give DC, but the home and the grid use AC. A device called an **inverter** converts DC to AC, in step with the grid.
+
+      An electric car uses both directions. Its battery stores DC. At home, it's charged with AC, and a converter inside the car makes DC. Most fast charging stations convert it themselves, with much larger equipment, and send DC straight to the battery.
+
+      Every conversion loses a little energy as heat. That's why a charger feels warm while it works.
+    variants:
+      experienced:
+        title: Inverters
+        body: |
+          An **inverter** creates AC from DC by switching it rapidly, then smoothing the result into a sine wave. Solar inverters follow the voltage and frequency of the grid. Standard ones shut down in a power cut, which protects people who repair the lines.
+
+          In an electric car, the on-board charger converts AC to DC and limits the charging power, typically to between 7 and 22 kW. DC fast chargers bypass it. An inverter then feeds the motor, which usually runs on AC.
+
+  - id: which-converter
+    type: match-pairs
+    concepts: [converting]
+    difficulty: 2
+    prompt: Match each device with what it does.
+    pairs:
+      - id: laptop
+        left: A laptop's power adapter
+        right: Turns 230 V AC into about 20 V DC
+      - id: solar
+        left: A solar inverter
+        right: Turns DC into AC for the home
+      - id: transformer
+        left: A transformer in the street
+        right: Lowers the voltage of AC, which stays AC
+    start: [solar, transformer, laptop]
+    hint: For each one, ask what goes in and what is needed at the other end.
+    explanation: The adapter goes from AC to DC, and the inverter from DC to AC. A transformer changes only the voltage.
+    explainedBy: the-other-way
+
+  - id: transformer-is-enough
+    type: true-false
+    concepts: [converting]
+    difficulty: 2
+    prompt: A transformer that lowers 230 V to 5 V is all you need to charge a phone battery.
+    answer: false
+    feedback: The voltage would be right. What comes out of a transformer, AC or DC?
+    hint: The charger has two jobs. Which one does a transformer do?
+    explanation: A transformer gives AC, and a battery needs DC. The current must also be made to flow in one direction only.
+    explainedBy: inside-a-charger
+
+  - id: solar-to-phone
+    type: multiple-choice
+    concepts: [converting]
+    difficulty: 3
+    prompt: Solar panels on a roof power a home, and a phone charges from a socket there. How often is the electricity converted between AC and DC on its way from the panels to the phone's battery?
+    options:
+      - id: never
+        text: Never, because panels and batteries both use DC
+        feedback: Both ends are DC, but what do the sockets in the home give?
+      - id: once
+        text: Once
+        feedback: What do the panels give, and what does the socket give? And then the phone?
+      - id: twice
+        text: Twice
+    answer: twice
+    hint: Write down AC or DC for the panels, the socket and the battery.
+    explanation: The inverter turns DC from the panels into AC for the home. The charger turns it back into DC. Each step loses a little energy as heat.
+    explainedBy: the-other-way

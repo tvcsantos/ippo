@@ -1,0 +1,133 @@
+id: transformers
+title: Transformers
+summary: Explain how a voltage can be raised or lowered, and why that needs AC.
+minutes: 6
+concepts: [transformers]
+review: unreviewed
+
+steps:
+  - id: two-coils
+    type: explanation
+    title: Two coils that never touch
+    body: |
+      A doorbell may need 12 V, but the mains gives 230 V. How do you get from one to the other?
+
+      Wind two separate coils of wire around the same piece of iron. Alternating current in the first coil makes the iron magnetic, first one way and then the other. This changing magnetism creates a voltage in the second coil, although the two wires never touch.
+
+      This is a **transformer**. The number of turns in each coil decides the voltage. With half as many turns in the second coil, you get half the voltage.
+    image:
+      file: transformer.svg
+      alt: A square ring of iron with a coil on each side. The left coil has 8 turns and 230 V. The right coil has 4 turns and 115 V.
+      caption: Half the turns give half the voltage.
+    variants:
+      experienced:
+        title: Induction and the turns ratio
+        body: |
+          An alternating current in the primary coil creates a changing magnetic field in the iron core. That field induces a voltage in the secondary coil, which is called **induction**. The voltages have the same ratio as the turns: `V₂ ÷ V₁ = N₂ ÷ N₁`.
+
+          More turns on the second side raise the voltage, and fewer lower it. In most transformers the coils aren't connected, so the second circuit is also isolated from the mains.
+
+  - id: half-the-turns
+    type: multiple-choice
+    concepts: [transformers]
+    difficulty: 1
+    prompt: The first coil of a transformer has 1,000 turns and gets 230 V. The second has 100 turns. What voltage does the second coil give?
+    options:
+      - id: same
+        text: 230 V
+        feedback: That would need the same number of turns in both coils.
+      - id: tenth
+        text: 23 V
+      - id: ten-times
+        text: 2,300 V
+        feedback: Does the second coil have more turns than the first, or fewer?
+    answer: tenth
+    hint: Compare the numbers of turns first.
+    explanation: The second coil has a tenth of the turns, so it gives a tenth of the voltage, and 230 ÷ 10 = 23 V.
+    explainedBy: two-coils
+
+  - id: doorbell
+    type: multiple-choice
+    concepts: [transformers]
+    difficulty: 2
+    prompt: A doorbell transformer has 2,300 turns in its first coil, which is connected to 230 V. How many turns must the second coil have to give 12 V?
+    options:
+      - id: twelve
+        text: 12 turns
+        feedback: How many turns does this transformer have for each volt?
+      - id: twenty-three
+        text: 23 turns
+        feedback: Work out how many turns there are for one volt, then for 12.
+      - id: one-twenty
+        text: 120 turns
+    answer: one-twenty
+    hint: Start with the first coil. How many turns are there for each volt?
+    explanation: 2,300 turns for 230 V is 10 turns for each volt. So 12 V needs 12 × 10 = 120 turns.
+    explainedBy: two-coils
+
+  - id: nothing-for-free
+    type: explanation
+    title: Nothing for free
+    body: |
+      Can a transformer turn a little power into a lot? No. It can raise the voltage, but then the second coil can deliver less current.
+
+      Power is voltage times current, and the power that comes out is never more than what goes in. With 230 V and 1 A going in, that's 230 W. At 23 V, you can get up to 10 A, which is still 230 W. A small part is lost as heat.
+
+      There's another limit: a transformer needs **alternating** current. A steady current makes steady magnetism, and only changing magnetism creates a voltage in the second coil. With a battery, the second coil gives nothing, except for a moment when you switch it on or off.
+    variants:
+      experienced:
+        title: Power is conserved, and DC doesn't work
+        body: |
+          Ideally, `V₁ × I₁ = V₂ × I₂`, so raising the voltage lowers the current in the same ratio. Large transformers lose only about 1% or less, and small ones considerably more.
+
+          Induction needs a changing field. Steady DC gives no output, and since only the small resistance of the wire limits the current, a transformer connected to DC can overheat.
+
+  - id: battery-transformer
+    type: true-false
+    concepts: [transformers]
+    difficulty: 2
+    prompt: A transformer connected to a 12 V battery can give a steady 24 V, if its second coil has twice as many turns.
+    answer: false
+    feedback: What kind of magnetism does a steady current make?
+    hint: What has to keep changing inside the iron?
+    explanation: The number of turns is right, but a battery gives a steady current. Without changing magnetism, there's no lasting voltage in the second coil.
+    explainedBy: nothing-for-free
+
+  - id: up-and-down
+    type: match-pairs
+    concepts: [transformers]
+    difficulty: 2
+    prompt: A transformer has no losses. Match each change to the second coil with its result.
+    pairs:
+      - id: more-turns
+        left: More turns than the first coil
+        right: Higher voltage, and less current for the same power
+      - id: fewer-turns
+        left: Fewer turns than the first coil
+        right: Lower voltage, and more current for the same power
+      - id: same-turns
+        left: As many turns as the first coil
+        right: The same voltage and the same current
+    start: [fewer-turns, same-turns, more-turns]
+    hint: The turns decide the voltage. Then ask what must happen to the current.
+    explanation: The voltage follows the number of turns. The power stays the same, so the current changes the opposite way.
+    explainedBy: nothing-for-free
+
+  - id: current-out
+    type: multiple-choice
+    concepts: [transformers]
+    difficulty: 3
+    prompt: A transformer lowers 230 V to 11.5 V for a lamp that takes 4 A. Ignoring losses, how much current does the transformer take from the mains?
+    options:
+      - id: four
+        text: 4 A
+        feedback: Then the power going in would be 230 × 4 = 920 W. How much does the lamp use?
+      - id: eighty
+        text: 80 A
+        feedback: Which side has the higher voltage, and what does that mean for its current?
+      - id: fifth
+        text: 0.2 A
+    answer: fifth
+    hint: Work out the power of the lamp first.
+    explanation: The lamp uses 11.5 × 4 = 46 W, and 46 ÷ 230 = 0.2 A. The mains side has 20 times the voltage, so it needs only a twentieth of the current.
+    explainedBy: nothing-for-free

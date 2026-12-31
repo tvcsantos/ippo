@@ -1,0 +1,11 @@
+id: ac-and-dc
+title: AC and DC
+summary: Learn why sockets and batteries differ, and what happens between them.
+lessons:
+  - two-kinds-of-current
+  - frequency
+  - transformers
+  - power-lines
+  - converting
+  - adapter-labels
+  - ac-and-dc-checkpoint

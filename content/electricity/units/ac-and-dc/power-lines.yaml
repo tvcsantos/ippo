@@ -1,0 +1,143 @@
+id: power-lines
+title: Why the grid uses AC
+summary: Explain why power lines use such high voltages, and what AC has to do with it.
+minutes: 6
+concepts: [power-lines]
+review: unreviewed
+
+steps:
+  - id: less-current
+    type: explanation
+    title: High voltage wastes less
+    body: |
+      A power station may be hundreds of kilometres from your home. Such long wires have some resistance, so they get warm, and that energy is lost. How can we lose less of it?
+
+      Heat depends on the current. Power is voltage times current, so if you make the voltage 10 times higher, a tenth of the current carries the same power.
+
+      The gain is even bigger than it sounds. With a tenth of the current, the lines lose only a **hundredth** of the energy. That's because less current flows, and each part of the wire also takes less push to get it through.
+
+      This is why large power lines in Europe use up to about 400,000 V.
+    variants:
+      experienced:
+        title: Losses fall with the square of the current
+        body: |
+          The heat lost in a line is `P = I² × R`. For a fixed power, 10 times the voltage means a tenth of the current, and so a hundredth of the loss in the same wire.
+
+          Large European lines run at up to about 400 kV. Even higher voltages exist, but they need more insulation, taller pylons and more distance, so the best voltage is a compromise.
+
+  - id: ten-times-the-voltage
+    type: multiple-choice
+    concepts: [power-lines]
+    difficulty: 2
+    prompt: A line carries the same power as before, but at 10 times the voltage. What happens to the current?
+    options:
+      - id: tenth
+        text: It falls to a tenth
+      - id: ten-times
+        text: It becomes 10 times larger
+        feedback: With a fixed resistance, more push would do that. Here the power stays the same.
+      - id: same
+        text: It stays the same
+        feedback: Then the power would be 10 times larger too.
+    answer: tenth
+    hint: Voltage times current must give the same result as before.
+    explanation: Power is voltage times current. If one becomes 10 times larger and the power doesn't change, the other must fall to a tenth.
+    explainedBy: less-current
+
+  - id: why-high-voltage
+    type: multiple-choice
+    concepts: [power-lines]
+    difficulty: 1
+    prompt: Why do long power lines use such a high voltage?
+    options:
+      - id: faster
+        text: So that the electricity arrives faster
+        feedback: It already arrives almost at once. What gets lost on the way?
+      - id: less-heat
+        text: So that less energy is lost as heat in the wires
+      - id: more-power
+        text: So that the lines create extra power on the way
+        feedback: Lines can only lose power. How do you keep that loss small?
+    answer: less-heat
+    hint: What makes a wire get warm?
+    explanation: At a higher voltage, the same power needs less current. Less current means much less heat in the wires.
+    explainedBy: less-current
+
+  - id: up-then-down
+    type: explanation
+    title: Up for the journey, down for the home
+    body: |
+      400,000 V is far too dangerous for a home. So the voltage has to go up for the journey, and down again before it reaches you.
+
+      Transformers do this well. They're reliable, waste little, and nothing in them has to move. But they need alternating current. That's a big reason why the grid was built with AC more than a hundred years ago.
+
+      Today, electronics can change the voltage of DC too. Some very long lines and cables under the sea use DC, because it loses less over such distances. The rest of the grid still uses AC.
+    image:
+      file: power-grid.svg
+      alt: A power station gives 20,000 V. A transformer raises it to 400,000 V for the long line. Another one lowers it, and a home gets 230 V.
+      caption: In reality, the voltage goes down in several steps.
+    variants:
+      experienced:
+        title: Transformers made AC win
+        body: |
+          Generators typically give 10 to 25 kV. Transformers step that up for transmission, then down in stages, often through about 110 kV and 10 to 20 kV, to 230 V between a phase and neutral. In the 1890s, only AC could be stepped up and down efficiently.
+
+          Today, **HVDC** links use power electronics. They suit very long lines and undersea cables, and can join grids that aren't in step. The converter stations are expensive, so AC remains the standard elsewhere.
+
+  - id: order-of-voltages
+    type: match-pairs
+    concepts: [power-lines]
+    difficulty: 1
+    prompt: Match each place in a European grid with a typical voltage.
+    pairs:
+      - id: line
+        left: A long-distance power line
+        right: 400,000 V
+      - id: street
+        left: A cable that feeds a neighbourhood
+        right: 20,000 V
+      - id: home
+        left: A socket at home
+        right: 230 V
+    start: [street, home, line]
+    hint: Where is the distance longest, and where do people touch things?
+    explanation: The voltage is highest for the longest journey. Transformers then lower it in steps until it reaches homes.
+    explainedBy: up-then-down
+
+  - id: why-ac-won
+    type: multiple-choice
+    concepts: [power-lines]
+    difficulty: 2
+    prompt: What was a big reason for building the first large grids with AC and not DC?
+    options:
+      - id: safer
+        text: AC is harmless to people
+        feedback: Is a socket at home safe to touch?
+      - id: no-loss
+        text: AC loses no energy in wires
+        feedback: Resistance makes heat with both kinds of current.
+      - id: easy-to-change
+        text: The voltage of AC could be raised and lowered with transformers
+    answer: easy-to-change
+    hint: Which device needs changing magnetism?
+    explanation: High voltage was needed for the distance, and low voltage for homes. At that time, only AC could be changed between them efficiently.
+    explainedBy: up-then-down
+
+  - id: compare-losses
+    type: multiple-choice
+    concepts: [power-lines]
+    difficulty: 3
+    prompt: A line loses 400 W as heat. The same power is now sent through the same line at twice the voltage. How much is lost?
+    options:
+      - id: two-hundred
+        text: 200 W
+        feedback: The current halves, but the heat falls faster than the current does.
+      - id: hundred
+        text: 100 W
+      - id: eight-hundred
+        text: 800 W
+        feedback: Does the line now carry more current, or less?
+    answer: hundred
+    hint: With a tenth of the current, the loss falls to a hundredth. What about half?
+    explanation: Twice the voltage means half the current. Half the current gives a quarter of the heat, because ½ × ½ = ¼, and 400 ÷ 4 = 100 W.
+    explainedBy: less-current

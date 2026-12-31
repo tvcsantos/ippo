@@ -1,0 +1,132 @@
+id: frequency
+title: Frequency
+summary: Say what 50 Hz means, and when it matters.
+minutes: 5
+concepts: [frequency]
+review: unreviewed
+
+steps:
+  - id: cycles-each-second
+    type: explanation
+    title: Counting the cycles
+    body: |
+      Push a child on a swing. The swing goes forwards, then backwards, and arrives where it began. That's one full **cycle**.
+
+      Alternating current has cycles too: once one way, once the other way. The number of cycles each second is its **frequency**, measured in **hertz**, written Hz.
+
+      Sockets in Europe work at 50 Hz, so there are 50 full cycles each second. In the United States and some other countries, it's 60 Hz.
+    image:
+      file: frequency.svg
+      alt: A wave with two full cycles. A bracket marks one cycle, from the start of a rise above the middle line to the end of the dip below it.
+      caption: One cycle is once above the line and once below it.
+    variants:
+      experienced:
+        title: Cycles per second
+        body: |
+          **Frequency** is the number of full cycles each second, in **hertz**. At 50 Hz, one cycle takes 1 ÷ 50 = 0.02 seconds, or 20 milliseconds. This time is called the **period**.
+
+          Most of the world uses 50 Hz, while North America and some other countries use 60 Hz. Japan has both, with 50 Hz in the east and 60 Hz in the west.
+
+  - id: fifty-hertz
+    type: multiple-choice
+    concepts: [frequency]
+    difficulty: 1
+    prompt: What does 50 Hz tell you about a socket?
+    options:
+      - id: push
+        text: How strong its push is
+        feedback: That's measured in volts. What do hertz count?
+      - id: cycles
+        text: That the current makes 50 full cycles each second
+      - id: limit
+        text: That it can deliver 50 A
+        feedback: Amperes measure the flow. What do hertz count?
+    answer: cycles
+    hint: Think of counting how often a swing comes back.
+    explanation: Hertz means cycles per second. It says nothing about how strong the push is, or how much current flows.
+    explainedBy: cycles-each-second
+
+  - id: changes-each-second
+    type: multiple-choice
+    concepts: [frequency]
+    difficulty: 2
+    prompt: The current in a circuit has a frequency of 50 Hz. How many times does it change direction each second?
+    options:
+      - id: twenty-five
+        text: 25 times
+        feedback: Follow one full cycle. How often does the direction change in it?
+      - id: fifty
+        text: 50 times
+        feedback: That's the number of full cycles. What happens in the middle of each one?
+      - id: hundred
+        text: 100 times
+    answer: hundred
+    hint: Each cycle goes one way and then the other.
+    explanation: Each cycle has two changes of direction, one in the middle and one at the end. So 50 cycles have 100 changes.
+    explainedBy: cycles-each-second
+
+  - id: when-it-matters
+    type: explanation
+    title: When frequency matters
+    body: |
+      Twice in each cycle, the current passes through zero. So why doesn't a lamp go dark 100 times a second?
+
+      In an old bulb, the wire has no time to cool down. A good LED lamp stores a little energy to fill the gaps. A poor one really does flicker, too fast for most people to notice, but a phone camera may show it as stripes.
+
+      Heaters work the same at 50 Hz and 60 Hz. Some motors and clocks don't, because they turn in step with the mains. That's why many devices have "50/60 Hz" on their label: they're made for both.
+    variants:
+      experienced:
+        title: What depends on frequency
+        body: |
+          Mains power pulses at twice the frequency, so at 100 Hz on a 50 Hz grid. A filament's heat smooths this out, while LED lamps rely on capacitors in their driver. Cheap drivers leave visible **flicker**, especially on camera.
+
+          Synchronous motors and older plug-in clocks follow the grid frequency, so a 60 Hz clock runs slow at 50 Hz. Transformers made only for 60 Hz can overheat at 50 Hz.
+
+  - id: camera-stripes
+    type: multiple-choice
+    concepts: [frequency]
+    difficulty: 2
+    prompt: You film a cheap LED lamp, and dark stripes move across the video. The lamp looks steady to your eyes. What is the most likely reason?
+    options:
+      - id: flicker
+        text: The lamp flickers too fast for you to see, but the camera catches it
+      - id: magnetism
+        text: The lamp's magnetism disturbs the camera
+        feedback: What does the current in the lamp do many times each second?
+      - id: dc-lamp
+        text: The lamp is running on a battery
+        feedback: Would a steady current make a lamp flicker?
+    answer: flicker
+    hint: What happens to the current twice in each cycle?
+    explanation: The current passes through zero 100 times a second at 50 Hz. If the lamp doesn't fill those gaps, its light pulses, and the camera records some rows during the dark moments.
+    explainedBy: when-it-matters
+
+  - id: heater-abroad
+    type: true-false
+    concepts: [frequency]
+    difficulty: 2
+    prompt: A plain heating wire at 230 V gives much less heat at 60 Hz than at 50 Hz.
+    answer: false
+    feedback: What does the heat of a wire depend on?
+    hint: Think about whether the wire notices how often the direction changes.
+    explanation: The heat depends on voltage and resistance, and both are the same here. Frequency matters for things that move in step with the mains, such as some motors.
+    explainedBy: when-it-matters
+
+  - id: slow-clock
+    type: multiple-choice
+    concepts: [frequency]
+    difficulty: 3
+    prompt: An old clock counts the cycles of a 60 Hz mains to keep time. Someone uses it on a 50 Hz mains, at the right voltage. What does it do?
+    options:
+      - id: fast
+        text: It runs fast
+        feedback: Does it get more cycles each second than it expects, or fewer?
+      - id: slow
+        text: It runs slow
+      - id: right
+        text: It keeps the right time, because the voltage is right
+        feedback: The clock doesn't count volts. What does it count?
+    answer: slow
+    hint: The clock moves on by one second after every 60 cycles.
+    explanation: It needs 60 cycles for one second, but gets only 50. After an hour, it shows just 50 minutes.
+    explainedBy: when-it-matters

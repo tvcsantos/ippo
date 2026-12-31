@@ -26,3 +26,29 @@
   name: Energy
   summary: Energy is power multiplied by time. Electricity bills count it in kilowatt-hours.
   prerequisites: [power]
+
+# Unit 2: AC and DC
+- id: ac-and-dc
+  name: AC and DC
+  summary: Direct current always flows the same way. Alternating current keeps changing direction.
+  prerequisites: [voltage]
+- id: frequency
+  name: Frequency
+  summary: Frequency is how many full cycles an alternating current makes each second, in hertz.
+  prerequisites: [ac-and-dc]
+- id: transformers
+  name: Transformers
+  summary: A transformer raises or lowers an alternating voltage, using two coils of wire.
+  prerequisites: [ac-and-dc, power]
+- id: power-lines
+  name: Power lines
+  summary: A high voltage carries the same power with less current, so the lines waste less energy.
+  prerequisites: [transformers, resistance]
+- id: converting
+  name: Converting AC and DC
+  summary: Electronics and batteries need DC, so chargers convert the AC from the socket.
+  prerequisites: [ac-and-dc]
+- id: adapter-labels
+  name: Adapter labels
+  summary: The label on an adapter says what it accepts, and what it gives to a device.
+  prerequisites: [converting, power]

@@ -1,0 +1,137 @@
+id: ac-and-dc-checkpoint
+title: Unit 2 checkpoint
+summary: Follow electricity from the power station to your phone.
+minutes: 8
+concepts:
+  - ac-and-dc
+  - frequency
+  - transformers
+  - power-lines
+  - converting
+  - adapter-labels
+review: unreviewed
+
+steps:
+  - id: name-the-device
+    type: match-pairs
+    concepts: [transformers, converting, adapter-labels]
+    difficulty: 1
+    prompt: Match each device with its job.
+    pairs:
+      - id: transformer
+        left: Transformer
+        right: Changes the voltage of AC
+      - id: charger
+        left: Phone charger
+        right: Turns AC from the socket into low-voltage DC
+      - id: inverter
+        left: Inverter
+        right: Turns DC into AC
+      - id: plug-adapter
+        left: Plug adapter
+        right: Changes only the shape of the plug
+    start: [inverter, plug-adapter, transformer, charger]
+    hint: Start with the one that does nothing to the electricity.
+    explanation: Only the charger and the inverter convert between AC and DC. A transformer keeps AC as AC, and a plug adapter changes nothing electrical.
+
+  - id: swap-the-wires
+    type: multiple-choice
+    concepts: [ac-and-dc]
+    difficulty: 2
+    prompt: You connect a small device to a battery the wrong way round, with plus and minus swapped. Which device works just as well?
+    options:
+      - id: radio
+        text: A radio
+        feedback: A radio is full of chips. Does direction matter to them?
+      - id: heating-pad
+        text: A heating pad with a plain wire inside
+      - id: led
+        text: A single LED
+        feedback: In how many directions does an LED let current through?
+    answer: heating-pad
+    hint: Which one only has to get warm?
+    explanation: Current heats a wire in either direction. An LED blocks current the wrong way, and a radio may even be damaged.
+
+  - id: sixty-hertz
+    type: true-false
+    concepts: [frequency]
+    difficulty: 1
+    prompt: At 60 Hz, one full cycle takes longer than at 50 Hz.
+    answer: false
+    feedback: If more cycles must fit into one second, how long can each one be?
+    hint: Hertz counts the cycles in one second.
+    explanation: At 60 Hz, 60 cycles fit into each second instead of 50, so each one is shorter.
+
+  - id: broken-idea
+    type: multiple-choice
+    concepts: [transformers]
+    difficulty: 2
+    prompt: Someone wants to connect a transformer to a car battery, to get 230 V for a lamp. Why won't this work?
+    options:
+      - id: too-few-turns
+        text: No coil could have enough turns
+        feedback: Coils with thousands of turns are common. What about the current from a battery?
+      - id: steady-current
+        text: The battery's steady current creates no changing magnetism
+      - id: only-lower
+        text: Transformers can only lower a voltage
+        feedback: What happens if the second coil has more turns than the first?
+    answer: steady-current
+    hint: What does a transformer need from the current in its first coil?
+    explanation: A transformer needs changing magnetism, and a battery gives DC. An inverter can do this job, because it first turns DC into AC.
+
+  - id: village-line
+    type: multiple-choice
+    concepts: [power-lines, transformers]
+    difficulty: 3
+    prompt: A village needs 2,000,000 W. How much current must its line carry at 20,000 V?
+    options:
+      - id: hundred
+        text: 100 A
+      - id: ten
+        text: 10 A
+        feedback: Check your answer. What is 20,000 × 10?
+      - id: thousands
+        text: About 8,700 A
+        feedback: That's the current at 230 V. Which voltage does the line use?
+    answer: hundred
+    hint: Current is power divided by voltage.
+    explanation: 2,000,000 ÷ 20,000 = 100 A. At 230 V it would be about 8,700 A, which would need enormously thick cables. A transformer near the homes lowers the voltage at the end.
+
+  - id: journey-order
+    type: multiple-choice
+    concepts: [power-lines, converting]
+    difficulty: 2
+    prompt: Electricity travels from a power station to your phone's battery. Which order is right?
+    options:
+      - id: convert-first
+        text: Converted to DC, voltage raised, voltage lowered
+        feedback: What do the sockets at home give, AC or DC?
+      - id: lower-first
+        text: Voltage lowered, voltage raised, converted to DC
+        feedback: Which voltage wastes less energy on a long line?
+      - id: raise-lower-convert
+        text: Voltage raised, voltage lowered, converted to DC
+    answer: raise-lower-convert
+    hint: Start with what the long line needs, and end with what the battery needs.
+    explanation: Transformers raise the voltage for the journey and lower it for homes. The charger then lowers it further and turns AC into DC.
+
+  - id: speaker-adapter
+    type: multiple-answer
+    concepts: [adapter-labels]
+    difficulty: 3
+    prompt: A speaker is marked 15 V DC, 2 A. You live in a country with 230 V. The plugs all fit, with plus and minus in the right places. Which adapters can you use?
+    options:
+      - id: wide-range
+        text: Input 100–240 V AC, output 15 V DC, 3 A
+      - id: weak
+        text: Input 100–240 V AC, output 15 V DC, 1 A
+        feedback: Can it give as much current as the speaker needs?
+      - id: american
+        text: Input 120 V AC, output 15 V DC, 2 A
+        feedback: The output is right. Look at the other side of the adapter.
+      - id: exact
+        text: Input 220–240 V AC, output 15 V DC, 2 A
+    answers: [wide-range, exact]
+    hint: Check both lines of each label, the input as well as the output.
+    explanation: The input must suit your sockets, the output voltage must match, and the amps must be at least 2. The adapter for 120 V could be destroyed at 230 V.

@@ -178,7 +178,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] A first course that isn't about programming: AI basics, unit 1
 - [ ] AI basics unit 2, about language models
 - [x] Electricity basics, unit 1
-- [ ] Electricity basics unit 2, about alternating and direct current
+- [x] Electricity basics unit 2, about alternating and direct current
 - [ ] Electricity basics unit 3, about electricity at home
 - [ ] An electronics course that builds on Electricity basics
 - [ ] Exercise types for filling in words and ordering items, without code

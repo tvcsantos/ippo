@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M60 58H305M60 112H305" stroke="var(--line-strong, #7b8591)" stroke-width="1.5" />
+  <path d="M60 22H300" stroke="var(--accent, #2d4b96)" stroke-width="4" />
+  <path d="M60 112Q90 48 120 112T180 112T240 112T300 112" stroke="var(--accent, #2d4b96)" stroke-width="4" />
+  <text x="30" y="45" fill="currentColor" stroke="none" text-anchor="middle">DC</text>
+  <text x="30" y="117" fill="currentColor" stroke="none" text-anchor="middle">AC</text>
+  <text x="305" y="172" fill="var(--ink-soft, #515b69)" stroke="none" text-anchor="end">Time →</text>
+</svg>

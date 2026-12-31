@@ -1,0 +1,134 @@
+id: two-kinds-of-current
+title: Two kinds of current
+summary: Tell direct current from alternating current, and know where each comes from.
+minutes: 5
+concepts: [ac-and-dc]
+review: unreviewed
+
+steps:
+  - id: one-way-or-both
+    type: explanation
+    title: One way, or back and forth
+    body: |
+      In a torch, the current always flows the same way around the loop. A battery has a plus end and a minus end, and they never swap. This is **direct current**, or **DC**.
+
+      A socket at home is different. Its push changes direction many times each second, so the current flows one way, then the other, then back again. This is **alternating current**, or **AC**.
+
+      Batteries and solar panels give DC, and so does a USB port. The sockets in your walls give AC.
+    image:
+      file: ac-and-dc.svg
+      alt: Two graphs over time. The DC graph is a straight line that stays above the middle. The AC graph is a wave that goes above and below the middle again and again.
+      caption: Above the middle line, current flows one way. Below it, the other way.
+    variants:
+      experienced:
+        title: Constant or alternating direction
+        body: |
+          **Direct current** (DC) keeps the same direction. **Alternating current** (AC) reverses periodically, and mains AC follows a smooth wave called a sine.
+
+          The names describe current, but people use them for voltage too, as in "230 V AC". DC doesn't have to be perfectly steady. What matters is that its direction doesn't change.
+
+  - id: sort-the-sources
+    type: multiple-answer
+    concepts: [ac-and-dc]
+    difficulty: 1
+    prompt: Which of these give direct current?
+    options:
+      - id: car-battery
+        text: A car battery
+      - id: wall-socket
+        text: A socket in the wall at home
+        feedback: Think about what the push in a wall socket does many times each second.
+      - id: solar-panel
+        text: A solar panel
+      - id: usb-port
+        text: A USB port
+    answers: [car-battery, solar-panel, usb-port]
+    hint: Which of them have a plus and a minus that never swap?
+    explanation: Batteries, solar panels and USB ports always push the same way. The mains in your walls alternates.
+    explainedBy: one-way-or-both
+
+  - id: what-alternates
+    type: multiple-choice
+    concepts: [ac-and-dc]
+    difficulty: 1
+    prompt: What does "alternating" mean in alternating current?
+    options:
+      - id: on-off
+        text: The current comes only when a device needs it
+        feedback: That's true of any circuit with a switch. What does this current do while it flows?
+      - id: direction
+        text: The current keeps changing direction
+      - id: two-wires
+        text: Two currents take turns in two separate wires
+        feedback: It's one loop. What changes along it?
+    answer: direction
+    hint: Think of the wave that goes above and below the middle.
+    explanation: The current flows one way around the loop, then the other, many times each second.
+    explainedBy: one-way-or-both
+
+  - id: like-a-saw
+    type: explanation
+    title: Why back and forth still works
+    body: |
+      If the charge only moves back and forth, how can it boil water? Think of a saw. Its blade moves forwards and backwards and ends up where it began. It still cuts in both directions.
+
+      In the same way, current heats a kettle whichever way it flows. The electrons in the cable hardly move from their place, but the energy still reaches the water.
+
+      For some things, the direction does matter. A battery can only be charged one way, and a computer chip can be destroyed if plus and minus are swapped. These need DC.
+    variants:
+      experienced:
+        title: Energy without net movement
+        body: |
+          The charge in an AC cable only oscillates over a tiny distance. Energy is still delivered in both halves of the wave, because voltage and current reverse together in a heater, so their product stays positive.
+
+          The 230 V of the mains is an **effective** (RMS) value: it heats a resistance as much as 230 V DC would. The peaks reach about 325 V. Batteries and electronics depend on direction, so they need DC.
+
+  - id: energy-from-ac
+    type: true-false
+    concepts: [ac-and-dc]
+    difficulty: 1
+    prompt: Alternating current can't heat a kettle, because the charge only moves back and forth.
+    answer: false
+    feedback: Think of a saw. When does its blade cut?
+    hint: Does resistance make heat in only one direction?
+    explanation: Current through resistance makes heat whichever way it flows. That's why a kettle works with AC.
+    explainedBy: like-a-saw
+
+  - id: direction-matters
+    type: match-pairs
+    concepts: [ac-and-dc]
+    difficulty: 2
+    prompt: Match each part with the reason why it does or doesn't need direct current.
+    pairs:
+      - id: heater
+        left: The wire in a toaster
+        right: Works with either, because it gets hot both ways
+      - id: battery
+        left: A phone battery being charged
+        right: Needs DC, because charging works in one direction only
+      - id: chip
+        left: A computer chip
+        right: Needs DC, because swapped plus and minus can destroy it
+    start: [chip, heater, battery]
+    hint: Which of these only has to get hot?
+    explanation: Heat doesn't depend on the direction of the current. Charging a battery does, and so do the tiny parts inside a chip.
+    explainedBy: like-a-saw
+
+  - id: bulb-on-both
+    type: multiple-choice
+    concepts: [ac-and-dc]
+    difficulty: 3
+    prompt: An old bulb with a glowing wire is made for 12 V AC. You connect it to a 12 V car battery instead. What happens?
+    options:
+      - id: lights
+        text: It lights up about as brightly
+      - id: stays-dark
+        text: It stays dark, because the current never changes direction
+        feedback: What makes the wire glow? Does that depend on the direction?
+      - id: burns-out
+        text: It burns out, because DC is stronger than AC
+        feedback: Both are 12 V. Is one kind of push stronger than the other?
+    answer: lights
+    hint: The bulb glows because its wire gets hot.
+    explanation: A hot wire doesn't care about direction, and 12 V AC is defined so that it heats as much as 12 V DC. An LED lamp is different, because LEDs only work in one direction.
+    explainedBy: like-a-saw
