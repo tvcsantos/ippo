@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M136 30H262V66M262 114V150H136" stroke="var(--ink-soft, #515b69)" stroke-dasharray="2 6" />
+  <path d="M50 60V30H136V150H50V120" stroke="var(--bad, #9a391b)" stroke-width="5" />
+  <rect x="14" y="60" width="72" height="60" rx="8" />
+  <text x="50" y="95" fill="currentColor" stroke="none" text-anchor="middle">Socket</text>
+  <circle cx="262" cy="90" r="24" />
+  <path d="M245 73L279 107M279 73L245 107" />
+  <polygon points="104,30 88,20 88,40" fill="var(--bad, #9a391b)" stroke="none" />
+  <polygon points="84,150 100,140 100,160" fill="var(--bad, #9a391b)" stroke="none" />
+  <text x="146" y="95" fill="var(--bad, #9a391b)" stroke="none" text-anchor="start">Wires touch</text>
+  <text x="262" y="172" fill="currentColor" stroke="none" text-anchor="middle">Lamp off</text>
+</svg>

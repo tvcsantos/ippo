@@ -1,0 +1,28 @@
+# Unit 1: Foundations
+- id: circuits
+  name: Circuits
+  summary: Charge keeps flowing only around a complete loop.
+- id: current
+  name: Current
+  summary: Current is how much charge passes a point each second, measured in amperes.
+  prerequisites: [circuits]
+- id: voltage
+  name: Voltage
+  summary: Voltage is the electrical push between two points, measured in volts.
+  prerequisites: [current]
+- id: resistance
+  name: Resistance
+  summary: Resistance limits the current that a voltage can drive, and is measured in ohms.
+  prerequisites: [voltage]
+- id: ohms-law
+  name: Ohm's law
+  summary: Current equals voltage divided by resistance.
+  prerequisites: [resistance]
+- id: power
+  name: Power
+  summary: Power is how fast energy is used, and equals voltage times current.
+  prerequisites: [voltage]
+- id: energy
+  name: Energy
+  summary: Energy is power multiplied by time. Electricity bills count it in kilowatt-hours.
+  prerequisites: [power]

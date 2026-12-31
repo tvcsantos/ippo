@@ -1,0 +1,142 @@
+id: circuits
+title: Circuits
+summary: Tell whether electricity can flow, by looking for a complete loop.
+minutes: 5
+concepts: [circuits]
+review: unreviewed
+
+steps:
+  - id: complete-loop
+    type: explanation
+    title: Electricity needs a round trip
+    body: |
+      Open a torch and you'll find a battery, a small bulb and some metal that joins them. Why does it need metal on both sides of the bulb?
+
+      Metal is full of tiny particles called electrons, which carry electric **charge**. Some of them can move. A battery pushes them along, but only if they have a complete path: out of one end of the battery, through the bulb, and back to the other end.
+
+      That complete path is called a **circuit**. Break it anywhere, and the flow stops everywhere.
+    image:
+      file: complete-loop.svg
+      alt: A battery and a glowing bulb joined by two wires. Arrows show charge going around the whole loop.
+      caption: A complete loop. The bulb is on.
+    variants:
+      experienced:
+        title: A steady flow needs a closed path
+        body: |
+          In a metal, some electrons are free to move between atoms. A source such as a battery drives them around a closed conducting path, a **circuit**. Without a closed path, charge builds up almost instantly and the flow stops.
+
+          The electrons drift slowly, typically less than a millimetre per second. A lamp still lights almost at once, because the electric field sets charge moving all around the loop at nearly the same time.
+
+  - id: which-bulbs-light
+    type: multiple-answer
+    concepts: [circuits]
+    difficulty: 1
+    prompt: A small bulb has two contacts, and a battery has two ends. In which of these cases can the bulb light up?
+    options:
+      - id: one-wire
+        text: One wire joins one end of the battery to one contact
+        feedback: Follow the path with your finger. Can you get back to where you started?
+      - id: both-ends
+        text: Each end of the battery is joined to a different contact
+      - id: same-end
+        text: Two wires join the same end of the battery to the two contacts
+        feedback: Both wires start in the same place. Does any path reach the other end of the battery?
+      - id: through-a-spoon
+        text: Each end is joined to a different contact, and one path goes through a metal spoon
+    answers: [both-ends, through-a-spoon]
+    hint: Trace a path from one end of the battery, through the bulb, to the other end.
+    explanation: Charge needs a complete loop through the bulb. A metal spoon can be part of the loop, just like a wire.
+    explainedBy: complete-loop
+
+  - id: gap-after-bulb
+    type: true-false
+    concepts: [circuits]
+    difficulty: 1
+    prompt: In a circuit with one battery and one bulb, the bulb stays lit if you cut only the wire that leads from the bulb back to the battery.
+    answer: false
+    feedback: Is there still a complete path after the cut?
+    hint: Does it matter where the loop is broken?
+    explanation: A cut anywhere breaks the loop, so the flow stops in all of it. The bulb goes out whichever wire you cut.
+    explainedBy: complete-loop
+
+  - id: conductors
+    type: explanation
+    title: Paths, barriers and switches
+    body: |
+      Charge moves well through some materials, called **conductors**. Copper and other metals are conductors. It hardly moves through others, called **insulators**, such as plastic, glass, rubber and dry air.
+
+      A cable uses both. Copper inside carries the flow, and plastic outside keeps it away from you.
+
+      A switch uses both too. When you turn a lamp off, two pieces of metal move apart and leave a gap of air. The loop is broken until you close the gap again.
+
+      Your body conducts as well, and wet skin conducts better than dry skin. That's why you must never touch bare wires, or use electrical devices with wet hands.
+    image:
+      file: open-switch.svg
+      alt: A battery and a bulb joined by two wires. An open switch leaves a gap in the upper wire, and the bulb is off.
+      caption: An open switch breaks the loop.
+    variants:
+      experienced:
+        title: Conductors, insulators and switches
+        body: |
+          **Conductors** have many mobile charges, and **insulators** have very few. The difference isn't absolute: with enough voltage, even air breaks down and conducts, as in a spark or lightning.
+
+          A switch is a controlled gap. The words can confuse: an **open** switch is off, because the loop is open, and a **closed** switch is on. The human body conducts too, and wet skin lowers its resistance considerably.
+
+  - id: sort-materials
+    type: multiple-answer
+    concepts: [circuits]
+    difficulty: 1
+    prompt: Which of these would complete a gap in a battery circuit well enough to light a small bulb?
+    options:
+      - id: steel-key
+        text: A steel key
+      - id: glass-rod
+        text: A glass rod
+        feedback: Think about whether charge moves well through glass.
+      - id: foil
+        text: A strip of aluminium foil
+      - id: plastic-ruler
+        text: A plastic ruler
+        feedback: What is the outside of a cable made of, and why?
+    answers: [steel-key, foil]
+    hint: What do wires have in common with some of these?
+    explanation: Steel and aluminium are metals, so they conduct. Glass and plastic are insulators, and leave the loop broken.
+    explainedBy: conductors
+
+  - id: what-a-switch-does
+    type: multiple-choice
+    concepts: [circuits]
+    difficulty: 2
+    prompt: What does an ordinary light switch do when you turn a lamp off?
+    options:
+      - id: empties
+        text: It empties the electricity out of the wires
+        feedback: The electrons are part of the metal, so they stay in the wires.
+      - id: blocks-lamp
+        text: It covers the lamp so that no light gets out
+        feedback: The switch may be metres away from the lamp. What connects them?
+      - id: makes-gap
+        text: It makes a gap in the circuit
+    answer: makes-gap
+    hint: What stops the flow in every part of a loop?
+    explanation: Two pieces of metal move apart inside the switch. Air fills the gap, the loop is broken, and the flow stops.
+    explainedBy: conductors
+
+  - id: unscrewed-bulb
+    type: multiple-choice
+    concepts: [circuits]
+    difficulty: 3
+    prompt: A battery and two bulbs are joined in one single loop, one after the other. You unscrew the first bulb. What happens to the second?
+    options:
+      - id: brighter
+        text: It gets brighter, because it has the battery to itself
+        feedback: Follow the loop from the battery. What do you meet where the first bulb was?
+      - id: goes-out
+        text: It goes out
+      - id: unchanged
+        text: Nothing changes, because it still has its own two wires
+        feedback: One of those wires leads to the empty socket. Where does the path go from there?
+    answer: goes-out
+    hint: The first bulb was part of the path.
+    explanation: In a single loop, all the charge goes through both bulbs. Removing one leaves a gap, so the flow stops. Lamps at home each have their own path, which is why one can fail without the others.
+    explainedBy: complete-loop

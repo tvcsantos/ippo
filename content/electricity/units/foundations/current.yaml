@@ -1,0 +1,136 @@
+id: current
+title: Current
+summary: Say what amperes measure, and why a lamp doesn't use up current.
+minutes: 5
+concepts: [current]
+review: unreviewed
+
+steps:
+  - id: charge-each-second
+    type: explanation
+    title: How much flows each second
+    body: |
+      Stand on a bridge and watch a river. You could describe its flow by how much water passes under you each second.
+
+      Electricity is described in the same way. The amount of charge that passes a point each second is called the **current**. It's measured in **amperes**, or amps, written A.
+
+      An LED lamp at home needs roughly 0.04 A. A phone charger may send 2 A through its cable, and a kettle takes about 9 A.
+
+      Small currents are often given in milliamps, written mA. There are 1,000 mA in 1 A.
+    variants:
+      experienced:
+        title: Current is a rate
+        body: |
+          **Current** is the rate at which charge passes a point. One **ampere** is one coulomb per second, which is about 6.2 billion billion electrons per second.
+
+          By convention, current points from plus to minus outside the battery. Electrons were discovered later, and in a wire they move the opposite way. Calculations work the same either way, as long as you keep to one direction.
+
+  - id: what-amps-measure
+    type: multiple-choice
+    concepts: [current]
+    difficulty: 1
+    prompt: What does a current of 2 A tell you?
+    options:
+      - id: speed
+        text: How fast each electron moves
+        feedback: A wide, slow river can carry more water than a fast stream. What is being counted?
+      - id: amount-per-second
+        text: How much charge passes a point each second
+      - id: stored
+        text: How much charge is stored in the battery
+        feedback: Think of the bridge over the river. Are you measuring the lake, or the flow?
+    answer: amount-per-second
+    hint: Think of standing on a bridge and watching the water pass.
+    explanation: Current is a flow, so it's an amount for each second. The electrons themselves move surprisingly slowly, but there are a great many of them.
+    explainedBy: charge-each-second
+
+  - id: milliamps
+    type: multiple-choice
+    concepts: [current]
+    difficulty: 1
+    prompt: A small lamp takes 500 mA. How many amperes is that?
+    options:
+      - id: five
+        text: 5 A
+        feedback: Check how many milliamps there are in 1 A.
+      - id: half
+        text: 0.5 A
+      - id: twentieth
+        text: 0.05 A
+        feedback: That would be 50 mA.
+    answer: half
+    hint: There are 1,000 mA in 1 A.
+    explanation: 500 is half of 1,000, so 500 mA is half an ampere.
+    explainedBy: charge-each-second
+
+  - id: not-used-up
+    type: explanation
+    title: Current isn't used up
+    body: |
+      A lamp needs current. So is there less of it after the lamp than before? No. In a single loop, the current is the same everywhere.
+
+      Think of a bicycle chain. It carries your effort to the back wheel, but no links disappear there. The same number of links passes every point each second.
+
+      Charge works like the chain. The lamp takes **energy** from the flow and turns it into light and heat, while the charge itself goes back to the battery.
+
+      If the path splits into branches, the current splits too. The branches always add up to the total: 3 A can become 2 A and 1 A.
+    image:
+      file: branches.svg
+      alt: A wire carrying 3 A splits into a branch with 2 A and a branch with 1 A. They join again into a wire carrying 3 A.
+      caption: The branches add up to the total.
+    variants:
+      experienced:
+        title: Current is conserved
+        body: |
+          Charge doesn't pile up in a steady circuit, so the current into any point equals the current out of it. This is **Kirchhoff's current law**. In a single loop the current is the same everywhere, and at a junction the branches add up to the total.
+
+          A component takes energy from the charge, not the charge itself.
+
+  - id: after-the-bulb
+    type: multiple-choice
+    concepts: [current]
+    difficulty: 2
+    prompt: A battery and one bulb form a single loop. The current is 0.3 A just before the bulb. What is it just after the bulb?
+    options:
+      - id: zero
+        text: 0 A, because the bulb used it
+        feedback: If no charge left the bulb, where would it all go?
+      - id: less
+        text: A little less than 0.3 A
+        feedback: Think of the links of a bicycle chain before and after the wheel.
+      - id: same
+        text: 0.3 A
+    answer: same
+    hint: Does any charge leave the loop?
+    explanation: All the charge that goes into the bulb comes out again. The bulb takes energy from it, not charge.
+    explainedBy: not-used-up
+
+  - id: battery-empty
+    type: true-false
+    concepts: [current]
+    difficulty: 2
+    prompt: A battery is empty when all of its electrons have flowed out.
+    answer: false
+    feedback: In a complete loop, where do the electrons go after the lamp?
+    hint: What does a lamp take from the flow?
+    explanation: As many electrons return to the battery as leave it. What runs out is the stored chemical energy that pushes them.
+    explainedBy: not-used-up
+
+  - id: three-branches
+    type: multiple-choice
+    concepts: [current]
+    difficulty: 3
+    prompt: A wire carrying 5 A splits into three branches. One carries 2 A and another carries 0.5 A. How much does the third carry?
+    options:
+      - id: two-and-half
+        text: 2.5 A
+      - id: five-again
+        text: 5 A
+        feedback: Then the three branches together would carry more than the wire that feeds them.
+      - id: equal-share
+        text: About 1.7 A, an equal share
+        feedback: The first two branches already show that the shares aren't equal.
+    answer: two-and-half
+    hint: What must the three branches add up to?
+    explanation: The branches add up to the total, and 5 − 2 − 0.5 = 2.5 A. No charge appears or disappears where the wire splits.
+    explainedBy: not-used-up

@@ -1,0 +1,12 @@
+id: foundations
+title: Foundations
+summary: Learn what flows, what pushes it, what holds it back and what you pay for.
+lessons:
+  - circuits
+  - current
+  - voltage
+  - resistance
+  - ohms-law
+  - power
+  - energy
+  - foundations-checkpoint

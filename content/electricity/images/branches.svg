@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M10 90H90M230 90H310" stroke-width="7" />
+  <path d="M90 90V40H230V90" stroke-width="5" />
+  <path d="M90 90V140H230V90" />
+  <polygon points="61,90 41,79 41,101" fill="var(--accent, #2d4b96)" stroke="none" />
+  <polygon points="171,40 151,29 151,51" fill="var(--accent, #2d4b96)" stroke="none" />
+  <polygon points="171,140 151,129 151,151" fill="var(--accent, #2d4b96)" stroke="none" />
+  <polygon points="281,90 261,79 261,101" fill="var(--accent, #2d4b96)" stroke="none" />
+  <text x="50" y="70" fill="currentColor" stroke="none" text-anchor="middle">3 A</text>
+  <text x="160" y="20" fill="currentColor" stroke="none" text-anchor="middle">2 A</text>
+  <text x="160" y="170" fill="currentColor" stroke="none" text-anchor="middle">1 A</text>
+  <text x="270" y="70" fill="currentColor" stroke="none" text-anchor="middle">3 A</text>
+</svg>

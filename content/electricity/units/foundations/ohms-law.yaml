@@ -1,0 +1,145 @@
+id: ohms-law
+title: Ohm's law
+summary: Work out a current, voltage or resistance when you know the other two.
+minutes: 7
+concepts: [ohms-law]
+review: unreviewed
+
+steps:
+  - id: one-formula
+    type: explanation
+    title: Push divided by resistance
+    body: |
+      More voltage drives more current. More resistance allows less. One short formula says both:
+
+      **current = voltage ÷ resistance**
+
+      Connect a 12 V battery to a part with 6 Ω. The current is 12 ÷ 6 = 2 A.
+
+      With a 24 V battery instead, the push doubles, so the current doubles to 4 A. With 12 V and 12 Ω, the resistance doubles, so the current halves to 1 A.
+
+      This is called **Ohm's law**.
+    variants:
+      experienced:
+        title: I = V ÷ R
+        body: |
+          **Ohm's law** says that the current through a conductor is proportional to the voltage across it: `I = V ÷ R`. I is the current in amperes, V the voltage in volts and R the resistance in ohms. Many European books write U for voltage.
+
+          Use the voltage across that part, not across the whole circuit. With 12 V across 6 Ω, the current is 2 A.
+
+  - id: find-the-current
+    type: multiple-choice
+    concepts: [ohms-law]
+    difficulty: 1
+    prompt: A 9 V battery is connected to a part with a resistance of 3 Ω. How large is the current?
+    options:
+      - id: twenty-seven
+        text: 27 A
+        feedback: That multiplies the two. Should more resistance give more current?
+      - id: three
+        text: 3 A
+      - id: third
+        text: About 0.33 A
+        feedback: Check which number you divided by which.
+    answer: three
+    hint: Divide the push by what holds it back.
+    explanation: Current is voltage divided by resistance, and 9 ÷ 3 = 3 A.
+    explainedBy: one-formula
+
+  - id: double-resistance
+    type: multiple-choice
+    concepts: [ohms-law]
+    difficulty: 1
+    prompt: The voltage stays the same, but the resistance becomes twice as large. What happens to the current?
+    options:
+      - id: doubles
+        text: It doubles
+        feedback: Would a thinner straw let more through?
+      - id: same
+        text: It stays the same
+        feedback: Try it with 12 V, first with 6 Ω and then with 12 Ω.
+      - id: halves
+        text: It halves
+    answer: halves
+    hint: Try it with numbers, such as 12 V and 6 Ω.
+    explanation: Dividing by a number twice as large gives half the result. For example, 12 ÷ 6 = 2 A, but 12 ÷ 12 = 1 A.
+    explainedBy: one-formula
+
+  - id: turn-it-around
+    type: explanation
+    title: Turning the formula around
+    body: |
+      If you know any two of the three, you can find the third:
+
+      **voltage = current × resistance**
+
+      **resistance = voltage ÷ current**
+
+      Suppose a heater takes 10 A from a 230 V socket. Its resistance is 230 ÷ 10 = 23 Ω.
+
+      There's a limit to this. Ohm's law gives a reliable forecast only if the resistance stays the same. The wire in an old light bulb has over ten times more resistance when it glows than when it's cold. An LED doesn't follow the law at all: a little more voltage can give a lot more current.
+    variants:
+      experienced:
+        title: Rearranging, and where it fails
+        body: |
+          `V = I × R` and `R = V ÷ I` follow directly. A 230 V heater that takes 10 A has a resistance of 23 Ω.
+
+          Ohm's law describes materials whose resistance doesn't depend on the voltage. A filament's resistance rises more than tenfold as it heats. Diodes and LEDs are **non-ohmic**: their current rises steeply above a certain voltage, so something else must limit it.
+
+  - id: find-the-resistance
+    type: multiple-choice
+    concepts: [ohms-law]
+    difficulty: 2
+    prompt: A part takes 0.5 A from a 6 V battery. What is its resistance?
+    options:
+      - id: three
+        text: 3 Ω
+        feedback: Check it. Would 6 V across 3 Ω give 0.5 A?
+      - id: twelve
+        text: 12 Ω
+      - id: six-and-half
+        text: 6.5 Ω
+        feedback: The formula divides or multiplies. It never adds volts to amps.
+    answer: twelve
+    hint: Dividing by a half gives a bigger number.
+    explanation: Resistance is voltage divided by current, and 6 ÷ 0.5 = 12 Ω. To check, 6 V ÷ 12 Ω is 0.5 A.
+    explainedBy: turn-it-around
+
+  - id: match-the-results
+    type: match-pairs
+    concepts: [ohms-law]
+    difficulty: 2
+    prompt: Match what you know with what you can work out.
+    pairs:
+      - id: amps
+        left: 10 V and 5 Ω
+        right: 2 A
+      - id: volts
+        left: 2 A and 10 Ω
+        right: 20 V
+      - id: ohms
+        left: 10 V and 2 A
+        right: 5 Ω
+    start: [volts, ohms, amps]
+    hint: First ask which of the three is missing, voltage, current or resistance.
+    explanation: 10 V ÷ 5 Ω = 2 A, 2 A × 10 Ω = 20 V, and 10 V ÷ 2 A = 5 Ω.
+    explainedBy: turn-it-around
+
+  - id: cold-filament
+    type: multiple-choice
+    concepts: [ohms-law]
+    difficulty: 3
+    prompt: The wire in an old light bulb has much less resistance when it's cold. What happens at the moment you switch it on?
+    options:
+      - id: rush
+        text: The current is briefly much larger than later
+      - id: slow-start
+        text: The current starts small and grows as the wire heats up
+        feedback: With the same voltage, does a lower resistance give more current, or less?
+      - id: constant
+        text: The current is the same from the start, because the voltage is
+        feedback: The voltage is only one of the two things that decide the current.
+    answer: rush
+    hint: Use the formula twice, with a small resistance and then a larger one.
+    explanation: The voltage stays the same while the resistance starts low, so the current starts high. As the wire heats up, its resistance rises and the current falls. That's one reason why old bulbs often fail just as you switch them on.
+    explainedBy: turn-it-around

@@ -1,0 +1,138 @@
+id: foundations-checkpoint
+title: Unit 1 checkpoint
+summary: Bring everything from this unit together in a few new situations.
+minutes: 8
+concepts:
+  - circuits
+  - current
+  - voltage
+  - resistance
+  - ohms-law
+  - power
+  - energy
+review: unreviewed
+
+steps:
+  - id: name-the-quantity
+    type: match-pairs
+    concepts: [current, voltage, resistance, power, energy]
+    difficulty: 1
+    prompt: Match each quantity with its unit.
+    pairs:
+      - id: voltage
+        left: Voltage
+        right: Volt (V)
+      - id: current
+        left: Current
+        right: Ampere (A)
+      - id: resistance
+        left: Resistance
+        right: Ohm (Ω)
+      - id: power
+        left: Power
+        right: Watt (W)
+      - id: energy
+        left: Energy
+        right: Kilowatt-hour (kWh)
+    start: [power, voltage, energy, current, resistance]
+    hint: Start with the two whose names look alike.
+    explanation: Volts push, amperes flow and ohms hold back. Watts say how fast energy is used, and kilowatt-hours how much was used in total.
+
+  - id: dead-torch
+    type: multiple-answer
+    concepts: [circuits]
+    difficulty: 1
+    prompt: A torch with a new battery doesn't light. Which of these could be the reason?
+    options:
+      - id: broken-wire
+        text: The thin wire inside the bulb has snapped
+      - id: plastic-strip
+        text: A thin plastic strip is still between the battery and its contact
+      - id: metal-contact
+        text: The contacts are made of metal
+        feedback: Is metal a conductor or an insulator?
+    answers: [broken-wire, plastic-strip]
+    hint: Look for anything that breaks the loop.
+    explanation: A snapped wire leaves a gap, and plastic is an insulator, so both break the circuit. Metal contacts are what complete it.
+
+  - id: current-around-the-loop
+    type: true-false
+    concepts: [current]
+    difficulty: 2
+    prompt: Two bulbs are joined one after the other in a single loop. The second one gets less current, because the first has already used some.
+    answer: false
+    feedback: What does a bulb take from the flow?
+    hint: Think of the links of a bicycle chain.
+    explanation: The current is the same everywhere in a single loop. Bulbs take energy from the charge, not the charge itself.
+
+  - id: safe-battery
+    type: multiple-choice
+    concepts: [voltage, ohms-law]
+    difficulty: 2
+    prompt: Dry fingers on the two ends of a 1.5 V battery feel nothing, but touching 230 V can kill. The body is the same, so what makes the difference?
+    options:
+      - id: more-push
+        text: The higher voltage drives far more current through the body
+      - id: no-loop
+        text: A battery never makes a complete circuit with a body
+        feedback: The fingers touch both ends. Is there a path between them?
+      - id: battery-current
+        text: Batteries contain no electric charge
+        feedback: Then how would a torch work?
+    answer: more-push
+    hint: The resistance is similar in both cases. What does Ohm's law say?
+    explanation: With a similar resistance, over 150 times the voltage drives over 150 times the current, or even more. The body's resistance also falls at higher voltages.
+
+  - id: heater-element
+    type: multiple-choice
+    concepts: [ohms-law, power]
+    difficulty: 2
+    prompt: A camping heater has a resistance of 4 Ω and runs on a 12 V battery. What is its power?
+    options:
+      - id: three
+        text: 3 W
+        feedback: 12 ÷ 4 gives you another quantity first. Which one?
+      - id: forty-eight
+        text: 48 W
+        feedback: That multiplies volts by ohms. Which two quantities give power?
+      - id: thirty-six
+        text: 36 W
+    answer: thirty-six
+    hint: You need two steps. Find the current first.
+    explanation: The current is 12 ÷ 4 = 3 A, and the power is 12 × 3 = 36 W.
+
+  - id: extension-lead
+    type: multiple-choice
+    concepts: [power, resistance]
+    difficulty: 3
+    prompt: An extension lead is marked "max. 10 A, 230 V". You want to connect a 1,500 W heater and a 1,200 W iron to it. Is that safe?
+    options:
+      - id: yes-each
+        text: Yes, because each device takes less than 10 A
+        feedback: Both currents go through the same lead. What do they add up to?
+      - id: no-total
+        text: No, because together they take more than 10 A
+      - id: yes-voltage
+        text: Yes, because both are made for 230 V
+        feedback: The voltage fits. What about the other number on the lead?
+    answer: no-total
+    hint: How many watts can the lead carry?
+    explanation: The lead can carry 10 × 230 = 2,300 W, but the two need 2,700 W, which is almost 12 A. The extra current could overheat the lead.
+
+  - id: standby
+    type: multiple-choice
+    concepts: [energy]
+    difficulty: 3
+    prompt: An old stereo uses 15 W all day and night, even when nobody listens. About how much energy is that in 30 days?
+    options:
+      - id: under-one
+        text: About 0.45 kWh
+        feedback: That's 15 W times 30. How many hours are there in 30 days?
+      - id: eleven
+        text: About 11 kWh
+      - id: hundred
+        text: About 108 kWh
+        feedback: Check how many kilowatts 15 W is.
+    answer: eleven
+    hint: First work out the number of hours in 30 days.
+    explanation: 30 days have 720 hours. 15 W is 0.015 kW, and 0.015 × 720 = 10.8 kWh.

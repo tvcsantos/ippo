@@ -14,7 +14,7 @@ export default defineConfig({
     contentPlugin(
       process.env.CONTENT_DIR
         ? [process.env.CONTENT_DIR]
-        : ['content/rust', 'content/ai'],
+        : ['content/rust', 'content/ai', 'content/electricity'],
     ),
     VitePWA({
       // src/app/offline.ts registers it and decides when to update.

@@ -1,0 +1,138 @@
+id: resistance
+title: Resistance
+summary: Explain what limits a current, and why a short circuit is dangerous.
+minutes: 6
+concepts: [resistance]
+review: unreviewed
+
+steps:
+  - id: holding-back
+    type: explanation
+    title: What holds the flow back
+    body: |
+      Drink through a wide straw, then through a very thin one. You pull equally hard, but less comes through the thin one.
+
+      Materials hold back charge in a similar way. How strongly they do it is called **resistance**. It's measured in **ohms**, written Ω. With the same voltage, more resistance means less current.
+
+      Three things matter for a wire. A long wire has more resistance than a short one. A thin wire has more than a thick one. And some metals have more than others, which is why most cables use copper, one of the best conductors.
+    variants:
+      experienced:
+        title: Length, thickness and material
+        body: |
+          **Resistance** is the ratio of voltage to current, in **ohms** (Ω). For a uniform wire, it grows with length, shrinks as the cross-section grows, and depends on the material's **resistivity**.
+
+          Twice the length gives twice the resistance. Twice the diameter gives four times the cross-section, so a quarter of the resistance. In most metals, resistance also rises with temperature.
+
+  - id: more-resistance
+    type: true-false
+    concepts: [resistance]
+    difficulty: 1
+    prompt: With the same battery, a part with more resistance lets less current flow.
+    answer: true
+    feedback: Compare a wide straw with a thin one.
+    hint: The push stays the same. What changes?
+    explanation: The voltage is the same, but more resistance holds the flow back more, so the current is smaller.
+    explainedBy: holding-back
+
+  - id: longer-wire
+    type: multiple-choice
+    concepts: [resistance]
+    difficulty: 2
+    prompt: Which of these copper wires has the most resistance?
+    options:
+      - id: short-thick
+        text: Short and thick
+        feedback: Both of these make it easier for charge to get through.
+      - id: long-thick
+        text: Long and thick
+        feedback: The length adds resistance. What does the thickness do?
+      - id: long-thin
+        text: Long and thin
+      - id: short-thin
+        text: Short and thin
+        feedback: Being thin adds resistance. What does the length do?
+    answer: long-thin
+    hint: Imagine drinking through a straw of each shape.
+    explanation: Resistance grows with length, and thin wires have more of it than thick ones. A wire that is both long and thin has the most.
+    explainedBy: holding-back
+
+  - id: heat-and-shorts
+    type: explanation
+    title: Resistance makes heat
+    body: |
+      When current flows through resistance, some of its energy turns into heat. A toaster does this on purpose. Its glowing wires have much more resistance than the cable in the wall, so most of the heat appears where the bread is.
+
+      The devices in a circuit also keep the current at a safe size. What if the two wires of a cable touch before they reach the device?
+
+      Charge then has a path with almost no resistance, so the current becomes enormous. This is a **short circuit**. The wires can get hot enough to start a fire within moments.
+
+      Homes have fuses or breakers to prevent this. They cut off the circuit when the current gets too large.
+    image:
+      file: short-circuit.svg
+      alt: Two wires lead from a socket to a lamp, but touch each other halfway. The current returns to the socket there, and the lamp is off.
+      caption: A short circuit skips the lamp.
+    variants:
+      experienced:
+        title: Heating and short circuits
+        body: |
+          Resistance turns electrical energy into heat. Parts in a single loop share the same current, so the part with the most resistance heats most. That's why the element of a toaster glows while its cable stays cool.
+
+          A **short circuit** bypasses the load. Only the small resistance of the wiring and the supply is left, so the current can reach hundreds or thousands of amperes. Fuses and breakers exist to interrupt it before the wiring overheats.
+
+  - id: high-or-low
+    type: match-pairs
+    concepts: [resistance]
+    difficulty: 2
+    prompt: Match each part with the resistance it should have.
+    pairs:
+      - id: cable
+        left: The copper in a toaster's cable
+        right: Very low, so that it stays cool
+      - id: element
+        left: The glowing wire in a toaster
+        right: Higher, so that it gets hot
+      - id: cover
+        left: The plastic around a cable
+        right: Extremely high, so that almost nothing flows
+    start: [cover, cable, element]
+    hint: Ask what each part is for. Should it carry, heat or protect?
+    explanation: The cable should waste little energy, the glowing wire should turn it into heat, and the plastic should keep the current away from you.
+    explainedBy: heat-and-shorts
+
+  - id: short-circuit
+    type: multiple-choice
+    concepts: [resistance]
+    difficulty: 2
+    prompt: The two wires inside a damaged lamp cable touch each other. Why is this dangerous?
+    options:
+      - id: voltage-rises
+        text: The voltage of the socket becomes much higher
+        feedback: The socket's push stays about the same. What changes along the path?
+      - id: current-rises
+        text: The path has very little resistance, so the current becomes very large
+      - id: current-stops
+        text: The current stops, and electricity collects in the cable
+        feedback: Is the loop broken, or has it become shorter?
+    answer: current-rises
+    hint: The charge no longer has to go through the lamp.
+    explanation: The charge takes a path that skips the lamp and its resistance. The huge current heats the cable, unless a fuse or breaker cuts it off.
+    explainedBy: heat-and-shorts
+
+  - id: warm-extension
+    type: multiple-choice
+    concepts: [resistance]
+    difficulty: 3
+    prompt: A powerful heater is connected through a thin extension cable, and the cable gets warm. Which cable of the same length would stay cooler?
+    options:
+      - id: thicker-copper
+        text: One with thicker copper
+      - id: thicker-plastic
+        text: One with the same copper and thicker plastic
+        feedback: The plastic doesn't carry the current. Where does the heat come from?
+      - id: thinner-copper
+        text: One with thinner copper
+        feedback: What does a thinner wire do to the resistance?
+    answer: thicker-copper
+    hint: The heat comes from current flowing through resistance.
+    explanation: Thicker copper has less resistance, so less energy turns into heat in the cable. A warm cable is a warning sign, so unplug it and use one that is made for the load.
+    explainedBy: heat-and-shorts

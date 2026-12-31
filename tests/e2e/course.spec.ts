@@ -74,10 +74,12 @@ async function expectToFit(page: Page, where: string) {
 }
 
 const courses = await Promise.all(
-  ['content/rust', 'content/ai'].map(async (directory) => {
-    const { course } = await loadCourse(directory);
-    return course;
-  }),
+  ['content/rust', 'content/ai', 'content/electricity'].map(
+    async (directory) => {
+      const { course } = await loadCourse(directory);
+      return course;
+    },
+  ),
 );
 
 // Follows Ippo's own recommendations, so this also checks the lesson order.

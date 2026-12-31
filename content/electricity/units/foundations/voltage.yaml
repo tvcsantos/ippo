@@ -1,0 +1,133 @@
+id: voltage
+title: Voltage
+summary: Tell the push of electricity from its flow, and see why it needs two points.
+minutes: 6
+concepts: [voltage]
+review: unreviewed
+
+steps:
+  - id: the-push
+    type: explanation
+    title: The push behind the flow
+    body: |
+      Water in a pipe flows when one end is higher than the other. The greater the difference in height, the harder the water is pushed.
+
+      Charge needs a push too. This push is called **voltage**, and it's measured in **volts**, written V. In the same circuit, more voltage drives more current.
+
+      A small AA battery gives about 1.5 V, and a basic USB charger gives 5 V. A socket in Europe gives about 230 V. In some countries, such as the United States, it's about 120 V.
+
+      The push can be there without any flow, like water behind a closed tap. A socket with nothing plugged in has voltage, but no current.
+    variants:
+      experienced:
+        title: Energy for each unit of charge
+        body: |
+          **Voltage** is the energy transferred for each unit of charge that moves between two points. One **volt** is one joule per coulomb. It's also called potential difference.
+
+          A source keeps its voltage whether or not current flows, at least roughly. European mains is nominally 230 V, an effective value, because mains voltage changes direction all the time. In North America it's about 120 V at ordinary sockets.
+
+  - id: push-or-flow
+    type: match-pairs
+    concepts: [voltage]
+    difficulty: 1
+    prompt: Compare electricity with water in a pipe. Match each electrical idea with its partner.
+    pairs:
+      - id: volts
+        left: Voltage
+        right: The difference in height that pushes the water
+      - id: amps
+        left: Current
+        right: The amount of water that passes each second
+      - id: switch
+        left: A switch that is off
+        right: A closed tap
+    start: [amps, switch, volts]
+    hint: Which one is a push, and which one is a flow?
+    explanation: Voltage pushes and current flows. A switch that is off stops the flow, but the push is still there.
+    explainedBy: the-push
+
+  - id: empty-socket
+    type: multiple-choice
+    concepts: [voltage]
+    difficulty: 1
+    prompt: Nothing is plugged into a working socket in a European home. What is true?
+    options:
+      - id: both
+        text: It has voltage and current
+        feedback: Is there a complete loop for charge to flow around?
+      - id: voltage-only
+        text: It has voltage, but no current
+      - id: neither
+        text: It has neither, until something is plugged in
+        feedback: Then what would start the flow when you plug something in?
+    answer: voltage-only
+    hint: Think of a closed tap with water behind it.
+    explanation: The push is always ready, but there's no loop, so nothing flows. This is why an empty socket is still dangerous to put anything into.
+    explainedBy: the-push
+
+  - id: between-two-points
+    type: explanation
+    title: Always between two points
+    body: |
+      A height only makes sense compared with something, such as the sea or the floor. Voltage is the same. It's always a difference **between two points**, such as the two ends of a battery.
+
+      Put two 1.5 V batteries in a row, plus to minus, and their pushes add up to 3 V. That's why many torches need two.
+
+      It also explains how a bird can sit on a power line. Both of its feet are on the same wire, with almost no voltage between them, so hardly any current goes through the bird.
+
+      A person on the ground who touches that wire is in a different position. There's a large voltage between the wire and the ground, and the body completes the path. Even the 230 V in a home can kill.
+    variants:
+      experienced:
+        title: A difference, never an absolute value
+        body: |
+          Voltage is always measured between two points. "This wire is at 230 V" leaves out the reference, which is usually the earth.
+
+          Sources in series add up, so two 1.5 V cells give 3 V. In parallel, two equal cells still give 1.5 V, but can supply current for longer. A shock needs a voltage across the body, from wire to wire or from wire to ground, and 230 V is enough to be lethal.
+
+  - id: three-batteries
+    type: multiple-choice
+    concepts: [voltage]
+    difficulty: 1
+    prompt: A toy uses three 1.5 V batteries in a row, each plus end touching the next minus end. What voltage does the toy get?
+    options:
+      - id: one-and-half
+        text: 1.5 V
+        feedback: That's the push of one battery. The others push in the same direction.
+      - id: three
+        text: 3 V
+        feedback: Count the batteries again.
+      - id: four-and-half
+        text: 4.5 V
+    answer: four-and-half
+    hint: Batteries in a row push in the same direction.
+    explanation: The pushes add up, so 1.5 + 1.5 + 1.5 = 4.5 V.
+    explainedBy: between-two-points
+
+  - id: volts-flow
+    type: true-false
+    concepts: [voltage]
+    difficulty: 2
+    prompt: In a circuit, 230 volts flow through the wire.
+    answer: false
+    feedback: Which quantity is the flow, and which one is the push?
+    hint: What unit do we use for something that flows?
+    explanation: Current flows through a wire, and it's measured in amperes. Voltage is the push between two points.
+    explainedBy: the-push
+
+  - id: bird-on-a-line
+    type: multiple-choice
+    concepts: [voltage]
+    difficulty: 3
+    prompt: A bird sits safely on a bare high-voltage line. When would it be in danger?
+    options:
+      - id: second-bird
+        text: If another bird lands beside it on the same wire
+        feedback: Is there a voltage between two places close together on one wire?
+      - id: two-wires
+        text: If it touches a second wire with a different voltage
+      - id: long-stay
+        text: If it stays there for several hours
+        feedback: Time doesn't create a voltage across the bird. What would?
+    answer: two-wires
+    hint: Voltage is a difference between two points. Where are the two points on the bird?
+    explanation: With both feet on one wire, there's almost no voltage across the bird. Touching another wire puts a large voltage across its body, and current flows through it.
+    explainedBy: between-two-points

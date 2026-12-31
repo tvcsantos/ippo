@@ -1,0 +1,133 @@
+id: energy
+title: Energy and your bill
+summary: Work out how much energy a device uses, and what it costs to run.
+minutes: 6
+concepts: [energy]
+review: unreviewed
+
+steps:
+  - id: power-times-time
+    type: explanation
+    title: Power multiplied by time
+    body: |
+      Power is like the speed of a car. To know how far it travelled, you also need to know how long it drove.
+
+      In the same way, the **energy** a device uses depends on its power and on how long it runs:
+
+      **energy = power × time**
+
+      Electricity companies count energy in **kilowatt-hours**, written kWh. One kWh is what a 1 kW device uses in one hour.
+
+      A 2 kW heater that runs for 3 hours uses 2 × 3 = 6 kWh. If one kWh costs 0.20 euros, that's 1.20 euros.
+    variants:
+      experienced:
+        title: Kilowatt-hours
+        body: |
+          **Energy** is power multiplied by time. The scientific unit is the joule, or watt-second. Bills use the **kilowatt-hour**, which is 3.6 million joules.
+
+          A kWh is kilowatts **times** hours, not kilowatts per hour. If the power changes, add up the energy for each period, which is what a meter does all the time.
+
+  - id: heater-energy
+    type: multiple-choice
+    concepts: [energy]
+    difficulty: 1
+    prompt: A 1.5 kW heater runs for 4 hours. How much energy does it use?
+    options:
+      - id: six
+        text: 6 kWh
+      - id: five-and-half
+        text: 5.5 kWh
+        feedback: That adds the hours to the kilowatts. How do speed and time give a distance?
+      - id: one-and-half
+        text: 1.5 kWh
+        feedback: That's the energy for one hour.
+    answer: six
+    hint: How much does it use in one hour?
+    explanation: It uses 1.5 kWh each hour, so in 4 hours it uses 1.5 × 4 = 6 kWh.
+    explainedBy: power-times-time
+
+  - id: kw-or-kwh
+    type: match-pairs
+    concepts: [energy]
+    difficulty: 1
+    prompt: Match each value with what it tells you.
+    pairs:
+      - id: kilowatt
+        left: 2 kW
+        right: How fast a kettle uses energy
+      - id: kilowatt-hour
+        left: 300 kWh
+        right: How much energy a home used in a month
+      - id: price
+        left: 0.20 euros per kWh
+        right: What each unit of energy costs
+    start: [price, kilowatt, kilowatt-hour]
+    hint: Which of these is like a speed, and which is like a distance?
+    explanation: Kilowatts say how fast energy is used at one moment. Kilowatt-hours say how much was used in total, and that's what you pay for.
+    explainedBy: power-times-time
+
+  - id: small-but-always-on
+    type: explanation
+    title: Time matters as much as power
+    body: |
+      A 2,000 W kettle sounds expensive to run. But it only needs about 3 minutes, which is 0.05 hours. That's 2 × 0.05 = 0.1 kWh.
+
+      An internet router uses just 10 W, or 0.01 kW, but it's never switched off. In a day, it uses 0.01 × 24 = 0.24 kWh, more than two boils of the kettle. In a year, it adds up to about 88 kWh.
+
+      So don't judge a device by its watts alone. Ask how long it runs as well. The most expensive ones have both high power and long hours, such as electric heating.
+    variants:
+      experienced:
+        title: Look at watts and hours together
+        body: |
+          A 2 kW kettle for 3 minutes uses 0.1 kWh. A 10 W router uses 0.24 kWh a day, about 88 kWh a year. A handy rule is that every watt left on all year uses 8.76 kWh.
+
+          The rated power is often a maximum. A fridge or an oven switches its motor or heater on and off, so its average power is much lower. A plug-in energy meter shows the real use.
+
+  - id: watts-decide
+    type: true-false
+    concepts: [energy]
+    difficulty: 2
+    prompt: A device with more watts always uses more energy in a day than one with fewer watts.
+    answer: false
+    feedback: Compare a kettle with something that's never switched off.
+    hint: What else, besides power, decides the energy?
+    explanation: Energy depends on power and time. A device with few watts that runs all day can use more than a powerful one that runs for a few minutes.
+    explainedBy: small-but-always-on
+
+  - id: most-energy
+    type: multiple-choice
+    concepts: [energy]
+    difficulty: 2
+    prompt: Which of these uses the most energy?
+    options:
+      - id: microwave
+        text: A 1,000 W microwave for 6 minutes
+        feedback: 6 minutes is a tenth of an hour. How much energy is that?
+      - id: lamp
+        text: A 10 W lamp for 20 hours
+        feedback: Work out the watts times the hours, then compare it with the others.
+      - id: television
+        text: A 100 W television for 5 hours
+    answer: television
+    hint: Multiply the watts by the hours each time.
+    explanation: The television uses 100 × 5 = 500 watt-hours, or 0.5 kWh. The lamp uses 200 watt-hours, and the microwave 1,000 × 0.1 = 100.
+    explainedBy: small-but-always-on
+
+  - id: old-bulb-cost
+    type: multiple-choice
+    concepts: [energy]
+    difficulty: 3
+    prompt: You replace a 60 W bulb with a 10 W LED lamp that gives similar light. It's on for 1,000 hours a year, and one kWh costs 0.20 euros. How much do you save in a year?
+    options:
+      - id: two
+        text: 2 euros
+        feedback: That's what the LED lamp costs to run. What did the old bulb cost?
+      - id: ten
+        text: 10 euros
+      - id: twelve
+        text: 12 euros
+        feedback: That's the cost of the old bulb. The new lamp also uses some energy.
+    answer: ten
+    hint: Start with the difference in watts between the two.
+    explanation: The LED uses 50 W less, which is 0.05 kW. Over 1,000 hours that saves 50 kWh, and 50 × 0.20 = 10 euros.
+    explainedBy: power-times-time

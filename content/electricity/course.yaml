@@ -1,0 +1,13 @@
+formatVersion: 1
+id: electricity
+name: Electricity basics
+summary: What voltage, current and power mean, and what happens when you plug something in.
+units: [foundations]
+placement:
+  - circuits/unscrewed-bulb
+  - current/after-the-bulb
+  - voltage/empty-socket
+  - resistance/longer-wire
+  - ohms-law/find-the-current
+  - power/hairdryer-current
+  - energy/most-energy
