@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.2.0](https://github.com/tvcsantos/ippo/compare/v0.1.0...v0.2.0) - 2026-12-31
+
+### ✨ Features
+
+- Remove the Japanese name from the welcome title ([e2c8d80](https://github.com/tvcsantos/ippo/commit/e2c8d808f2a1f93b30477a94dadde56fa9639567))
+- Support courses on any subject ([2ac4df7](https://github.com/tvcsantos/ippo/commit/2ac4df74c526cbea850d854afccfdfa75de26734))
+
+### 📝 Documentation
+
+- Add the changelog ([59c6bc0](https://github.com/tvcsantos/ippo/commit/59c6bc052a7c0d3b2dd498e6ab8d8480a60f8667))
+- Record the first release ([0d2e743](https://github.com/tvcsantos/ippo/commit/0d2e74329b4388b0ff96958cffe6e324f117332d))
+- Rewrite the README and add a code of conduct ([93f791a](https://github.com/tvcsantos/ippo/commit/93f791abe6c986afea6c34755d0772b1e5cf5abb))
+
+### 🔁 CI
+
+- Automate releases with Versu ([d2e143c](https://github.com/tvcsantos/ippo/commit/d2e143c829446546003e9d3c6fcf15ce8111c95a))
+
 ## [0.1.0](https://github.com/tvcsantos/ippo/releases/tag/v0.1.0) - 2026-12-30
 
 ### ✨ Features
