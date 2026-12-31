@@ -1,0 +1,11 @@
+id: switching
+title: Transistors and switching
+summary: Let a tiny signal control lamps and motors, and read a button reliably.
+lessons:
+  - transistors
+  - transistor-gain
+  - mosfets
+  - motors-and-relays
+  - buttons
+  - dimming
+  - switching-checkpoint

@@ -1,0 +1,137 @@
+id: motors-and-relays
+title: Motors and relays
+summary: Protect a transistor when it switches something with a coil.
+minutes: 6
+concepts: [coils]
+review: unreviewed
+
+steps:
+  - id: current-with-momentum
+    type: explanation
+    title: Current that won't stop
+    body: |
+      Your transistor switches a small motor. It works a few times, and then the transistor is broken. What happened?
+
+      A motor contains **coils** of wire. A current through a coil builds up a magnetic field, and that field stores energy. It makes the current behave like a heavy cart: once it rolls, it doesn't want to stop.
+
+      Switch the transistor off, and the coil still pushes. With no way out, its voltage rises within an instant, often to **a hundred volts or more**. That can destroy the transistor.
+
+      The solution is a **diode beside the coil**. In normal use, it blocks. At the moment of switching off, it gives the current a way around, until the energy is used up.
+    image:
+      file: flyback-diode.svg
+      alt: A motor is connected to plus 12 V at the top and to a transistor at the bottom. A diode sits beside the motor, with its bar towards plus. Curved arrows show the current going round from the bottom of the motor, through the diode, back to the top.
+      caption: After switching off, the current goes round through the diode.
+    variants:
+      experienced:
+        title: Flyback diodes
+        body: |
+          The voltage across an inductor is `V = L × ΔI ÷ Δt`. Interrupt the current quickly, and the voltage rises until something breaks down.
+
+          A **flyback diode** in parallel with the load, cathode to plus, limits the voltage at the switch to about one diode drop above the supply. The price is a slower decay, so a relay releases a little later. A Zener diode in series speeds it up. For fast switching, use a Schottky or a fast-recovery diode.
+
+  - id: which-need-a-diode
+    type: multiple-answer
+    concepts: [coils]
+    difficulty: 1
+    prompt: Which of these need a diode beside them when a transistor switches them?
+    options:
+      - id: motor
+        text: A small DC motor
+      - id: led
+        text: An LED with a resistor
+        feedback: What in it could store energy in a magnetic field?
+      - id: valve
+        text: A water valve that is opened by an electromagnet
+    answers: [motor, valve]
+    hint: Which of them contain a coil of wire?
+    explanation: Motors and electromagnets have coils, which keep pushing when they're switched off. An LED and a resistor don't store energy like this.
+    explainedBy: current-with-momentum
+
+  - id: diode-direction
+    type: multiple-choice
+    concepts: [coils]
+    difficulty: 2
+    prompt: A diode sits beside a motor. Which way round must it be?
+    options:
+      - id: stripe-minus
+        text: With its stripe towards the transistor
+        feedback: What would the diode do while the motor is running?
+      - id: stripe-plus
+        text: With its stripe towards plus
+      - id: no-matter
+        text: Either way, because it's only needed for a moment
+        feedback: Think of normal use. Which way may no current flow through it?
+    answer: stripe-plus
+    hint: While the motor runs, the diode must block.
+    explanation: With the stripe towards plus, the diode blocks in normal use. The other way round, it would connect plus almost directly to the transistor, and a very large current would flow.
+    explainedBy: current-with-momentum
+
+  - id: relays
+    type: explanation
+    title: A switch moved by a magnet
+    body: |
+      Some circuits must be switched without any electrical connection to your signal. For that, there's the **relay**.
+
+      Inside is a coil that becomes a magnet when current flows, and pulls a metal contact closed. You can hear the click. The coil and the contact don't touch, so the two circuits stay **separate**.
+
+      A relay can switch AC as well as DC. But it's slow, and its contacts wear out. A transistor makes no sound, and can switch thousands of times each second.
+
+      Chips usually can't give enough current for the coil. So a transistor switches the relay, and the relay switches the device. And because the relay has a coil, it needs a diode too.
+
+      Relays often switch the mains in finished devices. **Don't build that yourself.** Use a ready-made, approved smart plug.
+    variants:
+      experienced:
+        title: Relays and isolation
+        body: |
+          A relay offers **galvanic isolation**, a very low contact resistance, and works with AC and DC. In return, it takes a steady coil current, switches in roughly 5 to 15 ms, bounces, and has a limited number of operations, especially with inductive loads.
+
+          A **solid-state relay** switches without moving parts, but leaks a little when off and gets warm when on. Mains circuits need rated parts, enough distance between tracks, fuses and enclosures, so leave them to approved devices.
+
+  - id: relay-chain
+    type: order-items
+    concepts: [coils]
+    difficulty: 2
+    prompt: A chip turns on a pump through a relay. Put what happens in order.
+    items:
+      - id: signal
+        text: The chip sends a signal to the transistor
+      - id: transistor
+        text: The transistor lets current through the coil
+      - id: magnet
+        text: The coil becomes a magnet and pulls the contact closed
+      - id: pump
+        text: The pump starts to run
+    start: [magnet, pump, signal, transistor]
+    hint: Go from the smallest current to the largest.
+    explanation: Each step controls a larger current than the one before, from a few milliamps at the chip to the full current of the pump.
+    explainedBy: relays
+
+  - id: relay-or-transistor
+    type: multiple-choice
+    concepts: [coils]
+    difficulty: 2
+    prompt: You want to switch a strip of LEDs on and off 500 times each second. What do you choose?
+    options:
+      - id: transistor
+        text: A transistor
+      - id: relay
+        text: A relay
+        feedback: What has to move inside it each time?
+      - id: hand-switch
+        text: A hand switch
+        feedback: Could anyone press it that quickly?
+    answer: transistor
+    hint: Which of them has no moving parts?
+    explanation: A relay's contact is too slow, and would soon wear out. Nothing moves in a transistor, so it can switch very quickly.
+    explainedBy: relays
+
+  - id: relay-reasons
+    type: true-false
+    concepts: [coils]
+    difficulty: 1
+    prompt: In a relay, current from the signal side flows on into the device that is switched.
+    answer: false
+    feedback: What connects the coil and the contact? Is it a wire?
+    hint: What pulls the contact closed?
+    explanation: Only the magnetic field acts between the two sides. The circuits stay separate, which is one of the main reasons to use a relay.
+    explainedBy: relays

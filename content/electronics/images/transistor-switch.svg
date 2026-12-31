@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M200 14V34M200 66V92L180 108M180 96V136M180 124L200 140V160M24 116H70M120 116H180" />
+  <circle cx="200" cy="50" r="16" />
+  <path d="M189 39L211 61M211 39L189 61" />
+  <rect x="70" y="106" width="50" height="20" />
+  <polygon points="200,140 187,137 194,128" fill="currentColor" stroke="none" />
+  <polygon points="150,116 140,111 140,121" fill="var(--accent, #2d4b96)" stroke="none" />
+  <polygon points="200,88 190,72 210,72" fill="var(--accent, #2d4b96)" stroke="none" />
+  <path d="M188 160H212M193 165H207M198 170H202" />
+  <text x="212" y="20" fill="currentColor" stroke="none" text-anchor="start">+9 V</text>
+  <text x="224" y="55" fill="currentColor" stroke="none" text-anchor="start">Lamp</text>
+  <text x="212" y="100" fill="currentColor" stroke="none" text-anchor="start">Collector</text>
+  <text x="212" y="144" fill="currentColor" stroke="none" text-anchor="start">Emitter</text>
+  <text x="152" y="104" fill="currentColor" stroke="none" text-anchor="middle">Base</text>
+  <text x="24" y="104" fill="currentColor" stroke="none" text-anchor="start">Signal</text>
+</svg>

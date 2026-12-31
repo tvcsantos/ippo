@@ -22,3 +22,29 @@
   name: Capacitors
   summary: A capacitor stores a little charge, and fills or empties over time.
   prerequisites: [resistors]
+
+# Unit 2: Transistors and switching
+- id: transistors
+  name: Transistors
+  summary: A transistor lets a small signal switch a much larger current.
+  prerequisites: [leds]
+- id: transistor-gain
+  name: Transistor gain
+  summary: The gain says how many times larger the switched current can be than the base current.
+  prerequisites: [transistors]
+- id: mosfets
+  name: MOSFETs
+  summary: A MOSFET is switched by a voltage at its gate, and needs almost no steady current for it.
+  prerequisites: [transistors]
+- id: coils
+  name: Switching motors and relays
+  summary: A coil makes a high voltage when it's switched off, so it needs a diode beside it.
+  prerequisites: [transistors, diodes]
+- id: pull-resistors
+  name: Pull-up and pull-down resistors
+  summary: They give an input a clear level while nothing else is connected to it.
+  prerequisites: [voltage-dividers]
+- id: pwm
+  name: Dimming with pulses
+  summary: Switching quickly on and off controls the average power, and wastes little.
+  prerequisites: [mosfets]

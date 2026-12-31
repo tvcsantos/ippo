@@ -1,0 +1,142 @@
+id: switching-checkpoint
+title: Unit 2 checkpoint
+summary: Plan and repair circuits that switch lamps, motors and more.
+minutes: 8
+concepts:
+  - transistors
+  - transistor-gain
+  - mosfets
+  - coils
+  - pull-resistors
+  - pwm
+review: unreviewed
+
+steps:
+  - id: right-part
+    type: match-pairs
+    concepts: [mosfets, coils, pull-resistors]
+    difficulty: 1
+    prompt: Match each problem with the part that solves it.
+    pairs:
+      - id: large-current
+        left: A chip should switch 5 A of DC
+        right: MOSFET
+      - id: separate
+        left: Two circuits must stay electrically separate
+        right: Relay
+      - id: spike
+        left: A motor's coil destroys the transistor
+        right: Diode beside the motor
+      - id: floating
+        left: An input reads presses that never happened
+        right: Pull-down resistor
+    start: [spike, floating, large-current, separate]
+    hint: Which part works with a magnet, and which one gives the current a way around?
+    explanation: The MOSFET needs almost no signal current, the relay separates, the diode leads the coil's current around, and the resistor gives the input a clear level.
+
+  - id: base-current-check
+    type: fill-text
+    concepts: [transistor-gain]
+    difficulty: 2
+    prompt: A lamp takes 300 mA, and the transistor has a gain of 100. To be safe, the base should get five times the least current.
+    text: The least is [[least]] mA, so the base should get [[safe]] mA.
+    blanks:
+      least:
+        label: Least base current in milliamps
+        accept: ['3']
+      safe:
+        label: Safe base current in milliamps
+        accept: ['15']
+    feedback: The gain connects the lamp's current with the base current. Which one is smaller?
+    hint: Start by dividing the lamp's current by the gain.
+    explanation: 300 ÷ 100 = 3 mA, and five times that is 15 mA. Some chips can't give that much from one pin, so a MOSFET would be a good choice here.
+
+  - id: motor-starts-by-itself
+    type: multiple-choice
+    concepts: [mosfets, pull-resistors]
+    difficulty: 3
+    prompt: A chip controls a motor through a MOSFET. For a moment after switching on, before the chip's program starts, the motor sometimes jerks. What helps?
+    options:
+      - id: diode
+        text: A diode beside the motor
+        feedback: That helps when the motor is switched off. What decides the gate's voltage before the program starts?
+      - id: pull-down
+        text: A resistor from the gate to ground
+      - id: larger-mosfet
+        text: A MOSFET for a larger current
+        feedback: Is the current the problem, or the moment at which it flows?
+    answer: pull-down
+    hint: What is the gate connected to while the chip isn't doing anything yet?
+    explanation: Until the program starts, the pin is often like an open wire, and the gate floats. The resistor holds it at 0 V, so the motor stays off.
+
+  - id: safe-motor-switch
+    type: multiple-answer
+    concepts: [coils, mosfets, transistors]
+    difficulty: 2
+    prompt: A chip with a 3.3 V signal should switch a 12 V motor through a MOSFET. Which of these belong in the circuit?
+    options:
+      - id: shared-ground
+        text: A connection between the ground of the chip and that of the motor's supply
+      - id: diode
+        text: A diode beside the motor, with its stripe towards plus
+      - id: logic-level
+        text: A MOSFET that opens well at 3.3 V
+      - id: plus-to-plus
+        text: A wire from the chip's plus to the motor's plus
+        feedback: One is 3.3 V and the other 12 V. What would that do to the chip?
+    answers: [shared-ground, diode, logic-level]
+    hint: Think of the way back for the signal, of the coil, and of the gate.
+    explanation: The gate voltage needs a shared ground as its reference, the coil needs a way out for its current, and 3.3 V must be enough to open the MOSFET. Joining 12 V to a 3.3 V chip would destroy it.
+
+  - id: average-and-power
+    type: fill-text
+    concepts: [pwm, mosfets]
+    difficulty: 3
+    prompt: A MOSFET with 0.1 Ω switches 12 V to a heater that takes 3 A while it's on. The duty cycle is 50%.
+    text: On average, the heater gets [[volts]] V. While it's on, the MOSFET itself takes [[drop]] V.
+    blanks:
+      volts:
+        label: Average voltage of the heater
+        accept: ['6', '5.85']
+      drop:
+        label: Voltage across the MOSFET
+        accept: ['0.3']
+    feedback: The first number depends on the duty cycle, and the second on Ohm's law.
+    hint: For the second one, multiply the current by the MOSFET's resistance.
+    explanation: Half of 12 V is 6 V, or a little less if you count what the MOSFET takes. That's 3 × 0.1 = 0.3 V.
+
+  - id: button-to-lamp
+    type: order-items
+    concepts: [pull-resistors, transistors]
+    difficulty: 2
+    prompt: A button tells a chip to turn on a lamp through a transistor. The button has a pull-up resistor. Put what happens in order.
+    items:
+      - id: press
+        text: You press the button, and the input goes low
+      - id: wait
+        text: The program waits until the contact stops bouncing
+      - id: signal
+        text: The chip sends a small current into the base
+      - id: lamp
+        text: Current flows through the lamp, from collector to emitter
+    start: [signal, wait, lamp, press]
+    hint: Start with your finger, and end with the light.
+    explanation: With a pull-up resistor, a press makes the input low. Once the level is steady, the chip opens the transistor, and that switches the lamp.
+
+  - id: cold-or-hot
+    type: multiple-choice
+    concepts: [pwm, transistor-gain]
+    difficulty: 2
+    prompt: Two circuits dim the same lamp to the same brightness. In circuit A, a transistor stays half open. In circuit B, it switches on and off 1,000 times each second. Which transistor gets hotter?
+    options:
+      - id: a
+        text: The one in circuit A
+      - id: b
+        text: The one in circuit B, because it works harder
+        feedback: How much heat does it make while fully on, and while fully off?
+      - id: same
+        text: Both get equally hot, because the lamp is equally bright
+        feedback: The lamp gets the same. But how much does each transistor take for itself?
+    answer: a
+    hint: Heat needs voltage and current at the same time.
+    explanation: In A, the transistor always has both voltage across it and current through it. In B, one of the two is always close to zero, except for very short moments.

@@ -1,0 +1,133 @@
+id: transistor-gain
+title: How much can it switch?
+summary: Use the gain to work out a suitable base current and resistor.
+minutes: 7
+concepts: [transistor-gain]
+review: unreviewed
+
+steps:
+  - id: times-a-hundred
+    type: explanation
+    title: A hundred times as much
+    body: |
+      A lamp needs 200 mA. How much current must go into the base?
+
+      That depends on the **gain** of the transistor. A gain of 100 means that the current through the collector can be up to 100 times the base current. So 200 ÷ 100 = 2 mA are just enough.
+
+      "Can be" matters here. The transistor only sets a **limit**. If the lamp lets just 200 mA through, then 200 mA flow, however much more you put into the base.
+    variants:
+      experienced:
+        title: Current gain
+        body: |
+          The **DC current gain**, `h_FE` or β, is `I_C ÷ I_B` while the transistor isn't saturated. Datasheets give a range, such as 100 to 300, because it varies between parts, and with current and temperature.
+
+          In **saturation**, the load sets the collector current, and `I_C` is smaller than `h_FE × I_B`. That's what you want in a switch.
+
+  - id: largest-current
+    type: fill-text
+    concepts: [transistor-gain]
+    difficulty: 1
+    prompt: A transistor has a gain of 150. A current of 2 mA flows into its base. How much current can it let through at the collector?
+    text: It can let through up to [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Current in milliamps
+        accept: ['300']
+    feedback: The gain says how many times larger the collector current can be.
+    hint: Multiply the base current by the gain.
+    explanation: 2 × 150 = 300 mA. If the device needs less than that, less flows.
+    explainedBy: times-a-hundred
+
+  - id: more-base-current
+    type: multiple-choice
+    concepts: [transistor-gain]
+    difficulty: 2
+    prompt: A transistor with a gain of 100 switches a lamp that takes 50 mA. The base gets 1 mA. You raise it to 2 mA. How much current flows through the lamp now?
+    options:
+      - id: hundred
+        text: 100 mA, twice as much as before
+        feedback: The transistor would allow more. What does the lamp allow?
+      - id: two-hundred
+        text: 200 mA
+        feedback: That's the most the transistor allows. Does the lamp take that much?
+      - id: fifty
+        text: Still about 50 mA
+    answer: fifty
+    hint: Is the transistor holding the current back, or the lamp?
+    explanation: Even 1 mA already allows 100 mA, so the transistor is fully on. Now only the lamp decides, and it takes 50 mA.
+    explainedBy: times-a-hundred
+
+  - id: with-some-extra
+    type: explanation
+    title: Always with some extra
+    body: |
+      The gain on a data sheet isn't exact. Two transistors from the same bag can differ a lot. If you give the base just enough, one lamp may light up well and the next one only dimly.
+
+      A transistor that's only half open also gets **hot**, because it takes voltage and current at the same time. So a switch should be fully open or fully closed.
+
+      The solution is to give the base clearly more than it needs, for example **five times as much**.
+
+      A lamp takes 100 mA, and the gain is 100. The least is 1 mA, so you choose 5 mA. With a 5 V signal, 5 − 0.7 = 4.3 V remain for the base resistor, and 4.3 ÷ 0.005 = 860 Ω. A standard value of 820 Ω fits.
+    variants:
+      experienced:
+        title: Overdriving the base
+        body: |
+          For a reliable switch, choose the base current for saturation in the worst case. A common rule is a **forced gain** of 10 to 20, whatever the data sheet promises.
+
+          Check that the signal source can supply it. Many microcontroller pins should give no more than 10 to 20 mA, and some much less. If the load needs more, use a **Darlington** pair or, better, a MOSFET.
+
+  - id: order-the-calculation
+    type: order-items
+    concepts: [transistor-gain]
+    difficulty: 2
+    prompt: You want to find the right base resistor. Put the steps in order.
+    items:
+      - id: load
+        text: Find out how much current the device takes
+      - id: least
+        text: Divide it by the gain to get the least base current
+      - id: extra
+        text: Multiply by five to be safe
+      - id: resistor
+        text: Use Ohm's law with the voltage left for the resistor
+    start: [resistor, extra, load, least]
+    hint: Which number does everything else depend on?
+    explanation: The device decides how much must flow. From that you get the least base current, then a safe one, and only then the resistor.
+    explainedBy: with-some-extra
+
+  - id: base-resistor
+    type: fill-text
+    concepts: [transistor-gain]
+    difficulty: 3
+    prompt: A signal of 5 V should send 0.002 A into a base. The base takes 0.7 V for itself.
+    text: The resistor gets [[volts]] V, so it needs [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Voltage across the resistor
+        accept: ['4.3']
+      ohms:
+        label: Resistance in ohms
+        accept: ['2150']
+    feedback: Do it like the resistor for an LED. What does the base leave over?
+    hint: Dividing by 0.002 is the same as multiplying by 500.
+    explanation: 5 − 0.7 = 4.3 V remain, and 4.3 ÷ 0.002 = 2,150 Ω. In practice, you'd take 2 kΩ or 2.2 kΩ.
+    explainedBy: with-some-extra
+
+  - id: hot-transistor
+    type: multiple-choice
+    concepts: [transistor-gain]
+    difficulty: 3
+    prompt: A lamp glows only dimly, and the transistor that switches it gets hot. What would you try first?
+    options:
+      - id: smaller-resistor
+        text: A smaller base resistor, if the signal can give the extra current
+      - id: larger-resistor
+        text: A larger base resistor, so that the transistor cools down
+        feedback: Would the transistor then open further, or less?
+      - id: more-voltage
+        text: A higher voltage for the lamp
+        feedback: The transistor would still be half open. What would that do to the heat?
+    answer: smaller-resistor
+    hint: Is the transistor fully open? What decides that?
+    explanation: The transistor is only half open, so it takes part of the voltage and turns it into heat. More base current opens it fully.
+    explainedBy: with-some-extra

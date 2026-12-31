@@ -181,7 +181,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] Electricity basics unit 2, about alternating and direct current
 - [x] Electricity basics unit 3, about electricity at home
 - [x] An electronics course that builds on Electricity basics: Electronics basics, unit 1
-- [ ] Electronics basics unit 2, about transistors and switching
+- [x] Electronics basics unit 2, about transistors and switching
 - [ ] Electronics basics unit 3, about digital logic
 - [x] Exercise types for filling in words and ordering items, without code
 - [ ] A second programming language

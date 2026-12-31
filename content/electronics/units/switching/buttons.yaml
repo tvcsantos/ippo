@@ -1,0 +1,135 @@
+id: buttons
+title: Reading a button
+summary: Give an input a clear level, whether the button is pressed or not.
+minutes: 6
+concepts: [pull-resistors]
+review: unreviewed
+
+steps:
+  - id: a-loose-input
+    type: explanation
+    title: An input that hangs in the air
+    body: |
+      So far, a chip has sent signals. It can also receive them. An input tells apart two levels: **high**, near the supply voltage, and **low**, near 0 V.
+
+      Connect a button between plus and an input. Press it, and the input is high. But what is it when you let go? Not low. It's connected to nothing, and picks up noise from the air around it. The chip sees presses that never happened. People say the input is **floating**.
+
+      A **pull-down resistor** solves this. It connects the input to ground, often with 10,000 Ω. With the button open, it pulls the input to 0 V. Press the button, and the direct connection to plus wins.
+    image:
+      file: pull-down.svg
+      alt: Plus 5 V leads through a button to a point. From this point, one wire goes to the input of a chip, and a resistor of 10 kilohms goes to ground.
+      caption: The resistor holds the input low until someone presses the button.
+    variants:
+      experienced:
+        title: Floating inputs and pull-downs
+        body: |
+          A CMOS input has a very high impedance, so an open one drifts with any coupled noise. It may even sit between the levels, where the input stage wastes current.
+
+          A **pull-down** of 1 to 100 kΩ defines the idle level. Lower values resist noise better, and higher ones waste less current. The input's own leakage is usually below 1 µA, so it causes hardly any voltage across the resistor.
+
+  - id: released-button
+    type: multiple-choice
+    concepts: [pull-resistors]
+    difficulty: 1
+    prompt: A button connects an input to plus. There's no resistor. What does the chip read while nobody presses the button?
+    options:
+      - id: always-low
+        text: Always low, because no current flows
+        feedback: Is the input connected to 0 V at that moment?
+      - id: always-high
+        text: Always high
+        feedback: The button is open. What still connects the input to plus?
+      - id: random
+        text: Sometimes high and sometimes low
+    answer: random
+    hint: What is the input connected to while the button is open?
+    explanation: The input isn't connected to anything, so noise decides. A resistor to ground would keep it low.
+    explainedBy: a-loose-input
+
+  - id: current-while-pressed
+    type: fill-text
+    concepts: [pull-resistors]
+    difficulty: 2
+    prompt: A pull-down resistor of 10 kΩ is connected to a button at 5 V. How much current flows through the resistor while the button is pressed?
+    text: The current is [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Current in milliamps
+        accept: ['0.5']
+    feedback: How much voltage is across the resistor while the button is pressed? Remember that 10 kΩ is 10,000 Ω.
+    hint: Volts divided by kilohms gives milliamps.
+    explanation: The full 5 V are across the resistor, and 5 ÷ 10,000 = 0.0005 A, which is 0.5 mA. That's little enough even for a battery.
+    explainedBy: a-loose-input
+
+  - id: why-not-a-wire
+    type: multiple-choice
+    concepts: [pull-resistors]
+    difficulty: 2
+    prompt: Why don't you connect the input to ground with a plain wire and leave out the resistor?
+    options:
+      - id: short
+        text: Pressing the button would connect plus directly to ground
+      - id: noise
+        text: A wire would pick up more noise
+        feedback: A wire to ground holds the input firmly at 0 V. What happens when the button closes?
+      - id: too-slow
+        text: The chip would notice the button too late
+        feedback: Would the input ever become high?
+    answer: short
+    hint: Follow the current from plus while the button is pressed.
+    explanation: That would be a short circuit, and the input would stay low as well. The resistor lets only a tiny current through, and still holds the input when nothing else does.
+    explainedBy: a-loose-input
+
+  - id: up-and-bounce
+    type: explanation
+    title: Upside down, and a little shaky
+    body: |
+      You can also turn the circuit around. A **pull-up resistor** connects the input to plus, and the button connects it to ground. Now the input is high while nobody presses, and **low when the button is pressed**. That feels backwards, but it's very common, because many chips have pull-up resistors built in.
+
+      Buttons have another surprise. When metal hits metal, it **bounces** for a few milliseconds. The contact closes and opens several times, and a fast chip counts one press as many.
+
+      The usual remedy is to wait. After the first change, the program ignores the button for about 20 ms. A small capacitor can smooth out the bounces too.
+    variants:
+      experienced:
+        title: Active-low inputs and debouncing
+        body: |
+          With a **pull-up**, the input is **active low**: pressed reads 0. Microcontrollers often have internal pull-ups of about 20 to 50 kΩ, so the button needs no other part.
+
+          Contacts bounce for roughly 1 to 10 ms, sometimes longer. **Debounce** in software by accepting a level only once it has been stable for 10 to 50 ms, or in hardware with an RC filter and a **Schmitt trigger** input.
+
+  - id: pull-up-levels
+    type: fill-text
+    concepts: [pull-resistors]
+    difficulty: 2
+    prompt: An input has a pull-up resistor, and a button connects it to ground. Complete the sentence with "high" and "low".
+    text: While nobody presses the button, the input is [[released]]. While it's pressed, the input is [[pressed]].
+    blanks:
+      released:
+        label: Level while the button is released
+        accept: [high]
+      pressed:
+        label: Level while the button is pressed
+        accept: [low]
+    feedback: Which way does the resistor pull while the button is open?
+    hint: The name of the resistor tells you the level at rest.
+    explanation: The resistor pulls the input up to plus. Pressing the button connects it directly to ground, and that connection wins.
+    explainedBy: up-and-bounce
+
+  - id: counted-too-often
+    type: multiple-choice
+    concepts: [pull-resistors]
+    difficulty: 3
+    prompt: A counter has a button with a pull-down resistor. At rest, it never counts. But one press often adds three or four. What is the most likely cause?
+    options:
+      - id: floating
+        text: The input is floating
+        feedback: Then it would also count by itself when nobody presses. Does it?
+      - id: bounce
+        text: The contact bounces when it closes
+      - id: weak-battery
+        text: The battery is nearly empty
+        feedback: Why would that add extra counts only at the moment of pressing?
+    answer: bounce
+    hint: When exactly do the extra counts appear?
+    explanation: The input is quiet at rest, so the resistor does its job. The extra counts come from the contact, which closes and opens a few times before it settles.
+    explainedBy: up-and-bounce

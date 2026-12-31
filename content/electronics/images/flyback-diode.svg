@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M120 12V44M120 80V126M120 30H200V52M200 74V100H120" />
+  <circle cx="120" cy="62" r="18" />
+  <path d="M188 52H212M200 52L188 74H212Z" />
+  <circle cx="120" cy="30" r="2.5" fill="currentColor" />
+  <circle cx="120" cy="100" r="2.5" fill="currentColor" />
+  <rect x="75" y="126" width="90" height="26" />
+  <path d="M120 152V160" />
+  <polygon points="168,100 156,94 156,106" fill="var(--accent, #2d4b96)" stroke="none" />
+  <polygon points="152,30 164,24 164,36" fill="var(--accent, #2d4b96)" stroke="none" />
+  <path d="M108 160H132M113 165H127M118 170H122" />
+  <text x="132" y="18" fill="currentColor" stroke="none" text-anchor="start">+12 V</text>
+  <text x="120" y="67" fill="currentColor" stroke="none" text-anchor="middle">M</text>
+  <text x="94" y="67" fill="currentColor" stroke="none" text-anchor="end">Motor</text>
+  <text x="222" y="68" fill="currentColor" stroke="none" text-anchor="start">Diode</text>
+  <text x="120" y="144" fill="currentColor" stroke="none" text-anchor="middle">Transistor</text>
+</svg>

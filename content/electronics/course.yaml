@@ -2,7 +2,7 @@ formatVersion: 1
 id: electronics
 name: Electronics basics
 summary: What the parts on a circuit board do. Learn about electricity first if volts and amps are new to you.
-units: [parts]
+units: [parts, switching]
 placement:
   - reading-circuits/symbol-names
   - resistors/two-in-a-row
@@ -10,3 +10,7 @@ placement:
   - diodes/reversed-battery
   - leds/choose-the-resistor
   - capacitors/how-long
+  - transistor-gain/more-base-current
+  - mosfets/choose-a-mosfet
+  - motors-and-relays/diode-direction
+  - buttons/pull-up-levels

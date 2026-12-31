@@ -1,0 +1,138 @@
+id: mosfets
+title: MOSFETs
+summary: Choose a MOSFET that your signal can switch, and keep it reliably off.
+minutes: 7
+concepts: [mosfets]
+review: unreviewed
+
+steps:
+  - id: voltage-is-enough
+    type: explanation
+    title: A voltage is enough
+    body: |
+      A motor takes 5 A. A transistor with a gain of 100 would need at least 50 mA at its base, and more to be safe. That's too much for a chip.
+
+      Another kind of transistor needs almost no current for its signal, the **MOSFET**. Its legs have other names:
+
+      - The **gate** receives the signal.
+      - The **drain** is where the large current goes in.
+      - The **source** is where it comes out.
+
+      The gate is separated from the rest by a very thin layer that doesn't conduct. So it isn't a current that opens the MOSFET, but the **voltage** between gate and source.
+
+      A phone's main chip contains billions of tiny MOSFETs.
+    image:
+      file: mosfet-switch.svg
+      alt: A motor is connected to plus 12 V, and below it to the drain of a MOSFET. The source goes to ground. The signal goes to the gate, and a resistor of 10 kilohms connects the gate to ground.
+      caption: A MOSFET switches a motor. The resistor keeps the gate at 0 V when there's no signal.
+    variants:
+      experienced:
+        title: The enhancement-mode N-channel MOSFET
+        body: |
+          An **N-channel enhancement MOSFET** conducts from drain to source when the gate-source voltage is well above the threshold. The gate is insulated, so its steady current is practically zero.
+
+          It does behave like a capacitor, though. Charging and discharging it takes current at each switch, which matters at high frequencies. Between source and drain is a built-in **body diode**, so a single MOSFET can't block current in the reverse direction.
+
+  - id: what-opens-it
+    type: fill-text
+    concepts: [mosfets]
+    difficulty: 1
+    prompt: Complete the sentence with the right electrical quantities.
+    text: The transistor from the last lesson is opened by a small [[bipolar]] into its base, but a MOSFET is opened by a [[mosfet]] at its gate.
+    blanks:
+      bipolar:
+        label: What opens the first transistor
+        accept: [current]
+      mosfet:
+        label: What opens the MOSFET
+        accept: [voltage]
+    feedback: One is measured in amperes, and the other in volts. Which gate or base is separated by a layer that doesn't conduct?
+    hint: Can charge flow steadily through a layer that doesn't conduct?
+    explanation: The base needs a steady current. The gate is insulated, so only the voltage counts.
+    explainedBy: voltage-is-enough
+
+  - id: open-gate
+    type: multiple-choice
+    concepts: [mosfets]
+    difficulty: 3
+    prompt: A MOSFET's gate was at 5 V, and the motor runs. Now someone pulls the signal wire off, and nothing else is connected to the gate. What can happen?
+    options:
+      - id: stops-at-once
+        text: The motor surely stops at once
+        feedback: The gate is insulated. Where can its charge go?
+      - id: keeps-running
+        text: The motor may keep running for a while
+      - id: reverses
+        text: The motor turns the other way
+        feedback: Did anything change about plus and minus at the motor?
+    answer: keeps-running
+    hint: The gate and the layer below it are like a small capacitor.
+    explanation: The gate stores a little charge, and has no way to lose it quickly. That's why people add a resistor from the gate to ground.
+    explainedBy: voltage-is-enough
+
+  - id: read-the-data-sheet
+    type: explanation
+    title: Two numbers to look for
+    body: |
+      How do you choose a MOSFET? Two values in its **data sheet** matter most for a switch.
+
+      **The gate voltage it needs.** Some open fully only at 10 V. A chip with 3.3 V can't do that. Look for one whose on-resistance is given for your signal's voltage or less. These are often called **logic-level** MOSFETs. Don't rely on the "threshold voltage", because at that voltage the MOSFET only just begins to open.
+
+      **The resistance when it's on.** It's often only a few hundredths of an ohm. The smaller it is, the less heat the MOSFET makes. At 5 A and 0.02 Ω, it takes 5 × 0.02 = 0.1 V, and turns 0.1 × 5 = 0.5 W into heat.
+
+      Take care when you hold one. A spark from your body can pierce the thin layer, so touch something metal and grounded first.
+    variants:
+      experienced:
+        title: V_GS, R_DS(on) and ratings
+        body: |
+          Look for `R_DS(on)` specified at your drive voltage, for example at a `V_GS` of 2.5 V for a 3.3 V signal. `V_GS(th)` is usually defined at just 250 µA, so it tells you when the MOSFET is off, not when it's on.
+
+          Conduction loss is `I² × R_DS(on)`, and the resistance rises with temperature, often by half or more. Leave some margin on the drain-source voltage, and respect the maximum gate voltage, often ±20 V and lower for logic-level types.
+
+  - id: mosfet-heat
+    type: fill-text
+    concepts: [mosfets]
+    difficulty: 2
+    prompt: A MOSFET has 0.05 Ω when it's on, and 4 A flow through it.
+    text: It takes [[volts]] V, and turns [[watts]] W into heat.
+    blanks:
+      volts:
+        label: Voltage across the MOSFET
+        accept: ['0.2']
+      watts:
+        label: Power in watts
+        accept: ['0.8']
+    feedback: Use Ohm's law for the voltage. The power then comes from voltage and current.
+    hint: Current times resistance gives the voltage.
+    explanation: 4 × 0.05 = 0.2 V, and 0.2 × 4 = 0.8 W. That's warm for a small part, but fine for a larger one.
+    explainedBy: read-the-data-sheet
+
+  - id: choose-a-mosfet
+    type: multiple-choice
+    concepts: [mosfets]
+    difficulty: 2
+    prompt: A chip gives a signal of 3.3 V. Which MOSFET suits it best as a switch?
+    options:
+      - id: ten-volts
+        text: One with 0.01 Ω, given for a gate voltage of 10 V
+        feedback: Can the chip give the voltage that this value was measured at?
+      - id: threshold
+        text: One with a threshold voltage of 3.3 V
+        feedback: How far is a MOSFET open at its threshold?
+      - id: logic-level
+        text: One with 0.03 Ω, given for a gate voltage of 2.5 V
+    answer: logic-level
+    hint: The resistance only counts if your signal can reach the voltage beside it.
+    explanation: At 2.5 V, it's already well open, so 3.3 V is enough. The one with 0.01 Ω needs 10 V to reach that value.
+    explainedBy: read-the-data-sheet
+
+  - id: threshold-myth
+    type: true-false
+    concepts: [mosfets]
+    difficulty: 2
+    prompt: At its threshold voltage, a MOSFET is fully open.
+    answer: false
+    feedback: What happens to a door at the moment you begin to push it?
+    hint: A threshold is where something starts.
+    explanation: At the threshold, only a tiny current flows. To open fully, the gate needs clearly more voltage.
+    explainedBy: read-the-data-sheet

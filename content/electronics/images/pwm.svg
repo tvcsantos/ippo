@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-size="14">
+  <path d="M96 46 V12H113V46H164 V12H181V46H232 V12H249V46H300" stroke="var(--accent, #2d4b96)" stroke-width="3" />
+  <path d="M96 100 V66H130V100H164 V66H198V100H232 V66H266V100H300" stroke="var(--accent, #2d4b96)" stroke-width="3" />
+  <path d="M96 154 V120H147V154H164 V120H215V154H232 V120H283V154H300" stroke="var(--accent, #2d4b96)" stroke-width="3" />
+  <text x="82" y="34" fill="currentColor" stroke="none" text-anchor="end">25% on</text>
+  <text x="82" y="88" fill="currentColor" stroke="none" text-anchor="end">50% on</text>
+  <text x="82" y="142" fill="currentColor" stroke="none" text-anchor="end">75% on</text>
+  <text x="304" y="174" fill="var(--ink-soft, #515b69)" stroke="none" text-anchor="end">Time →</text>
+</svg>

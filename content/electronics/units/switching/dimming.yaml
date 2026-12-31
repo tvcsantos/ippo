@@ -1,0 +1,139 @@
+id: dimming
+title: Dimming with pulses
+summary: Control brightness and speed by switching quickly on and off.
+minutes: 6
+concepts: [pwm]
+review: unreviewed
+
+steps:
+  - id: on-and-off-quickly
+    type: explanation
+    title: Half the time, half the light
+    body: |
+      A transistor used as a switch is on or off. How can it make an LED half as bright?
+
+      It switches on and off very quickly, hundreds of times each second. Your eye is too slow to see it, and sees only the average. If the LED is on half of the time, it gives **half the light**.
+
+      The part of the time that it's on is called the **duty cycle**. With 25%, the LED is on for a quarter of the time. This method is known as **PWM**, short for pulse-width modulation.
+
+      It works for motors too. A motor is too heavy to follow each pulse, so it runs more slowly, with an even movement.
+    image:
+      file: pwm.svg
+      alt: Three signals that switch between off and on at the same rate. The first is on for a quarter of the time, the second for half, and the third for three quarters.
+      caption: The rate stays the same. Only the time that it's on changes.
+    variants:
+      experienced:
+        title: Pulse-width modulation
+        body: |
+          **PWM** keeps the frequency constant and varies the **duty cycle**. For a load that averages, such as a motor's inductance, the effective voltage is `V × duty cycle`.
+
+          Visible flicker mostly disappears above 100 to 200 Hz, but moving eyes and cameras notice more, so lighting often uses 1 kHz and above. Motors are often driven at around 20 kHz, above hearing. Perceived brightness isn't linear, so 50% looks much brighter than half.
+
+  - id: average-voltage
+    type: fill-text
+    concepts: [pwm]
+    difficulty: 1
+    prompt: A 12 V motor is switched with a duty cycle of 25%. What voltage does it get on average?
+    text: On average, it gets [[volts]] V.
+    blanks:
+      volts:
+        label: Average voltage in volts
+        accept: ['3']
+    feedback: The motor gets 12 V for part of the time, and 0 V for the rest. How large is that part?
+    hint: 25% is a quarter.
+    explanation: A quarter of 12 V is 3 V, so the motor runs more slowly.
+    explainedBy: on-and-off-quickly
+
+  - id: visible-flicker
+    type: multiple-choice
+    concepts: [pwm]
+    difficulty: 2
+    prompt: An LED is dimmed to 50%, but switches only 10 times each second. What do you see?
+    options:
+      - id: flicker
+        text: It flickers
+      - id: steady
+        text: A steady light at half brightness
+        feedback: Is ten times each second too quick for your eye?
+      - id: dark
+        text: Nothing, because the pulses are too short
+        feedback: How long is each pulse at this rate?
+    answer: flicker
+    hint: Think of a light that goes on and off ten times within one second.
+    explanation: Ten changes each second are slow enough to see. It takes hundreds before the eye notices only the average.
+    explainedBy: on-and-off-quickly
+
+  - id: why-not-half-open
+    type: explanation
+    title: Why not just half open?
+    body: |
+      Couldn't you open the transistor only halfway? You could, but look at the heat. The power a part turns into heat is its voltage times its current.
+
+      - **Fully off:** no current flows, so there's no heat.
+      - **Fully on:** a lot of current flows, but the transistor takes hardly any voltage. There's little heat.
+      - **Half open:** it takes a good part of the voltage while current flows. With 6 V and 1 A, that's 6 W, enough to burn your finger.
+
+      PWM uses only the first two. The transistor passes through the middle so quickly that it hardly warms up.
+
+      The same trick is inside most chargers. They switch many thousands of times each second, and coils and capacitors turn the pulses into a smooth voltage. That's why they're small and stay fairly cool.
+    variants:
+      experienced:
+        title: Linear and switching losses
+        body: |
+          A **linear** stage dissipates `(V_in − V_out) × I`. A switch has only conduction loss, plus **switching loss** at each transition, which grows with frequency. So the gate should be driven quickly, but fast edges also cause more interference.
+
+          A **buck converter** adds an inductor, a diode or second MOSFET, and a capacitor to PWM, and gives a smooth lower voltage. Efficiencies above 90% are common.
+
+  - id: heat-in-each-state
+    type: match-pairs
+    concepts: [pwm]
+    difficulty: 2
+    prompt: A transistor controls a lamp. Match each state with what it means for the transistor.
+    pairs:
+      - id: off
+        left: Fully off
+        right: No current, so no heat
+      - id: on
+        left: Fully on
+        right: Much current, but hardly any voltage across it
+      - id: half
+        left: Half open
+        right: Voltage and current together, so it gets hot
+    start: [half, off, on]
+    hint: Heat needs both voltage and current.
+    explanation: If either the voltage or the current is close to zero, so is the heat. Only the half-open state has plenty of both.
+    explainedBy: why-not-half-open
+
+  - id: heat-half-open
+    type: fill-text
+    concepts: [pwm]
+    difficulty: 2
+    prompt: A half-open transistor has 5 V across it, and 2 A flow through it. How much power does it turn into heat?
+    text: It turns [[watts]] W into heat.
+    blanks:
+      watts:
+        label: Power in watts
+        accept: ['10']
+    feedback: Which two values make up the power?
+    hint: Power is voltage times current.
+    explanation: 5 × 2 = 10 W. That's as much as a bright LED bulb uses, in a part the size of a fingernail.
+    explainedBy: why-not-half-open
+
+  - id: slower-fan
+    type: multiple-choice
+    concepts: [pwm]
+    difficulty: 3
+    prompt: A fan runs at a duty cycle of 80%, and it should turn more slowly. The rate of switching stays the same. What do you change?
+    options:
+      - id: longer
+        text: Make each pulse longer
+        feedback: Would the fan then be on for more of the time, or less?
+      - id: resistor
+        text: Put a large resistor in series with the fan
+        feedback: That would slow it down. But where would the rest of the energy go?
+      - id: shorter
+        text: Make each pulse shorter
+    answer: shorter
+    hint: Which part of each cycle gives the fan its power?
+    explanation: Shorter pulses mean a smaller duty cycle, so the fan gets less power on average. A resistor would waste energy as heat.
+    explainedBy: on-and-off-quickly

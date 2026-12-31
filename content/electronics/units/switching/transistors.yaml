@@ -1,0 +1,136 @@
+id: transistors
+title: The transistor as a switch
+summary: Explain how a small signal can switch a larger current.
+minutes: 6
+concepts: [transistors]
+review: unreviewed
+
+steps:
+  - id: switch-without-a-finger
+    type: explanation
+    title: A switch without a finger
+    body: |
+      A small computer chip decides when a lamp should light up. But its pins can only give a few milliamps, and the lamp needs much more. How can the chip switch it?
+
+      It uses a **transistor**, a switch that is worked by electricity and not by a finger. The common type in this lesson has three legs:
+
+      - The **base** receives the signal.
+      - The **collector** is where the large current goes in.
+      - The **emitter** is where it comes out.
+
+      A small current into the base lets a large one flow from collector to emitter. Without it, the switch is open.
+    image:
+      file: transistor-switch.svg
+      alt: A lamp is connected to plus 9 V, and below it to the collector of a transistor. The emitter goes to ground. A signal reaches the base through a resistor. A small arrow marks the current into the base, and a larger one the current through the lamp.
+      caption: The small current on the left switches the large one on the right.
+    variants:
+      experienced:
+        title: The NPN transistor as a low-side switch
+        body: |
+          An **NPN bipolar transistor** conducts from collector to emitter while current flows from base to emitter. Used as a **low-side switch**, it sits between the load and ground.
+
+          Fully on, it's **saturated**, and drops only about 0.2 V. A **PNP** transistor is the mirror image. It's often used as a high-side switch, between the supply and the load, and turns on when its base is pulled below its emitter.
+
+  - id: name-the-legs
+    type: match-pairs
+    concepts: [transistors]
+    difficulty: 1
+    prompt: Match each leg of the transistor with its job.
+    pairs:
+      - id: base
+        left: Base
+        right: Receives the small signal
+      - id: collector
+        left: Collector
+        right: The large current goes in here
+      - id: emitter
+        left: Emitter
+        right: The current comes out here
+    start: [emitter, base, collector]
+    hint: One name sounds like "collect", and another like "emit", which means to send out.
+    explanation: The base is in control. The large current is collected at one leg and sent out at the other.
+    explainedBy: switch-without-a-finger
+
+  - id: no-signal
+    type: multiple-choice
+    concepts: [transistors]
+    difficulty: 1
+    prompt: A lamp is connected through a transistor. No current flows into the base. What does the lamp do?
+    options:
+      - id: on
+        text: It lights up, because it's connected to plus
+        feedback: The current also has to get back. What stands in its way?
+      - id: off
+        text: It stays off
+      - id: half
+        text: It glows at half brightness
+        feedback: What lets current through between collector and emitter?
+    answer: off
+    hint: Think of the transistor as a switch. Who is pressing it?
+    explanation: Without a base current, the way from collector to emitter is closed off. The loop is open, so the lamp stays off.
+    explainedBy: switch-without-a-finger
+
+  - id: where-energy-comes-from
+    type: explanation
+    title: It controls, but doesn't create
+    body: |
+      Does a transistor turn a small current into a large one? Not quite. The energy for the lamp comes from the **supply**, and the signal only opens the way. Your hand on a tap doesn't make the water either.
+
+      The base behaves like a diode to the emitter. It takes about 0.7 V, and hardly limits the current. So the base needs its own **resistor**, just like an LED.
+
+      The signal's current also has to return to where it came from. That's why the ground of the chip and the ground of the lamp's supply must be **connected to each other**.
+    variants:
+      experienced:
+        title: Base resistor and common ground
+        body: |
+          The base-emitter junction is a diode with about 0.7 V across it, so a **base resistor** sets the current: `R = (V_signal − 0.7) ÷ I_B`.
+
+          The base current returns through the emitter, so the signal source and the load supply need a **common ground**. Forgetting it is among the most common mistakes when two supplies are involved. If you can't join the grounds, use an optocoupler or a relay.
+
+  - id: lamp-energy
+    type: true-false
+    concepts: [transistors]
+    difficulty: 1
+    prompt: The energy that lights the lamp comes from the signal at the base.
+    answer: false
+    feedback: The signal gives only a few milliamps. What else is connected to the lamp?
+    hint: Who supplies the water when you turn a tap?
+    explanation: The lamp's energy comes from its supply. The signal only controls whether that current can flow.
+    explainedBy: where-energy-comes-from
+
+  - id: missing-connection
+    type: multiple-choice
+    concepts: [transistors]
+    difficulty: 3
+    prompt: A chip with its own battery should switch a lamp that has a second battery. One wire leads from the chip, through a resistor, to the base. The lamp never lights up. What is most likely missing?
+    options:
+      - id: common-ground
+        text: A wire between the minus sides of both batteries
+      - id: plus-wire
+        text: A wire between the plus sides of both batteries
+        feedback: The base current comes out at the emitter. Where does it have to go from there?
+      - id: second-resistor
+        text: A second resistor at the base
+        feedback: Would that give more base current, or less?
+    answer: common-ground
+    hint: Follow the base current. Can it get back to the chip's battery?
+    explanation: Current needs a complete loop. The base current leaves at the emitter, and only a shared ground leads it back to the chip's battery.
+    explainedBy: where-energy-comes-from
+
+  - id: what-the-base-needs
+    type: multiple-answer
+    concepts: [transistors]
+    difficulty: 2
+    prompt: In which ways is the base of this transistor like an LED?
+    options:
+      - id: takes-voltage
+        text: It takes a certain voltage before current flows
+      - id: gives-light
+        text: It gives light when current flows
+        feedback: What makes an LED special among diodes?
+      - id: needs-resistor
+        text: It needs a resistor to limit the current
+    answers: [takes-voltage, needs-resistor]
+    hint: From base to emitter, the current passes something like a diode.
+    explanation: Both behave like diodes. They need some voltage to open, about 0.7 V for the base, and then hardly limit the current themselves.
+    explainedBy: where-energy-comes-from
