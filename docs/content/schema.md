@@ -88,7 +88,7 @@ A drawing for an explanation or an exercise. [Add an image](./add-content#add-an
 
 | Field     | Required | Meaning                                                 |
 | --------- | -------- | ------------------------------------------------------- |
-| `file`    | Yes      | The name of an SVG file in the course's `images` folder |
+| `file`    | Yes      | An SVG file in `images`, named like an ID: `a-bulb.svg` |
 | `alt`     | Yes      | What the drawing shows, for learners who can't see it   |
 | `caption` | No       | A short text under the drawing                          |
 
@@ -180,7 +180,7 @@ The prompt is a statement. `answer` is `true` or `false`, and `feedback` appears
 
 ### `fill-code`
 
-The snippet has a `[[blank-id]]` for each blank. Each one needs a `label` for screen readers, and every answer to `accept`. The first is shown as the solution.
+The snippet has a `[[blank-id]]` for each blank, exactly once. Each one needs a `label` for screen readers, and every answer to `accept`. The first is shown as the solution.
 
 ```yaml
 - id: make-it-change
@@ -287,7 +287,7 @@ From 3 to 5 `pairs`. `start` is the order of the right-hand side at first, which
 
 ### `fill-text`
 
-Words or numbers to type into a sentence, for any course. `text` has a `[[blank-id]]` for each blank, and each needs a `label` for screen readers and every answer to `accept`. The first is shown as the solution. `feedback` appears after a wrong answer.
+Words or numbers to type into a sentence, for any course. `text` has a `[[blank-id]]` for each blank, exactly once, and each needs a `label` for screen readers and every answer to `accept`. The first is shown as the solution. `feedback` appears after a wrong answer.
 
 ```yaml
 - id: work-out-the-current
@@ -338,6 +338,7 @@ The check also reports:
 - concepts that depend on each other in a circle
 - a lesson that comes before one it builds on
 - a lesson file that isn't listed in `unit.yaml`
+- an exercise about a concept that its lesson doesn't list
 - a lesson without an exercise for one of the course's modes
 - a comparison with a language that Ippo doesn't know
 - code or a comparison in a course without a `codeLanguage`

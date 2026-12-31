@@ -39,12 +39,26 @@ A concept is due again some days after it was last tested:
 
 An answer given with help doesn't restart the wait.
 
-A review has up to 10 exercises, and up to 3 for each concept. The longest overdue concept comes first, then the weakest. For each concept, Ippo prefers:
+A review has up to 10 exercises, and up to 3 for each concept. The longest overdue concept comes first, then the weakest. Concepts take turns, so each one gets an exercise before any gets a second. For each concept, Ippo prefers:
 
 1. Exercises near the right difficulty: 1 for levels 0 and 1, 2 for levels 2 and 3, and 3 for levels 4 and 5.
 2. Among those, the ones not seen for longest.
 
-Only exercises from completed lessons, or about concepts the learner has already met, can appear.
+Only exercises from completed lessons, or about concepts the learner has already met, can appear. Exercises for the learner's mode are used if the concept has any. Otherwise, those for other modes can appear.
+
+## Practice
+
+The practice screen offers five kinds of session. Each has up to 10 exercises, and counts as a review for XP, the daily goal and the streak.
+
+| In the app    | Exercises                                                           |
+| ------------- | ------------------------------------------------------------------- |
+| Due reviews   | The review described above                                          |
+| Mistakes      | The learner's [mistakes](#mistakes), oldest first                   |
+| Weak concepts | Concepts at level 2 or below, weakest first                         |
+| Mixed         | A random choice for the current mode, from anything already learned |
+| One topic     | Up to 3 exercises about one concept                                 |
+
+See `src/domain/learning/practice.ts`.
 
 ## Mistakes
 
@@ -58,8 +72,9 @@ Ippo recommends the first of these that applies:
 2. A review, if anything is due.
 3. The first lesson whose prerequisites are met.
 4. If there's none, the first lesson that isn't finished, naming what it builds on.
+5. Nothing. The learner is up to date, and sees the date of the next review if there is one.
 
-A prerequisite is met at level 1, which takes one correct answer without help. A checkpoint also waits for the concepts it repeats from earlier lessons. These are recommendations: a learner can open any lesson after a notice.
+A prerequisite is met at level 1, which takes one correct answer without help. If the learner's mode never tested the concept, completing the lessons that teach it is enough. A checkpoint also waits for the concepts it repeats from earlier lessons. These are recommendations: a learner can open any lesson after a notice.
 
 ## Placement quiz
 

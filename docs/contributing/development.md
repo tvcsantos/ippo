@@ -23,6 +23,7 @@ Start with the setup in the [README](https://github.com/tvcsantos/ippo#developme
 | Try a course with the newer exercises | `npm run dev:samples` |
 | Read the developer guide              | `npm run docs:dev`    |
 | Fix formatting                        | `npm run format`      |
+| Run the unit tests after every change | `npm run test:watch`  |
 | Redraw the app icons                  | `npm run icons`       |
 
 The icons come from `public/icon.svg` and `tools/icons/icon-full.svg`.
@@ -52,6 +53,26 @@ The browser tests build the app first. Most use the frozen course in `tests/firs
 
 GitHub Actions runs the same checks for every pull request.
 
+### Run only some tests
+
+To run the unit tests in one file, add its path or part of its name:
+
+```bash
+npm test -- mastery
+```
+
+The browser tests run in four projects: `desktop` and `phone` in Chromium, and `webkit-desktop` and `webkit-phone` in WebKit. To run one file in one of them:
+
+```bash
+npm run test:e2e -- lesson.spec.ts --project phone
+```
+
+This still builds the app and the developer guide first. The tests use ports 4173 to 4175, so those must be free.
+
+### Download size
+
+The whole app is downloaded on the first visit, so that it works offline. `tests/e2e/downloadSize.spec.ts` fails if that takes 350 kB or more after compression, not counting the developer guide. Lessons and drawings are part of the app, so new content counts too.
+
 ## Try the production build
 
 ```bash
@@ -77,7 +98,11 @@ To include the developer guide, under `docs/`, run `build:site` instead:
 BASE_PATH=/ippo/ npm run build:site
 ```
 
-To publish your copy on GitHub Pages, choose **GitHub Actions** as the source under **Settings → Pages** in your repository, and change `BASE_PATH` in `.github/workflows/checks.yml` to its name.
+To publish your copy on GitHub Pages:
+
+1. Choose **GitHub Actions** as the source under **Settings → Pages** in your repository.
+2. In `.github/workflows/checks.yml`, change both `BASE_PATH` values to your repository's name, such as `/my-copy/`.
+3. Change the repository's address in `src/app/links.ts` and `docs/.vitepress/config.ts`. Otherwise, **Report a problem** and the links to GitHub lead to the original project.
 
 > [!IMPORTANT]
 > A browser ties saved progress to the site's address. If the address changes, learners need to export a backup from the old one first.
@@ -85,3 +110,17 @@ To publish your copy on GitHub Pages, choose **GitHub Actions** as the source un
 ## How Ippo is published
 
 Every push to `main` is published on GitHub Pages once all checks pass. The app is at `/ippo/` and the developer guide at `/ippo/docs/`. The `deploy` job in `.github/workflows/checks.yml` does this.
+
+## Make a release
+
+A release gives a version number to what is on `main`. Learners don't wait for one, because every push to `main` is already published.
+
+A maintainer starts it on GitHub, under **Actions → Release → Run workflow**. Turn on **Preview the release without writing or pushing** to see the next version first.
+
+The workflow in `.github/workflows/release.yml` then:
+
+1. Uses [Versu](https://github.com/versuhq/versu) to work out the next version from the [commit messages](https://github.com/tvcsantos/ippo/blob/main/CONTRIBUTING.md#commit-messages), and update `package.json`, `package-lock.json` and `CHANGELOG.md`.
+2. Runs the linter, type check, unit tests and content check, and builds the site. It doesn't run the browser tests or the Rust examples, so check that they passed on `main` first.
+3. Commits the new version, adds a tag such as `v0.3.0`, and creates the GitHub release.
+
+If a check fails, nothing is committed, tagged or published. Don't edit the version or `CHANGELOG.md` by hand.

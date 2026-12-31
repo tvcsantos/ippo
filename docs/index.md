@@ -18,4 +18,7 @@ features:
   - title: Exercise types
     details: Teach Ippo a new kind of question.
     link: /contributing/add-exercise-type
+  - title: Development
+    details: Run the checks, host your own copy and publish a release.
+    link: /contributing/development
 ---

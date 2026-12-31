@@ -24,6 +24,10 @@ The learner's actual answer isn't saved, only whether it was right.
 
 `src/domain/progress/events.ts` defines the exact format.
 
+::: tip A course is called `language` in saved data
+In events and settings, `language` holds a course's ID, even for a course such as `electricity`. The name is older than courses on other subjects, and changing it would break existing progress and backups. `familiarLanguage` is a real programming language, the one that comparisons use.
+:::
+
 ## Calculated state
 
 `deriveProgress` in `src/domain/progress/derive.ts` goes through the events in order and produces a `Progress` object:
@@ -74,9 +78,11 @@ An export is a JSON file with a format version, the settings and every event. Im
 
 1. **Check the whole file.** If anything is wrong, nothing is imported.
 2. **Show what would change.**
-3. **Combine.** Events with an ID that the device already has are skipped. For settings, the most recent change wins.
+3. **Combine.** Events with an ID that the device already has are skipped. For settings, the most recent change wins, but courses that were started on only one of the devices are kept.
 
 Importing the same file twice changes nothing.
+
+Ippo suggests a backup after 5 sessions that aren't in one yet, and at most once every 14 days.
 
 ## Changing the format
 

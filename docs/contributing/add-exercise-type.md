@@ -133,6 +133,8 @@ You can skip this if the exercise has no code, or keeps it unchanged in `snippet
 
 ## 6. Documentation
 
-Add the type to the [content schema](/content/schema#exercise-types), the table in [writing style](/content/writing-lessons#exercises) and the table in [checking answers](/architecture/evaluation#how-each-type-is-checked).
+Add the type to the [content schema](/content/schema#exercise-types), the table in [writing style](/content/writing-lessons#exercises) and the table in [checking answers](/architecture/evaluation#how-each-type-is-checked). Update the number of types in the [current limitations](/limitations) too.
+
+The schema page needs a YAML example of every type, in the same order as `exerciseSchema`. `npm test` fails without it.
 
 Saved progress needs no change, because Ippo saves only whether an answer was right.
