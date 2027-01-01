@@ -1,0 +1,110 @@
+source: 3e0b2c8a-13b2c013
+review: unreviewed
+title: O transístor como interruptor
+summary: Explica como é que um sinal pequeno consegue comandar uma corrente maior.
+steps:
+  switch-without-a-finger:
+    title: Um interruptor sem dedo
+    body: |-
+      Um pequeno chip de computador decide quando uma lâmpada deve acender. Mas os seus pinos só conseguem dar alguns miliamperes, e a lâmpada precisa de muito mais. Como é que o chip a pode comandar?
+
+      Usa um **transístor**, um interruptor acionado pela eletricidade, e não por um dedo. O tipo comum desta lição tem três pernas:
+
+      A **base** recebe o sinal. A corrente grande entra pelo **coletor** e sai pelo **emissor**.
+
+      Uma corrente pequena na base deixa passar uma grande do coletor para o emissor. Sem ela, o interruptor está aberto.
+    image:
+      alt: Uma lâmpada está ligada ao positivo de 9 V e, por baixo, ao coletor de um transístor. O emissor vai à massa. Um sinal chega à base através de uma resistência. Uma seta pequena marca a corrente na base, e uma maior a corrente na lâmpada.
+      caption: A corrente pequena, à esquerda, comanda a grande, à direita.
+      labels:
+        +9 V: +9 V
+        Lamp: Lâmpada
+        Collector: Coletor
+        Emitter: Emissor
+        Base: Base
+        Signal: Sinal
+    variants:
+      experienced:
+        title: O transístor NPN como interruptor do lado da massa
+        body: |-
+          Um **transístor bipolar NPN** conduz do coletor para o emissor enquanto passa corrente da base para o emissor. Usado como **interruptor do lado da massa** (low-side), fica entre a carga e a massa.
+
+          Totalmente ligado, está **saturado**, e só perde cerca de 0,2 V. Um transístor **PNP** é a sua imagem ao espelho. Usa-se muitas vezes como interruptor do lado positivo (high-side), entre a alimentação e a carga, e liga quando a base é puxada para baixo da tensão do emissor.
+
+  name-the-legs:
+    prompt: Liga cada perna do transístor à sua função.
+    hint: Um nome faz lembrar «coletar», que é recolher, e outro «emitir», que é enviar para fora.
+    explanation: A base comanda. A corrente grande é recolhida numa perna e enviada para fora na outra.
+    pairs:
+      base:
+        left: Base
+        right: Recebe o sinal pequeno
+      collector:
+        left: Coletor
+        right: A corrente grande entra aqui
+      emitter:
+        left: Emissor
+        right: A corrente sai aqui
+
+  no-signal:
+    prompt: Uma lâmpada está ligada através de um transístor. Não entra corrente na base. O que faz a lâmpada?
+    hint: Pensa no transístor como um interruptor. Quem o está a carregar?
+    explanation: Sem corrente na base, o caminho do coletor para o emissor está cortado. O percurso está aberto, por isso a lâmpada fica apagada.
+    options:
+      on:
+        text: Acende, porque está ligada ao positivo
+        feedback: A corrente também tem de voltar. O que lhe barra o caminho?
+      off:
+        text: Fica apagada
+      half:
+        text: Brilha com metade da intensidade
+        feedback: O que deixa passar a corrente entre o coletor e o emissor?
+
+  where-energy-comes-from:
+    title: Comanda, mas não cria
+    body: |-
+      Um transístor transforma uma corrente pequena numa grande? Não exatamente. A energia para a lâmpada vem da **alimentação**, e o sinal só abre o caminho. A tua mão na torneira também não fabrica a água.
+
+      Para o emissor, a base comporta-se como um díodo. Fica com cerca de 0,7 V, e quase não limita a corrente. Por isso, a base precisa da sua própria **resistência**, tal como um LED.
+
+      A corrente do sinal também tem de voltar ao sítio de onde veio. É por isso que a massa do chip e a massa da alimentação da lâmpada têm de estar **ligadas uma à outra**.
+    variants:
+      experienced:
+        title: Resistência da base e massa comum
+        body: |-
+          A junção base-emissor é um díodo com cerca de 0,7 V, por isso uma **resistência de base** define a corrente: `R = (V_sinal − 0,7) ÷ I_B`.
+
+          A corrente da base volta pelo emissor, por isso a fonte do sinal e a alimentação da carga precisam de uma **massa comum**. Esquecê-la é um dos erros mais frequentes quando há duas alimentações. Se não puderes unir as massas, usa um optoacoplador ou um relé.
+
+  lamp-energy:
+    prompt: A energia que acende a lâmpada vem do sinal na base.
+    hint: Quem fornece a água quando abres uma torneira?
+    explanation: A energia da lâmpada vem da sua alimentação. O sinal só comanda se essa corrente pode passar.
+    feedback: O sinal só dá alguns miliamperes. O que mais está ligado à lâmpada?
+
+  missing-connection:
+    prompt: Um chip com a sua própria pilha deve comandar uma lâmpada que tem uma segunda pilha. Um fio vai do chip, através de uma resistência, até à base. A lâmpada nunca acende. O que falta, muito provavelmente?
+    hint: Segue a corrente da base. Consegue voltar à pilha do chip?
+    explanation: A corrente precisa de um percurso completo. A corrente da base sai pelo emissor, e só uma massa partilhada a leva de volta à pilha do chip.
+    options:
+      common-ground:
+        text: Um fio entre os lados negativos das duas pilhas
+      plus-wire:
+        text: Um fio entre os lados positivos das duas pilhas
+        feedback: A corrente da base sai pelo emissor. Para onde tem de ir a partir daí?
+      second-resistor:
+        text: Uma segunda resistência na base
+        feedback: Isso daria mais corrente na base, ou menos?
+
+  what-the-base-needs:
+    prompt: Em que aspetos é que a base deste transístor é parecida com um LED?
+    hint: Da base para o emissor, a corrente atravessa algo parecido com um díodo.
+    explanation: Ambos se comportam como díodos. Precisam de alguma tensão para abrir, cerca de 0,7 V no caso da base, e depois quase não limitam a corrente.
+    options:
+      takes-voltage:
+        text: Fica com uma certa tensão antes de a corrente passar
+      gives-light:
+        text: Dá luz quando passa corrente
+        feedback: O que torna um LED especial entre os díodos?
+      needs-resistor:
+        text: Precisa de uma resistência para limitar a corrente

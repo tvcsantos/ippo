@@ -1,0 +1,113 @@
+source: a3512cc1-264513a1
+review: unreviewed
+title: LED
+summary: Escolhe uma resistência para que um LED brilhe e sobreviva.
+steps:
+  light-from-a-diode:
+    title: Um díodo que brilha
+    body: |-
+      As pequenas luzes dos routers, teclados e carregadores são **LED**, a sigla inglesa de díodo emissor de luz. Como todos os díodos, um LED só funciona num sentido. Num LED novo, a **perna mais comprida** vai para o lado positivo.
+
+      Um LED fica com mais tensão para si do que um díodo normal, e isso depende da cor. O vermelho precisa de cerca de 2 V, e o azul ou o branco de cerca de 3 V. Abaixo disso, o LED fica apagado.
+
+      Acima disso, a corrente sobe muito depressa. Se ligares um LED vermelho diretamente a 9 V, dá um clarão e estraga-se. Por isso, um LED precisa de uma **resistência** no seu percurso.
+    image:
+      alt: Uma pilha de 9 V, uma resistência e um LED formam um só percurso. As setas mostram a corrente a sair do lado positivo da pilha, a passar pela resistência, depois pelo LED, e a voltar.
+      caption: A resistência mantém a corrente pequena.
+      labels:
+        +: +
+        9 V: 9 V
+        Resistor: Resistência
+        LED: LED
+    variants:
+      experienced:
+        title: Tensão direta conforme a cor
+        body: |-
+          Um **LED** emite luz em polarização direta. A sua tensão direta acompanha a energia da luz: cerca de 1,8 a 2,2 V no vermelho, e cerca de 2,8 a 3,4 V no azul e no branco. Os LED brancos são geralmente azuis com uma camada de fósforo.
+
+          A corrente sobe a pique com a tensão, e a tensão direta diminui à medida que o LED aquece, por isso controla a corrente, e não a tensão. Os LED indicadores pequenos costumam estar preparados para 20 mA, mas os modernos já brilham bem com 1 a 5 mA. Muitos só toleram cerca de 5 V em polarização inversa.
+
+  why-a-resistor:
+    prompt: Porque é que um LED precisa de uma resistência?
+    hint: O que acontece a um LED ligado diretamente a 9 V?
+    explanation: Um LED aberto quase não trava a corrente. A resistência trava-a, para que o LED não seja destruído.
+    options:
+      brighter:
+        text: Para brilhar mais
+        feedback: Uma resistência reduz a corrente. Isso dá mais luz?
+      limits:
+        text: Para manter a corrente suficientemente pequena
+      direction:
+        text: Para fazer a corrente circular no sentido certo
+        feedback: Que componente já trata do sentido?
+
+  dark-led:
+    prompt: Um LED branco com uma resistência não acende. Quais destas podem ser a razão?
+    hint: De que precisa um LED, além de uma corrente pequena?
+    explanation: Um LED bloqueia a corrente no sentido errado, e um branco precisa de cerca de 3 V. A resistência pode ficar de qualquer lado, porque a corrente é igual em todo o percurso.
+    options:
+      backwards:
+        text: A perna mais comprida está do lado negativo
+      too-low:
+        text: A única alimentação é uma pilha de 1,5 V
+      resistor-side:
+        text: A resistência vem depois do LED, e não antes
+        feedback: Num único percurso, a corrente é diferente antes e depois do LED?
+
+  three-steps:
+    title: Escolher a resistência
+    body: |-
+      Que valor deve ter a resistência? Imagina uma alimentação de 5 V e um LED vermelho que precisa de 2 V. Queres uma corrente de 10 mA, que são 0,01 A.
+
+      **Primeiro, descobre a tensão que sobra.** O LED fica com 2 V, por isso sobram 5 − 2 = 3 V para a resistência.
+
+      **Depois, usa a lei de Ohm.** 3 ÷ 0,01 = 300 Ω.
+
+      **Por fim, escolhe um componente que possas comprar.** As resistências existem em valores normalizados, e podes não ter 300 Ω na tua caixa. Usa o valor maior seguinte, como 330 Ω. A corrente fica então um pouco menor, que é o lado seguro.
+    variants:
+      experienced:
+        title: R = (V − V_LED) ÷ I
+        body: |-
+          A resistência fica com a tensão da alimentação menos a tensão direta: `R = (V − V_LED) ÷ I`. Arredonda para cima, para o valor normalizado seguinte, e confirma a potência, `(V − V_LED) × I`. Para 5 V, um LED vermelho e 10 mA, são 300 Ω e 0,03 W.
+
+          Não ligues LED em paralelo com uma só resistência partilhada, porque pequenas diferenças fazem com que um fique com a maior parte da corrente. Em série basta uma resistência, se a alimentação cobrir a soma das tensões diretas. As lâmpadas usam **fontes de corrente constante**, que desperdiçam menos.
+
+  order-the-steps:
+    prompt: Queres escolher uma resistência para um LED. Ordena os passos.
+    hint: A lei de Ohm precisa da tensão na resistência. Como a obténs?
+    explanation: A resistência só fica com o que sobra do LED, por isso subtrai primeiro. Depois, a lei de Ohm dá a resistência, e arredondar para cima mantém a corrente do lado seguro.
+    items:
+      look-up:
+        text: Procurar a tensão do LED e uma corrente adequada
+      subtract:
+        text: Subtrair a tensão do LED à tensão da alimentação
+      divide:
+        text: Dividir o resultado pela corrente
+      round-up:
+        text: Usar o valor normalizado maior seguinte
+
+  choose-the-resistor:
+    prompt: Um LED vermelho fica com 2 V e deve receber 0,01 A. A alimentação é uma pilha de 9 V. Que valor deve ter a resistência?
+    hint: Dividir por 0,01 é o mesmo que multiplicar por 100.
+    explanation: Sobram 9 − 2 = 7 V para a resistência, e 7 ÷ 0,01 = 700 Ω. Na prática, usarias um valor normalizado, como 750 ou 820 Ω.
+    text: A resistência fica com [[volts]] V, por isso precisa de ter [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Tensão na resistência
+      ohms:
+        label: Resistência em ohms
+    feedback: Descobre primeiro a tensão. Quanto deixa o LED para a resistência?
+
+  change-the-battery:
+    prompt: Um LED vermelho que fica com 2 V funciona bem a 5 V com uma resistência de 300 Ω. Alguém liga o mesmo circuito a 12 V. O que acontece à corrente?
+    hint: Compara o que sobra para a resistência a 5 V e a 12 V.
+    explanation: A tensão na resistência sobe de 3 V para 10 V, por isso a corrente passa de 10 mA para cerca de 33 mA. É demasiado para muitos LED pequenos.
+    options:
+      same:
+        text: Fica igual, porque a resistência é a mesma
+        feedback: Calcula a tensão na resistência nos dois casos.
+      more-than-triple:
+        text: Passa a ser mais do triplo
+      doubles:
+        text: Passa a ser um pouco mais do dobro, como a tensão
+        feedback: O LED continua com os seus 2 V. Quem fica com toda a tensão a mais?

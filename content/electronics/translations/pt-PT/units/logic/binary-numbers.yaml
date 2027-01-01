@@ -1,0 +1,111 @@
+source: a44a6066-1a6f4034
+review: unreviewed
+title: Contar com dois algarismos
+summary: Lê números binários, e diz quantos valores cabem em alguns bits.
+steps:
+  places-that-double:
+    title: Posições que duplicam
+    body: |-
+      Um fio só pode ser 0 ou 1. Como é que um computador guarda o número 11?
+
+      Usa vários fios, e dá a cada um um valor diferente. Já conheces isto dos números normais. Em 352, o 3 vale três centenas, por causa da sua posição. Aí, cada posição vale **dez vezes** mais do que a que está à sua direita.
+
+      Em **binário**, cada posição vale **o dobro**. Da direita para a esquerda, são 1, 2, 4, 8, 16 e assim por diante.
+
+      Para leres um número binário, soma as posições que têm um 1. Assim, `1011` é 8 + 2 + 1 = 11.
+    image:
+      alt: Quatro caixas com os algarismos 1, 0, 1 e 1. Por cima está o valor de cada posição, 8, 4, 2 e 1. Por baixo está a soma, 8 mais 2 mais 1 igual a 11.
+      caption: Soma as posições que têm um 1.
+      labels:
+        '0': '0'
+        '1': '1'
+        '2': '2'
+        '4': '4'
+        '8': '8'
+        Each place is worth twice as much: Cada posição vale o dobro
+        8 + 2 + 1 = 11: 8 + 2 + 1 = 11
+    variants:
+      experienced:
+        title: Base 2
+        body: |-
+          Na base 2, o algarismo `n` a contar da direita, a começar em zero, tem o peso `2ⁿ`. O bit mais à direita é o **menos significativo**, e o mais à esquerda o **mais significativo**.
+
+          Os números binários longos são difíceis de ler, por isso agrupam-se quatro bits num algarismo **hexadecimal**, de 0 a F. `1011` é B, e `1111 0010` é F2. Em código, são comuns os prefixos `0b` e `0x`.
+
+  read-binary:
+    prompt: Que número normal é o número binário `110`?
+    hint: A posição mais à direita tem um 0, por isso não acrescenta nada.
+    explanation: As posições do 4 e do 2 têm um 1, e 4 + 2 = 6.
+    text: É [[number]].
+    blanks:
+      number:
+        label: Número normal
+    feedback: Da direita para a esquerda, as posições valem 1, 2 e 4. Quais delas têm um 1?
+
+  write-binary:
+    prompt: Como escreves 9 em binário?
+    hint: Qual é a maior posição que cabe em 9? E o que sobra?
+    explanation: 8 cabe em 9, e sobra 1. Por isso, as posições do 8 e do 1 ficam com um 1, e as do 4 e do 2 com um 0.
+    text: Em binário, 9 é [[bits]].
+    blanks:
+      bits:
+        label: Número binário
+    feedback: Volta a ler a tua resposta. As posições com um 1 somam 9?
+
+  how-much-fits:
+    title: Quanto cabe?
+    body: |-
+      Com um bit, podes distinguir dois valores. Cada bit a mais **duplica** isso. Dois bits têm 4 valores, três têm 8 e quatro têm 16.
+
+      A oito bits chama-se um **byte**, e têm 256 valores. A contagem começa em 0, por isso o maior número é 255, e não 256.
+
+      O que acontece se somares 1 a 255 num byte? Não há lugar para o algarismo seguinte, por isso o byte recomeça em **0**. A isso chama-se **overflow**, ou transbordo, como um velho conta-quilómetros que salta de 999 para 000.
+
+      Os bits também podem representar outras coisas. Se as pessoas combinarem um significado, 256 valores podem ser letras, ou o brilho de um ponto numa fotografia.
+    variants:
+      experienced:
+        title: Intervalos e overflow
+        body: |-
+          `n` bits têm `2ⁿ` valores, por isso os números sem sinal vão de 0 a `2ⁿ − 1`. Nos números com sinal, o **complemento para dois** dá ao bit mais alto um peso negativo, por isso um byte vai de −128 a 127. O mesmo somador serve então para ambos.
+
+          No hardware, o **overflow** dá a volta e recomeça, normalmente com uma flag que o software pode verificar. Os bits em si não têm tipo. O que significam depende apenas da forma como são usados.
+
+  values-in-bits:
+    prompt: Um sensor envia a sua leitura com 10 bits. Um byte, com 8 bits, tem 256 valores.
+    hint: De 8 para 10 bits, duplicas duas vezes.
+    explanation: 256 × 2 × 2 = 1024 valores. O primeiro deles é 0, por isso o maior número é 1023.
+    text: Com 10 bits, há [[values]] valores, e o maior número é [[largest]].
+    blanks:
+      values:
+        label: Número de valores
+      largest:
+        label: Maior número
+    feedback: Cada bit a mais duplica o número de valores. E onde começa a contagem?
+
+  add-a-zero:
+    prompt: Escreves um 0 no fim de um número binário, à direita, por isso `101` passa a `1010`. O que acontece ao seu valor?
+    hint: Lê os dois números, e compara-os.
+    explanation: Cada algarismo avança uma posição para a esquerda, onde vale o dobro. Por isso, 5 passa a 10.
+    options:
+      ten-times:
+        text: Fica dez vezes maior
+        feedback: É assim com os números normais. Quanto vale cada posição aqui?
+      doubles:
+        text: Passa para o dobro
+      same:
+        text: Fica igual, porque 0 não é nada
+        feedback: O 0 em si não acrescenta nada. Mas o que acontece às posições dos outros algarismos?
+
+  byte-overflow:
+    prompt: Um jogo guarda o número de moedas num byte. Um jogador tem 255 moedas e encontra mais uma. O que contém agora o byte?
+    hint: Num byte cheio, os oito bits são todos 1.
+    explanation: 256 precisa de um nono bit, e o byte não tem lugar para ele. Os oito bits que sobram são todos 0. Os programas têm de verificar isto.
+    options:
+      zero:
+        text: '0'
+      more:
+        text: '256'
+        feedback: De quantos bits precisa 256? Tenta escrevê-lo em binário.
+      stays:
+        text: '255'
+        feedback: O circuito soma mesmo 1. O que é feito do algarismo que não cabe?

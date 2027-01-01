@@ -1,0 +1,115 @@
+source: 3f344a96-5f1f2158
+review: unreviewed
+title: Ler um esquema
+summary: Reconhece os símbolos mais comuns, e percebe que componentes estão ligados.
+steps:
+  one-symbol-each:
+    title: Um mapa das ligações
+    body: |-
+      A eletricidade em casa leva energia aos teus aparelhos. A **eletrónica** usa correntes pequenas para fazer algo inteligente com ela: piscar, medir, amplificar ou calcular.
+
+      Para descrever um circuito, desenha-se um **esquema**. Cada componente tem o seu próprio símbolo, e as linhas mostram os fios entre eles.
+
+      No símbolo da pilha, a linha mais comprida é o positivo. O esquema também indica valores, como 9 V ou 220 Ω.
+    image:
+      alt: Seis símbolos. Uma pilha é uma linha comprida ao lado de uma curta. Uma resistência é um retângulo. Um interruptor é um espaço com um braço levantado. Um díodo é um triângulo que aponta para uma barra. Um LED é um díodo de onde saem duas pequenas setas. Um condensador são duas linhas iguais com um espaço entre elas.
+      caption: Seis símbolos que vais encontrar muitas vezes.
+      labels:
+        +: +
+        Battery: Pilha
+        Resistor: Resistência
+        Switch: Interruptor
+        Diode: Díodo
+        LED: LED
+        Capacitor: Condensador
+    variants:
+      experienced:
+        title: Os símbolos dos esquemas
+        body: |-
+          Um **esquema** mostra os componentes como símbolos e as ligações como linhas. Normalmente, cada componente tem um nome e um valor, como R1, 220 Ω.
+
+          Há duas famílias de símbolos. Os internacionais (IEC) desenham uma resistência como um retângulo, e os americanos como um ziguezague. Numa pilha, a linha mais comprida é o positivo em ambas.
+
+  symbol-names:
+    prompt: Liga cada símbolo de um esquema ao seu componente.
+    hint: Um deles parece uma seta, para um componente em que o sentido importa.
+    explanation: O triângulo do díodo mostra em que sentido pode passar a corrente. A pilha tem duas linhas diferentes porque o positivo e o negativo não são iguais.
+    pairs:
+      resistor:
+        left: Um retângulo
+        right: Resistência
+      battery:
+        left: Uma linha comprida ao lado de uma curta
+        right: Pilha
+      diode:
+        left: Um triângulo que aponta para uma barra
+        right: Díodo
+      capacitor:
+        left: Duas linhas iguais com um espaço entre elas
+        right: Condensador
+
+  longer-line:
+    prompt: No símbolo de uma pilha, a linha mais comprida é o lado positivo.
+    hint: Desenha um sinal de mais. Precisa de mais linha do que um menos.
+    explanation: A linha mais comprida é o positivo, e a mais curta é o negativo.
+    feedback: Um dos lados tem mais de alguma coisa. Qual desenharias mais comprido?
+
+  connections-not-places:
+    title: Ligações, e não lugares
+    body: |-
+      Um esquema não é uma fotografia. Um fio pode ser desenhado comprido ou curto, direito ou com cantos, e o circuito continua a ser o mesmo. Só conta uma coisa: **o que está ligado a quê**.
+
+      Onde os fios se juntam, há um ponto. Se duas linhas se cruzarem sem um ponto, não se tocam.
+
+      Muitos esquemas também têm um símbolo de **massa**, uma linha com linhas mais curtas por baixo. Marca o ponto com que se comparam todas as tensões, normalmente o lado negativo da pilha. Num esquema, todos os símbolos de massa estão ligados entre si.
+
+      Quando montares circuitos, usa pilhas ou uma alimentação USB, **nunca a tomada**. E nunca unas diretamente o positivo e o negativo, porque uma pilha pode aquecer o suficiente para te queimar.
+    variants:
+      experienced:
+        title: Topologia, nós e massa
+        body: |-
+          Só contam as ligações, e não a disposição. Tudo o que está unido por um simples fio é um único **nó**, e tem a mesma tensão. Um ponto marca uma junção, e as linhas que se cruzam sem ele não estão ligadas.
+
+          A **massa** é a referência para 0 V. Num circuito com pilhas, é apenas o nome de um nó, sem ligação à terra propriamente dita. Trabalha só com tensões baixas. As baterias de lítio merecem cuidados especiais, porque um curto-circuito pode incendiá-las.
+
+  crossing-lines:
+    prompt: Num esquema, duas linhas cruzam-se e não há nenhum ponto. O que significa isto?
+    hint: O que representa um ponto?
+    explanation: Um ponto marca um sítio onde os fios se juntam. Sem ele, uma linha apenas teve de cruzar a outra no papel.
+    options:
+      joined:
+        text: Os dois fios estão ligados ali
+        feedback: O que mostraria o esquema se estivessem ligados?
+      switch:
+        text: Há um interruptor entre eles
+        feedback: Um interruptor tem o seu próprio símbolo, com um braço levantado.
+      separate:
+        text: Os fios passam um pelo outro sem se tocarem
+
+  same-circuit:
+    prompt: Dois esquemas mostram uma pilha, um interruptor e uma lâmpada num só percurso. No segundo, a lâmpada está desenhada à esquerda e os fios são mais compridos. O que há de diferente no circuito?
+    hint: Faz uma lista das ligações de cada componente nos dois esquemas.
+    explanation: Os mesmos componentes estão ligados da mesma forma, por isso é o mesmo circuito. Um esquema não mostra onde os componentes estão realmente.
+    options:
+      nothing:
+        text: Nada
+      dimmer:
+        text: A lâmpada brilha menos, porque os fios são mais compridos
+        feedback: Um esquema é uma imagem das distâncias reais?
+      reversed:
+        text: A corrente tem de circular no sentido contrário
+        feedback: Compara a que está ligado cada componente nos dois esquemas.
+
+  ground-symbols:
+    prompt: Um esquema mostra o lado negativo de uma pilha ligado a um símbolo de massa. Noutro sítio, uma lâmpada também acaba num símbolo de massa, e o seu outro lado vai ao positivo. A lâmpada acende?
+    hint: O que têm em comum todos os símbolos de massa de um esquema?
+    explanation: Todos os símbolos de massa estão ligados entre si, por isso o percurso está completo. Evitam que o desenho fique coberto de linhas.
+    options:
+      no-loop:
+        text: Não, porque nenhuma linha volta da lâmpada para a pilha
+        feedback: Repara em como está marcada cada uma das duas pontas.
+      needs-earth:
+        text: Só se ambas estiverem ligadas ao solo lá fora
+        feedback: Num circuito com pilhas, «massa» é um nome. O que representa?
+      lights:
+        text: Sim

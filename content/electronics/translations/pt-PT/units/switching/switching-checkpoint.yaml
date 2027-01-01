@@ -1,0 +1,103 @@
+source: d39c3289-2f801b3d
+review: unreviewed
+title: Teste da unidade 2
+summary: Planeia e repara circuitos que comandam lâmpadas, motores e mais.
+steps:
+  right-part:
+    prompt: Liga cada problema ao componente que o resolve.
+    hint: Que componente funciona com um íman, e qual dá um desvio à corrente?
+    explanation: O MOSFET quase não precisa de corrente no sinal, o relé separa, o díodo desvia a corrente da bobina, e a resistência dá à entrada um nível claro.
+    pairs:
+      large-current:
+        left: Um chip deve comandar 5 A de corrente contínua
+        right: MOSFET
+      separate:
+        left: Dois circuitos têm de ficar eletricamente separados
+        right: Relé
+      spike:
+        left: A bobina de um motor destrói o transístor
+        right: Díodo ao lado do motor
+      floating:
+        left: Uma entrada lê toques que nunca aconteceram
+        right: Resistência de pull-down
+
+  base-current-check:
+    prompt: Uma lâmpada usa 300 mA, e o transístor tem um ganho de 100. Por segurança, a base deve receber cinco vezes a corrente mínima.
+    hint: Começa por dividir a corrente da lâmpada pelo ganho.
+    explanation: 300 ÷ 100 = 3 mA, e cinco vezes isso são 15 mA. Alguns chips não conseguem dar tanto num só pino, por isso um MOSFET seria aqui uma boa escolha.
+    text: O mínimo é [[least]] mA, por isso a base deve receber [[safe]] mA.
+    blanks:
+      least:
+        label: Corrente mínima da base em miliamperes
+      safe:
+        label: Corrente segura da base em miliamperes
+    feedback: O ganho relaciona a corrente da lâmpada com a corrente da base. Qual é a menor?
+
+  motor-starts-by-itself:
+    prompt: Um chip comanda um motor através de um MOSFET. Por um momento depois de ligar, antes de o programa do chip arrancar, o motor às vezes dá um esticão. O que ajuda?
+    hint: A que está ligada a gate enquanto o chip ainda não faz nada?
+    explanation: Até o programa arrancar, o pino é muitas vezes como um fio solto, e a gate está flutuante. A resistência mantém-na a 0 V, por isso o motor fica parado.
+    options:
+      diode:
+        text: Um díodo ao lado do motor
+        feedback: Isso ajuda quando o motor é desligado. O que decide a tensão da gate antes de o programa arrancar?
+      pull-down:
+        text: Uma resistência da gate para a massa
+      larger-mosfet:
+        text: Um MOSFET para uma corrente maior
+        feedback: O problema é a corrente, ou o momento em que ela passa?
+
+  safe-motor-switch:
+    prompt: Um chip com um sinal de 3,3 V deve comandar um motor de 12 V através de um MOSFET. Quais destes fazem parte do circuito?
+    hint: Pensa no caminho de volta do sinal, na bobina e na gate.
+    explanation: A tensão da gate precisa de uma massa partilhada como referência, a bobina precisa de uma saída para a sua corrente, e 3,3 V têm de chegar para abrir o MOSFET. Ligar 12 V a um chip de 3,3 V destruía-o.
+    options:
+      shared-ground:
+        text: Uma ligação entre a massa do chip e a da alimentação do motor
+      diode:
+        text: Um díodo ao lado do motor, com a risca virada para o positivo
+      logic-level:
+        text: Um MOSFET que abra bem a 3,3 V
+      plus-to-plus:
+        text: Um fio do positivo do chip ao positivo do motor
+        feedback: Um tem 3,3 V e o outro 12 V. O que faria isso ao chip?
+
+  average-and-power:
+    prompt: Um MOSFET com 0,1 Ω comuta 12 V para um aquecedor que usa 3 A enquanto está ligado. O ciclo de trabalho é de 50%.
+    hint: Para o segundo valor, multiplica a corrente pela resistência do MOSFET.
+    explanation: Metade de 12 V são 6 V, ou um pouco menos se contares com o que fica no MOSFET. Este fica com 3 × 0,1 = 0,3 V.
+    text: Em média, o aquecedor recebe [[volts]] V. Enquanto está ligado, o próprio MOSFET fica com [[drop]] V.
+    blanks:
+      volts:
+        label: Tensão média do aquecedor
+      drop:
+        label: Tensão no MOSFET
+    feedback: O primeiro número depende do ciclo de trabalho, e o segundo da lei de Ohm.
+
+  button-to-lamp:
+    prompt: Um botão diz a um chip para acender uma lâmpada através de um transístor. O botão tem uma resistência de pull-up. Ordena o que acontece.
+    hint: Começa no teu dedo, e acaba na luz.
+    explanation: Com uma resistência de pull-up, um toque põe a entrada no nível baixo. Quando o nível estabiliza, o chip abre o transístor, e este acende a lâmpada.
+    items:
+      press:
+        text: Carregas no botão, e a entrada passa ao nível baixo
+      wait:
+        text: O programa espera até o contacto deixar de ressaltar
+      signal:
+        text: O chip envia uma corrente pequena para a base
+      lamp:
+        text: Passa corrente na lâmpada, e do coletor para o emissor
+
+  cold-or-hot:
+    prompt: Dois circuitos regulam a mesma lâmpada para o mesmo brilho. No circuito A, um transístor fica meio aberto. No circuito B, liga e desliga 1000 vezes por segundo. Qual dos transístores aquece mais?
+    hint: Para haver calor, é preciso tensão e corrente ao mesmo tempo.
+    explanation: No A, o transístor tem sempre tensão e corrente. No B, uma das duas está sempre perto de zero, exceto durante momentos muito curtos.
+    options:
+      a:
+        text: O do circuito A
+      b:
+        text: O do circuito B, porque trabalha mais
+        feedback: Quanto calor produz quando está totalmente ligado, e quando está totalmente desligado?
+      same:
+        text: Aquecem os dois o mesmo, porque a lâmpada brilha o mesmo
+        feedback: A lâmpada recebe o mesmo. Mas com quanto fica cada transístor para si?

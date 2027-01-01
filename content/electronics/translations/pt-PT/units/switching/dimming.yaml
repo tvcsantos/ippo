@@ -1,0 +1,115 @@
+source: 904cb781-54957e91
+review: unreviewed
+title: Regular a luz com impulsos
+summary: Controla o brilho e a velocidade ligando e desligando rapidamente.
+steps:
+  on-and-off-quickly:
+    title: Metade do tempo, metade da luz
+    body: |-
+      Um transístor usado como interruptor está ligado ou desligado. Como pode fazer um LED dar só metade da luz?
+
+      Liga e desliga muito depressa, centenas de vezes por segundo. Os teus olhos são demasiado lentos para o verem, e só veem a média. Se o LED estiver ligado metade do tempo, dá **metade da luz**.
+
+      À parte do tempo em que está ligado chama-se **ciclo de trabalho**, ou duty cycle. Com 25%, o LED está ligado durante um quarto do tempo. Este método é conhecido por **PWM**, a sigla inglesa de modulação por largura de impulso.
+
+      Também funciona com motores. Um motor é demasiado pesado para acompanhar cada impulso, por isso gira mais devagar, com um movimento regular.
+    image:
+      alt: Três sinais que alternam entre desligado e ligado ao mesmo ritmo. O primeiro está ligado um quarto do tempo, o segundo metade, e o terceiro três quartos.
+      caption: O ritmo é sempre o mesmo. Só muda o tempo em que está ligado.
+      labels:
+        25% on: 25% ligado
+        50% on: 50% ligado
+        75% on: 75% ligado
+        Time →: Tempo →
+    variants:
+      experienced:
+        title: Modulação por largura de impulso
+        body: |-
+          O **PWM** mantém a frequência constante e varia o **ciclo de trabalho**. Para uma carga que faz a média, como a indutância de um motor, a tensão efetiva é `V × ciclo de trabalho`.
+
+          A cintilação visível desaparece quase toda acima de 100 a 200 Hz, mas os olhos em movimento e as câmaras notam mais, por isso a iluminação usa muitas vezes 1 kHz ou mais. Os motores são muitas vezes comandados a cerca de 20 kHz, acima do que se ouve. O brilho percebido não é linear, por isso 50% parece bastante mais do que metade.
+
+  average-voltage:
+    prompt: Um motor de 12 V é comandado com um ciclo de trabalho de 25%. Que tensão recebe em média?
+    hint: 25% é um quarto.
+    explanation: Um quarto de 12 V são 3 V, por isso o motor gira mais devagar.
+    text: Em média, recebe [[volts]] V.
+    blanks:
+      volts:
+        label: Tensão média em volts
+    feedback: O motor recebe 12 V durante parte do tempo, e 0 V durante o resto. Que parte é essa?
+
+  visible-flicker:
+    prompt: Um LED está regulado para 50%, mas só liga e desliga 10 vezes por segundo. O que vês?
+    hint: Pensa numa luz que acende e apaga dez vezes num só segundo.
+    explanation: Dez mudanças por segundo são suficientemente lentas para se verem. São precisas centenas até os olhos só notarem a média.
+    options:
+      flicker:
+        text: A luz pisca
+      steady:
+        text: Uma luz estável com metade do brilho
+        feedback: Dez vezes por segundo é demasiado rápido para os teus olhos?
+      dark:
+        text: Nada, porque os impulsos são demasiado curtos
+        feedback: Quanto dura cada impulso a este ritmo?
+
+  why-not-half-open:
+    title: Porque não abrir só até meio?
+    body: |-
+      Não podias abrir o transístor só até meio? Podias, mas repara no calor. A potência que um componente transforma em calor é a sua tensão vezes a sua corrente.
+
+      **Totalmente desligado:** não passa corrente, por isso não há calor.
+
+      **Totalmente ligado:** passa muita corrente, mas o transístor quase não fica com tensão. Há pouco calor.
+
+      **Meio aberto:** fica com boa parte da tensão enquanto passa corrente. Com 6 V e 1 A, são 6 W, o suficiente para te queimar o dedo.
+
+      O PWM só usa os dois primeiros. O transístor passa pelo meio tão depressa que quase não aquece.
+
+      O mesmo truque está dentro da maioria dos carregadores. Ligam e desligam muitos milhares de vezes por segundo, e as bobinas e os condensadores transformam os impulsos numa tensão suave. É por isso que são pequenos e aquecem pouco.
+    variants:
+      experienced:
+        title: Perdas lineares e de comutação
+        body: |-
+          Um andar **linear** dissipa `(V_in − V_out) × I`. Um interruptor só tem perdas em condução, mais as **perdas de comutação** em cada transição, que aumentam com a frequência. Por isso, a gate deve ser comandada depressa, mas as transições rápidas também causam mais interferência.
+
+          Um **conversor buck** junta ao PWM uma bobina, um díodo ou segundo MOSFET, e um condensador, e dá uma tensão mais baixa e suave. São comuns rendimentos acima de 90%.
+
+  heat-in-each-state:
+    prompt: Um transístor comanda uma lâmpada. Liga cada estado ao que significa para o transístor.
+    hint: Para haver calor, é preciso tensão e corrente.
+    explanation: Se a tensão ou a corrente estiver perto de zero, o calor também está. Só no estado meio aberto há bastante das duas.
+    pairs:
+      off:
+        left: Totalmente desligado
+        right: Sem corrente, por isso sem calor
+      on:
+        left: Totalmente ligado
+        right: Muita corrente, mas quase nenhuma tensão
+      half:
+        left: Meio aberto
+        right: Tensão e corrente juntas, por isso fica quente
+
+  heat-half-open:
+    prompt: Um transístor meio aberto tem 5 V aos seus terminais, e passam 2 A por ele. Quanta potência transforma em calor?
+    hint: A potência é a tensão vezes a corrente.
+    explanation: 5 × 2 = 10 W. É tanto como usa uma lâmpada LED forte, num componente do tamanho de uma unha.
+    text: Transforma [[watts]] W em calor.
+    blanks:
+      watts:
+        label: Potência em watts
+    feedback: Que dois valores formam a potência?
+
+  slower-fan:
+    prompt: Uma ventoinha funciona com um ciclo de trabalho de 80%, e deve girar mais devagar. O ritmo a que liga e desliga mantém-se. O que mudas?
+    hint: Que parte de cada ciclo dá potência à ventoinha?
+    explanation: Impulsos mais curtos são um ciclo de trabalho menor, por isso a ventoinha recebe menos potência em média. Uma resistência desperdiçaria energia em calor.
+    options:
+      longer:
+        text: Tornar cada impulso mais comprido
+        feedback: A ventoinha estaria então ligada mais tempo, ou menos?
+      resistor:
+        text: Pôr uma resistência grande em série com a ventoinha
+        feedback: Isso abrandava-a. Mas para onde iria o resto da energia?
+      shorter:
+        text: Tornar cada impulso mais curto

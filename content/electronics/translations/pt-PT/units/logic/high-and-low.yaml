@@ -1,0 +1,118 @@
+source: b4ec9c46-a10c8345
+review: unreviewed
+title: Só alto e baixo
+summary: Explica porque é que os circuitos digitais usam dois níveis, e diz se uma tensão conta.
+steps:
+  two-levels:
+    title: Dois níveis bastam
+    body: |-
+      Um microfone dá uma tensão que pode ter qualquer valor. A um sinal assim chama-se **analógico**. Cada perturbação pelo caminho altera-o um pouco, e depois ninguém consegue dizer o que fazia parte dele.
+
+      Um sinal **digital** só tem dois níveis, alto e baixo. Também lhes chamam **1 e 0**.
+
+      Imagina um chip que funciona a 5 V. Pode ler tudo o que está acima de 3,5 V como alto, e tudo o que está abaixo de 1,5 V como baixo. Se uma perturbação transformar 5 V em 4,6 V, continua a ser claramente alto. O chip seguinte volta a enviar 5 V limpos, e a perturbação desaparece.
+
+      Um sinal com dois valores possíveis transporta um **bit**.
+    image:
+      alt: Um gráfico de uma tensão um pouco trémula. A zona acima de 3,5 volts está marcada como alto, e a zona abaixo de 1,5 volts como baixo. O sinal começa baixo, sobe depressa pela zona entre as duas, fica alto e volta a descer.
+      caption: O sinal treme, mas é sempre claramente alto ou baixo.
+      labels:
+        5 V: 5 V
+        3.5 V: 3,5 V
+        1.5 V: 1,5 V
+        0 V: 0 V
+        High: Alto
+        Neither: Nenhum
+        Low: Baixo
+        Time →: Tempo →
+    variants:
+      experienced:
+        title: Níveis lógicos e margens de ruído
+        body: |-
+          Uma entrada digital define `V_IL`, a tensão mais alta que aceita como nível baixo, e `V_IH`, a mais baixa que aceita como nível alto. Em muitos componentes CMOS de 5 V, são 30% e 70% da alimentação, ou seja, 1,5 V e 3,5 V.
+
+          As saídas são especificadas para serem melhores do que isso. A diferença é a **margem de ruído**. Cada porta restaura o nível, por isso o ruído não se acumula ao longo de uma cadeia, como aconteceria numa analógica.
+
+  disturbed-signal:
+    prompt: Um chip lê tudo o que está acima de 3,5 V como alto, e tudo o que está abaixo de 1,5 V como baixo. A caminho dele, um sinal de 5 V desce para 4,2 V. O que lê o chip?
+    hint: Qual dos dois limites importa aqui?
+    explanation: 4,2 V está acima de 3,5 V, por isso conta totalmente como alto. Os 0,8 V perdidos não fazem diferença.
+    options:
+      high:
+        text: Alto
+      low:
+        text: Baixo, porque o sinal perdeu tensão
+        feedback: Compara 4,2 V com os dois limites.
+      between:
+        text: Algo um pouco abaixo de alto
+        feedback: Quantos níveis distingue uma entrada digital?
+
+  digital-advantage:
+    prompt: Uma pequena perturbação num sinal digital altera sempre um pouco a informação.
+    hint: Pensa nos 5 V que passam a 4,6 V.
+    explanation: Enquanto a tensão ficar do lado certo do limite, o bit é exatamente o mesmo. É essa a grande força dos sinais digitais.
+    feedback: O que lê o chip enquanto a tensão ficar acima do limite superior?
+
+  in-between:
+    title: Terra de ninguém
+    body: |-
+      O que lê o chip a 2,5 V? Está entre os dois limites, e a resposta é que **ninguém sabe**. Pode ler alto ou baixo, e mudar de ideias de um momento para o outro.
+
+      Isso não faz mal enquanto um sinal passa depressa por ali, a caminho de baixo para alto. Só não pode lá ficar.
+
+      Vais encontrar isto quando ligares dois chips com alimentações diferentes. Um funciona a 3,3 V, por isso o seu nível alto é só de cerca de 3,3 V. O outro funciona a 5 V e quer pelo menos 3,5 V. Pode funcionar na tua secretária e falhar num dia frio.
+
+      No sentido contrário é pior. Um sinal de 5 V pode **danificar** um chip feito para 3,3 V. Pequenos componentes chamados conversores de nível traduzem entre os dois.
+    variants:
+      experienced:
+        title: A zona indefinida e a conversão de nível
+        body: |-
+          Entre `V_IL` e `V_IH`, o resultado é indefinido, e um andar de entrada CMOS consome mais corrente porque os seus dois transístores conduzem em parte. As entradas **Schmitt trigger** têm dois limiares diferentes, um para sinais a subir e outro para sinais a descer, e por isso lidam bem com transições lentas.
+
+          De 3,3 V para 5 V, usa uma entrada com níveis TTL, em que 2 V já contam como alto, ou um **conversor de nível**. De 5 V para 3,3 V, confirma se a entrada tolera 5 V. Se não tolerar, um divisor de tensão chega para sinais lentos.
+
+  sort-the-voltage:
+    prompt: Um chip lê abaixo de 1,5 V como baixo e acima de 3,5 V como alto. Liga cada tensão ao que o chip lê.
+    hint: Compara cada tensão com os dois limites.
+    explanation: 0,4 V está abaixo do limite inferior, e 3,9 V está acima do superior. 2,8 V está entre eles, onde nada é garantido.
+    pairs:
+      low:
+        left: 0,4 V
+        right: Baixo
+      unclear:
+        left: 2,8 V
+        right: Não é certo
+      high:
+        left: 3,9 V
+        right: Alto
+
+  works-sometimes:
+    prompt: Um sensor com uma saída de 3,3 V está ligado a um chip de 5 V que precisa de pelo menos 3,5 V para o nível alto. Funciona quase sempre, mas às vezes o chip perde um sinal. Porquê?
+    hint: 3,3 V está acima do limite superior?
+    explanation: 3,3 V está abaixo de 3,5 V, por isso o chip pode lê-lo como alto, mas não é obrigado a isso. Um conversor de nível torna-o fiável.
+    options:
+      too-much:
+        text: A tensão do sensor é demasiado alta para o chip
+        feedback: Qual das duas tensões é maior?
+      bouncing:
+        text: O contacto do sensor ressalta
+        feedback: Isso daria sinais a mais. Compara o nível alto do sensor com o que o chip precisa.
+      not-high-enough:
+        text: O nível alto do sensor está na zona onde nada é certo
+
+  how-many-values:
+    prompt: Completa a frase sobre sinais digitais.
+    hint: A palavra tem três letras. Aos valores também se chama 1 e 0.
+    explanation: Um bit é 1 ou 0, ou seja, alto ou baixo. Mais fios podem transportar mais bits ao mesmo tempo.
+    text: Um fio transporta um [[unit]], que pode ter [[count]] valores diferentes.
+    blanks:
+      unit:
+        label: O que transporta um fio
+        accept:
+          - bit
+      count:
+        label: Número de valores
+        accept:
+          - '2'
+          - dois
+    feedback: Como se chama a mais pequena porção de informação digital? E que níveis existem?

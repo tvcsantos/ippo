@@ -1,0 +1,106 @@
+source: 46b5f76e-c037ca4e
+review: unreviewed
+title: Circuitos que memorizam
+summary: Explica como é que as portas guardam um bit, e para que serve o relógio.
+steps:
+  output-feeds-input:
+    title: Uma saída que se alimenta a si própria
+    body: |-
+      As portas vistas até agora esquecem logo. Muda uma entrada, e a saída acompanha-a. Como é que um circuito se pode **lembrar** de que carregaste num botão, depois de o largares?
+
+      O truque é levar uma saída de volta a uma entrada. Imagina duas portas NOT em anel. Se a primeira der 1, a segunda dá 0, e isso faz a primeira dar 1. O anel mantém-se sozinho neste estado. O estado contrário é igualmente estável.
+
+      Acrescenta uma forma de o empurrar de um estado para o outro, e tens um **latch**, uma memória para **um bit**.
+
+      Guarda o bit enquanto tiver energia. Desliga-o, e o bit desaparece. É por isso que o teu computador perde o trabalho não guardado quando falta a luz.
+    variants:
+      experienced:
+        title: Realimentação e latches
+        body: |-
+          Dois inversores cruzados são **biestáveis**. Substitui-os por portas NOR ou NAND, e tens um **latch SR**, com entradas para o pôr a 1 (set) e a 0 (reset). Uma célula de memória rápida, **SRAM**, são dois inversores cruzados mais dois transístores de acesso, ou seja, seis no total.
+
+          A **DRAM** guarda antes um bit como carga num condensador minúsculo. É mais pequena, mas tem fugas, por isso tem de ser refrescada a cada poucas dezenas de milissegundos. A memória **flash** prende a carga numa camada isolada, e por isso mantém-na sem energia.
+
+  what-makes-memory:
+    prompt: O que permite a um circuito feito de portas lembrar-se de um bit?
+    hint: Pensa nas duas portas NOT em anel.
+    explanation: A saída confirma continuamente a entrada que a produziu, por isso o estado mantém-se sozinho, mesmo depois de acabar o empurrão vindo de fora.
+    options:
+      larger:
+        text: Transístores especialmente grandes
+        feedback: O tamanho não muda o que faz uma porta. Como estão ligadas as portas?
+      feedback:
+        text: Uma saída que volta a uma entrada
+      battery:
+        text: Uma pequena pilha dentro de cada porta
+        feedback: De onde vem a energia de uma porta? E a energia, só por si, mantém um valor?
+
+  power-cut:
+    prompt: Um latch mantém o seu bit quando se desliga a alimentação.
+    hint: Uma porta consegue dar um 1 sem alimentação?
+    explanation: As portas seguram-se uma à outra, e precisam de energia para isso. O armazenamento que dura, como o de um cartão de memória, funciona de outra forma.
+    feedback: O que mantém o anel de portas no seu estado?
+
+  at-the-tick:
+    title: Todos avançam ao mesmo sinal
+    body: |-
+      As portas precisam de algum tempo. Enquanto um somador ainda está a trabalhar, a sua saída pode estar errada por um momento. Como sabe a parte seguinte quando é que o resultado está pronto?
+
+      Os computadores usam um **relógio**, um sinal que sobe e desce a um ritmo constante. Pensa num tambor num barco a remos, em que todos remam ao mesmo toque.
+
+      Um **flip-flop** é uma memória para um bit que ouve este relógio. No momento em que o relógio sobe, aceita o valor da sua entrada. Até à subida seguinte, **ignora** tudo o resto.
+
+      Assim, as portas calculam entre dois toques e, a cada toque, os flip-flops guardam o resultado. Um processador a 3 GHz faz isto três mil milhões de vezes por segundo.
+    image:
+      alt: Três sinais ao longo do tempo. O relógio sobe quatro vezes. Os dados passam a alto antes da segunda subida, e a baixo antes da terceira. O valor guardado só os acompanha nessas duas subidas. Um impulso curto dos dados entre a terceira e a quarta subida não tem efeito.
+      caption: O valor guardado só muda quando o relógio sobe. O impulso curto é ignorado.
+      labels:
+        Clock: Relógio
+        Data: Dados
+        Stored: Guardado
+        Time →: Tempo →
+    variants:
+      experienced:
+        title: Flip-flops acionados pelo flanco
+        body: |-
+          Um **flip-flop D** lê a sua entrada no flanco do relógio. A entrada tem de estar estável durante um curto período antes do flanco, o **tempo de setup**, e depois dele, o **tempo de hold**. Caso contrário, a saída pode ficar algum tempo entre os dois níveis, o que se chama **metaestabilidade**.
+
+          O caminho mais longo pelas portas entre dois flip-flops, mais o tempo de setup, limita a frequência do relógio. Vários flip-flops que partilham um relógio formam um **registo**.
+
+  at-the-rise:
+    prompt: Um flip-flop tem guardado 0. Entre duas subidas do relógio, a sua entrada passa a 1 por um momento, e volta a 0. O que guarda depois da subida seguinte?
+    hint: Só conta um momento.
+    explanation: Na subida, a entrada é outra vez 0, por isso guarda-se 0. Tudo o que acontece entre as subidas é ignorado.
+    options:
+      zero:
+        text: '0'
+      one:
+        text: 1, porque a entrada foi 1 por um momento
+        feedback: Quando é que o flip-flop olha para a sua entrada?
+      unclear:
+        text: Não se pode saber
+        feedback: Sabes o valor da entrada no momento da subida. Qual é?
+
+  one-tick:
+    prompt: Um processador soma dois números guardados. Ordena o que acontece.
+    hint: O que tem de ser verdade antes de se poder guardar o resultado?
+    explanation: As portas trabalham entre as duas subidas. Se o relógio for demasiado rápido, a segunda subida chega antes de a soma estabilizar, e guarda-se um valor errado.
+    items:
+      out:
+        text: O relógio sobe, e os flip-flops fornecem os dois números
+      work:
+        text: As portas do somador trabalham, e a saída está errada por instantes
+      settle:
+        text: A saída estabiliza na soma certa
+      store:
+        text: O relógio volta a subir, e outros flip-flops guardam a soma
+
+  blink-divider:
+    prompt: Um flip-flop está ligado de modo a mudar para o valor contrário em cada subida do relógio. O relógio sobe 8 vezes por segundo, e o flip-flop comanda um LED. Quantas vezes acende o LED por segundo?
+    hint: Uma subida acende o LED. O que faz a seguinte?
+    explanation: São precisas duas subidas para acender e apagar uma vez, por isso o LED acende 8 ÷ 2 = 4 vezes. Vários destes em fila conseguem contar, porque cada um volta a reduzir o ritmo para metade.
+    text: O LED acende [[times]] vezes por segundo.
+    blanks:
+      times:
+        label: Vezes por segundo
+    feedback: Escreve o valor guardado depois de cada subida. Ao fim de quantas subidas se repete o padrão?

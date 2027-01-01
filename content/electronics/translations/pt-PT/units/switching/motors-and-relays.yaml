@@ -1,0 +1,112 @@
+source: 578786f3-fae6aced
+review: unreviewed
+title: Motores e relés
+summary: Protege um transístor quando ele comanda algo com uma bobina.
+steps:
+  current-with-momentum:
+    title: Uma corrente que não quer parar
+    body: |-
+      O teu transístor comanda um pequeno motor. Funciona algumas vezes, e depois o transístor avaria-se. O que aconteceu?
+
+      Um motor contém **bobinas** de fio. A corrente numa bobina cria um campo magnético, e esse campo guarda energia. Faz com que a corrente se comporte como um carrinho pesado: depois de começar a rolar, não quer parar.
+
+      Desliga o transístor, e a bobina continua a empurrar. Sem saída, a sua tensão sobe num instante, muitas vezes até **cem volts ou mais**. Isso pode destruir o transístor.
+
+      A solução é um **díodo ao lado da bobina**. No uso normal, bloqueia. No momento em que se desliga, dá à corrente um desvio, até a energia se gastar.
+    image:
+      alt: Um motor está ligado ao positivo de 12 V, em cima, e a um transístor, em baixo. Há um díodo ao lado do motor, com a barra virada para o positivo. Setas curvas mostram a corrente a dar a volta desde a parte de baixo do motor, através do díodo, até à parte de cima.
+      caption: Depois de desligar, a corrente dá a volta através do díodo.
+      labels:
+        +12 V: +12 V
+        M: M
+        Motor: Motor
+        Diode: Díodo
+        Transistor: Transístor
+    variants:
+      experienced:
+        title: Díodos de roda livre
+        body: |-
+          A tensão numa bobina é `V = L × ΔI ÷ Δt`. Se a corrente for interrompida depressa, a tensão sobe até alguma coisa ceder.
+
+          Um **díodo de roda livre** (flyback) em paralelo com a carga, com o cátodo para o positivo, limita a tensão no interruptor a cerca de uma queda de díodo acima da alimentação. O preço é uma descida mais lenta da corrente, por isso um relé desliga um pouco mais tarde. Um díodo Zener em série acelera-a. Para comutação rápida, usa um díodo Schottky ou de recuperação rápida.
+
+  which-need-a-diode:
+    prompt: Quais destes precisam de um díodo ao lado quando são comandados por um transístor?
+    hint: Quais deles contêm uma bobina de fio?
+    explanation: Os motores e os eletroímanes têm bobinas, que continuam a empurrar quando são desligadas. Um LED e uma resistência não guardam energia desta forma.
+    options:
+      motor:
+        text: Um pequeno motor de corrente contínua
+      led:
+        text: Um LED com uma resistência
+        feedback: O que é que nele poderia guardar energia num campo magnético?
+      valve:
+        text: Uma válvula de água aberta por um eletroíman
+
+  diode-direction:
+    prompt: Há um díodo ao lado de um motor. Em que sentido tem de estar?
+    hint: Enquanto o motor funciona, o díodo tem de bloquear.
+    explanation: Com a risca virada para o positivo, o díodo bloqueia no uso normal. Ao contrário, ligaria o positivo quase diretamente ao transístor, e passaria uma corrente muito grande.
+    options:
+      stripe-minus:
+        text: Com a risca virada para o transístor
+        feedback: O que faria o díodo enquanto o motor está a funcionar?
+      stripe-plus:
+        text: Com a risca virada para o positivo
+      no-matter:
+        text: Tanto faz, porque só é preciso por um momento
+        feedback: Pensa no uso normal. Em que sentido não pode passar corrente por ele?
+
+  relays:
+    title: Um interruptor movido por um íman
+    body: |-
+      Alguns circuitos têm de ser comandados sem nenhuma ligação elétrica ao teu sinal. Para isso, existe o **relé**.
+
+      Lá dentro há uma bobina que se torna um íman quando passa corrente, e puxa um contacto de metal até o fechar. Ouve-se o estalido. A bobina e o contacto não se tocam, por isso os dois circuitos ficam **separados**.
+
+      Um relé consegue comandar tanto corrente alternada como contínua. Mas é lento, e os contactos gastam-se. Um transístor não faz barulho, e consegue ligar e desligar milhares de vezes por segundo.
+
+      Normalmente, os chips não conseguem dar corrente suficiente para a bobina. Por isso, um transístor comanda o relé, e o relé comanda o aparelho. E como o relé tem uma bobina, também precisa de um díodo.
+
+      Em aparelhos prontos a usar, os relés comandam muitas vezes a corrente da rede. **Não montes isso por tua conta.** Usa uma tomada inteligente já pronta e certificada.
+    variants:
+      experienced:
+        title: Relés e isolamento
+        body: |-
+          Um relé oferece **isolamento galvânico**, uma resistência de contacto muito baixa, e funciona com AC e DC. Em troca, consome uma corrente constante na bobina, comuta em cerca de 5 a 15 ms, tem ressaltos, e aguenta um número limitado de operações, sobretudo com cargas indutivas.
+
+          Um **relé de estado sólido** comuta sem peças móveis, mas deixa passar um pouco de corrente quando está desligado e aquece quando está ligado. Os circuitos da rede elétrica precisam de componentes adequados, distância suficiente entre pistas, fusíveis e caixas, por isso deixa-os para aparelhos certificados.
+
+  relay-chain:
+    prompt: Um chip liga uma bomba de água através de um relé. Ordena o que acontece.
+    hint: Vai da corrente mais pequena para a maior.
+    explanation: Cada passo comanda uma corrente maior do que o anterior, desde alguns miliamperes no chip até à corrente total da bomba.
+    items:
+      signal:
+        text: O chip envia um sinal ao transístor
+      transistor:
+        text: O transístor deixa passar corrente na bobina
+      magnet:
+        text: A bobina torna-se um íman e fecha o contacto
+      pump:
+        text: A bomba começa a funcionar
+
+  relay-or-transistor:
+    prompt: Queres ligar e desligar uma fita de LED 500 vezes por segundo. O que escolhes?
+    hint: Qual deles não tem peças móveis?
+    explanation: O contacto de um relé é demasiado lento, e depressa se gastaria. Num transístor nada se move, por isso consegue comutar muito depressa.
+    options:
+      transistor:
+        text: Um transístor
+      relay:
+        text: Um relé
+        feedback: O que tem de se mover lá dentro de cada vez?
+      hand-switch:
+        text: Um interruptor manual
+        feedback: Alguém conseguiria carregar nele tão depressa?
+
+  relay-reasons:
+    prompt: Num relé, a corrente do lado do sinal segue para o aparelho que é comandado.
+    hint: O que puxa o contacto até o fechar?
+    explanation: Só o campo magnético atua entre os dois lados. Os circuitos ficam separados, o que é uma das principais razões para usar um relé.
+    feedback: O que une a bobina e o contacto? É um fio?

@@ -1,0 +1,102 @@
+source: ff34ceae-b34aad1c
+review: unreviewed
+title: Quanto consegue comandar?
+summary: Usa o ganho para calcular uma corrente de base e uma resistência adequadas.
+steps:
+  times-a-hundred:
+    title: Cem vezes mais
+    body: |-
+      Uma lâmpada precisa de 200 mA. Quanta corrente tem de entrar na base?
+
+      Depende do **ganho** do transístor. Um ganho de 100 significa que a corrente no coletor pode ser até 100 vezes a corrente da base. Por isso, 200 ÷ 100 = 2 mA chegam à justa.
+
+      Aqui, a palavra «pode» é importante. O transístor só define um **limite**. Se a lâmpada só deixar passar 200 mA, passam 200 mA, por muito mais que metas na base.
+    variants:
+      experienced:
+        title: Ganho de corrente
+        body: |-
+          O **ganho de corrente contínua**, `h_FE` ou β, é `I_C ÷ I_B` enquanto o transístor não está saturado. As folhas de dados dão um intervalo, como 100 a 300, porque varia de peça para peça, e com a corrente e a temperatura.
+
+          Na **saturação**, é a carga que define a corrente do coletor, e `I_C` é menor do que `h_FE × I_B`. É isso que queres num interruptor.
+
+  largest-current:
+    prompt: Um transístor tem um ganho de 150. Entra na sua base uma corrente de 2 mA. Quanta corrente pode deixar passar no coletor?
+    hint: Multiplica a corrente da base pelo ganho.
+    explanation: 2 × 150 = 300 mA. Se o aparelho precisar de menos do que isso, passa menos.
+    text: Pode deixar passar até [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Corrente em miliamperes
+    feedback: O ganho diz quantas vezes maior pode ser a corrente do coletor.
+
+  more-base-current:
+    prompt: Um transístor com um ganho de 100 comanda uma lâmpada que usa 50 mA. A base recebe 1 mA. Aumentas para 2 mA. Quanta corrente passa agora na lâmpada?
+    hint: Quem está a travar a corrente, o transístor ou a lâmpada?
+    explanation: Com 1 mA já podem passar 100 mA, por isso o transístor está totalmente ligado. Agora só a lâmpada decide, e usa 50 mA.
+    options:
+      hundred:
+        text: 100 mA, o dobro de antes
+        feedback: O transístor deixaria passar mais. O que deixa passar a lâmpada?
+      two-hundred:
+        text: 200 mA
+        feedback: Isso é o máximo que o transístor permite. A lâmpada usa assim tanto?
+      fifty:
+        text: Continua a ser cerca de 50 mA
+
+  with-some-extra:
+    title: Sempre com alguma folga
+    body: |-
+      O ganho que vem numa folha de dados não é exato. Dois transístores do mesmo saco podem ser muito diferentes. Se deres à base apenas o suficiente, uma lâmpada pode acender bem e a seguinte só com pouca luz.
+
+      Um transístor só meio aberto também fica **quente**, porque tem tensão e corrente ao mesmo tempo. Por isso, um interruptor deve estar totalmente aberto ou totalmente fechado.
+
+      A solução é dar à base claramente mais do que ela precisa, por exemplo **cinco vezes mais**.
+
+      Uma lâmpada usa 100 mA, e o ganho é 100. O mínimo é 1 mA, por isso escolhes 5 mA. Com um sinal de 5 V, sobram 5 − 0,7 = 4,3 V para a resistência da base, e 4,3 ÷ 0,005 = 860 Ω. Serve um valor normalizado de 820 Ω.
+    variants:
+      experienced:
+        title: Corrente de base com folga
+        body: |-
+          Para um interruptor fiável, escolhe a corrente de base para haver saturação no pior caso. Uma regra comum é um **ganho forçado** de 10 a 20, prometa a folha de dados o que prometer.
+
+          Confirma que a fonte do sinal a consegue fornecer. Muitos pinos de microcontroladores não devem dar mais de 10 a 20 mA, e alguns muito menos. Se a carga precisar de mais, usa um par **Darlington** ou, melhor, um MOSFET.
+
+  order-the-calculation:
+    prompt: Queres encontrar a resistência de base certa. Ordena os passos.
+    hint: De que número depende tudo o resto?
+    explanation: É o aparelho que decide quanto tem de passar. A partir daí, obténs a corrente mínima da base, depois uma segura, e só então a resistência.
+    items:
+      load:
+        text: Descobrir quanta corrente usa o aparelho
+      least:
+        text: Dividi-la pelo ganho para obter a corrente mínima da base
+      extra:
+        text: Multiplicar por cinco, por segurança
+      resistor:
+        text: Usar a lei de Ohm com a tensão que sobra para a resistência
+
+  base-resistor:
+    prompt: Um sinal de 5 V deve enviar 0,002 A para uma base. A base fica com 0,7 V para si.
+    hint: Dividir por 0,002 é o mesmo que multiplicar por 500.
+    explanation: Sobram 5 − 0,7 = 4,3 V, e 4,3 ÷ 0,002 = 2150 Ω. Na prática, usarias 2 kΩ ou 2,2 kΩ.
+    text: A resistência fica com [[volts]] V, por isso precisa de ter [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Tensão na resistência
+      ohms:
+        label: Resistência em ohms
+    feedback: Faz como para a resistência de um LED. Quanto sobra da base?
+
+  hot-transistor:
+    prompt: Uma lâmpada brilha pouco, e o transístor que a comanda fica quente. O que experimentarias primeiro?
+    hint: O transístor está totalmente aberto? O que decide isso?
+    explanation: O transístor está só meio aberto, por isso fica com parte da tensão e transforma-a em calor. Mais corrente na base abre-o por completo.
+    options:
+      smaller-resistor:
+        text: Uma resistência de base menor, se o sinal conseguir dar a corrente a mais
+      larger-resistor:
+        text: Uma resistência de base maior, para o transístor arrefecer
+        feedback: O transístor abriria então mais, ou menos?
+      more-voltage:
+        text: Uma tensão mais alta para a lâmpada
+        feedback: O transístor continuaria meio aberto. O que faria isso ao calor?

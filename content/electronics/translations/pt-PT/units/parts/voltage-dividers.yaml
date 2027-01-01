@@ -1,0 +1,111 @@
+source: c0e78416-3b449a61
+review: unreviewed
+title: Repartir uma tensão
+summary: Calcula como é que resistências em série repartem uma tensão entre si.
+steps:
+  shares-add-up:
+    title: A soma das partes dá o total
+    body: |-
+      Duas resistências em fila estão ligadas a uma pilha de 9 V. Com quanto fica cada uma dos 9 V?
+
+      Pensa numa escada entre dois andares. Seja como for que dividas os degraus, as suas alturas somam a altura total. Da mesma forma, as tensões nos componentes de um percurso **somam a tensão da pilha**.
+
+      Passa a mesma corrente pelas duas resistências, por isso a maior precisa de mais tensão. Com 1000 Ω e 2000 Ω, a segunda fica com o dobro da primeira: 3 V e 6 V.
+    image:
+      alt: Uma pilha de 9 V está ligada a duas resistências em fila. A de cima tem 1000 ohms e 3 V. A de baixo tem 2000 ohms e 6 V.
+      caption: 3 V e 6 V somam 9 V.
+      labels:
+        +: +
+        9 V: 9 V
+        1,000 Ω: 1000 Ω
+        3 V: 3 V
+        2,000 Ω: 2000 Ω
+        6 V: 6 V
+    variants:
+      experienced:
+        title: Lei das malhas de Kirchhoff
+        body: |-
+          As tensões ao longo de um percurso fechado somam zero, por isso as quedas de tensão nos componentes são iguais à tensão da alimentação. É a **lei das malhas**, de Kirchhoff.
+
+          Em série, a corrente é igual em todo o lado, por isso cada tensão é proporcional à sua resistência: `V₂ = V × R₂ ÷ (R₁ + R₂)`. A duas resistências usadas assim chama-se um **divisor de tensão**.
+
+  equal-resistors:
+    prompt: Duas resistências iguais estão ligadas em fila a uma pilha de 6 V. Qual é a tensão em cada uma?
+    hint: Quanto têm de somar as duas tensões?
+    explanation: Resistências iguais ficam com partes iguais, e 3 + 3 = 6 V.
+    options:
+      six:
+        text: 6 V
+        feedback: Nesse caso, as duas somariam 12 V.
+      three:
+        text: 3 V
+      twelve:
+        text: 12 V
+        feedback: Um componente pode ficar com mais do que a pilha dá?
+
+  share-five-volts:
+    prompt: Uma resistência de 1000 Ω e outra de 4000 Ω estão ligadas em fila a 5 V. Qual é a tensão em cada uma?
+    hint: Calcula primeiro a corrente nas duas, usando a resistência total.
+    explanation: O total é 5000 Ω, por isso a corrente é 5 ÷ 5000 = 0,001 A. Isso dá 1 V em 1000 Ω e 4 V em 4000 Ω.
+    text: A resistência de 1000 Ω fica com [[small]] V, e a de 4000 Ω fica com [[large]] V.
+    blanks:
+      small:
+        label: Tensão na resistência de 1000 ohms
+      large:
+        label: Tensão na resistência de 4000 ohms
+    feedback: Confirma duas coisas. As tuas tensões somam 5 V? E uma é quatro vezes a outra?
+
+  turning-a-knob:
+    title: De um botão rotativo a um sensor
+    body: |-
+      O ponto entre as duas resistências é útil. Em relação ao lado negativo da pilha, a sua tensão é a parte da resistência de baixo. Muda uma das resistências, e essa tensão muda. A um circuito que funciona assim chama-se **divisor de tensão**.
+
+      Quando rodas o botão de um rádio antigo, moves um contacto ao longo de uma resistência. Uma parte fica mais comprida e a outra mais curta. É assim que o botão regula o volume.
+
+      Algumas resistências reagem ao mundo. Há um tipo que tem menos resistência com luz forte, e outro quando está calor. Num divisor de tensão, a luz ou o calor tornam-se uma tensão que um chip consegue medir.
+
+      Mas um divisor de tensão não é uma fonte de alimentação. Liga um motor ao ponto do meio, e a corrente dele estraga a repartição.
+    variants:
+      experienced:
+        title: Potenciómetros, sensores e carga
+        body: |-
+          Um **potenciómetro** é uma resistência com um contacto deslizante, ou seja, um divisor ajustável. Uma **fotorresistência** ou um **termístor** num divisor transformam a luz ou a temperatura numa tensão para uma entrada analógica.
+
+          Uma carga em paralelo com a resistência de baixo reduz a resistência efetiva e, por isso, a tensão de saída. Chama-se a isto **efeito de carga**. Como regra prática, a carga deve ter pelo menos dez vezes a resistência de baixo. Para potência a sério, usa um regulador.
+
+  light-sensor:
+    prompt: Um sensor de luz e uma resistência fixa repartem 5 V, com o sensor do lado positivo. A resistência do sensor diminui com luz forte. O que acontece à tensão na resistência fixa quando o sol aparece?
+    hint: Primeiro, pergunta o que acontece à parte do próprio sensor.
+    explanation: O sensor tem menos resistência, por isso fica com uma parte menor dos 5 V. O resto fica na resistência fixa, por isso a sua tensão sobe.
+    options:
+      rises:
+        text: Sobe
+      falls:
+        text: Desce
+        feedback: Qual das duas fica com uma parte menor quando a resistência do sensor diminui?
+      stays:
+        text: Fica igual, porque esta resistência não mudou
+        feedback: As duas repartem 5 V. Se uma parte mudar, o que acontece à outra?
+
+  divider-uses:
+    prompt: Quais destes são bons usos para um divisor de tensão feito com duas resistências?
+    hint: Quais destes só precisam de um sinal, e qual precisa de potência a sério?
+    explanation: Um divisor é bom a dar uma tensão que outra coisa mede ou acompanha. A corrente de um motor estragaria a repartição, e as resistências desperdiçariam muita energia em calor.
+    options:
+      volume:
+        text: Regular o volume com um botão rotativo
+      temperature:
+        text: Transformar a temperatura numa tensão que um chip consegue medir
+      motor:
+        text: Pôr a funcionar um motor de 3 V com uma bateria de 12 V
+        feedback: O motor usa uma corrente grande. O que faz isso à repartição?
+
+  three-in-a-loop:
+    prompt: Três resistências estão ligadas em fila a uma bateria de 12 V. Há 5 V na primeira e 4 V na segunda. Qual é a tensão na terceira?
+    hint: Pensa na escada. Quanta altura falta?
+    explanation: As tensões num percurso somam a da bateria, e 12 − 5 − 4 = 3 V.
+    text: A terceira resistência fica com [[volts]] V.
+    blanks:
+      volts:
+        label: Tensão em volts
+    feedback: Soma as três tensões. Dá a tensão da bateria?

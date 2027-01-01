@@ -1,0 +1,111 @@
+source: d05d3bcb-8dc9e41b
+review: unreviewed
+title: Portas lógicas
+summary: Prevê o que fazem as portas AND, OR e NOT, e escolhe a certa.
+steps:
+  three-gates:
+    title: Circuitos que decidem
+    body: |-
+      Um micro-ondas só pode funcionar se a porta estiver fechada **e** alguém tiver carregado em iniciar. Como é que um circuito verifica isso?
+
+      Usa uma **porta lógica**. Uma porta tem uma ou mais entradas e uma saída, e todas são 1 ou 0. Há três tipos básicos, com nomes em inglês.
+
+      **AND** («e») só dá 1 se as duas entradas forem 1.
+
+      **OR** («ou») dá 1 se pelo menos uma entrada for 1. Também podem ser as duas.
+
+      **NOT** («não») tem uma entrada e inverte-a. Faz 1 de 0, e 0 de 1.
+
+      Por dentro, as portas são feitas de transístores que se comandam uns aos outros.
+    image:
+      alt: Três símbolos. A porta AND tem as costas direitas e a frente redonda. A porta OR tem as costas curvas e a frente pontiaguda. A porta NOT é um triângulo com um pequeno círculo na ponta. AND dá 1 se as duas entradas forem 1, OR se alguma for 1, e NOT se a sua entrada for 0.
+      caption: As entradas estão à esquerda, e a saída está à direita.
+      labels:
+        AND: AND
+        OR: OR
+        NOT: NOT
+        1 if both are 1: 1 se ambas 1
+        1 if any is 1: 1 se alguma 1
+        1 if it's 0: 1 se é 0
+    variants:
+      experienced:
+        title: Portas básicas e álgebra de Boole
+        body: |-
+          As portas realizam funções booleanas. AND escreve-se `A · B`, OR é `A + B`, e NOT é uma barra por cima da letra. Se conheces uma linguagem de programação, são `&&`, `||` e `!`.
+
+          As formas do desenho são as tradicionais americanas. Os símbolos IEC são retângulos marcados com `&` para AND, `≥1` para OR e `1` para NOT. Nas duas famílias, um pequeno círculo representa uma inversão.
+
+  match-the-gate:
+    prompt: Liga cada porta à situação em que a sua saída é 1.
+    hint: Lembra-te do que os nomes querem dizer em português, «e», «ou» e «não».
+    explanation: Os nomes dizem o que as portas fazem. AND quer uma entrada e a outra, OR quer uma ou a outra, e NOT dá o que a entrada não é.
+    pairs:
+      and:
+        left: AND
+        right: Quando as duas entradas são 1
+      or:
+        left: OR
+        right: Quando pelo menos uma entrada é 1
+      not:
+        left: NOT
+        right: Quando a sua entrada é 0
+
+  or-with-both:
+    prompt: Se as duas entradas de uma porta OR forem 1, a saída é 0.
+    hint: A regra diz «pelo menos uma».
+    explanation: Uma porta OR precisa de pelo menos uma entrada que seja 1, e duas são mais do que suficientes.
+    feedback: Qual é o mínimo que uma porta OR pede? É o que acontece aqui?
+
+  every-case:
+    title: Escrever todos os casos
+    body: |-
+      Como podes ter a certeza do que faz um circuito? Com sinais digitais, podes simplesmente **experimentar tudo**. Duas entradas só têm quatro combinações: 0 e 0, 0 e 1, 1 e 0, 1 e 1.
+
+      A uma lista de todas as combinações com as suas saídas chama-se **tabela de verdade**. Para AND, as saídas são 0, 0, 0, 1. Para OR, são 0, 1, 1, 1.
+
+      Cada entrada a mais duplica o número de combinações. Três entradas têm oito, e quatro têm dezasseis.
+
+      As portas podem seguir-se umas às outras. Nesse caso, trabalhas da esquerda para a direita, e anotas o valor em cada fio. Um pequeno círculo numa entrada ou saída significa NOT.
+    variants:
+      experienced:
+        title: Tabelas de verdade
+        body: |-
+          Uma função de `n` entradas tem `2ⁿ` linhas na sua **tabela de verdade**, e fica assim completamente especificada. Dois circuitos com a mesma tabela de verdade são logicamente equivalentes, seja o que for que têm dentro.
+
+          Qualquer tabela pode ser transformada em portas. Para cada linha com saída 1, faz o AND das entradas, invertidas onde são 0, e junta tudo com um OR. Esta **soma de produtos** está correta, mas raramente é a solução mais pequena.
+
+  count-combinations:
+    prompt: Um circuito tem 5 entradas. Quantas linhas tem a sua tabela de verdade?
+    hint: Começa em dois para uma entrada, e duplica por cada entrada a mais.
+    explanation: Cada entrada duplica o número, por isso é 2, 4, 8, 16, 32.
+    text: Tem [[rows]] linhas.
+    blanks:
+      rows:
+        label: Número de linhas
+    feedback: Quatro entradas têm dezasseis combinações. O que faz mais uma entrada a esse número?
+
+  follow-the-values:
+    prompt: A entrada A é 1 e a entrada B é 0. B passa primeiro por uma porta NOT. Depois, a saída dela e A entram numa porta AND.
+    hint: Escreve o valor em cada fio antes de continuares.
+    explanation: NOT transforma 0 em 1. Agora as duas entradas da porta AND são 1, por isso a saída também é 1.
+    text: A porta NOT dá [[first]], e a porta AND dá [[second]].
+    blanks:
+      first:
+        label: Saída da porta NOT
+      second:
+        label: Saída da porta AND
+    feedback: Vai passo a passo. O que faz a porta NOT ao 0? Depois, olha para as duas entradas da porta AND.
+
+  car-warning:
+    prompt: Um carro deve apitar quando o motor está ligado e o cinto de segurança não está posto. Um sinal é 1 quando o motor está ligado, e outro é 1 quando o cinto está posto. De que portas precisas?
+    hint: Diz a condição em voz alta, e procura os «e», «ou» e «não».
+    explanation: O apito precisa de «motor ligado» e «cinto não posto». A porta NOT inverte o sinal do cinto, e a porta AND verifica os dois.
+    options:
+      just-and:
+        text: Uma porta AND para os dois sinais
+        feedback: Quando apitaria então? Pensa num condutor que faz tudo bem.
+      not-and:
+        text: Uma porta NOT para o cinto, e depois uma porta AND
+      not-or:
+        text: Uma porta NOT para o cinto, e depois uma porta OR
+        feedback: O carro também apitaria estacionado, sem ninguém lá dentro?

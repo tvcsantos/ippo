@@ -1,0 +1,102 @@
+source: 9349f863-14b39deb
+review: unreviewed
+title: Díodos
+summary: Prevê quando é que um díodo deixa passar a corrente, e para que serve.
+steps:
+  one-way:
+    title: Uma rua de sentido único
+    body: |-
+      Alguns componentes ficariam danificados se alguém pusesse a pilha ao contrário. Como se evita isso?
+
+      Acrescentas um **díodo**. Deixa passar a corrente num sentido e bloqueia-a no outro. O símbolo ajuda-te a lembrar: o triângulo é uma seta que mostra o caminho, e a barra é uma parede para o que vier no sentido contrário.
+
+      Num díodo verdadeiro, uma **risca** marca a ponta da barra.
+    image:
+      alt: Dois díodos com a corrente a vir da esquerda. O triângulo do primeiro díodo aponta para a direita, e a corrente continua. O segundo aponta para a esquerda, com a barra virada para a corrente, e não passa nada.
+      caption: O triângulo aponta o caminho.
+      labels:
+        Lets the current through: Deixa passar a corrente
+        Blocks the current: Bloqueia a corrente
+    variants:
+      experienced:
+        title: Ânodo, cátodo e polarização
+        body: |-
+          Um **díodo** conduz quando o seu **ânodo** é positivo em relação ao **cátodo**, o que se chama polarização direta. Em polarização inversa, só passa uma minúscula corrente de fuga. A risca marca o cátodo, a barra do símbolo.
+
+          O bloqueio tem um limite. Acima da tensão inversa máxima, um díodo normal entra em disrupção e pode ficar destruído. Um **díodo Zener** é feito para fazer isto em segurança a uma certa tensão.
+
+  which-end:
+    prompt: Um díodo tem uma risca numa das pontas. Que ponta tem de estar do lado positivo para a corrente passar?
+    hint: A corrente vem do positivo, segue a seta e vai em direção à barra.
+    explanation: A corrente entra pelo triângulo e sai pela barra. A risca marca a barra, por isso fica do lado negativo.
+    options:
+      stripe:
+        text: A ponta com a risca
+        feedback: A risca representa a barra do símbolo. De que lado da barra começa a seta?
+      other:
+        text: A ponta sem a risca
+      either:
+        text: Tanto faz
+        feedback: Isso é verdade para uma resistência. O que tem um díodo de especial?
+
+  reversed-battery:
+    prompt: Um brinquedo tem um díodo no fio que vem do polo positivo da pilha, com a seta a apontar para dentro do brinquedo. O que acontece se uma criança puser a pilha ao contrário?
+    hint: Em que sentido quereria agora a corrente atravessar o díodo?
+    explanation: A corrente teria de ir contra a seta, por isso o díodo bloqueia-a. O brinquedo simplesmente não funciona até se virar a pilha.
+    options:
+      nothing-flows:
+        text: Não passa corrente, e o brinquedo está seguro
+      runs-backwards:
+        text: O motor do brinquedo gira ao contrário
+        feedback: Para isso, a corrente teria de atravessar o díodo contra a seta.
+      diode-turns:
+        text: O díodo adapta-se, e o brinquedo funciona normalmente
+        feedback: O díodo não consegue virar-se. O que faz à corrente que vem do lado errado?
+
+  small-toll:
+    title: Cobra uma pequena portagem
+    body: |-
+      Um díodo não é um fio perfeito, mesmo no sentido certo. Precisa de um pequeno empurrão antes de abrir. Um díodo normal fica com cerca de **0,7 V** para si, quase sem depender da corrente.
+
+      Com uma alimentação de 5 V, sobram 5 − 0,7 = 4,3 V para o resto do circuito.
+
+      Depois de abrir, um díodo quase não limita a corrente. Por isso, outra coisa tem de o fazer, como uma resistência ou o aparelho a seguir.
+
+      Os díodos também transformam corrente alternada em contínua. Um díodo só deixa passar metade de cada onda. Quatro, bem dispostos, conseguem usar as duas metades. Encontras um grupo assim em muitas fontes de alimentação.
+    variants:
+      experienced:
+        title: Tensão direta e retificadores
+        body: |-
+          A **tensão direta** de um díodo de silício é de cerca de 0,6 a 0,7 V com correntes pequenas, e pode chegar a 1 V ou mais com correntes altas. Um **díodo Schottky** só perde cerca de 0,2 a 0,4 V, o que desperdiça menos em circuitos com pilhas. A corrente cresce exponencialmente com a tensão, por isso um díodo nunca a limita.
+
+          Um díodo faz um **retificador** de meia onda. Quatro em **ponte** usam as duas meias ondas, mas a corrente passa sempre por dois deles, por isso perdem-se cerca de 1,4 V.
+
+  what-remains:
+    prompt: Um circuito é alimentado com 9 V através de um díodo normal, que fica com 0,7 V. Quanta tensão sobra para o circuito?
+    hint: Subtrai o que o díodo guarda para si.
+    explanation: As tensões num percurso somam-se, por isso sobram 9 − 0,7 = 8,3 V.
+    text: O circuito recebe [[volts]] V.
+    blanks:
+      volts:
+        label: Tensão em volts
+    feedback: O díodo tira primeiro a sua parte. Quanto têm de somar os dois?
+
+  diode-as-limiter:
+    prompt: Um díodo ligado diretamente a uma alimentação forte de 9 V, no sentido em que conduz, limita a corrente sozinho.
+    hint: O que faria uma resistência que um díodo não faz?
+    explanation: Um díodo aberto quase não trava a corrente. Sem uma resistência ou outro componente no percurso, a corrente torna-se muito grande e destrói o díodo.
+    feedback: O díodo fica com cerca de 0,7 V. O que trava o resto?
+
+  ac-through-a-diode:
+    prompt: Ligas uma pequena fonte de corrente alternada a uma lâmpada através de um díodo. O que recebe a lâmpada?
+    hint: Imagina a onda, e corta tudo o que circula contra a seta.
+    explanation: O díodo bloqueia uma em cada duas metades da onda. O que sobra circula sempre no mesmo sentido, mas vem em impulsos com intervalos entre eles.
+    options:
+      smooth-dc:
+        text: Corrente contínua estável, como a de uma pilha
+        feedback: O que acontece durante a metade da onda que é bloqueada?
+      full-ac:
+        text: A corrente alternada completa, só com menos 0,7 V
+        feedback: A corrente atravessa o díodo nos dois sentidos?
+      pulses:
+        text: Impulsos que vão todos no mesmo sentido

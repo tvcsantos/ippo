@@ -1,0 +1,70 @@
+source: 39977a72-e5dff829
+name: Noções básicas de eletrónica
+summary: O que fazem os componentes de uma placa de circuitos. Se os volts e os amperes são novidade para ti, aprende primeiro sobre eletricidade.
+
+concepts:
+  schematics:
+    name: Esquemas de circuitos
+    summary: Um esquema mostra o que está ligado a quê, com um símbolo para cada componente.
+  resistors:
+    name: Resistências
+    summary: Uma resistência limita a corrente. Em série, os valores somam-se.
+  voltage-dividers:
+    name: Divisores de tensão
+    summary: As resistências em série repartem a tensão na proporção do seu valor.
+  diodes:
+    name: Díodos
+    summary: Um díodo só deixa passar a corrente num sentido.
+  leds:
+    name: LED
+    summary: Um LED é um díodo que dá luz, e precisa de alguma coisa que limite a sua corrente.
+  capacitors:
+    name: Condensadores
+    summary: Um condensador guarda um pouco de carga, e enche-se ou esvazia-se ao longo do tempo.
+  transistors:
+    name: Transístores
+    summary: Um transístor permite que um sinal pequeno comande uma corrente muito maior.
+  transistor-gain:
+    name: Ganho do transístor
+    summary: O ganho diz quantas vezes a corrente comandada pode ser maior do que a corrente da base.
+  mosfets:
+    name: MOSFET
+    summary: Um MOSFET é comandado por uma tensão na sua porta, e quase não precisa de corrente constante para isso.
+  coils:
+    name: Comandar motores e relés
+    summary: Uma bobina cria uma tensão alta quando é desligada, por isso precisa de um díodo ao lado.
+  pull-resistors:
+    name: Resistências de pull-up e pull-down
+    summary: Dão um nível claro a uma entrada enquanto não há mais nada ligado a ela.
+  pwm:
+    name: Regular a luz com impulsos
+    summary: Ligar e desligar rapidamente controla a potência média, e desperdiça pouco.
+  digital-levels:
+    name: Níveis digitais
+    summary: Os circuitos digitais só conhecem alto e baixo, por isso as pequenas perturbações não importam.
+  logic-gates:
+    name: Portas lógicas
+    summary: As portas AND, OR e NOT transformam entradas altas e baixas numa só saída.
+  combined-gates:
+    name: Combinar portas
+    summary: As portas NAND, NOR e XOR constroem-se a partir de outras, e só com NAND é possível construí-las todas.
+  binary-numbers:
+    name: Números binários
+    summary: Num número binário, cada posição vale o dobro da que está à sua direita.
+  binary-adding:
+    name: Somar com portas
+    summary: Uma porta XOR dá a soma de dois bits, e uma porta AND dá o transporte.
+  memory:
+    name: Memória e relógios
+    summary: Um flip-flop guarda um bit, e só aceita um novo no instante marcado por um relógio.
+
+units:
+  parts:
+    title: Componentes e circuitos
+    summary: Lê um esquema, e conhece os componentes que existem em quase todos os aparelhos.
+  switching:
+    title: Transístores e comutação
+    summary: Comanda lâmpadas e motores com um sinal minúsculo, e lê um botão de forma fiável.
+  logic:
+    title: Lógica digital
+    summary: Vê como interruptores que só estão ligados ou desligados conseguem decidir, calcular e memorizar.

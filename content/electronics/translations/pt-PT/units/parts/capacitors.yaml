@@ -1,0 +1,114 @@
+source: 9d6a7ca1-abaa956d
+review: unreviewed
+title: Condensadores
+summary: Explica como é que um condensador guarda carga, e para que serve isso.
+steps:
+  a-small-tank:
+    title: Um pequeno depósito de carga
+    body: |-
+      Quando desligas alguns carregadores da tomada, a luz deles ainda fica acesa por um momento. De onde vem essa energia?
+
+      Vem de um **condensador**. Lá dentro há duas folhas de metal, muito próximas, mas sem se tocarem. Liga uma pilha, e a carga acumula-se nelas: positiva de um lado, negativa do outro. O condensador fica com ela quando retiras a pilha.
+
+      Ao início enche-se depressa, e depois cada vez mais devagar, até ter a mesma tensão da pilha. A partir daí, deixa de passar corrente.
+
+      O seu tamanho, a **capacidade**, mede-se em **farads**. Um farad é muito, por isso vais ver muitas vezes microfarads, com o símbolo µF. É um milionésimo de farad.
+    image:
+      alt: Um gráfico ao longo do tempo. A tensão do condensador sobe a pique ao início, e depois cada vez mais devagar, até quase chegar a uma linha tracejada, a tensão da pilha.
+      caption: Depressa ao início, e depois cada vez mais devagar.
+      labels:
+        Voltage of the battery: Tensão da pilha
+        Voltage of the capacitor: Tensão do condensador
+        Time →: Tempo →
+    variants:
+      experienced:
+        title: Carga, tensão e energia
+        body: |-
+          Um **condensador** tem dois condutores com um isolante, o **dielétrico**, entre eles. A sua carga é `Q = C × V`, e a sua energia `½ × C × V²`. Os valores típicos vão de picofarads a milhares de microfarads.
+
+          A carga através de uma resistência segue uma curva exponencial. Comparado com uma bateria do mesmo tamanho, um condensador guarda muito menos energia, mas consegue recebê-la e dá-la muito mais depressa.
+
+  full-capacitor:
+    prompt: Um condensador está ligado a uma pilha de 9 V há muito tempo. O que é verdade?
+    hint: Quando é que um depósito para de encher?
+    explanation: Enche-se até a sua tensão igualar a da pilha. Depois, nada empurra mais carga para dentro dele, e o espaço entre as folhas impede qualquer corrente constante.
+    options:
+      keeps-flowing:
+        text: A corrente continua a passar por ele, como por um fio
+        feedback: As duas folhas de metal tocam-se?
+      full:
+        text: Tem 9 V, e praticamente já não passa corrente
+      empty:
+        text: Gastou a carga, e está outra vez vazio
+        feedback: Para onde teria ido a carga, se a pilha continua ligada?
+
+  fill-over-time:
+    prompt: Um condensador vazio é ligado a uma pilha através de uma resistência. Ordena o que acontece.
+    hint: Quando é maior a diferença entre a pilha e o condensador?
+    explanation: No início, o condensador vazio não se opõe à tensão da pilha. À medida que a sua tensão sobe, sobra menos para empurrar a carga, por isso a corrente vai desaparecendo.
+    items:
+      large-current:
+        text: A corrente está no máximo
+      slower:
+        text: A tensão do condensador sobe, e a corrente diminui
+      equal:
+        text: O condensador tem quase a tensão da pilha
+      disconnect:
+        text: Retira-se a pilha, e o condensador mantém a carga durante algum tempo
+
+  timing-and-smoothing:
+    title: Atrasar e suavizar
+    body: |-
+      Quanto tempo demora a encher? Depende do condensador e da resistência que tem antes dele. Multiplica os dois:
+
+      **ohms × farads = segundos**
+
+      Com 10 000 Ω e 100 µF, que são 0,0001 F, é 1 segundo. Ao fim deste tempo, o condensador está cheio a cerca de dois terços. Ao fim de cinco vezes esse tempo, está praticamente cheio. Os circuitos usam isto para fazer piscar uma luz ou para esperar um momento.
+
+      Os condensadores também **suavizam** uma tensão. Quando ela desce por um instante, o condensador dá alguma da sua carga e preenche a falha. É assim que uma fonte de alimentação transforma impulsos em corrente contínua estável.
+
+      Tem cuidado: alguns condensadores têm um lado positivo e um negativo, e podem rebentar se os trocares. E os dos aparelhos de tomada podem dar-te um choque perigoso muito depois de os desligares.
+    variants:
+      experienced:
+        title: Constantes de tempo, filtragem e bloqueio de DC
+        body: |-
+          `τ = R × C` é a **constante de tempo**. Ao fim de um τ, o condensador chegou a cerca de 63% da tensão final, e ao fim de cinco a mais de 99%.
+
+          Os condensadores grandes suavizam as alimentações, e os pequenos, de cerca de 100 nF, ficam ao lado de cada chip, para fornecer picos curtos de corrente. Um condensador bloqueia a corrente contínua estável, mas deixa passar as variações, o que se usa para transmitir um sinal de som sem a sua componente contínua. Os condensadores **eletrolíticos** têm polaridade, e avariam-se se forem ligados ao contrário ou acima da sua tensão máxima.
+
+  how-long:
+    prompt: Um condensador de 0,001 F é carregado através de uma resistência de 2000 Ω. Quanto tempo demora até estar cheio a cerca de dois terços?
+    hint: Ohms e farads, juntos, dão segundos.
+    explanation: 2000 × 0,001 = 2 segundos. Está praticamente cheio ao fim de cinco vezes esse tempo, cerca de 10 segundos.
+    text: Demora cerca de [[seconds]] segundos.
+    blanks:
+      seconds:
+        label: Tempo em segundos
+    feedback: Que dois valores determinam o tempo, e como os combinas?
+
+  blink-slower:
+    prompt: Um circuito faz piscar uma luz, e a velocidade depende da rapidez com que um condensador se enche através de uma resistência. Que mudanças o fazem piscar mais devagar?
+    hint: Pensa em encher um depósito através de um cano.
+    explanation: Um depósito maior demora mais tempo a encher, e um cano mais estreito também. O tempo é a resistência multiplicada pela capacidade.
+    options:
+      larger-resistor:
+        text: Uma resistência maior
+      larger-capacitor:
+        text: Um condensador maior
+      smaller-capacitor:
+        text: Um condensador mais pequeno
+        feedback: Um depósito mais pequeno demora mais tempo a encher, ou menos?
+
+  smooth-the-pulses:
+    prompt: Uma fonte de alimentação dá impulsos com pequenos intervalos entre eles. Há um condensador grande ligado à sua saída, lado a lado com o aparelho. O que faz ele durante um intervalo?
+    hint: O que acumulou o condensador durante o impulso?
+    explanation: Enche-se durante cada impulso e devolve carga nos intervalos. Assim, a tensão só desce um pouco, e não cai até zero.
+    options:
+      blocks:
+        text: Bloqueia a corrente, para o aparelho descansar
+        feedback: O condensador encheu-se durante o impulso. O que pode fazer com essa carga?
+      stores:
+        text: Recebe carga do aparelho
+        feedback: Qual dos dois tem carga guardada nesse momento?
+      feeds:
+        text: Alimenta o aparelho com a carga do último impulso

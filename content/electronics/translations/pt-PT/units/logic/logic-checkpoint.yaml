@@ -1,0 +1,102 @@
+source: 7b701059-4ca44116
+review: unreviewed
+title: Teste da unidade 3
+summary: Usa níveis, portas, números binários e memória para resolver problemas novos.
+steps:
+  which-building-block:
+    prompt: Liga cada tarefa ao componente que a faz.
+    hint: Qual destes ouve um relógio?
+    explanation: As portas decidem, os somadores são portas combinadas, e um flip-flop memoriza.
+    pairs:
+      compare:
+        left: Notar que dois bits são diferentes
+        right: Porta XOR
+      both:
+        left: Verificar que duas condições são ambas verdadeiras
+        right: Porta AND
+      store:
+        left: Manter um bit até ao próximo toque do relógio
+        right: Flip-flop
+      add:
+        left: Somar dois bits e um transporte
+        right: Somador completo
+
+  heating-rule:
+    prompt: Um aquecedor deve funcionar se estiver frio e nenhuma janela estiver aberta. Os sinais são «frio» e «janela aberta», e cada um é 1 quando é verdade. Que circuito está certo?
+    hint: Diz a regra em voz alta, e substitui as palavras uma a uma.
+    explanation: As duas condições têm de ser verdade ao mesmo tempo, por isso é um AND. A segunda é «nenhuma janela está aberta», o que precisa de um NOT.
+    options:
+      or:
+        text: Frio OR (NOT janela aberta)
+        feedback: Também aqueceria num dia quente com as janelas todas fechadas?
+      not-cold:
+        text: (NOT frio) AND janela aberta
+        feedback: Experimenta um dia frio com as janelas fechadas. Qual é o resultado?
+      and-not:
+        text: Frio AND (NOT janela aberta)
+
+  nand-then-not:
+    prompt: Entram 1 e 1 numa porta NAND. A saída dela vai às duas entradas de uma segunda porta NAND.
+    hint: A segunda porta apenas inverte o primeiro resultado.
+    explanation: A primeira dá 0, e a segunda transforma-o em 1. Uma NAND que volta a ser invertida é um AND.
+    text: A primeira porta dá [[first]], e a segunda dá [[second]]. Juntas, funcionam como uma porta [[name]].
+    blanks:
+      first:
+        label: Saída da primeira porta
+      second:
+        label: Saída da segunda porta
+      name:
+        label: Nome da porta que formam
+        accept:
+          - AND
+    feedback: Trata de uma porta de cada vez. O que faz uma NAND se as suas duas entradas forem o mesmo sinal?
+
+  enough-bits:
+    prompt: Um elevador tem 20 pisos, e cada um precisa do seu próprio número binário. De quantos bits precisas, no mínimo?
+    hint: Duplica a partir de 2 até chegares a 20 ou mais.
+    explanation: Quatro bits só têm 16 valores, e cinco têm 32. Por isso são precisos cinco, e alguns valores ficam por usar.
+    text: Precisas de pelo menos [[bits]] bits.
+    blanks:
+      bits:
+        label: Número de bits
+    feedback: Quantos valores tem o teu número de bits? Chega para 20, e um bit a menos também chegaria?
+
+  add-two-numbers:
+    prompt: Soma os números binários `110` e `011`.
+    hint: Vai da direita para a esquerda. A primeira posição não tem transporte.
+    explanation: A partir da direita, 0 + 1 = 1, depois 1 + 1 = 0 com transporte 1, e depois 1 + 0 + 1 = 0 com transporte 1. Dá `1001`, e 6 + 3 = 9.
+    text: Em binário, o resultado é [[bits]]. Como número normal, é [[number]].
+    blanks:
+      bits:
+        label: Resultado em binário
+      number:
+        label: Número normal
+    feedback: Lê primeiro os dois números. Depois, confirma se o teu resultado binário tem o mesmo valor que a soma deles.
+
+  missed-input:
+    prompt: Um flip-flop recebe um sinal a cada toque do relógio. Está bem ligado, mas guarda 1 nuns toques e 0 noutros, embora o sinal se mantenha em 2,4 V. O chip precisa de 3,5 V para alto e de 1,5 V para baixo. Qual é a razão?
+    hint: Compara a tensão com os dois limites.
+    explanation: 2,4 V está entre os limites, onde o chip pode ler qualquer um dos valores. O sinal tem de ser levado claramente acima de 3,5 V ou abaixo de 1,5 V.
+    options:
+      clock:
+        text: O relógio é demasiado lento
+        feedback: O sinal não muda. Um relógio mais rápido lê-lo-ia com mais clareza?
+      undefined:
+        text: A tensão não é alta nem baixa
+      forgets:
+        text: O flip-flop esquece o seu bit entre dois toques
+        feedback: O que faz um flip-flop entre dois toques, enquanto tiver energia?
+
+  press-to-count:
+    prompt: Um contador mostra quantas vezes se carregou num botão. Ordena o que acontece depois de um toque no botão.
+    hint: Que parte precisa do resultado de outra antes de poder começar?
+    explanation: O toque dá um nível claro, o somador prepara o número seguinte, e o relógio decide quando é guardado. Este ciclo de calcular e guardar é o coração de todos os computadores.
+    items:
+      level:
+        text: A entrada muda para um nível claro
+      add:
+        text: Um somador calcula o número antigo mais um
+      store:
+        text: No toque seguinte do relógio, os flip-flops guardam o novo número
+      show:
+        text: O ecrã mostra o número guardado

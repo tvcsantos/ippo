@@ -1,0 +1,114 @@
+source: 4ab0d6ba-25c4dcde
+review: unreviewed
+title: Portas que somam
+summary: Acompanha a forma como algumas portas somam dois números binários.
+steps:
+  one-plus-one:
+    title: Um mais um
+    body: |-
+      Como é que as portas conseguem calcular? Começa pela soma mais pequena que existe, a de dois bits.
+
+      0 + 0 = 0, e 0 + 1 = 1. Mas 1 + 1 = 2, que é `10` em binário. Escreves 0 e **transportas** 1 para a posição seguinte, como no «e vai um» quando somas 7 e 5 no papel.
+
+      Portanto, há dois resultados, a **soma** e o **transporte**. Repara em quando cada um é 1.
+
+      A soma é 1 se os dois bits forem diferentes. É o que faz uma porta XOR. O transporte só é 1 se os dois bits forem 1. Isso é uma porta AND.
+
+      Duas portas, e tens um circuito que soma. Chama-se **meio somador**.
+    image:
+      alt: Duas entradas, A e B, vão ambas a uma porta XOR e a uma porta AND. A porta XOR dá a soma, e a porta AND dá o transporte.
+      caption: As duas portas recebem os mesmos dois bits.
+      labels:
+        A: A
+        B: B
+        XOR: XOR
+        AND: AND
+        Sum: Soma
+        Carry: Transp.
+    variants:
+      experienced:
+        title: O meio somador
+        body: |-
+          Um **meio somador** calcula `soma = A XOR B` e `transporte = A AND B`. É «meio» porque não tem entrada para um transporte da posição anterior.
+
+          Vale a pena fixar o padrão: XOR é a soma sem transporte, ou a soma módulo 2. É por isso que também aparece em somas de verificação, na correção de erros e na encriptação.
+
+  sum-and-carry:
+    prompt: As duas entradas de um meio somador são 1.
+    hint: A porta XOR dá a soma. As suas entradas são diferentes?
+    explanation: 1 + 1 é `10` em binário. O 0 é a soma nesta posição, e o 1 é transportado para a seguinte.
+    text: A soma é [[sum]], e o transporte é [[carry]].
+    blanks:
+      sum:
+        label: Soma
+      carry:
+        label: Transporte
+    feedback: Escreve 2 como número binário. Que algarismo vai para a posição seguinte?
+
+  which-gate-for-carry:
+    prompt: Porque é que o transporte vem de uma porta AND?
+    hint: Qual das quatro somas possíveis não cabe num só algarismo?
+    explanation: Só 1 + 1 é demasiado grande para um algarismo binário. Para isso, os dois bits têm de ser 1, e uma porta AND verifica exatamente isso.
+    options:
+      different:
+        text: Porque há transporte se os bits forem diferentes
+        feedback: Experimenta 0 + 1. É preciso transportar alguma coisa?
+      any:
+        text: Porque há transporte se pelo menos um bit for 1
+        feedback: Experimenta 1 + 0. O resultado cabe numa posição?
+      both:
+        text: Porque só há transporte se os dois bits forem 1
+
+  chain-of-adders:
+    title: Posição a posição
+    body: |-
+      Os números maiores têm mais posições. A partir da segunda, há **três** bits para somar: um de cada número, e o transporte da posição anterior.
+
+      A um circuito para três bits chama-se **somador completo**. Podes construí-lo com dois meios somadores e uma porta OR. O primeiro soma os dois bits, o segundo soma o transporte. Se algum deles tiver um transporte, este segue para a posição seguinte.
+
+      Põe oito destes em fila, cada um a passar o transporte ao seguinte, e consegues somar dois bytes.
+
+      Experimenta com 3 + 1, ou seja, `11` + `01`. À direita, 1 + 1 dá 0, transporte 1. Na posição seguinte, 1 + 0 e o transporte dão 0, outra vez com transporte 1. O resultado é `100`, que é 4.
+    variants:
+      experienced:
+        title: Somadores completos e cadeias de transporte
+        body: |-
+          Um **somador completo** calcula `soma = A XOR B XOR C_in`, e o seu transporte é 1 quando pelo menos duas das três entradas o são. Em cadeia, formam um **somador com propagação de transporte** (ripple-carry). O seu atraso cresce com o número de bits, porque a última posição pode ter de esperar pela primeira.
+
+          Os processadores rápidos usam somadores **carry-lookahead** ou de prefixo, que calculam os transportes em paralelo. Para subtrair, inverte todos os bits do segundo número e põe o primeiro transporte a 1. É o complemento para dois a funcionar.
+
+  full-adder-ones:
+    prompt: Um somador completo recebe três bits, e todos são 1.
+    hint: Três, em binário, tem dois algarismos.
+    explanation: 1 + 1 + 1 = 3, que é `11` em binário. Por isso, esta posição fica com um 1, e outro 1 é transportado.
+    text: A soma é [[sum]], e o transporte é [[carry]].
+    blanks:
+      sum:
+        label: Soma
+      carry:
+        label: Transporte
+    feedback: Soma os três bits como números normais. Como escreves o resultado em binário?
+
+  order-of-adding:
+    prompt: Um circuito soma os números binários `01` e `11`. Ordena os passos.
+    hint: Por onde começas quando somas números no papel?
+    explanation: Cada posição precisa do transporte da posição à sua direita, por isso o circuito começa aí. O último transporte torna-se o primeiro algarismo de `100`.
+    items:
+      first:
+        text: Somar os dois bits mais à direita
+      carry:
+        text: Passar o transporte para a posição seguinte
+      second:
+        text: Somar os dois bits seguintes e o transporte
+      last:
+        text: Escrever o último transporte à frente do resultado
+
+  add-binary:
+    prompt: Soma os números binários `101` e `011`. Dá o resultado em binário.
+    hint: Vai da direita para a esquerda. Há transporte em todas as posições.
+    explanation: Cada posição dá 0 e transporta 1, por isso o resultado é `1000`. Em números normais, é 5 + 3 = 8.
+    text: O resultado é [[bits]].
+    blanks:
+      bits:
+        label: Resultado em binário
+    feedback: Confirma com números normais. Quais são os dois números, e o teu resultado corresponde à soma deles?

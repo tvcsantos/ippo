@@ -1,0 +1,104 @@
+source: 49d3e957-c5f45c77
+review: unreviewed
+title: Teste da unidade 1
+summary: Usa em conjunto todos os componentes desta unidade em alguns circuitos novos.
+steps:
+  which-part:
+    prompt: Liga cada tarefa ao componente que a faz.
+    hint: Que componente guarda alguma coisa, e qual só funciona num sentido?
+    explanation: Uma resistência limita, um díodo impõe o sentido, um LED brilha e um condensador guarda.
+    pairs:
+      resistor:
+        left: Manter uma corrente pequena
+        right: Resistência
+      diode:
+        left: Bloquear a corrente de uma pilha posta ao contrário
+        right: Díodo
+      led:
+        left: Mostrar que um aparelho está ligado
+        right: LED
+      capacitor:
+        left: Preencher uma pequena falha na alimentação
+        right: Condensador
+
+  works-both-ways:
+    prompt: Quais destes funcionam da mesma forma seja qual for o sentido em que os ligas?
+    hint: Quais deles têm uma marca para o positivo ou o negativo?
+    explanation: Uma resistência e um interruptor não têm lado positivo nem negativo. Os díodos e os LED só funcionam num sentido.
+    options:
+      resistor:
+        text: Uma resistência
+      led:
+        text: Um LED
+        feedback: Porque é que um LED tem uma perna mais comprida?
+      switch:
+        text: Um simples interruptor de ligar e desligar
+      diode:
+        text: Um díodo
+        feedback: O que te diz a risca que ele tem?
+
+  total-and-current:
+    prompt: Uma pilha de 9 V está ligada a resistências de 200 Ω e 250 Ω em fila. Calcula a resistência total e a corrente.
+    hint: Há 1000 mA em 1 A.
+    explanation: 200 + 250 = 450 Ω, e 9 ÷ 450 = 0,02 A, que são 20 mA.
+    text: O total é de [[ohms]] Ω, por isso a corrente é de [[milliamps]] mA.
+    blanks:
+      ohms:
+        label: Resistência total em ohms
+      milliamps:
+        label: Corrente em miliamperes
+    feedback: Descobre primeiro o total. Depois, divide os volts por ele, e converte os amperes em miliamperes.
+
+  dead-indicator:
+    prompt: Num esquema, uma alimentação de 5 V, uma resistência de 330 Ω e um LED vermelho formam um só percurso. O triângulo do LED aponta para o lado positivo da alimentação. O que vais ver?
+    hint: O triângulo é uma seta para a corrente.
+    explanation: A corrente que vem do positivo chega à barra, por isso o LED bloqueia-a. Vira o LED ao contrário, e ele acende.
+    options:
+      dark:
+        text: O LED fica apagado
+      normal:
+        text: O LED acende normalmente
+        feedback: Em que sentido circula a corrente a partir do positivo? Compara-o com o triângulo.
+      burns:
+        text: O LED queima-se logo
+        feedback: Quanta corrente passa contra a seta?
+
+  two-leds:
+    prompt: Dois LED vermelhos e uma resistência estão ligados num só percurso com uma pilha de 9 V. Cada LED fica com 2 V, e a corrente deve ser de 0,01 A.
+    hint: Primeiro, descobre com quanto ficam os dois LED juntos.
+    explanation: Os LED ficam com 2 + 2 = 4 V, por isso sobram 5 V para a resistência, e 5 ÷ 0,01 = 500 Ω. A mesma corrente acende os dois LED.
+    text: A resistência fica com [[volts]] V, por isso precisa de ter [[ohms]] Ω.
+    blanks:
+      volts:
+        label: Tensão na resistência
+      ohms:
+        label: Resistência em ohms
+    feedback: Todas as tensões do percurso somam 9 V. Contaste os dois LED?
+
+  fading-light:
+    prompt: Desligas um aparelho, e o seu pequeno LED vai-se apagando durante dois segundos. Qual é a razão mais provável?
+    hint: Que componente consegue dar corrente por um momento sem alimentação?
+    explanation: O condensador estava cheio, e agora alimenta o LED. A sua tensão desce, por isso a luz enfraquece até sobrar pouca tensão.
+    options:
+      led-stores:
+        text: O LED ainda está quente e continua a brilhar
+        feedback: Uma lâmpada antiga brilha porque está quente. É assim que um LED dá luz?
+      wire-stores:
+        text: Os fios ainda têm de se esvaziar
+        feedback: Que componente de um circuito é feito para guardar carga?
+      capacitor-empties:
+        text: Um condensador no aparelho está a esvaziar-se devagar através dele
+
+  from-ac-to-smooth:
+    prompt: Uma pequena fonte de alimentação transforma corrente alternada de baixa tensão em luz de um LED. Ordena as suas partes pela ordem em que a energia passa por elas.
+    hint: O que aconteceria a um condensador com lado positivo se recebesse diretamente corrente alternada?
+    explanation: Primeiro o sentido, depois a suavização. O condensador só consegue acumular carga quando todos os impulsos vão no mesmo sentido, e o LED recebe então uma corrente estável e limitada.
+    items:
+      ac-source:
+        text: A fonte de corrente alternada dá uma onda nos dois sentidos
+      diodes:
+        text: Os díodos põem todos os impulsos no mesmo sentido
+      capacitor:
+        text: Um condensador suaviza os impulsos
+      resistor-led:
+        text: Uma resistência limita a corrente estável para o LED

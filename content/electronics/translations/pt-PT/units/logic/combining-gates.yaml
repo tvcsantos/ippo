@@ -1,0 +1,118 @@
+source: 07b22891-73680fe4
+review: unreviewed
+title: Combinar portas
+summary: Descobre o que fazem NAND, NOR e XOR, e porque é que a NAND é tão útil.
+steps:
+  gates-with-a-twist:
+    title: Mais três portas
+    body: |-
+      Algumas combinações são tão comuns que têm nome próprio.
+
+      **NAND** é um AND seguido de um NOT. Só dá 0 se as duas entradas forem 1, e dá 1 em todos os outros casos.
+
+      **NOR** é um OR seguido de um NOT. Só dá 1 se as duas entradas forem 0.
+
+      **XOR** significa «ou exclusivo». Dá 1 se as entradas forem **diferentes**. Imagina uma luz nas escadas, com um interruptor em cima e outro em baixo. Seja qual for o interruptor em que carregas, a luz muda. Isso é um XOR.
+    variants:
+      experienced:
+        title: NAND, NOR, XOR e XNOR
+        body: |-
+          **NAND** e **NOR** são AND e OR invertidos. **XOR** é 1 quando um número ímpar de entradas é 1, e o seu inverso, **XNOR**, é 1 quando duas entradas são iguais, por isso compara bits.
+
+          As leis de De Morgan relacionam-nas: NAND é o mesmo que um OR com as duas entradas invertidas, e NOR é o mesmo que um AND com as duas entradas invertidas.
+
+  name-the-gate:
+    prompt: Liga cada porta ao seu comportamento.
+    hint: Um N no início representa NOT.
+    explanation: NAND e NOR invertem o resultado de AND e OR. XOR verifica se as entradas são diferentes.
+    pairs:
+      nand:
+        left: NAND
+        right: Só dá 0 se as duas entradas forem 1
+      nor:
+        left: NOR
+        right: Só dá 1 se as duas entradas forem 0
+      xor:
+        left: XOR
+        right: Dá 1 se as entradas forem diferentes
+
+  xor-both:
+    prompt: As duas entradas de uma porta são 1. Em que porta é que a saída é 1?
+    hint: Experimenta as entradas em cada porta, uma a seguir à outra.
+    explanation: Ao OR basta uma entrada a 1, mas também podem ser duas. AND daria 1, por isso NAND dá 0. XOR também dá 0, porque as entradas são iguais.
+    options:
+      nand:
+        text: NAND
+        feedback: O que daria uma porta AND? Agora inverte isso.
+      xor:
+        text: XOR
+        feedback: As duas entradas são diferentes?
+      or:
+        text: OR
+
+  one-gate-for-all:
+    title: Uma porta para as construir a todas
+    body: |-
+      Como se faz uma porta com transístores? Põe dois em fila entre a saída e a massa, e uma resistência entre a saída e o positivo.
+
+      Se os dois transístores estiverem ligados, ligam a saída à massa, por isso ela é 0. Se um deles estiver desligado, o caminho está cortado, e a resistência puxa a saída para 1. Isso é uma **NAND**.
+
+      Agora a surpresa: só com portas NAND, podes construir **todas as outras portas**. Une as duas entradas de uma NAND, e ela torna-se um NOT. Põe isso a seguir a outra NAND, e tens um AND.
+
+      Assim, uma fábrica que soubesse fazer muito bem um só tipo de porta poderia, em princípio, fazer um computador inteiro.
+    image:
+      alt: Do positivo de 5 V, uma resistência vai até um ponto que é a saída. Do mesmo ponto, o transístor A e o transístor B seguem-se em fila até à massa.
+      caption: A saída só é puxada para 0 quando os dois transístores estão ligados.
+      labels:
+        +5 V: +5 V
+        Resistor: Resistência
+        Output: Saída
+        Transistor A: Transístor A
+        Transistor B: Transístor B
+    variants:
+      experienced:
+        title: A NAND em silício, e porque é universal
+        body: |-
+          Com uma resistência como pull-up, passa sempre corrente enquanto a saída está no nível baixo. A tecnologia **CMOS** substitui a resistência por MOSFET de canal P, que estão ligados exatamente quando os de canal N estão desligados. Por isso, quase não passa corrente, exceto durante a comutação.
+
+          A NAND é **funcionalmente completa**, e a NOR também. Uma NAND em CMOS usa quatro transístores, enquanto um AND usa seis, porque é uma NAND mais um inversor.
+
+  nand-output:
+    prompt: Uma porta NAND é feita com dois transístores em fila e uma resistência para o positivo. Descobre a sua saída em dois casos.
+    hint: Sem um caminho para a massa, ganha a resistência.
+    explanation: Um transístor desligado corta o caminho, por isso a resistência puxa a saída para 1. Só com os dois ligados é que a saída fica ligada à massa.
+    text: Se só o transístor A estiver ligado, a saída é [[one]]. Se ambos estiverem ligados, a saída é [[both]].
+    blanks:
+      one:
+        label: Saída com só um transístor ligado
+      both:
+        label: Saída com os dois transístores ligados
+    feedback: Em que caso há um caminho livre da saída para a massa?
+
+  joined-inputs:
+    prompt: Ligas as duas entradas de uma porta NAND ao mesmo sinal. O que faz ela agora?
+    hint: Só sobram dois casos. As duas entradas são 0, ou ambas são 1.
+    explanation: Com 0 e 0, uma NAND dá 1. Com 1 e 1, dá 0. Por isso, comporta-se como uma porta NOT.
+    options:
+      turns-around:
+        text: Inverte o sinal
+      passes:
+        text: Passa o sinal sem o alterar
+        feedback: Experimenta com 1. O que dá uma NAND se as duas entradas forem 1?
+      always-one:
+        text: Dá sempre 1
+        feedback: Isso é verdade enquanto o sinal é 0. E quando é 1?
+
+  alarm-with-differences:
+    prompt: Uma máquina tem dois sensores que medem a mesma coisa, por isso deviam concordar sempre. Uma luz de aviso deve acender se não concordarem. Que porta usas?
+    hint: Que porta compara as suas entradas?
+    explanation: XOR dá 1 exatamente quando as suas entradas são diferentes. Fica a 0 se os dois sensores disserem 0, e se ambos disserem 1.
+    options:
+      nand:
+        text: NAND
+        feedback: O que acontece se os dois sensores derem 0? Nesse caso, concordam.
+      nor:
+        text: NOR
+        feedback: Quando dá 1 uma NOR? Os sensores concordam nesse caso?
+      xor:
+        text: XOR

@@ -1,0 +1,115 @@
+source: 529d4448-60844ae7
+review: unreviewed
+title: Ler um botão
+summary: Dá a uma entrada um nível claro, com o botão carregado ou não.
+steps:
+  a-loose-input:
+    title: Uma entrada que fica no ar
+    body: |-
+      Até agora, um chip enviou sinais. Também os pode receber. Uma entrada distingue dois níveis: **alto**, perto da tensão de alimentação, e **baixo**, perto de 0 V.
+
+      Liga um botão entre o positivo e uma entrada. Carrega nele, e a entrada fica no nível alto. Mas em que nível fica quando o largas? Não é o baixo. Não está ligada a nada, e apanha ruído elétrico à sua volta. O chip vê toques que nunca aconteceram. Diz-se que a entrada está **flutuante**.
+
+      Uma **resistência de pull-down** resolve isto. Liga a entrada à massa, muitas vezes com 10 000 Ω. Com o botão aberto, puxa a entrada para 0 V. Carrega no botão, e ganha a ligação direta ao positivo.
+    image:
+      alt: O positivo de 5 V passa por um botão até um ponto. Desse ponto, um fio vai à entrada de um chip, e uma resistência de 10 quilo-ohms vai à massa.
+      caption: A resistência mantém a entrada no nível baixo até alguém carregar no botão.
+      labels:
+        +5 V: +5 V
+        Button: Botão
+        10 kΩ: 10 kΩ
+        Chip: Chip
+        Input: Entrada
+    variants:
+      experienced:
+        title: Entradas flutuantes e pull-down
+        body: |-
+          Uma entrada CMOS tem uma impedância muito alta, por isso, se estiver solta, varia com qualquer ruído acoplado. Pode até ficar entre os dois níveis, onde o andar de entrada desperdiça corrente.
+
+          Um **pull-down** de 1 a 100 kΩ define o nível em repouso. Os valores mais baixos resistem melhor ao ruído, e os mais altos desperdiçam menos corrente. A corrente de fuga da própria entrada é normalmente inferior a 1 µA, por isso quase não causa tensão na resistência.
+
+  released-button:
+    prompt: Um botão liga uma entrada ao positivo. Não há resistência. O que lê o chip enquanto ninguém carrega no botão?
+    hint: A que está ligada a entrada enquanto o botão está aberto?
+    explanation: A entrada não está ligada a nada, por isso é o ruído que decide. Uma resistência para a massa mantê-la-ia no nível baixo.
+    options:
+      always-low:
+        text: Sempre o nível baixo, porque não passa corrente
+        feedback: A entrada está ligada a 0 V nesse momento?
+      always-high:
+        text: Sempre o nível alto
+        feedback: O botão está aberto. O que liga ainda a entrada ao positivo?
+      random:
+        text: Umas vezes alto e outras vezes baixo
+
+  current-while-pressed:
+    prompt: Uma resistência de pull-down de 10 kΩ está ligada a um botão a 5 V. Quanta corrente passa na resistência enquanto o botão está carregado?
+    hint: Volts a dividir por quilo-ohms dá miliamperes.
+    explanation: Os 5 V ficam todos na resistência, e 5 ÷ 10 000 = 0,0005 A, que são 0,5 mA. É pouco, mesmo para uma pilha.
+    text: A corrente é de [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Corrente em miliamperes
+    feedback: Quanta tensão há na resistência enquanto o botão está carregado? Lembra-te de que 10 kΩ são 10 000 Ω.
+
+  why-not-a-wire:
+    prompt: Porque não ligas a entrada à massa com um simples fio, sem a resistência?
+    hint: Segue a corrente a partir do positivo enquanto o botão está carregado.
+    explanation: Isso seria um curto-circuito, e a entrada também ficaria no nível baixo. A resistência só deixa passar uma corrente minúscula, e mesmo assim segura a entrada quando mais nada o faz.
+    options:
+      short:
+        text: Carregar no botão ligaria o positivo diretamente à massa
+      noise:
+        text: Um fio apanharia mais ruído
+        feedback: Um fio para a massa mantém a entrada firme a 0 V. O que acontece quando o botão se fecha?
+      too-slow:
+        text: O chip daria pelo botão demasiado tarde
+        feedback: A entrada chegaria alguma vez ao nível alto?
+
+  up-and-bounce:
+    title: Ao contrário, e um pouco trémulo
+    body: |-
+      Também podes inverter o circuito. Uma **resistência de pull-up** liga a entrada ao positivo, e o botão liga-a à massa. Agora a entrada está no nível alto enquanto ninguém carrega, e no **nível baixo quando o botão está carregado**. Parece ao contrário, mas é muito comum, porque muitos chips já trazem resistências de pull-up.
+
+      Os botões têm outra surpresa. Quando metal bate em metal, **ressalta** durante alguns milissegundos. O contacto fecha e abre várias vezes, e um chip rápido conta um toque como vários.
+
+      O remédio habitual é esperar. Depois da primeira mudança, o programa ignora o botão durante cerca de 20 ms. Um pequeno condensador também pode suavizar os ressaltos.
+    variants:
+      experienced:
+        title: Entradas ativas a nível baixo e debouncing
+        body: |-
+          Com um **pull-up**, a entrada é **ativa a nível baixo**: carregado lê-se 0. Os microcontroladores têm muitas vezes pull-ups internos de cerca de 20 a 50 kΩ, por isso o botão não precisa de mais nenhum componente.
+
+          Os contactos ressaltam durante cerca de 1 a 10 ms, às vezes mais. Elimina os ressaltos (**debouncing**) no software, aceitando um nível só depois de estar estável durante 10 a 50 ms, ou no hardware, com um filtro RC e uma entrada **Schmitt trigger**.
+
+  pull-up-levels:
+    prompt: Uma entrada tem uma resistência de pull-up, e um botão liga-a à massa. Completa a frase com «alto» e «baixo».
+    hint: «Up» quer dizer «para cima». O nome da resistência diz-te o nível em repouso.
+    explanation: A resistência puxa a entrada para o positivo. Carregar no botão liga-a diretamente à massa, e essa ligação ganha.
+    text: Enquanto ninguém carrega no botão, o nível da entrada é [[released]]. Enquanto está carregado, o nível é [[pressed]].
+    blanks:
+      released:
+        label: Nível com o botão solto
+        accept:
+          - alto
+          - alta
+      pressed:
+        label: Nível com o botão carregado
+        accept:
+          - baixo
+          - baixa
+    feedback: Para que lado puxa a resistência enquanto o botão está aberto?
+
+  counted-too-often:
+    prompt: Um contador tem um botão com uma resistência de pull-down. Em repouso, nunca conta. Mas um só toque soma muitas vezes três ou quatro. Qual é a causa mais provável?
+    hint: Quando aparecem exatamente as contagens a mais?
+    explanation: A entrada está sossegada em repouso, por isso a resistência faz o seu trabalho. As contagens a mais vêm do contacto, que fecha e abre algumas vezes antes de estabilizar.
+    options:
+      floating:
+        text: A entrada está flutuante
+        feedback: Nesse caso, também contaria sozinha quando ninguém carrega. Conta?
+      bounce:
+        text: O contacto ressalta quando se fecha
+      weak-battery:
+        text: A pilha está quase gasta
+        feedback: Porque é que isso só somaria contagens a mais no momento de carregar?

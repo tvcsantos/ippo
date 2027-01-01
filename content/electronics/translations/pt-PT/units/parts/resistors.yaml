@@ -1,0 +1,111 @@
+source: c18d80a8-8e8f338a
+review: unreviewed
+title: Resistências
+summary: Combina resistências, e escolhe uma para a corrente que queres.
+steps:
+  limit-the-current:
+    title: Travar a corrente
+    body: |-
+      A maioria dos componentes eletrónicos só aguenta uma corrente minúscula. Corrente a mais destrói-os. Então como a manténs pequena?
+
+      Acrescentas uma **resistência**, um componente feito para travar a corrente. Tem o mesmo nome da propriedade que oferece. A corrente que passa segue a lei de Ohm, a tensão a dividir pela resistência. Com 5 V em 1000 Ω, são 5 ÷ 1000 = 0,005 A, ou 5 mA.
+
+      Os valores grandes escrevem-se com um k, de mil. Assim, 1000 Ω são 1 kΩ, e 4700 Ω são 4,7 kΩ.
+
+      Uma resistência pode ser ligada em qualquer sentido.
+    variants:
+      experienced:
+        title: Valores, tolerância e potência
+        body: |-
+          `I = V ÷ R` dá a corrente numa resistência. Dividir volts por quilo-ohms dá diretamente miliamperes, o que é prático.
+
+          As resistências existem em valores normalizados, como 100, 220, 330 e 470, com uma **tolerância** que é muitas vezes de 1% ou 5%. Uns anéis coloridos mostram ambos. Também têm uma **potência máxima**, muitas vezes de 0,25 W nas pequenas. Acima disso sobreaquecem, por isso confirma `P = V × I`.
+
+  nine-milliamps:
+    prompt: Uma resistência de 1000 Ω tem 9 V aos seus terminais. Quanta corrente passa? Lembra-te de que 1 A são 1000 mA.
+    hint: Calcula primeiro os amperes. É um número muito pequeno.
+    explanation: 9 ÷ 1000 = 0,009 A, que são 9 mA.
+    text: A corrente é de [[milliamps]] mA.
+    blanks:
+      milliamps:
+        label: Corrente em miliamperes
+    feedback: Divide os volts pelos ohms para obteres amperes. Depois, converte-os em miliamperes.
+
+  match-the-values:
+    prompt: Liga cada valor a outra forma de o escrever.
+    hint: O k significa «vezes mil».
+    explanation: Multiplica o número antes do k por 1000. Assim, 0,47 kΩ são 470 Ω.
+    pairs:
+      one-k:
+        left: 1 kΩ
+        right: 1000 Ω
+      two-k:
+        left: 2,2 kΩ
+        right: 2200 Ω
+      tenth-k:
+        left: 0,47 kΩ
+        right: 470 Ω
+      twenty-two-k:
+        left: 22 kΩ
+        right: 22 000 Ω
+
+  rows-and-branches:
+    title: Em fila ou lado a lado
+    body: |-
+      Precisas de 320 Ω, mas só tens resistências de 100 Ω e 220 Ω. Liga-as **em série**, uma a seguir à outra. A corrente tem de passar pelas duas, por isso os valores somam-se: 100 + 220 = 320 Ω.
+
+      Também as podes ligar **em paralelo**, lado a lado. Agora a corrente tem dois caminhos, por isso pode passar mais. O total é menor do que qualquer uma das resistências sozinha. Duas iguais lado a lado dão metade do valor, por isso duas de 100 Ω fazem 50 Ω.
+
+      Pensa em portas. Duas portas uma a seguir à outra atrasam mais as pessoas. Duas portas lado a lado deixam passar mais gente.
+    image:
+      alt: À esquerda, duas resistências de 100 ohms seguem-se no mesmo fio, e fazem 200 ohms. À direita, o fio divide-se em dois ramos com 100 ohms cada, e fazem 50 ohms.
+      caption: As mesmas duas resistências, ligadas de duas formas.
+      labels:
+        100 Ω: 100 Ω
+        Together 200 Ω: Total 200 Ω
+        Together 50 Ω: Total 50 Ω
+    variants:
+      experienced:
+        title: Série e paralelo
+        body: |-
+          Em **série**, `R = R₁ + R₂`, e a corrente é a mesma nas duas. Em **paralelo**, `1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂`, e a tensão é a mesma nas duas. Para duas resistências, isso dá `R₁ × R₂ ÷ (R₁ + R₂)`.
+
+          Em paralelo, o total é sempre inferior à menor delas. As duas formas também repartem o calor por vários componentes.
+
+  two-in-a-row:
+    prompt: Uma resistência de 330 Ω e outra de 150 Ω estão ligadas uma a seguir à outra. Qual é a resistência total?
+    hint: Cada uma trava a corrente um pouco mais.
+    explanation: Em série, as resistências somam-se, e 330 + 150 = 480 Ω.
+    text: Juntas, têm [[ohms]] Ω.
+    blanks:
+      ohms:
+        label: Resistência total em ohms
+    feedback: A corrente tem de passar pelas duas. O que faz isso à resistência?
+
+  side-by-side-total:
+    prompt: Duas resistências de 1000 Ω estão ligadas lado a lado. Qual é a resistência total?
+    hint: Com a mesma tensão, quanta corrente passa em cada uma? E no total?
+    explanation: Cada caminho leva tanta corrente como uma resistência sozinha, por isso passa o dobro no total. É o mesmo que metade da resistência.
+    options:
+      two-thousand:
+        text: 2000 Ω
+        feedback: Isso é para uma a seguir à outra. Um segundo caminho dificulta ou facilita a passagem da corrente?
+      same:
+        text: 1000 Ω
+        feedback: Um caminho sozinho tem 1000 Ω. O que acrescenta o segundo?
+      half:
+        text: 500 Ω
+
+  too-much-current:
+    prompt: Um circuito tem uma resistência de 100 Ω, e a corrente é o dobro da que queres. Tens mais uma resistência de 100 Ω. O que fazes?
+    hint: O que tem de acontecer à resistência para a corrente descer para metade?
+    explanation: Metade da corrente precisa do dobro da resistência, e duas de 100 Ω em série fazem 200 Ω. Lado a lado, fariam 50 Ω, e a corrente passaria para o dobro.
+    options:
+      parallel:
+        text: Ligá-la lado a lado com a primeira
+        feedback: Isso daria à corrente mais caminhos, ou menos?
+      series:
+        text: Ligá-la em fila com a primeira
+      replace:
+        text: Tirar a primeira e usar a nova
+        feedback: As duas têm o mesmo valor. O que mudaria?

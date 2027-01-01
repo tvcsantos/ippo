@@ -1,0 +1,118 @@
+source: 3d2a3e09-6d395131
+review: unreviewed
+title: MOSFET
+summary: Escolhe um MOSFET que o teu sinal consiga comandar, e mantém-no desligado de forma fiável.
+steps:
+  voltage-is-enough:
+    title: Basta uma tensão
+    body: |-
+      Um motor usa 5 A. Um transístor com um ganho de 100 precisaria de pelo menos 50 mA na base, e de mais por segurança. É demasiado para um chip.
+
+      Há outro tipo de transístor que quase não precisa de corrente para o sinal, o **MOSFET**. As suas pernas têm outros nomes, normalmente em inglês:
+
+      A porta, ou **gate**, recebe o sinal. A corrente grande entra pelo dreno, ou **drain**, e sai pela fonte, ou **source**.
+
+      A gate está separada do resto por uma camada muito fina que não conduz. Por isso, não é uma corrente que abre o MOSFET, mas sim a **tensão** entre a gate e a source.
+
+      O chip principal de um telemóvel contém milhares de milhões de MOSFET minúsculos.
+    image:
+      alt: Um motor está ligado ao positivo de 12 V e, por baixo, ao drain de um MOSFET. A source vai à massa. O sinal vai à gate, e uma resistência de 10 quilo-ohms liga a gate à massa.
+      caption: Um MOSFET comanda um motor. A resistência mantém a gate a 0 V quando não há sinal.
+      labels:
+        +12 V: +12 V
+        M: M
+        Motor: Motor
+        Drain: Drain
+        Source: Source
+        Gate: Gate
+        Signal: Sinal
+        10 kΩ: 10 kΩ
+    variants:
+      experienced:
+        title: O MOSFET de canal N de enriquecimento
+        body: |-
+          Um **MOSFET de canal N de enriquecimento** conduz do drain para a source quando a tensão gate-source está bem acima do limiar. A gate está isolada, por isso a sua corrente constante é praticamente zero.
+
+          Mas comporta-se como um condensador. Carregá-la e descarregá-la consome corrente em cada comutação, o que importa a frequências altas. Entre a source e o drain há um **díodo intrínseco** (body diode), por isso um único MOSFET não consegue bloquear a corrente no sentido inverso.
+
+  what-opens-it:
+    prompt: Completa a frase com as grandezas elétricas certas.
+    hint: A carga consegue passar continuamente por uma camada que não conduz?
+    explanation: A base precisa de uma corrente constante. A gate está isolada, por isso só conta a tensão.
+    text: O transístor da última lição abre com uma pequena [[bipolar]] na base, mas um MOSFET abre com uma [[mosfet]] na gate.
+    blanks:
+      bipolar:
+        label: O que abre o primeiro transístor
+        accept:
+          - corrente
+      mosfet:
+        label: O que abre o MOSFET
+        accept:
+          - tensão
+          - tensao
+          - voltagem
+    feedback: Uma mede-se em amperes, e a outra em volts. Qual das duas, a gate ou a base, está separada por uma camada que não conduz?
+
+  open-gate:
+    prompt: A gate de um MOSFET estava a 5 V, e o motor está a funcionar. Agora alguém arranca o fio do sinal, e não há mais nada ligado à gate. O que pode acontecer?
+    hint: A gate e a camada por baixo dela são como um pequeno condensador.
+    explanation: A gate guarda um pouco de carga, e não tem como a perder depressa. É por isso que se acrescenta uma resistência da gate para a massa.
+    options:
+      stops-at-once:
+        text: O motor para logo, de certeza
+        feedback: A gate está isolada. Para onde pode ir a sua carga?
+      keeps-running:
+        text: O motor pode continuar a funcionar durante algum tempo
+      reverses:
+        text: O motor gira ao contrário
+        feedback: Alguma coisa mudou no positivo e no negativo do motor?
+
+  read-the-data-sheet:
+    title: Dois números a procurar
+    body: |-
+      Como se escolhe um MOSFET? Para um interruptor, há dois valores da **folha de dados** que importam mais.
+
+      **A tensão de gate de que precisa.** Alguns só abrem por completo a 10 V. Um chip com 3,3 V não consegue isso. Procura um cuja resistência em condução seja indicada para a tensão do teu sinal, ou menos. Chamam-se muitas vezes MOSFET de **nível lógico** (logic-level). Não te fies na «tensão de limiar», porque a essa tensão o MOSFET está só a começar a abrir.
+
+      **A resistência quando está ligado.** É muitas vezes de apenas alguns centésimos de ohm. Quanto menor for, menos calor produz o MOSFET. Com 5 A e 0,02 Ω, fica com 5 × 0,02 = 0,1 V, e transforma 0,1 × 5 = 0,5 W em calor.
+
+      Tem cuidado ao pegar num. Uma faísca do teu corpo pode furar a camada fina, por isso toca primeiro em algo de metal ligado à terra.
+    variants:
+      experienced:
+        title: V_GS, R_DS(on) e valores máximos
+        body: |-
+          Procura um `R_DS(on)` especificado para a tua tensão de comando, por exemplo a um `V_GS` de 2,5 V para um sinal de 3,3 V. O `V_GS(th)` é normalmente definido a apenas 250 µA, por isso diz-te quando o MOSFET está desligado, e não quando está ligado.
+
+          A perda em condução é `I² × R_DS(on)`, e a resistência aumenta com a temperatura, muitas vezes em metade ou mais. Deixa alguma margem na tensão drain-source, e respeita a tensão máxima da gate, muitas vezes ±20 V, e mais baixa nos de nível lógico.
+
+  mosfet-heat:
+    prompt: Um MOSFET tem 0,05 Ω quando está ligado, e passam 4 A por ele.
+    hint: A corrente vezes a resistência dá a tensão.
+    explanation: 4 × 0,05 = 0,2 V, e 0,2 × 4 = 0,8 W. Um componente pequeno fica quente, mas para um maior não há problema.
+    text: Fica com [[volts]] V, e transforma [[watts]] W em calor.
+    blanks:
+      volts:
+        label: Tensão no MOSFET
+      watts:
+        label: Potência em watts
+    feedback: Usa a lei de Ohm para a tensão. A potência vem depois da tensão e da corrente.
+
+  choose-a-mosfet:
+    prompt: Um chip dá um sinal de 3,3 V. Que MOSFET lhe serve melhor como interruptor?
+    hint: A resistência só conta se o teu sinal conseguir chegar à tensão indicada ao lado dela.
+    explanation: A 2,5 V já está bem aberto, por isso 3,3 V chegam. O de 0,01 Ω precisa de 10 V para atingir esse valor.
+    options:
+      ten-volts:
+        text: Um com 0,01 Ω, indicado para uma tensão de gate de 10 V
+        feedback: O chip consegue dar a tensão a que este valor foi medido?
+      threshold:
+        text: Um com uma tensão de limiar de 3,3 V
+        feedback: Até que ponto está aberto um MOSFET no seu limiar?
+      logic-level:
+        text: Um com 0,03 Ω, indicado para uma tensão de gate de 2,5 V
+
+  threshold-myth:
+    prompt: Na sua tensão de limiar, um MOSFET está totalmente aberto.
+    hint: Um limiar é o sítio onde alguma coisa começa.
+    explanation: No limiar só passa uma corrente minúscula. Para abrir por completo, a gate precisa de claramente mais tensão.
+    feedback: O que acontece a uma porta no momento em que começas a empurrá-la?
