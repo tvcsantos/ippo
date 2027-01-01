@@ -11,14 +11,16 @@ import type {
   Lesson,
   Step,
 } from '../../src/domain/content/schema.ts';
+import { courseSource, findStrayQuotes, textOf } from './translation.ts';
 
-/** Finds problems that involve more than one part of a course. */
+/** Finds problems that the schema can't, mostly between parts of a course. */
 export function findProblems(course: Course): string[] {
   const lessons = course.units.flatMap((unit) => unit.lessons);
   const concepts = new Set(course.concepts.map(({ id }) => id));
   const taught = new Set(lessons.flatMap((lesson) => lesson.concepts));
 
   return [
+    ...findStrayQuotes(textOf(courseSource(course))),
     ...duplicates('concept', course.concepts),
     ...duplicates('unit', course.units),
     ...duplicates('lesson', lessons),
@@ -76,6 +78,7 @@ function lessonProblems(
   );
 
   return [
+    ...findStrayQuotes(textOf(lesson)).map((problem) => `${where}: ${problem}`),
     ...duplicates(`step in ${where}`, lesson.steps),
     ...unknown(where, lesson.concepts, concepts),
     ...modes

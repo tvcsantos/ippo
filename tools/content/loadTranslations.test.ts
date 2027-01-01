@@ -194,6 +194,13 @@ it('shows a new concept in English', async () => {
 
 it.each([
   [
+    'a text quoted twice',
+    translatedLesson,
+    'title: PT Types of tea',
+    `title: "'PT Types of tea'"`,
+    'title: remove the quote marks',
+  ],
+  [
     'a missing text',
     translatedLesson,
     'title: PT Types',

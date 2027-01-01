@@ -102,7 +102,7 @@ steps:
 
 Every program says what the compiler must do with it: `output` for one that runs, `error` with a code such as `E0382` for one that must not compile, or `compiles: true`.
 
-Put text in quotes if it starts with a backtick or contains a colon followed by a space.
+Put text in quotes if it starts with a backtick or contains a colon followed by a space. Quote it only once, or learners see the quote marks.
 
 [Writing style](./writing-lessons) explains what makes a good lesson, and the [content schema](./schema) lists every field.
 

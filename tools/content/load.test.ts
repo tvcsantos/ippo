@@ -117,10 +117,31 @@ it.each([
     'moves/gone',
     'placement quiz: unknown exercise "moves/gone"',
   ],
+  [
+    'a text quoted twice',
+    lesson,
+    "text: '`days`'",
+    `text: "'\`days\`'"`,
+    'lesson "moves": steps > who-owns > options > days > text: remove the quote',
+  ],
+  [
+    'a name quoted twice',
+    'concepts.yaml',
+    'name: Moves',
+    `name: '"Moves"'`,
+    'concepts > moves > name: remove the quote marks',
+  ],
   ['broken YAML', 'concepts.yaml', '- id: moves', '- id: [', 'concepts.yaml'],
 ])('rejects %s', async (_, file, from, to, message) => {
   await change(file, from, to);
   await expect(loadCourse(directory)).rejects.toThrow(message);
+});
+
+it('accepts quotes that belong to the text', async () => {
+  await change(lesson, 'title: Moves', `title: '"Mine" or "yours"'`);
+  // A typed answer can be a character, such as 'C'.
+  await change(lesson, 'accept:', `accept:\n          - "'C'"`);
+  await expect(loadCourse(directory)).resolves.toBeDefined();
 });
 
 it('rejects a lesson without exercises for one of the modes', async () => {

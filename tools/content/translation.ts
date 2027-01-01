@@ -52,6 +52,29 @@ export function textOf(value: unknown, typed = false): TextTree {
   return text;
 }
 
+const strayQuotes = 'remove the quote marks around the text';
+
+/**
+ * Whether YAML would show its own quote marks to learners, because the text was
+ * quoted twice. Text that only contains quotes, such as "a" or "b", is fine.
+ */
+function isQuotedTwice(text: string): boolean {
+  return /^'.+'$/s.test(text) || /^"[^"]+"$/.test(text);
+}
+
+/** Lists the texts that are quoted twice, by where they are. */
+export function findStrayQuotes(text: TextTree, path: string[] = []): string[] {
+  return Object.entries(text).flatMap(([key, words]) => {
+    const here = [...path, key];
+    // Typed answers are lists. They may need quotes, like the character 'C'.
+    if (Array.isArray(words)) return [];
+    if (typeof words !== 'string') return findStrayQuotes(words, here);
+    return isQuotedTwice(words.trim())
+      ? [`${here.join(' > ')}: ${strayQuotes}`]
+      : [];
+  });
+}
+
 /** Puts other words in the same places. */
 export function withText<T>(value: T, text: TextTree): T;
 export function withText(value: unknown, text: TextTree): unknown {
@@ -92,8 +115,10 @@ export function fitText(
     if (words === undefined || words === null) {
       report(key, 'not translated');
     } else if (typeof original === 'string') {
-      if (typeof words === 'string' && words.trim()) text[key] = words.trim();
-      else report(key, 'must be text');
+      if (typeof words !== 'string' || !words.trim()) {
+        report(key, 'must be text');
+      } else if (isQuotedTwice(words.trim())) report(key, strayQuotes);
+      else text[key] = words.trim();
     } else if (Array.isArray(original)) {
       if (
         Array.isArray(words) &&
