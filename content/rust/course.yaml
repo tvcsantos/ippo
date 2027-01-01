@@ -31,3 +31,6 @@ placement:
   - display/write-the-text
   - from/which-way-round
   - trait-objects/put-it-in-a-box
+  - move-closures/leave-the-block
+  - collect/complete-the-list-type
+  - one-answer/sum-of-what
