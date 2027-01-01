@@ -11,7 +11,7 @@ const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 let seed = 7;
 const noise = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
 function put(at, length, gain, pan, wet, voice) {
-  const start = Math.round(at * SR),
+  const start = Math.round((at + cue.OPENING) * SR),
     l = Math.cos(((pan + 1) * Math.PI) / 4),
     r = Math.sin(((pan + 1) * Math.PI) / 4);
   for (let i = 0, n = Math.round(length * SR); i < n; i++) {
@@ -186,6 +186,12 @@ bars.forEach((name, i) => {
   if (i >= 5 && !quiet)
     for (let k = 0; k < 8; k++) shaker(at + k * 0.3, k % 2 ? 0.075 : 0.035);
 });
+
+// The logo that opens the video.
+pad(-cue.OPENING, cue.OPENING, [57, 62, 66, 69], 0.02);
+[62, 69, 74, 78].forEach((midi, i) =>
+  kalimba(-cue.OPENING + 0.05 + i * 0.1, midi, 0.13, i * 0.2 - 0.3),
+);
 
 // The mountain comes down one stone at a time.
 for (let slot = 1; slot <= 45; slot++)

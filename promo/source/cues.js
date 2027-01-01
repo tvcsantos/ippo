@@ -1,5 +1,8 @@
 // Every moment that both the picture and the sound need. Seconds, on a 0.6 s beat.
-export const DURATION = 50.4;
+// The story starts at 0, after an opening on the logo that runs before it.
+export const OPENING = 1.8;
+/** Length of the whole video, with the opening. */
+export const DURATION = OPENING + 50.4;
 export const BEAT = 0.6;
 
 export const mountainFalls = 4.8;

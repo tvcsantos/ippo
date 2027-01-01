@@ -1,6 +1,6 @@
 # Introduction video
 
-These files make [`ippo-intro.mp4`](../ippo-intro.mp4), a 50-second introduction to Ippo. The pictures are drawn in a browser page, one frame at a time, and the sound is generated in code.
+These files make [`ippo-intro.mp4`](../ippo-intro.mp4), a 52-second introduction to Ippo. The pictures are drawn in a browser page, one frame at a time, and the sound is generated in code.
 
 | File          | What it does                                            |
 | ------------- | ------------------------------------------------------- |

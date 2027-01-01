@@ -13,12 +13,7 @@ Ippo is a free web app for learning something new in short daily lessons. You ca
 
 **[Open Ippo](https://tiago.santos.com.pt/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tiago.santos.com.pt/ippo/docs/)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-dark.png">
-    <img alt="An Ippo exercise asking why a short Rust program doesn't compile. The chosen answer is wrong, so Ippo explains the mistake and offers another try, the answer or a hint." src="docs/images/lesson-light.png" width="640">
-  </picture>
-</p>
+https://github.com/user-attachments/assets/6b848cf0-9f5a-4b8c-8829-ef27a5abea8f
 
 > [!NOTE]
 > Ippo is in early development. There are four courses so far, Rust with 51 draft lessons, AI basics with 7, Electricity basics with 22 and Electronics basics with 21. The community hasn't reviewed them yet. See the [current limitations](docs/limitations.md).
@@ -41,6 +36,13 @@ Ippo turns that mountain into steps you can take over a coffee. You learn one id
 - **Learn from a wrong answer.** Mix up two names in a program and Ippo tells you where to look. You never run out of tries, and you can practise your mistakes later.
 - **Keep going without a connection.** Once you've started a course, its lessons also work on a plane or in a tunnel.
 - **Keep your learning to yourself.** There's nothing to pay, no account to create, and no ads or tracking. Your progress stays on your device.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/lesson-dark.png">
+    <img alt="An Ippo exercise asking why a short Rust program doesn't compile. The chosen answer is wrong, so Ippo explains the mistake and offers another try, the answer or a hint." src="docs/images/lesson-light.png" width="640">
+  </picture>
+</p>
 
 ## Quick start
 

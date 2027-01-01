@@ -119,7 +119,8 @@ function koishi(parent, shadow = 'rgb(123 134 148 / .28)') {
       );
       parts.happy.style.display = happy ? '' : 'none';
       parts.calm.style.display = happy ? 'none' : '';
-      const blink = (t + 0.7) % 3.1;
+      // Ten blinks are added so that the opening, before 0, blinks as well.
+      const blink = (t + 31.7) % 3.1;
       const open = blink < 0.16 ? Math.abs(blink / 0.08 - 1) : 1;
       parts.eyes.setAttribute(
         'transform',
@@ -255,6 +256,23 @@ const scene = (className) => el(stage, `scene ${className}`);
     y: ground + (slot % 2 ? 14 : 0),
   });
   home.style.transform = `translate(${startX - 65}px,${ground - 19}px)`;
+  // Stones behind Koishi that only belong to the logo at the start.
+  const behind = [-1, -2, -3].map((slot) => {
+    const node = el(
+      world,
+      'abs',
+      '',
+      px({
+        width: 130,
+        height: 38,
+        borderRadius: '50%',
+        background: '#203a78',
+      }),
+    );
+    const { x, y } = spot(slot);
+    node.style.transform = `translate(${x - 65}px,${y - 19}px)`;
+    return node;
+  });
   const k = koishi(world, 'rgb(20 36 78 / .5)');
   const line1 = text(
     root,
@@ -316,7 +334,15 @@ const scene = (className) => el(stage, `scene ${className}`);
     // The camera follows Koishi, then moves in until the picture is the banner.
     const last = stops.at(-1);
     const follow = inOut(part(t, cue.trailHops[0] - 0.3, 2.3));
-    const close = inOut(part(t, cue.trailHops.at(-1) + 0.15, 1.2));
+    // The video opens this close too, then pulls back to show the mountain.
+    const opening = 1 - inOut(part(t, -0.85, 1.05));
+    const close = Math.max(
+      opening,
+      inOut(part(t, cue.trailHops.at(-1) + 0.15, 1.2)),
+    );
+    behind.forEach((node) => {
+      node.style.opacity = 1 - part(t, -0.75, 0.5);
+    });
     const zoom = mix(1 + part(t, 0, 7.5) * 0.03, 2.35, close);
     const focus = mix(startX, last.x, follow);
     const anchorX = mix(mix(startX, 760, follow), 1500, close),
@@ -335,8 +361,14 @@ const scene = (className) => el(stage, `scene ${className}`);
     arrive(line2, t, cue.mountainFalls + 0.15, cue.trailHops[0] - 0.55);
     arrive(kanji, t, cue.trailHops[0] - 0.15, cue.logoIn - 0.55);
     arrive(meaning, t, cue.trailHops[1] - 0.1, cue.logoIn - 0.55);
-    arrive(word, t, cue.logoIn - 0.1);
-    arrive(tag, t, cue.logoIn + 0.5);
+    if (t < 0) {
+      // Fully visible from the first frame, which players show as the cover.
+      arrive(word, t, -cue.OPENING - 1, -0.9);
+      arrive(tag, t, -cue.OPENING - 1, -0.9);
+    } else {
+      arrive(word, t, cue.logoIn - 0.1);
+      arrive(tag, t, cue.logoIn + 0.5);
+    }
   });
 }
 
@@ -891,9 +923,9 @@ const scene = (className) => el(stage, `scene ${className}`);
   });
 }
 
-window.DURATION = cue.DURATION;
-window.render = (t) => {
-  for (const draw of scenes) draw(t);
+/** Draws the picture at a time in the video, counted from its first frame. */
+window.render = (time) => {
+  for (const draw of scenes) draw(time - cue.OPENING);
 };
 window.ready = Promise.all([
   document.fonts.load('700 20px Zen'),
