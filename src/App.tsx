@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { findCourse } from './app/content.ts';
+import { useCourses, useMessages } from './app/language.ts';
 import { requestPersistentStorage } from './app/offline.ts';
 import { useProgress, useProgressStore } from './app/progressContext.ts';
 import { useAppearance } from './app/useAppearance.ts';
 import { usePageTitle } from './app/usePageTitle.ts';
 import { findLesson } from './domain/content/course.ts';
+import type { Messages } from './messages/index.ts';
 import { useHashRoute, type Route } from './app/useHashRoute.ts';
 import type { Course } from './domain/content/schema.ts';
 import type { LearnerContext } from './domain/learning/resolve.ts';
@@ -26,6 +27,7 @@ import styles from './App.module.css';
 export function App() {
   const store = useProgressStore();
   const { saveFailed, preferences, progress } = useProgress();
+  const messages = useMessages();
   useAppearance(preferences);
 
   // Some browsers ask the learner, so wait until there is progress to keep.
@@ -38,10 +40,9 @@ export function App() {
     <>
       {saveFailed && (
         <Notice>
-          Your latest progress couldn’t be saved, and will be lost if you close
-          Ippo. Free some space on this device, then try again.{' '}
+          {messages.errors.saving}{' '}
           <Button variant="quiet" onClick={() => void store.retrySaving()}>
-            Try again
+            {messages.tryAgain}
           </Button>
         </Notice>
       )}
@@ -50,31 +51,38 @@ export function App() {
   );
 }
 
-const screenTitles: Record<Route['name'], string> = {
-  home: 'Home',
-  path: 'Path',
-  practice: 'Practice',
-  profile: 'Profile',
-  settings: 'Settings',
-  courses: 'Courses',
-  enrol: 'New course',
-  // Shown when the session no longer exists, which opens home.
-  session: 'Home',
-};
+function screenTitle(name: Route['name'], messages: Messages): string {
+  switch (name) {
+    case 'courses':
+    case 'enrol':
+      return messages.titles[name];
+    // Shown when the session no longer exists, which opens home.
+    case 'session':
+      return messages.navigation.home;
+    default:
+      return messages.navigation[name];
+  }
+}
 
-function sessionTitle(course: Course, { start: { content } }: Session) {
+function sessionTitle(
+  course: Course,
+  { start: { content } }: Session,
+  { titles }: Messages,
+) {
   switch (content.kind) {
     case 'lesson':
-      return findLesson(course, content.lessonId)?.title ?? 'Lesson';
+      return findLesson(course, content.lessonId)?.title ?? titles.lesson;
     case 'review':
-      return 'Review';
+      return titles.review;
     case 'placement':
-      return 'Placement quiz';
+      return titles.placement;
   }
 }
 
 function CurrentScreen() {
   const route = useHashRoute();
+  const messages = useMessages();
+  const { findCourse } = useCourses();
   const { preferences, progress } = useProgress();
   const course = findCourse(preferences.currentLanguage);
   const settings = course && preferences.languages[course.id];
@@ -83,10 +91,10 @@ function CurrentScreen() {
   const sessionCourse = session && findCourse(session.language);
   usePageTitle(
     !settings
-      ? 'Welcome'
+      ? messages.titles.welcome
       : sessionCourse
-        ? sessionTitle(sessionCourse, session)
-        : screenTitles[route.name],
+        ? sessionTitle(sessionCourse, session, messages)
+        : screenTitle(route.name, messages),
   );
 
   if (!settings) return <OnboardingScreen />;
@@ -119,6 +127,7 @@ interface MainScreenProps {
 }
 
 function MainScreen({ route, course, settings }: MainScreenProps) {
+  const { findCourse } = useCourses();
   switch (route.name) {
     case 'path':
       return <PathScreen course={course} settings={settings} />;

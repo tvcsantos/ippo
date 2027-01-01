@@ -1,0 +1,121 @@
+source: 07c4ca3b-09143c2a
+review: unreviewed
+title: Regras e exemplos
+summary: Distingue os programas que seguem regras escritas dos que aprenderam com exemplos.
+
+steps:
+  two-ways:
+    title: Duas formas de ensinar um computador
+    body: |
+      Imagina um jarro elétrico que se desliga aos 100 graus. Alguém decidiu essa regra e escreveu-a num programa. O jarro limita-se a segui-la.
+
+      Agora imagina que tens de separar fotografias de gatos e de cães. Que regra escreverias? «Orelhas pontiagudas» também serve para muitos cães, e há gatos que escondem as orelhas.
+
+      Por isso, segue-se outro caminho. Dão-se ao computador muitas fotografias, cada uma marcada como «gato» ou «cão», e ele encontra padrões que os distinguem. Chama-se a isto **aprendizagem automática**, ou «machine learning» em inglês.
+    variants:
+      experienced:
+        title: Regras escritas ou padrões aprendidos
+        body: |
+          No software convencional, são pessoas que escrevem a lógica que transforma uma entrada numa saída. Na **aprendizagem automática** (machine learning), as pessoas escolhem um método e fornecem dados, e a lógica resulta do ajuste aos padrões desses dados.
+
+          A maior parte do que hoje se chama IA é aprendizagem automática. Mas o termo IA é mais antigo e mais amplo: também já se chamou IA a um programa de xadrez feito só com regras escritas à mão.
+
+  who-decides:
+    prompt: Liga cada programa à origem do seu comportamento.
+    pairs:
+      kettle:
+        left: Um jarro elétrico desliga-se aos 100 graus
+        right: Um limite de temperatura que alguém escolheu
+      photos:
+        left: Uma aplicação distingue gatos de cães
+        right: Muitas fotografias marcadas como «gato» ou «cão»
+      ticket:
+        left: Uma máquina cobra meio bilhete a menores de 12 anos
+        right: Uma tabela de preços que alguém escreveu
+    hint: Qual destes comportamentos seria difícil de descrever numa só frase?
+    explanation: O jarro e a máquina de bilhetes seguem regras escritas por pessoas. A aplicação de fotografias encontrou os seus próprios padrões nos exemplos.
+
+  every-program-learns:
+    prompt: Todos os programas que tomam uma decisão sozinhos aprenderam com exemplos.
+    feedback: Pensa num jarro elétrico que se desliga sozinho.
+    hint: Será que uma pessoa podia ter escrito essa decisão com antecedência?
+    explanation: Muitos programas decidem seguindo regras escritas por pessoas. Funcionar de forma automática não é o mesmo que aprender.
+
+  spam-filter:
+    prompt: Uma equipa cria um filtro de spam com aprendizagem automática. O que dá ao computador para ele aprender?
+    options:
+      word-list:
+        text: Uma lista de palavras proibidas, escrita pela equipa
+        feedback: Isso seria uma regra da equipa. Onde poderia o computador encontrar padrões?
+      marked-emails:
+        text: Muitos emails, cada um marcado como «spam» ou «não é spam»
+      definition:
+        text: Uma definição exata de spam
+        feedback: É difícil escrever uma definição, e foi por isso que a equipa escolheu outro caminho.
+    hint: A aprendizagem automática encontra padrões sozinha. Onde se podem encontrar padrões de spam?
+    explanation: Os emails marcados são os exemplos. O computador procura padrões que separem os dois grupos, por isso ninguém tem de descrever como é o spam.
+
+  which-to-choose:
+    title: Quando usar cada uma
+    body: |
+      Aprender com exemplos nem sempre é melhor. Depende da tarefa.
+
+      Se consegues escrever a regra com exatidão, faz isso. O preço de um bilhete tem de estar sempre certo, e qualquer pessoa pode verificar a regra.
+
+      Os exemplos ajudam quando é difícil pôr a regra em palavras, como no reconhecimento de uma voz ou de um rosto. Em troca, perde-se a certeza: um padrão aprendido costuma acertar, mas pode falhar.
+
+      Muitos produtos usam as duas formas. Um padrão aprendido pode concluir que um email parece spam, e depois uma regra escrita move-o para outra pasta.
+    variants:
+      experienced:
+        title: Como escolher
+        body: |
+          Prefere regras escritas quando a lógica é conhecida, tem de ser exata ou precisa de ser fácil de verificar. Prefere a aprendizagem quando a tarefa é difícil de especificar mas há exemplos, como acontece com a fala ou as imagens.
+
+          Um comportamento aprendido avalia-se pela frequência com que acerta, e não por uma prova de que está correto. Os produtos reais combinam muitas vezes as duas formas, com regras escritas que atuam sobre uma previsão aprendida.
+
+  good-for-learning:
+    prompt: Em quais destas tarefas é melhor aprender com exemplos do que usar regras escritas?
+    options:
+      handwriting:
+        text: Ler moradas escritas à mão
+      birdsong:
+        text: Reconhecer uma ave pelo canto
+      sales-tax:
+        text: Somar 20% de imposto a um preço
+        feedback: Tenta escrever o cálculo do imposto numa só linha.
+      leap-year:
+        text: Descobrir se um ano é bissexto
+        feedback: O calendário já tem uma regra exata para os anos bissextos.
+    hint: Para cada tarefa, pergunta se conseguirias escrever instruções exatas para um desconhecido.
+    explanation: A caligrafia e o canto das aves variam demasiado para uma lista curta de regras. Os impostos e os anos bissextos têm regras exatas, por isso aprendê-las só acrescentaria erros.
+
+  wrong-on-a-photo:
+    prompt: Uma aplicação que aprendeu com milhares de fotografias chama gato a um cão felpudo. Qual é a razão mais provável?
+    options:
+      bad-rule:
+        text: Alguém escreveu a regra errada para cães felpudos
+        feedback: Pensa de onde vem o comportamento desta aplicação.
+      pattern-misfit:
+        text: Os padrões que encontrou não se ajustam bem a esta fotografia
+      guessing:
+        text: Escolhe uma resposta ao acaso
+        feedback: A aplicação aprendeu alguma coisa com todas aquelas fotografias.
+    hint: A aplicação aprendeu qual é o aspeto habitual dos gatos e dos cães.
+    explanation: Os padrões aprendidos servem para a maioria dos casos, mas não para todos. Este cão é provavelmente mais parecido com os gatos dos exemplos do que com os cães.
+
+  parcel-service:
+    prompt: Um serviço de encomendas lê códigos postais escritos à mão a partir de fotografias e depois procura o preço de entrega de cada código postal numa tabela fixa. Que parte deve aprender com exemplos?
+    options:
+      both:
+        text: As duas partes
+        feedback: Aceitarias um preço que só costuma estar certo?
+      reading:
+        text: Só a leitura do código postal
+      price:
+        text: Só a procura do preço
+        feedback: Repara em qual das partes já tem instruções exatas.
+      neither:
+        text: Nenhuma das partes
+        feedback: Tenta descrever todas as maneiras de escrever o número 7.
+    hint: Olha para as duas partes em separado. Qual delas tem uma regra exata?
+    explanation: A caligrafia varia de pessoa para pessoa, por isso os exemplos ajudam nessa parte. A tabela já dá o preço exato, por isso uma regra escrita é a melhor escolha.

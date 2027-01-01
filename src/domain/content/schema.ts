@@ -5,6 +5,7 @@ import {
   sameOrder,
   splitAroundBlocks,
 } from '../exercises/reorder.ts';
+import type { Locale } from './locales.ts';
 
 const idPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -426,4 +427,8 @@ export interface Course {
   units: Unit[];
   /** Empty when the course has no placement quiz yet. */
   placement: string[];
+  /** The language of the texts. English when omitted. */
+  locale?: Locale | undefined;
+  /** Lessons of a translated course that are still in English, by ID. */
+  untranslated?: string[] | undefined;
 }

@@ -1,8 +1,14 @@
 import { BookOpen, CircleCheck, Eye, Lightbulb, RotateCcw } from 'lucide-react';
 import { useId, useState } from 'react';
-import { handlerFor, type Answer } from '../../domain/exercises/registry.ts';
+import { useMessages } from '../../app/language.ts';
+import {
+  handlerFor,
+  type Answer,
+  type Evaluation,
+} from '../../domain/exercises/registry.ts';
 import type { ResolvedExercise } from '../../domain/learning/resolve.ts';
 import { Button } from '../../ui/Button.tsx';
+import { ContentText } from '../../ui/ContentText.tsx';
 import { ExerciseInput } from '../../ui/exercises/ExerciseInput.tsx';
 import { LessonImage } from '../../ui/LessonImage.tsx';
 import { RichText } from '../../ui/RichText.tsx';
@@ -39,22 +45,24 @@ export function ExerciseStep({
   onAnswer,
   onContinue,
 }: ExerciseStepProps) {
+  const messages = useMessages();
+  const { exercise: texts } = messages;
   const handler = handlerFor(step);
   const [answer, setAnswer] = useState<Answer>(() =>
     handler.initialAnswer(step),
   );
   const [status, setStatus] = useState<Status>('answering');
-  const [feedback, setFeedback] = useState<string>();
+  const [evaluation, setEvaluation] = useState<Evaluation>();
   const [help, setHelp] = useState({ hint: false, reminder: false });
   const feedbackId = useId();
   const finished = status === 'correct' || status === 'revealed';
 
   const check = () => {
     if (status !== 'answering' || !handler.isAnswered(step, answer)) return;
-    const evaluation = handler.evaluate(step, answer);
+    const result = handler.evaluate(step, answer);
     onAnswer({
       concepts: step.concepts,
-      correct: evaluation.correct,
+      correct: result.correct,
       attempt: previousAttempts + 1,
       assisted: help.hint || help.reminder,
     });
@@ -62,8 +70,8 @@ export function ExerciseStep({
       onContinue();
       return;
     }
-    setStatus(evaluation.correct ? 'correct' : 'wrong');
-    setFeedback(evaluation.feedback);
+    setStatus(result.correct ? 'correct' : 'wrong');
+    setEvaluation(result);
   };
 
   const reveal = () => {
@@ -97,7 +105,7 @@ export function ExerciseStep({
         <div className={styles.help}>
           <strong className={styles.label}>
             <Lightbulb size={20} aria-hidden />
-            Hint
+            {texts.hint}
           </strong>
           <RichText text={step.hint} />
         </div>
@@ -106,7 +114,7 @@ export function ExerciseStep({
         <div className={styles.help}>
           <strong className={styles.label}>
             <BookOpen size={20} aria-hidden />
-            {reminder.step.title}
+            <ContentText>{reminder.step.title}</ContentText>
           </strong>
           <ExplanationBody
             explanation={reminder}
@@ -120,14 +128,17 @@ export function ExerciseStep({
           <div className={styles.feedback} data-verdict="wrong">
             <strong className={styles.label}>
               <RotateCcw size={20} aria-hidden />
-              Not quite
+              {texts.wrong}
             </strong>
-            <RichText
-              text={
-                feedback ??
-                'Look at the code once more, or use the hint if you’re stuck.'
-              }
-            />
+            {evaluation?.feedback ? (
+              <RichText text={evaluation.feedback} />
+            ) : (
+              <p>
+                {evaluation?.remark
+                  ? texts.remark(evaluation.remark)
+                  : texts.wrongCode}
+              </p>
+            )}
           </div>
         )}
         {finished && (
@@ -141,7 +152,7 @@ export function ExerciseStep({
               ) : (
                 <Eye size={20} aria-hidden />
               )}
-              {status === 'correct' ? 'Correct' : 'Here’s the answer'}
+              {status === 'correct' ? texts.correct : texts.answer}
             </strong>
             <RichText text={step.explanation} />
           </div>
@@ -158,7 +169,7 @@ export function ExerciseStep({
             type="submit"
             disabled={!handler.isAnswered(step, answer)}
           >
-            {quiz ? 'Next' : 'Check answer'}
+            {quiz ? texts.next : texts.check}
           </Button>
         )}
         {status === 'wrong' && (
@@ -171,10 +182,10 @@ export function ExerciseStep({
                 setStatus('answering');
               }}
             >
-              Try again
+              {messages.tryAgain}
             </Button>
             <Button variant="quiet" onClick={reveal}>
-              Show answer
+              {texts.showAnswer}
             </Button>
           </>
         )}
@@ -185,7 +196,7 @@ export function ExerciseStep({
             aria-describedby={feedbackId}
             onClick={onContinue}
           >
-            Continue
+            {messages.continue}
           </Button>
         )}
         {quiz && (
@@ -201,7 +212,7 @@ export function ExerciseStep({
               onContinue();
             }}
           >
-            I don’t know
+            {texts.dontKnow}
           </Button>
         )}
         {!quiz && !finished && !help.hint && (
@@ -211,7 +222,7 @@ export function ExerciseStep({
               setHelp({ ...help, hint: true });
             }}
           >
-            Show hint
+            {texts.showHint}
           </Button>
         )}
         {!quiz && !finished && reminder && !help.reminder && (
@@ -221,7 +232,7 @@ export function ExerciseStep({
               setHelp({ ...help, reminder: true });
             }}
           >
-            Remind me
+            {texts.remind}
           </Button>
         )}
       </div>

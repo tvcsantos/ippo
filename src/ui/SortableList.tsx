@@ -6,6 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
+import { useMessages } from '../app/language.ts';
 import styles from './SortableList.module.css';
 import { VisuallyHidden } from './VisuallyHidden.tsx';
 
@@ -61,6 +62,7 @@ export function SortableList({
   disabled,
   verdict,
 }: SortableListProps) {
+  const { exercise } = useMessages();
   const list = useRef<HTMLOListElement>(null);
   const focusAfterMove = useRef<{ id: string; direction: Direction }>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -82,7 +84,7 @@ export function SortableList({
     const id = order[from];
     if (id === undefined || from === to || to < 0 || to >= order.length) return;
     onChange(order.toSpliced(from, 1).toSpliced(to, 0, id));
-    setAnnouncement(`Moved to position ${to + 1} of ${order.length}`);
+    setAnnouncement(exercise.moved(to + 1, order.length));
   };
 
   const startDrag = (event: ReactPointerEvent, id: string, from: number) => {
@@ -167,7 +169,9 @@ export function SortableList({
                       key={direction}
                       type="button"
                       data-move={direction}
-                      aria-label={`Move ${direction}: ${item?.name ?? ''}`}
+                      aria-label={(direction === 'up'
+                        ? exercise.moveUp
+                        : exercise.moveDown)(item?.name ?? '')}
                       // Stays focusable at the ends of the list.
                       aria-disabled={to < 0 || to >= order.length}
                       disabled={disabled}

@@ -1,6 +1,7 @@
 import type { TrueFalse } from '../../domain/content/schema.ts';
 import { ChoiceGroup } from '../ChoiceGroup.tsx';
 import { CodeBlock } from '../CodeBlock.tsx';
+import { useMessages } from '../../app/language.ts';
 import type { ExerciseInputProps } from './ExerciseInput.tsx';
 
 export function TrueFalseInput({
@@ -9,12 +10,13 @@ export function TrueFalseInput({
   onChange,
   ...props
 }: ExerciseInputProps<TrueFalse, boolean | null>) {
+  const { exercise: texts } = useMessages();
   return (
     <>
       {exercise.snippet && <CodeBlock code={exercise.snippet.code} />}
       <ChoiceGroup
         {...props}
-        legend="True or false?"
+        legend={texts.trueOrFalse}
         hideLegend
         name="answer"
         value={answer === null ? null : String(answer)}
@@ -22,8 +24,8 @@ export function TrueFalseInput({
           onChange(value === 'true');
         }}
         options={[
-          { id: 'true', label: 'True' },
-          { id: 'false', label: 'False' },
+          { id: 'true', label: texts.true },
+          { id: 'false', label: texts.false },
         ]}
       />
     </>

@@ -1,0 +1,104 @@
+source: 3b289b7f-7c08ed39
+review: unreviewed
+title: Ponto de controlo da unidade 1
+summary: Junta tudo o que viste nesta unidade em algumas situações novas.
+
+steps:
+  name-the-part:
+    prompt: Um modelo estima a duração de um passeio de bicicleta. Liga cada parte ao seu exemplo.
+    pairs:
+      input:
+        left: Entrada
+        right: Uma distância de 12 quilómetros
+      prediction:
+        left: Previsão
+        right: Cerca de 48 minutos
+      parameter:
+        left: Parâmetro
+        right: 4 minutos por quilómetro, definidos pela aprendizagem
+      error:
+        left: Erro
+        right: 5 minutos a menos do que o passeio demorou na realidade
+    hint: Começa pelo que dirias ao modelo antes de um passeio.
+    explanation: A distância entra, e o modelo multiplica-a pelo seu parâmetro para obter 12 × 4 = 48 minutos. O erro mostra a que distância isso está do tempo real.
+
+  rule-or-examples:
+    prompt: Uma biblioteca está a planear um novo programa. Em que partes é melhor aprender com exemplos do que usar regras escritas?
+    options:
+      late-fee:
+        text: Cobrar 10 cêntimos por cada dia de atraso de um livro
+        feedback: Conseguirias escrever este cálculo com exatidão?
+      suggest:
+        text: Sugerir livros de que um leitor possa gostar
+      old-handwriting:
+        text: Ler fichas de 1920 escritas à mão
+      borrowing-limit:
+        text: Impedir que alguém requisite mais de 10 livros
+        feedback: Isto já é uma regra exata.
+    hint: Que partes seriam difíceis de explicar em passos exatos?
+    explanation: O gosto e a caligrafia variam demasiado para uma lista curta de regras. As multas e os limites têm regras exatas, e devem estar sempre certos.
+
+  which-way:
+    prompt: Um modelo prevê 4 minutos por cada quilómetro de um passeio de bicicleta. No treino, vê um passeio de 10 quilómetros que demorou 50 minutos. Qual é um ajuste sensato?
+    options:
+      slightly-up:
+        text: Aumentar um pouco o 4, por exemplo para 4,2
+      slightly-down:
+        text: Diminuir um pouco o 4, por exemplo para 3,8
+        feedback: Calcula a previsão para 10 quilómetros. Foi demasiado alta ou demasiado baixa?
+      all-the-way:
+        text: Mudá-lo para 5, para acertar em cheio neste passeio
+        feedback: Isso resolve este passeio. E todos os outros?
+    hint: Descobre primeiro o erro e depois lembra-te do tamanho dos passos no treino.
+    explanation: O modelo prevê 40 minutos, 10 a menos, por isso o número deve subir. Basta um passo pequeno, porque este passeio pode ter sido invulgar, por exemplo com vento forte.
+
+  flat-rides:
+    prompt: Um modelo para passeios de bicicleta foi treinado só com passeios numa cidade plana. Na montanha, prevê tempos demasiado curtos. Porquê?
+    options:
+      no-hills:
+        text: Os seus exemplos nunca mostraram o efeito das subidas num passeio
+      worn-out:
+        text: Os seus parâmetros gastaram-se com o tempo
+        feedback: Os números não se gastam. Pensa no que o modelo viu no treino.
+      too-few-rides:
+        text: Precisa de muito mais passeios da mesma cidade
+        feedback: Esses passeios teriam alguma subida?
+    hint: O que é diferente na montanha?
+    explanation: Os dados de treino têm uma falha. O modelo aprendeu quanto demoram os passeios em terreno plano, e nada lhe disse que subir é mais lento.
+
+  choose-a-model:
+    prompt: Três modelos devem reconhecer cogumelos em fotografias novas. A julgar por estes resultados, qual escolherias?
+    options:
+      memoriser:
+        text: 100% nos dados de treino, 70% nos dados de teste
+        feedback: Qual dos resultados diz mais sobre fotografias novas?
+      steady:
+        text: 92% nos dados de treino, 90% nos dados de teste
+      weak:
+        text: 75% nos dados de treino, 74% nos dados de teste
+        feedback: Os dois resultados são próximos, mas repara em quão altos são.
+    hint: Os utilizadores vão trazer fotografias que o modelo nunca viu.
+    explanation: O resultado do teste é o que mais importa, porque vem de fotografias com que o modelo não aprendeu. Mesmo assim, 90% significa que 1 em cada 10 está errada, por isso ninguém deve comer um cogumelo por causa dele.
+
+  overnight-learning:
+    prompt: Se hoje 1000 pessoas falarem a um chatbot de um café novo, amanhã os seus parâmetros conterão normalmente essa informação.
+    feedback: Aqui, o número de pessoas não importa. Em que fase é que os parâmetros mudam?
+    hint: Estas pessoas estão a treinar o modelo ou a usá-lo?
+    explanation: As mensagens são entrada, e usar um modelo normalmente não o altera. O café só poderia chegar aos parâmetros se o modelo voltasse a ser treinado com exemplos que o mencionassem.
+
+  school-model:
+    prompt: Um modelo prevê que alunos precisam de mais ajuda. Foi treinado com dados de uma escola e testado com outros alunos dessa mesma escola, com 94% de acertos. Outra escola quer usá-lo. Qual é o melhor conselho?
+    options:
+      go-ahead:
+        text: Usá-lo, porque foi testado com alunos que não tinha visto
+        feedback: É um bom começo. Mas de onde vinham esses alunos?
+      never:
+        text: Não o usar, porque um modelo nunca funciona com pessoas novas
+        feedback: O modelo saiu-se bem com alunos que não tinha visto. O que ainda não se sabe?
+      test-there:
+        text: Testá-lo primeiro com dados da nova escola
+      use-longer:
+        text: Usá-lo durante algum tempo, para que se habitue à nova escola
+        feedback: Será que usar um modelo o altera?
+    hint: O que têm em comum os dados de treino e os dados de teste?
+    explanation: O teste foi justo para a primeira escola, mas os dois conjuntos de dados partilham os seus hábitos e os seus alunos. A nova escola pode ser diferente, e só exemplos de lá podem mostrar como o modelo se sai.

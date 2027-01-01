@@ -1,9 +1,11 @@
 import { downloadBackup } from '../../app/backupFile.ts';
+import { useMessages } from '../../app/language.ts';
 import { useInstallOption } from '../../app/install.ts';
 import { useProgress, useProgressStore } from '../../app/progressContext.ts';
 import { today } from '../../app/today.ts';
 import { shouldSuggestBackup } from '../../domain/progress/backup.ts';
 import { Button } from '../../ui/Button.tsx';
+import { RichText } from '../../ui/RichText.tsx';
 import { InstallInstructions } from '../settings/InstallInstructions.tsx';
 import styles from './Suggestions.module.css';
 
@@ -12,6 +14,7 @@ export function Suggestions() {
   const store = useProgressStore();
   const { progress, device } = useProgress();
   const install = useInstallOption();
+  const { home, downloadBackup: download, notNow } = useMessages();
 
   if (
     shouldSuggestBackup(
@@ -22,10 +25,9 @@ export function Suggestions() {
     )
   ) {
     return (
-      <aside className={styles.suggestion} aria-label="Suggestion">
+      <aside className={styles.suggestion} aria-label={home.suggestion}>
         <p>
-          <strong>Keep your progress safe.</strong> It’s stored only in this
-          browser. A backup file lets you restore it or move to another device.
+          <RichText text={home.backup} inline />
         </p>
         <div className={styles.actions}>
           <Button
@@ -34,13 +36,13 @@ export function Suggestions() {
               downloadBackup(store);
             }}
           >
-            Download backup
+            {download}
           </Button>
           <Button
             variant="quiet"
             onClick={() => void store.updateDevice({ backupAskedOn: today() })}
           >
-            Not now
+            {notNow}
           </Button>
         </div>
       </aside>
@@ -54,13 +56,13 @@ export function Suggestions() {
     (install.kind === 'prompt' || install.kind === 'share-menu')
   ) {
     return (
-      <aside className={styles.suggestion} aria-label="Suggestion">
+      <aside className={styles.suggestion} aria-label={home.suggestion}>
         <InstallInstructions option={install} />
         <Button
           variant="quiet"
           onClick={() => void store.updateDevice({ installHintClosed: true })}
         >
-          Not now
+          {notNow}
         </Button>
       </aside>
     );

@@ -1,0 +1,112 @@
+source: 163b06c4-8efa1e2e
+review: unreviewed
+title: O que é um modelo
+summary: Acompanha a forma como um modelo transforma uma entrada numa previsão, mesmo para algo novo.
+
+steps:
+  input-to-prediction:
+    title: Entra alguma coisa, sai uma previsão
+    body: |
+      Uma banca de chá vende mais nos dias frios. Quem gere a banca quer saber quantas chávenas preparar, por isso um computador procura um padrão nas vendas do ano passado.
+
+      Encontra este: começar em 100 chávenas e tirar 2 por cada grau. Com 10 graus, dá 100 − 20 = 80 chávenas.
+
+      Ao que o computador encontrou chama-se **modelo**. A temperatura é a sua **entrada**, e as 80 chávenas são a sua **previsão**: uma estimativa calculada, que pode estar errada.
+    variants:
+      experienced:
+        title: Um modelo é uma função com números aprendidos
+        body: |
+          Um **modelo** é uma função que vai de uma entrada a uma **previsão**. Pensa numa banca de chá que espera vender `100 − 2 × graus` chávenas. A forma do cálculo foi escolhida por pessoas, e o 100 e o 2 foram definidos pela aprendizagem com vendas passadas.
+
+          A esses números aprendidos chama-se **parâmetros**. «Previsão» não tem de se referir ao futuro: uma etiqueta como «spam» também é uma previsão.
+
+  cups-at-twenty:
+    prompt: O modelo de uma banca de chá começa em 100 chávenas e tira 2 por cada grau. Quantas chávenas prevê com 20 graus?
+    text: Prevê [[cups]] chávenas.
+    blanks:
+      cups:
+        label: Número de chávenas
+    feedback: Calcula primeiro quantas chávenas é que 20 graus tiram.
+    hint: Calcula primeiro quantas chávenas é preciso tirar ao todo.
+    explanation: 20 graus tiram 2 × 20 = 40 chávenas, e 100 − 40 = 60. A entrada são os 20 graus e a previsão são as 60 chávenas.
+
+  input-or-prediction:
+    prompt: Liga cada entrada à previsão que um modelo poderia fazer a partir dela.
+    pairs:
+      email:
+        left: O texto de um email
+        right: Spam, ou não
+      flat:
+        left: A área e a localização de um apartamento
+        right: Uma renda mensal
+      recording:
+        left: Uma gravação do canto de uma ave
+        right: O nome de uma ave
+    hint: Para cada entrada, pergunta o que é que alguém quereria descobrir a partir dela.
+    explanation: Um modelo pode receber texto, números ou som, e a sua previsão pode ser uma etiqueta, um número ou um nome. O padrão é sempre o mesmo, de uma entrada para uma previsão.
+
+  certain-prediction:
+    prompt: Se um modelo prevê que uma banca vai vender 80 chávenas de chá, vão ser vendidas exatamente 80 chávenas.
+    feedback: Pensa no que mais pode influenciar a quantidade de chá que as pessoas compram.
+    hint: O que te diz a palavra «previsão»?
+    explanation: Uma previsão é uma estimativa calculada. A chuva, um feriado ou um festival ali ao lado podem alterar o número real.
+
+  not-a-list:
+    title: Números, e não uma lista de respostas
+    body: |
+      Supõe que, no ano passado, nenhum dia teve exatamente 13 graus. Uma lista das vendas antigas não teria resposta. O modelo tem: 100 − 26 = 74 chávenas.
+
+      Isto acontece porque um modelo não é uma lista onde se procuram coisas. Guarda alguns números, neste caso 100 e 2, e faz cálculos com eles. Esses números chamam-se **parâmetros**, e foram definidos ao aprender com os exemplos.
+
+      Os modelos maiores funcionam com a mesma ideia. Os que estão por trás dos chatbots têm milhares de milhões de parâmetros, por isso ninguém consegue ler neles o padrão como fazes aqui.
+    variants:
+      experienced:
+        title: Calcular, e não consultar
+        body: |
+          Um modelo não procura nos seus exemplos quando o usas. Calcula com os seus parâmetros, por isso dá uma previsão mesmo para uma entrada que nunca viu. Se essa previsão é boa, já é outra questão.
+
+          Os modelos por trás dos chatbots têm milhares de milhões de parâmetros. Os modelos grandes também podem memorizar alguns dos seus exemplos, mas até isso fica nos parâmetros, e não numa tabela de respostas. Alguns produtos permitem ainda que o modelo pesquise documentos, o que é uma parte separada, à volta do modelo.
+
+  unseen-photo:
+    prompt: Tiras uma fotografia nova ao teu gato, e um modelo classifica-a como «gato». Como consegue fazê-lo com uma fotografia que nunca viu?
+    options:
+      finds-copy:
+        text: Encontra a mesma fotografia entre os seus exemplos
+        feedback: Acabaste de tirar esta fotografia, por isso não há nenhuma cópia para encontrar.
+      calculates:
+        text: Calcula uma etiqueta a partir da fotografia, com números definidos pela aprendizagem
+      person:
+        text: Alguém acrescentou uma regra para o teu gato
+        feedback: Ninguém que tenha criado o modelo conhece o teu gato.
+    hint: O que é que um modelo guarda dos seus exemplos?
+    explanation: A fotografia é uma entrada nova, mas o cálculo funciona com qualquer fotografia. Os seus números foram definidos ao aprender com muitas outras imagens.
+
+  inside-the-model:
+    prompt: Um modelo prevê as chávenas de chá como 100 menos 2 por cada grau. Aprendeu isto com as vendas do ano passado. Quais destes são os seus parâmetros?
+    options:
+      hundred:
+        text: O 100 em que começa
+      two:
+        text: O 2 que tira por cada grau
+      today:
+        text: A temperatura de hoje
+        feedback: A temperatura de hoje muda todos os dias. Foi a aprendizagem que a definiu?
+      predicted-cups:
+        text: O número de chávenas que prevê
+        feedback: O número de chávenas sai no fim. Repara no que é usado para o calcular.
+    hint: Que números ficam iguais, seja qual for o tempo que faz hoje?
+    explanation: A aprendizagem definiu o 100 e o 2, que ficam iguais de um dia para o outro. A temperatura é a entrada, e o número de chávenas é a previsão.
+
+  impossible-cups:
+    prompt: Um modelo prevê as chávenas de chá como 100 menos 2 por cada grau. Num dia com 60 graus, preveria −20 chávenas. O que mostra isto?
+    options:
+      broken:
+        text: O modelo enganou-se nas contas
+        feedback: Faz tu as contas. 2 × 60 são 120.
+      no-understanding:
+        text: O modelo faz cálculos sem saber o que é uma chávena de chá
+      refuses:
+        text: Um modelo só pode ser usado com entradas que estejam nos seus exemplos
+        feedback: Aqui, deu uma previsão. Será que faz sentido?
+    hint: A conta está certa. Então, o que falta?
+    explanation: 100 − 120 são −20, por isso o cálculo está certo. Mas o modelo só tem os seus números, e nada neles diz que não se podem vender menos de 0 chávenas.

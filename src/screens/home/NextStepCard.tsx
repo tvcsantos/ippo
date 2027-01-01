@@ -1,12 +1,15 @@
 import { useProgress, useProgressStore } from '../../app/progressContext.ts';
+import { useMessages } from '../../app/language.ts';
 import { startSession } from '../../app/sessions.ts';
 import { formatDate, today } from '../../app/today.ts';
 import { openRoute } from '../../app/useHashRoute.ts';
+import { lessonLocale } from '../../domain/content/course.ts';
 import type { Course } from '../../domain/content/schema.ts';
 import { lessonStates, recommendNextStep } from '../../domain/learning/path.ts';
 import type { LearnerContext } from '../../domain/learning/resolve.ts';
 import { Button } from '../../ui/Button.tsx';
 import { Card } from '../../ui/Card.tsx';
+import { ContentText } from '../../ui/ContentText.tsx';
 import { LessonDetails } from '../LessonDetails.tsx';
 
 interface NextStepCardProps {
@@ -18,20 +21,18 @@ interface NextStepCardProps {
 export function NextStepCard({ course, settings }: NextStepCardProps) {
   const store = useProgressStore();
   const { progress } = useProgress();
+  const messages = useMessages();
+  const { home } = messages;
   const next = recommendNextStep(course, progress, settings.mode, today());
 
   if (next.kind === 'review') {
     const names = course.concepts
       .filter(({ id }) => next.concepts.some(({ concept }) => concept === id))
       .map(({ name }) => name);
-    const count = next.exercises.length;
     return (
       <Card>
-        <h2>Time to review</h2>
-        <p>
-          {count === 1 ? '1 exercise' : `${count} exercises`} to help you
-          remember: {names.join(', ')}.
-        </p>
+        <h2>{home.review}</h2>
+        <p>{home.reviewReason(next.exercises.length, names.join(', '))}</p>
         <Button
           onClick={() => {
             startSession(store, course.id, settings, {
@@ -40,7 +41,7 @@ export function NextStepCard({ course, settings }: NextStepCardProps) {
             });
           }}
         >
-          Start review
+          {home.startReview}
         </Button>
       </Card>
     );
@@ -49,11 +50,11 @@ export function NextStepCard({ course, settings }: NextStepCardProps) {
   if (next.kind === 'up-to-date') {
     return (
       <Card>
-        <h2>You’re up to date</h2>
+        <h2>{home.upToDate}</h2>
         <p>
           {next.nextReview
-            ? `Your next review is on ${formatDate(next.nextReview)}. Until then, you can practise anything you like.`
-            : 'There are no more lessons yet. You can practise anything you like.'}
+            ? home.nextReview(formatDate(next.nextReview, messages))
+            : home.noMoreLessons}
         </p>
         <Button
           variant="secondary"
@@ -61,7 +62,7 @@ export function NextStepCard({ course, settings }: NextStepCardProps) {
             openRoute({ name: 'practice' });
           }}
         >
-          Choose practice
+          {home.choosePractice}
         </Button>
       </Card>
     );
@@ -73,7 +74,11 @@ export function NextStepCard({ course, settings }: NextStepCardProps) {
   return (
     state && (
       <Card>
-        <h2>{next.lesson.title}</h2>
+        <h2>
+          <ContentText locale={lessonLocale(course, next.lesson.id)}>
+            {next.lesson.title}
+          </ContentText>
+        </h2>
         <LessonDetails course={course} settings={settings} state={state} />
       </Card>
     )

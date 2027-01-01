@@ -25,7 +25,8 @@ export function createBackup(
 }
 
 export type ParsedBackup =
-  { ok: true; backup: Backup } | { ok: false; reason: string };
+  | { ok: true; backup: Backup }
+  | { ok: false; reason: 'not-a-backup' | 'newer-version' | 'damaged' };
 
 /** Checks a whole file before any of it is used. */
 export function parseBackup(text: string): ParsedBackup {
@@ -33,28 +34,21 @@ export function parseBackup(text: string): ParsedBackup {
   try {
     source = JSON.parse(text);
   } catch {
-    return { ok: false, reason: 'This file isn’t an Ippo backup.' };
+    return { ok: false, reason: 'not-a-backup' };
   }
   const header = z
     .object({ format: z.literal(format), version: z.number() })
     .safeParse(source);
   if (!header.success) {
-    return { ok: false, reason: 'This file isn’t an Ippo backup.' };
+    return { ok: false, reason: 'not-a-backup' };
   }
   if (header.data.version > version) {
-    return {
-      ok: false,
-      reason:
-        'This backup comes from a newer version of Ippo. Update Ippo on this device, then try again.',
-    };
+    return { ok: false, reason: 'newer-version' };
   }
   const result = backupSchema.safeParse(source);
   return result.success
     ? { ok: true, backup: result.data }
-    : {
-        ok: false,
-        reason: 'This backup is damaged, so nothing was imported.',
-      };
+    : { ok: false, reason: 'damaged' };
 }
 
 export interface Merge {
@@ -77,7 +71,11 @@ export function mergeBackup(
     known.add(id);
     return true;
   });
+  // Choosing a language before the first course isn't worth keeping over the
+  // settings of someone who restores a backup.
+  const isNew = preferences.currentLanguage === '';
   const [older, newer] =
+    isNew ||
     Date.parse(preferences.updatedAt) < Date.parse(backup.preferences.updatedAt)
       ? [preferences, backup.preferences]
       : [backup.preferences, preferences];

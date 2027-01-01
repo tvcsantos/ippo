@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { MatchPairs } from '../../domain/content/schema.ts';
 import { RichText } from '../RichText.tsx';
 import { VisuallyHidden } from '../VisuallyHidden.tsx';
+import { useMessages } from '../../app/language.ts';
 import type { ExerciseInputProps } from './ExerciseInput.tsx';
 import styles from './MatchPairsInput.module.css';
 
@@ -17,6 +18,7 @@ export function MatchPairsInput({
   const [selected, setSelected] = useState<{ side: Side; id: string } | null>(
     null,
   );
+  const { exercise: texts } = useMessages();
   const [announcement, setAnnouncement] = useState('');
   const textOf = (side: Side, id: string) =>
     pairs.find((pair) => pair.id === id)?.[side] ?? '';
@@ -40,7 +42,7 @@ export function MatchPairsInput({
         side === 'left' ? [id, selected.id] : [selected.id, id];
       onChange({ ...without(left, right), [left]: right });
       setSelected(null);
-      setAnnouncement('Paired');
+      setAnnouncement(texts.paired);
       return;
     }
     if (selected?.id === id) {
@@ -51,7 +53,7 @@ export function MatchPairsInput({
       onChange(
         side === 'left' ? without(id, undefined) : without(undefined, id),
       );
-      setAnnouncement('Pair removed');
+      setAnnouncement(texts.pairRemoved);
     }
     setSelected({ side, id });
   };
@@ -59,7 +61,7 @@ export function MatchPairsInput({
   const column = (side: Side, ids: string[]) => (
     <ul
       className={styles.column}
-      aria-label={side === 'left' ? 'Items' : 'Matches'}
+      aria-label={side === 'left' ? texts.items : texts.matches}
     >
       {ids.map((id) => {
         const partner = partnerOf(side, id);
@@ -87,7 +89,7 @@ export function MatchPairsInput({
               </span>
               {partner !== undefined && (
                 <VisuallyHidden>
-                  , paired with{' '}
+                  {texts.pairedWith}{' '}
                   <RichText
                     text={textOf(side === 'left' ? 'right' : 'left', partner)}
                     inline
@@ -103,9 +105,7 @@ export function MatchPairsInput({
 
   return (
     <div>
-      <p className={styles.instructions}>
-        Choose an item, then its match. Choose a paired item to change it.
-      </p>
+      <p className={styles.instructions}>{texts.pairing}</p>
       <div className={styles.columns}>
         {column(
           'left',

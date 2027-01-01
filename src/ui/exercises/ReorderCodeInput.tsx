@@ -2,6 +2,7 @@ import type { ReorderCode } from '../../domain/content/schema.ts';
 import { splitAroundBlocks } from '../../domain/exercises/reorder.ts';
 import { CodeBlock, CodeLines } from '../CodeBlock.tsx';
 import { SortableList } from '../SortableList.tsx';
+import { useMessages } from '../../app/language.ts';
 import type { ExerciseInputProps } from './ExerciseInput.tsx';
 import styles from './inputs.module.css';
 
@@ -10,13 +11,14 @@ export function ReorderCodeInput({
   answer,
   ...props
 }: ExerciseInputProps<ReorderCode, string[]>) {
+  const { exercise: texts } = useMessages();
   const code = splitAroundBlocks(exercise.snippet.code);
   return (
     <div>
-      {code?.before && <CodeBlock code={code.before} name="Start of the" />}
+      {code?.before && <CodeBlock code={code.before} label={texts.codeStart} />}
       <SortableList
         {...props}
-        label="Code blocks"
+        label={texts.codeBlocks}
         order={answer}
         items={exercise.blocks.map((block) => ({
           id: block.id,
@@ -28,7 +30,7 @@ export function ReorderCodeInput({
           ),
         }))}
       />
-      {code?.after && <CodeBlock code={code.after} name="End of the" />}
+      {code?.after && <CodeBlock code={code.after} label={texts.codeEnd} />}
     </div>
   );
 }

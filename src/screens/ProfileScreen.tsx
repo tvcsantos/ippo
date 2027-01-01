@@ -1,4 +1,5 @@
 import { useProgress } from '../app/progressContext.ts';
+import { useMessages } from '../app/language.ts';
 import { currentMoment, formatDate } from '../app/today.ts';
 import type { Course } from '../domain/content/schema.ts';
 import { streaks } from '../domain/gamification/daily.ts';
@@ -19,6 +20,8 @@ const activityDays = 28;
 
 export function ProfileScreen({ course }: { course: Course }) {
   const { progress, preferences } = useProgress();
+  const messages = useMessages();
+  const { profile, days } = messages;
   const now = currentMoment();
   const statistics = languageStatistics(progress, course.id);
   const streak = streaks(progress, now);
@@ -27,11 +30,11 @@ export function ProfileScreen({ course }: { course: Course }) {
   const activeDays = activity.filter(({ sessions }) => sessions > 0).length;
 
   const figures: [string, string | number][] = [
-    ['Lessons completed', statistics.lessons],
-    ['Reviews completed', statistics.reviews],
-    ['Exercises answered', statistics.answers],
+    [profile.lessons, statistics.lessons],
+    [profile.reviews, statistics.reviews],
+    [profile.answers, statistics.answers],
     [
-      'Right first time',
+      profile.rightFirstTime,
       statistics.rightFirstTime === undefined
         ? '–'
         : `${Math.round(statistics.rightFirstTime * 100)}%`,
@@ -40,36 +43,39 @@ export function ProfileScreen({ course }: { course: Course }) {
 
   return (
     <Page>
-      <StepHeading>Your progress</StepHeading>
+      <StepHeading>{profile.title}</StepHeading>
 
       {preferences.gamification && (
-        <Section title={`Level ${level.level}`}>
+        <Section title={profile.level(level.level)}>
           <progress
             className={styles.bar}
             value={level.earned}
             max={level.needed}
-            aria-label={`Progress to level ${level.level + 1}`}
+            aria-label={profile.progressTo(level.level + 1)}
           />
           <p className={styles.soft}>
-            {level.needed - level.earned} XP to level {level.level + 1} ·{' '}
-            {progress.xp.total} XP in total
+            {profile.xp(
+              level.needed - level.earned,
+              level.level + 1,
+              progress.xp.total,
+            )}
           </p>
           <Figures
             figures={[
-              ['Current streak', days(streak.current)],
-              ['Longest streak', days(streak.longest)],
+              [profile.currentStreak, days(streak.current)],
+              [profile.longestStreak, days(streak.longest)],
             ]}
           />
         </Section>
       )}
 
       <Section
-        title="Last four weeks"
-        note={`Active on ${days(activeDays)} out of ${activityDays}.`}
+        title={profile.activity}
+        note={profile.activeDays(activeDays, activityDays)}
       >
         <ol className={styles.activity}>
           {activity.map(({ date, sessions }) => {
-            const label = `${formatDate(date)}: ${sessions === 1 ? '1 session' : `${sessions} sessions`}`;
+            const label = `${formatDate(date, messages)}: ${messages.sessions(sessions)}`;
             return (
               <li
                 key={date}
@@ -86,10 +92,7 @@ export function ProfileScreen({ course }: { course: Course }) {
         <Figures figures={figures} />
       </Section>
 
-      <Section
-        title="Concepts"
-        note="Each stone is a level. Levels rise when you answer correctly on different days."
-      >
+      <Section title={profile.concepts} note={profile.conceptsNote}>
         <ul className={styles.concepts}>
           {course.concepts.map(({ id, name }) => {
             const mastery = progress.mastery.get(masteryKey(course.id, id));
@@ -100,10 +103,10 @@ export function ProfileScreen({ course }: { course: Course }) {
                   <Stones
                     done={mastery.level}
                     total={learningRules.maxMastery}
-                    label={`${name} level`}
+                    label={profile.conceptLevel(name)}
                   />
                 ) : (
-                  <span className={styles.soft}>Not started</span>
+                  <span className={styles.soft}>{profile.notStarted}</span>
                 )}
               </li>
             );
@@ -112,10 +115,6 @@ export function ProfileScreen({ course }: { course: Course }) {
       </Section>
     </Page>
   );
-}
-
-function days(count: number): string {
-  return count === 1 ? '1 day' : `${count} days`;
 }
 
 function Figures({ figures }: { figures: [string, string | number][] }) {

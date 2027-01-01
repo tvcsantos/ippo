@@ -1,13 +1,20 @@
 import { useState } from 'react';
-import { courses, findCourse } from '../app/content.ts';
+import { useCourses, useLanguage } from '../app/language.ts';
+import { courseLocale } from '../domain/content/course.ts';
 import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
+import { ContentText } from '../ui/ContentText.tsx';
 import { Koishi } from '../ui/Koishi.tsx';
 import { Page } from '../ui/Page.tsx';
 import { EnrolForm } from './EnrolForm.tsx';
+import { LanguageField } from './LanguageField.tsx';
 import styles from './OnboardingScreen.module.css';
+import { untranslatedNote } from './untranslated.ts';
 import { ImportBackup } from './settings/ImportBackup.tsx';
 
 export function OnboardingScreen() {
+  const { courses, findCourse } = useCourses();
+  const { locale, messages } = useLanguage();
+  const { onboarding } = messages;
   const [courseId, setCourseId] = useState(courses[0]?.id ?? '');
   const course = findCourse(courseId);
   if (!course) return null;
@@ -18,29 +25,39 @@ export function OnboardingScreen() {
         <Koishi />
         <h1>Ippo</h1>
         <p>
-          Learn {courses.length === 1 ? course.name : 'anything'} one small step
-          at a time. It’s free, needs no account, and your progress stays on
-          this device.
+          {onboarding.introduction(
+            courses.length === 1 ? course.name : undefined,
+          )}
         </p>
       </header>
+      <div className={styles.course}>
+        <LanguageField />
+      </div>
       {courses.length > 1 && (
         <div className={styles.course}>
           <ChoiceGroup
-            legend="What do you want to learn?"
+            legend={onboarding.course}
             name="course"
             value={courseId}
             onChange={setCourseId}
-            options={courses.map(({ id, name, summary }) => ({
-              id,
-              label: name,
-              description: summary,
+            options={courses.map((option) => ({
+              id: option.id,
+              label: option.name,
+              description: (
+                <>
+                  <ContentText locale={courseLocale(option)}>
+                    {option.summary}
+                  </ContentText>{' '}
+                  {untranslatedNote(option, locale, messages)}
+                </>
+              ),
             }))}
           />
         </div>
       )}
       <EnrolForm key={course.id} course={course} firstVisit />
       <details className={styles.restore}>
-        <summary>Used Ippo before?</summary>
+        <summary>{onboarding.restore}</summary>
         <ImportBackup />
       </details>
     </Page>

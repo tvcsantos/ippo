@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ContentText, useContentLang } from './ContentText.tsx';
 import styles from './RichText.module.css';
 import { textBlocks } from './textBlocks.ts';
 
@@ -10,9 +11,10 @@ interface RichTextProps {
 
 /** Course text with paragraphs, lists, `code` and **bold**. */
 export function RichText({ text, inline = false }: RichTextProps) {
-  if (inline) return formatInline(text);
+  const lang = useContentLang();
+  if (inline) return <ContentText>{formatInline(text)}</ContentText>;
   return (
-    <div className={styles.text}>
+    <div className={styles.text} lang={lang}>
       {textBlocks(text).map((block, index) =>
         typeof block === 'string' ? (
           <p key={index}>{formatInline(block)}</p>

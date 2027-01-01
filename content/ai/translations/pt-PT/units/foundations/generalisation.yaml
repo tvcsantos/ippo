@@ -1,0 +1,116 @@
+source: a1b605e7-db889b7b
+review: unreviewed
+title: A prova dos exemplos novos
+summary: Distingue um modelo que aprendeu um padrão de um que memorizou os seus exemplos.
+
+steps:
+  keep-some-back:
+    title: Guardar alguns exemplos
+    body: |
+      Imagina um aluno que recebe o exame do ano passado para praticar e, no dia da prova, encontra exatamente o mesmo exame. A nota máxima não te diria muito. Talvez tenha compreendido a matéria, ou talvez se tenha lembrado das respostas.
+
+      Os modelos têm o mesmo problema. Por isso, antes do treino, põem-se de lado alguns dos exemplos. O modelo nunca aprende com eles. Depois, servem para verificar as suas previsões.
+
+      A esses exemplos chama-se **dados de teste**. Se o modelo se sair bem com eles, é provável que tenha encontrado um padrão que também funciona em casos novos. Chama-se a isto **generalização**.
+    variants:
+      experienced:
+        title: Dados reservados
+        body: |
+          Um erro de treino baixo só mostra que um modelo se ajusta aos dados com que foi treinado. Para estimar a sua **generalização**, ou seja, como se sai com entradas novas, mede-se o resultado em **dados de teste** que não participaram no treino.
+
+          Muitas vezes há uma terceira parte, os **dados de validação**, para comparar versões de um modelo. Se escolheres entre versões pelo resultado no teste, o teste deixa de ser justo.
+
+  why-keep-back:
+    prompt: Uma equipa tem 1000 fotografias de aves. Treina um modelo com 800 e põe 200 de lado. Para que servem as 200?
+    options:
+      spare:
+        text: Substituem fotografias que se percam
+        feedback: A equipa vai usá-las assim que o treino acabar.
+      check:
+        text: Mostram como o modelo se sai com fotografias que não viu
+      harmful:
+        text: Teriam tornado o modelo pior
+        feedback: Fotografias mais variadas costumam ajudar um modelo. O que ganha a equipa ao abdicar delas?
+    hint: O que têm estas fotografias de especial, do ponto de vista do modelo?
+    explanation: O modelo nunca aprendeu com as 200 fotografias, por isso não as pode ter memorizado. Isso faz delas um teste justo.
+
+  test-on-training:
+    prompt: A forma mais justa de testar um modelo é usar os mesmos exemplos com que foi treinado.
+    feedback: Pensa num aluno que recebe o mesmo exame duas vezes.
+    hint: O que pode um modelo fazer com exemplos que já conhece?
+    explanation: Um modelo pode sair-se bem com os exemplos de treino só por os ter memorizado. Apenas exemplos novos mostram se aprendeu algo mais geral.
+
+  learned-too-closely:
+    title: Quando um modelo memoriza
+    body: |
+      Um modelo com muitos parâmetros pode ajustar-se demasiado aos exemplos de treino. Nesse caso, aprende pormenores que só lá estão por acaso.
+
+      Supõe que todos os cães nas fotografias de treino estão, por coincidência, na relva. O modelo pode aprender que «relva quer dizer cão». Nessas fotografias, acerta sempre. Depois, alguém lhe mostra um gato num jardim.
+
+      Chama-se a isto **sobreajuste**, ou «overfitting» em inglês. O sinal típico é uma grande diferença: resultados muito bons nos dados de treino e muito piores em exemplos novos. Ter exemplos mais variados costuma ajudar, tal como parar o treino mais cedo.
+    variants:
+      experienced:
+        title: Sobreajuste e subajuste
+        body: |
+          O **sobreajuste** (overfitting) consiste em ajustar-se ao ruído ou a pormenores acidentais dos dados de treino. O seu sinal é uma grande diferença entre os resultados do treino e os do teste. As soluções habituais são dados mais variados, um modelo mais simples ou parar mais cedo.
+
+          Se os resultados forem fracos em ambos, o modelo está em **subajuste** (underfitting): não captou o padrão. Os dados de teste também têm limites. Se neles todos os cães também estiverem na relva, não podem revelar esse atalho.
+
+  two-results:
+    prompt: Um modelo acerta em 100% dos exemplos de treino, mas só em 55% dos novos. O que aconteceu, muito provavelmente?
+    options:
+      too-short:
+        text: Não treinou durante tempo suficiente
+        feedback: Repara no resultado com os exemplos de treino. Ainda há alguma coisa a aprender com eles?
+      memorised:
+        text: Ajustou-se demasiado aos exemplos de treino
+      ready:
+        text: Funciona bem e está pronto a usar
+        feedback: Qual dos dois resultados te diz o que os utilizadores vão ver?
+    hint: Compara os dois resultados. O que te diz a diferença?
+    explanation: Um resultado perfeito em exemplos conhecidos e um fraco em exemplos novos é o sinal típico do sobreajuste. O modelo captou pormenores que não se verificam noutros casos.
+
+  read-the-results:
+    prompt: Liga cada par de resultados ao que sugere sobre o modelo.
+    pairs:
+      overfit:
+        left: 99% nos dados de treino, 60% nos dados de teste
+        right: Memorizou pormenores
+      good:
+        left: 93% nos dados de treino, 91% nos dados de teste
+        right: Encontrou um padrão geral
+      poor:
+        left: 58% nos dados de treino, 57% nos dados de teste
+        right: Ainda não aprendeu muito
+    hint: Olha primeiro para a diferença, e depois para a altura dos resultados.
+    explanation: Uma grande diferença indica memorização. Dois bons resultados próximos sugerem um padrão que também funciona em casos novos. Dois resultados fracos significam que o modelo não captou o padrão.
+
+  reduce-overfitting:
+    prompt: Nas fotografias de treino de um modelo, todos os cães estão na relva. Agora, chama cão a tudo o que esteja na relva. O que poderia ajudar?
+    options:
+      dogs-elsewhere:
+        text: Acrescentar fotografias de cães dentro de casa e na praia
+      others-on-grass:
+        text: Acrescentar fotografias de gatos e coelhos na relva
+      more-dogs-grass:
+        text: Acrescentar mais fotografias de cães na relva
+        feedback: O que ensinariam estas fotografias ao modelo sobre a relva?
+      test-again:
+        text: Testá-lo outra vez com as fotografias de treino
+        feedback: O modelo já acerta nessas fotografias.
+    hint: Que fotografias mostrariam que «relva quer dizer cão» está errado?
+    explanation: Tanto os cães sem relva como a relva sem cães quebram o padrão falso. O modelo passa então a ter de procurar algo que seja mesmo próprio dos cães.
+
+  leaked-test:
+    prompt: Um modelo acerta em 98% das fotografias de teste, mas sai-se mal quando as pessoas o usam. Depois, a equipa descobre que a maioria das fotografias de teste também estava nos dados de treino. O que correu mal?
+    options:
+      not-new:
+        text: O teste não usou exemplos novos
+      users-wrong:
+        text: As pessoas usaram o modelo da forma errada
+        feedback: Isso pode acontecer, mas repara no que a equipa descobriu sobre as fotografias.
+      score-too-low:
+        text: O modelo devia ter acertado em 100%
+        feedback: Um resultado mais alto com estas fotografias teria dito mais à equipa?
+    hint: O que tem de ser verdade sobre os dados de teste para o resultado ter significado?
+    explanation: O modelo já tinha visto a maioria das fotografias de teste, por isso os 98% mediram, em parte, a sua memória. Um teste justo precisa de exemplos que tenham ficado fora do treino.

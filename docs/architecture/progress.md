@@ -55,7 +55,7 @@ Events refer to exercises as `lesson-id/step-id`, and to concepts by ID. That's 
 
 ## Settings
 
-Settings aren't events, because only the latest value matters. They include the current course, the mode for each course, the theme, motion, text size, and whether to show XP and streaks. See `src/domain/progress/preferences.ts`.
+Settings aren't events, because only the latest value matters. They include the current course, the mode for each course, the language of the app (`locale`), the theme, motion, text size, and whether to show XP and streaks. See `src/domain/progress/preferences.ts`.
 
 ## Storage
 

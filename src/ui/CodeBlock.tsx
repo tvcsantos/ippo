@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import { useMessages } from '../app/language.ts';
 import { useHighlighted } from './highlightsContext.ts';
 import styles from './CodeBlock.module.css';
 
@@ -10,17 +11,18 @@ interface CodeLinesProps {
 }
 
 interface CodeBlockProps extends CodeLinesProps {
-  /** Comes before "code" in the name for screen readers. */
-  name?: string;
+  /** Names the code for screen readers. */
+  label?: string;
 }
 
-export function CodeBlock({ name, ...props }: CodeBlockProps) {
+export function CodeBlock({ label, ...props }: CodeBlockProps) {
+  const { exercise } = useMessages();
   return (
     // Focusable so that long lines can be scrolled with the keyboard.
     <div
       className={styles.block}
       role="region"
-      aria-label={name ? `${name} code` : 'Code'}
+      aria-label={label ?? exercise.code}
       tabIndex={0}
     >
       <pre>

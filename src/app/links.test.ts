@@ -18,3 +18,8 @@ test('a problem report fills in the lesson form', async () => {
   expect(searchParams.get('where')).toBe('rust, moves/use-after-move');
   expect(searchParams.get('title')).toBe('Lesson: moves/use-after-move');
 });
+
+test('a problem report names the translation', () => {
+  const { searchParams } = new URL(reportProblemUrl('ai', 'a/b', 'pt-PT'));
+  expect(searchParams.get('where')).toBe('ai, a/b (pt-PT)');
+});

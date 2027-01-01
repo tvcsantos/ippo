@@ -27,6 +27,7 @@
     "docs:preview": "vitepress preview docs --port 4176",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run check:content && npm run check:snippets && npm run docs:build && npm run test:e2e",
     "check:content": "node tools/check-content.ts content/rust content/ai content/electricity content/electronics tests/first-lesson tests/samples tests/general",
+    "translation": "node tools/translation.ts",
     "check:snippets": "node tools/check-snippets.ts content/rust tests/first-lesson tests/samples"
   },
   "dependencies": {

@@ -1,6 +1,8 @@
 import type { ResolvedExplanation } from '../../domain/learning/resolve.ts';
+import { useMessages } from '../../app/language.ts';
 import { Button } from '../../ui/Button.tsx';
 import { CodeBlock } from '../../ui/CodeBlock.tsx';
+import { ContentText } from '../../ui/ContentText.tsx';
 import { LessonImage } from '../../ui/LessonImage.tsx';
 import { RichText } from '../../ui/RichText.tsx';
 import { StepHeading } from '../../ui/StepHeading.tsx';
@@ -18,15 +20,18 @@ export function ExplanationStep({
   familiarLanguage,
   onContinue,
 }: ExplanationStepProps) {
+  const messages = useMessages();
   return (
     <article className={styles.step}>
-      <StepHeading>{explanation.step.title}</StepHeading>
+      <StepHeading>
+        <ContentText>{explanation.step.title}</ContentText>
+      </StepHeading>
       <ExplanationBody
         explanation={explanation}
         familiarLanguage={familiarLanguage}
       />
       <div className={styles.actions}>
-        <Button onClick={onContinue}>Continue</Button>
+        <Button onClick={onContinue}>{messages.continue}</Button>
       </div>
     </article>
   );

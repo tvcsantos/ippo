@@ -1,4 +1,5 @@
 import { downloadBackup } from '../app/backupFile.ts';
+import { useMessages } from '../app/language.ts';
 import { useInstallOption } from '../app/install.ts';
 import { repositoryUrl } from '../app/links.ts';
 import { useProgress, useProgressStore } from '../app/progressContext.ts';
@@ -11,6 +12,7 @@ import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Section } from '../ui/Section.tsx';
 import { StepHeading } from '../ui/StepHeading.tsx';
+import { LanguageField } from './LanguageField.tsx';
 import { GoalField } from './GoalField.tsx';
 import {
   initialModeChoice,
@@ -30,13 +32,16 @@ export function SettingsScreen({ course, settings }: SettingsScreenProps) {
   const store = useProgressStore();
   const { progress, preferences, device } = useProgress();
   const install = useInstallOption();
+  const messages = useMessages();
+  const texts = messages.settings;
 
   return (
     <Page>
-      <StepHeading>Settings</StepHeading>
+      <StepHeading>{messages.navigation.settings}</StepHeading>
 
-      <Section title="Learning">
+      <Section title={texts.learning}>
         <div className={styles.fields}>
+          <LanguageField />
           <ModeFields
             course={course}
             value={{
@@ -62,44 +67,44 @@ export function SettingsScreen({ course, settings }: SettingsScreenProps) {
         </div>
       </Section>
 
-      <Section title="Appearance">
+      <Section title={texts.appearance}>
         <div className={styles.fields}>
           <ChoiceGroup
-            legend="Theme"
+            legend={texts.theme}
             name="theme"
             inline
             value={preferences.theme}
             onChange={(theme) => void store.updatePreferences({ theme })}
             options={[
-              { id: 'system', label: 'Same as device' },
-              { id: 'light', label: 'Light' },
-              { id: 'dark', label: 'Dark' },
+              { id: 'system', label: texts.sameAsDevice },
+              { id: 'light', label: texts.light },
+              { id: 'dark', label: texts.dark },
             ]}
           />
           <ChoiceGroup
-            legend="Text size"
+            legend={texts.textSize}
             name="text"
             inline
             value={preferences.text}
             onChange={(text) => void store.updatePreferences({ text })}
             options={[
-              { id: 'standard', label: 'Standard' },
-              { id: 'large', label: 'Large' },
+              { id: 'standard', label: texts.standard },
+              { id: 'large', label: texts.large },
             ]}
           />
           <ChoiceGroup
-            legend="Movement"
+            legend={texts.movement}
             name="motion"
             inline
             value={preferences.motion}
             onChange={(motion) => void store.updatePreferences({ motion })}
             options={[
-              { id: 'system', label: 'Same as device' },
-              { id: 'reduced', label: 'Reduced' },
+              { id: 'system', label: texts.sameAsDevice },
+              { id: 'reduced', label: texts.reduced },
             ]}
           />
           <ChoiceGroup
-            legend="XP, levels and streaks"
+            legend={texts.gamification}
             name="gamification"
             inline
             value={preferences.gamification ? 'show' : 'hide'}
@@ -107,18 +112,15 @@ export function SettingsScreen({ course, settings }: SettingsScreenProps) {
               void store.updatePreferences({ gamification: choice === 'show' })
             }
             options={[
-              { id: 'show', label: 'Show' },
-              { id: 'hide', label: 'Hide' },
+              { id: 'show', label: texts.show },
+              { id: 'hide', label: texts.hide },
             ]}
-            note="Hiding them doesn’t change your progress."
+            note={texts.gamificationNote}
           />
         </div>
       </Section>
 
-      <Section
-        title="Backup"
-        note="Your progress is stored only in this browser. Use a backup file to keep it safe or move it to another device."
-      >
+      <Section title={texts.backup} note={texts.backupNote}>
         <div>
           <Button
             variant="secondary"
@@ -126,25 +128,24 @@ export function SettingsScreen({ course, settings }: SettingsScreenProps) {
               downloadBackup(store);
             }}
           >
-            Download backup
+            {messages.downloadBackup}
           </Button>
         </div>
         {device.lastBackupOn && (
           <p className={styles.soft}>
-            Last backup: {formatDate(device.lastBackupOn)}
+            {texts.lastBackup(formatDate(device.lastBackupOn, messages))}
           </p>
         )}
         <ImportBackup />
       </Section>
 
-      <Section title="Install">
+      <Section title={texts.install}>
         <InstallInstructions option={install} />
       </Section>
 
-      <Section title="About">
+      <Section title={texts.about}>
         <p>
-          Ippo is free and open source. It has no ads, accounts or tracking.{' '}
-          <a href={repositoryUrl}>See the project on GitHub.</a>
+          {texts.aboutNote} <a href={repositoryUrl}>{texts.project}</a>
         </p>
       </Section>
     </Page>

@@ -1,4 +1,5 @@
 import { useProgress } from '../app/progressContext.ts';
+import { useMessages } from '../app/language.ts';
 import { currentMoment } from '../app/today.ts';
 import { routeHash } from '../app/useHashRoute.ts';
 import type { Course } from '../domain/content/schema.ts';
@@ -22,6 +23,8 @@ interface HomeScreenProps {
 
 export function HomeScreen({ course, settings }: HomeScreenProps) {
   const { progress, preferences } = useProgress();
+  const messages = useMessages();
+  const { home } = messages;
   const now = currentMoment();
   const { done, goal, reached } = dailyGoalOn(progress, now.date);
   const streak = streaks(progress, now).current;
@@ -32,8 +35,10 @@ export function HomeScreen({ course, settings }: HomeScreenProps) {
         <div>
           <StepHeading>{course.name}</StepHeading>
           <p>
-            {modeDescriptionsFor(course)[settings.mode].name} ·{' '}
-            <a href={routeHash({ name: 'courses' })}>Courses</a>
+            {modeDescriptionsFor(course, messages)[settings.mode].name} ·{' '}
+            <a href={routeHash({ name: 'courses' })}>
+              {messages.titles.courses}
+            </a>
           </p>
         </div>
         <Koishi mood={reached ? 'happy' : 'calm'} size={80} />
@@ -41,17 +46,15 @@ export function HomeScreen({ course, settings }: HomeScreenProps) {
 
       <NextStepCard course={course} settings={settings} />
 
-      <Section title="Today">
-        <Stones done={Math.min(done, goal)} total={goal} label="Daily goal" />
+      <Section title={home.today}>
+        <Stones done={Math.min(done, goal)} total={goal} label={home.goal} />
         <p className={styles.soft}>
-          {reached
-            ? 'Daily goal reached. Anything more is a bonus.'
-            : `${done} of ${goal} ${goal === 1 ? 'session' : 'sessions'} done`}
+          {reached ? home.goalReached : home.progress(done, goal)}
         </p>
         {preferences.gamification && (
           <p className={styles.soft}>
-            {streak > 0 && `${streak}-day streak · `}
-            Level {levelFor(progress.xp.total).level} · {progress.xp.total} XP
+            {streak > 0 && `${messages.streak(streak)} · `}
+            {home.level(levelFor(progress.xp.total).level, progress.xp.total)}
           </p>
         )}
       </Section>

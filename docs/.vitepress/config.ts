@@ -39,6 +39,7 @@ export default defineConfig({
           { text: 'Add content', link: '/content/add-content' },
           { text: 'Writing style', link: '/content/writing-lessons' },
           { text: 'Content schema', link: '/content/schema' },
+          { text: 'Translate', link: '/content/translate' },
         ],
       },
       {

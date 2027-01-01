@@ -14,10 +14,17 @@ import type {
 import { sameCode, sameOutput, sameText } from './normalise.ts';
 import { acceptedOrders, sameOrder } from './reorder.ts';
 
+/** What the app can say about a mistake. Each language has its own words. */
+export type Remark =
+  | { kind: 'incomplete' }
+  | { kind: 'items-in-place'; right: number; total: number }
+  | { kind: 'pairs-right'; right: number; total: number };
+
 export interface Evaluation {
   correct: boolean;
-  /** Explains a mistake without revealing the answer. */
+  /** Explains a mistake without revealing the answer. Comes from the lesson. */
   feedback?: string | undefined;
+  remark?: Remark;
 }
 
 export interface ExerciseHandler<E, A> {
@@ -63,10 +70,7 @@ const multipleAnswer: ExerciseHandler<MultipleAnswer, string[]> = {
     if (wrong) return { correct: false, feedback: wrong.feedback };
     return exercise.answers.every((id) => answer.includes(id))
       ? { correct: true }
-      : {
-          correct: false,
-          feedback: 'What you chose is right, but something is missing.',
-        };
+      : { correct: false, remark: { kind: 'incomplete' } };
   },
   solution: (exercise) => exercise.answers,
 };
@@ -143,10 +147,7 @@ const orderItems: ExerciseHandler<OrderItems, string[]> = {
       ? { correct: true }
       : {
           correct: false,
-          feedback:
-            right === 0
-              ? 'Nothing is in the right place yet. What has to come first?'
-              : `${right} of ${items.length} are in the right place. Which would you move?`,
+          remark: { kind: 'items-in-place', right, total: items.length },
         };
   },
   solution: (exercise) => exercise.items.map((item) => item.id),
@@ -163,7 +164,7 @@ const matchPairs: ExerciseHandler<MatchPairs, Record<string, string>> = {
       ? { correct: true }
       : {
           correct: false,
-          feedback: `${right} of ${total} pairs are right. Which would you change?`,
+          remark: { kind: 'pairs-right', right, total },
         };
   },
   solution: (exercise) =>

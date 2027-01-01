@@ -1,13 +1,14 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
-import { highlights, images } from 'virtual:content';
+import { useLanguage } from '../app/language.ts';
 import { reportProblemUrl } from '../app/links.ts';
 import { useProgressStore } from '../app/progressContext.ts';
 import { sessionSteps } from '../app/sessions.ts';
 import { openHome } from '../app/useHashRoute.ts';
-import { findLesson } from '../domain/content/course.ts';
+import { findLesson, lessonLocale } from '../domain/content/course.ts';
 import type { Course } from '../domain/content/schema.ts';
 import type { Session } from '../domain/progress/derive.ts';
+import { ContentLocaleContext } from '../ui/ContentText.tsx';
 import { Button } from '../ui/Button.tsx';
 import { HighlightsContext } from '../ui/highlightsContext.ts';
 import { ImagesContext } from '../ui/imagesContext.ts';
@@ -25,12 +26,13 @@ interface SessionScreenProps {
 }
 
 export function SessionScreen({ course, session }: SessionScreenProps) {
+  const assets = useLanguage().assets[course.id];
   return (
-    <ImagesContext value={images[course.id] ?? {}}>
+    <ImagesContext value={assets?.images ?? {}}>
       <HighlightsContext
         value={{
           language: course.codeLanguage ?? '',
-          code: highlights[course.id] ?? {},
+          code: assets?.highlights ?? {},
         }}
       >
         {session.completed && session.start.content.kind === 'placement' ? (
@@ -47,6 +49,8 @@ export function SessionScreen({ course, session }: SessionScreenProps) {
 
 function Player({ course, session }: SessionScreenProps) {
   const store = useProgressStore();
+  const { locale, messages } = useLanguage();
+  const { session: texts } = messages;
   const steps = sessionSteps(course, session);
   // After a reload, continue from the first unfinished step.
   const [index, setIndex] = useState(() => {
@@ -54,10 +58,14 @@ function Player({ course, session }: SessionScreenProps) {
     return next === -1 ? steps.length : next;
   });
   const current = steps[index];
-  const unreviewed =
-    current &&
-    findLesson(course, current.ref.split('/')[0] ?? '')?.review ===
-      'unreviewed';
+  const lessonId = current?.ref.split('/')[0] ?? '';
+  const written = lessonLocale(course, lessonId);
+  const notes = [
+    ...(written === locale ? [] : [messages.language.lessonInEnglish]),
+    ...(findLesson(course, lessonId)?.review === 'unreviewed'
+      ? [messages.lesson.unreviewed]
+      : []),
+  ];
 
   const finish = () => {
     void store.record({ type: 'session-completed', sessionId: session.id });
@@ -79,54 +87,56 @@ function Player({ course, session }: SessionScreenProps) {
         <div className={styles.bar}>
           <Button variant="quiet" onClick={openHome}>
             <X size={20} aria-hidden />
-            Leave
+            {texts.leave}
           </Button>
-          <Stones done={index} total={steps.length} label="Session progress" />
+          <Stones done={index} total={steps.length} label={texts.progress} />
         </div>
       }
     >
-      {!current ? (
-        <>
-          <h1>All steps done</h1>
-          <Button onClick={finish}>See summary</Button>
-        </>
-      ) : current.step.type === 'explanation' ? (
-        <ExplanationStep
-          key={current.ref}
-          explanation={{ ...current, step: current.step }}
-          familiarLanguage={session.start.familiarLanguage}
-          onContinue={next}
-        />
-      ) : (
-        <ExerciseStep
-          key={current.ref}
-          exercise={{ ...current, step: current.step }}
-          quiz={session.start.content.kind === 'placement'}
-          familiarLanguage={session.start.familiarLanguage}
-          previousAttempts={
-            session.answers.filter((a) => a.exercise === current.ref).length
-          }
-          onAnswer={(result) => {
-            void store.record({
-              type: 'exercise-answered',
-              sessionId: session.id,
-              language: course.id,
-              exercise: current.ref,
-              ...result,
-            });
-          }}
-          onContinue={next}
-        />
-      )}
+      <ContentLocaleContext value={written}>
+        {!current ? (
+          <>
+            <h1>{texts.allDone}</h1>
+            <Button onClick={finish}>{texts.seeSummary}</Button>
+          </>
+        ) : current.step.type === 'explanation' ? (
+          <ExplanationStep
+            key={current.ref}
+            explanation={{ ...current, step: current.step }}
+            familiarLanguage={session.start.familiarLanguage}
+            onContinue={next}
+          />
+        ) : (
+          <ExerciseStep
+            key={current.ref}
+            exercise={{ ...current, step: current.step }}
+            quiz={session.start.content.kind === 'placement'}
+            familiarLanguage={session.start.familiarLanguage}
+            previousAttempts={
+              session.answers.filter((a) => a.exercise === current.ref).length
+            }
+            onAnswer={(result) => {
+              void store.record({
+                type: 'exercise-answered',
+                sessionId: session.id,
+                language: course.id,
+                exercise: current.ref,
+                ...result,
+              });
+            }}
+            onContinue={next}
+          />
+        )}
+      </ContentLocaleContext>
       {current && (
         <p className={styles.report}>
-          {unreviewed && 'Not yet reviewed by the community. '}
+          {notes.map((note) => `${note}. `)}
           <a
-            href={reportProblemUrl(course.id, current.ref)}
+            href={reportProblemUrl(course.id, current.ref, written)}
             target="_blank"
             rel="noreferrer"
           >
-            Report a problem
+            {texts.report}
           </a>
         </p>
       )}

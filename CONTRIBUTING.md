@@ -11,6 +11,7 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before taking part. To rep
 | Suggest a lesson or a course              | [Fill in the content form](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) |
 | Write a lesson, exercise or comparison    | [Add content](docs/content/add-content.md)                                                        |
 | Fix or improve the app                    | [Change the code](#change-the-code)                                                               |
+| Translate a lesson or the app             | [Translate](docs/content/translate.md)                                                            |
 | Add a new kind of question                | [Add an exercise type](docs/contributing/add-exercise-type.md)                                    |
 
 ## Review a lesson without coding
@@ -26,6 +27,7 @@ You only need a browser and a free GitHub account.
 - **If you know machine learning,** you can check the AI basics course, which no tool can check for you.
 - **If you're curious about AI but new to it,** you can tell us where that course loses you.
 - **If you know electricity,** for example as an electrician or a physics teacher, you can check the Electricity basics and Electronics basics courses. Their safety advice matters most.
+- **If you speak European Portuguese well,** you can check the translation of AI basics, in [its own folder](content/ai/translations/pt-PT). Ippo shows it after you choose the language in Settings.
 - **If you know Kotlin,** you can check the comparisons, which no compiler has checked.
 
 ### 1. Choose a lesson

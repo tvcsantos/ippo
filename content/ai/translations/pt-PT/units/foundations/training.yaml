@@ -1,0 +1,132 @@
+source: 0e9ab591-1e40265f
+review: unreviewed
+title: Como funciona o treino
+summary: Acompanha a forma como um modelo melhora ao fazer previsões, medir erros e ajustar-se.
+
+steps:
+  small-corrections:
+    title: Prever, comparar, ajustar
+    body: |
+      O modelo de uma banca de chá tem dois parâmetros: as chávenas em que começa e as chávenas que tira por cada grau. Ainda ninguém sabe os números certos, por isso começa com valores aproximados: 100 e 1.
+
+      No ano passado, a banca vendeu 80 chávenas num dia com 10 graus. Para esse dia, o modelo prevê 100 − 10 = 90 chávenas. São 10 a mais, e a essa diferença chama-se **erro**.
+
+      Agora o computador ajusta um pouco um dos parâmetros, de 1 para 1,5. A previsão passa a ser 100 − 15 = 85 chávenas. Continua errada, mas só por 5.
+
+      Repetir isto com muitos exemplos chama-se **treino**.
+    variants:
+      experienced:
+        title: Prever, medir, ajustar, repetir
+        body: |
+          O **treino** começa com parâmetros aproximados ou aleatórios e repete um ciclo: prever, medir o **erro** em relação à resposta conhecida e ajustar os parâmetros para o reduzir.
+
+          À medida que se quer reduzir chama-se **perda** (loss). Um método comum, a **descida do gradiente**, calcula em que direção cada parâmetro deve mudar para baixar a perda e dá um pequeno passo nesse sentido. Alguns modelos simples podem ser resolvidos diretamente, sem um ciclo.
+
+  parts-of-training:
+    prompt: Um modelo está a aprender a prever o preço de uma viagem de táxi. Liga cada parte do treino ao que acontece nela.
+    pairs:
+      predict:
+        left: Prever
+        right: O modelo diz 12 euros
+      measure:
+        left: Medir o erro
+        right: O preço real foi 15, por isso faltam 3
+      adjust:
+        left: Ajustar
+        right: Os parâmetros mudam um pouco
+    hint: Só podes medir um erro depois de haver uma previsão.
+    explanation: O modelo faz uma previsão, o computador compara-a com o preço real e, depois, os parâmetros mudam para que o erro diminua. A seguir, começa tudo de novo.
+
+  find-the-error:
+    prompt: Durante o treino, um modelo prevê 70 chávenas de chá para um dia em que se venderam 76. Qual é o erro?
+    options:
+      too-low:
+        text: 6 chávenas a menos
+      too-high:
+        text: 6 chávenas a mais
+        feedback: Compara outra vez os dois números. Qual é o maior?
+      seventy:
+        text: 70 chávenas
+        feedback: Essa é a previsão. A que distância está do que aconteceu na realidade?
+    hint: Compara a previsão com o número real.
+    explanation: O modelo disse 70 e o número real foi 76, por isso previu 6 a menos. O erro mostra a que distância está uma previsão.
+
+  one-round:
+    prompt: Um modelo está a aprender a prever a duração de uma viagem de autocarro. Ordena os passos de uma ronda do seu treino.
+    items:
+      example:
+        text: Pegar numa viagem do ano passado como exemplo
+      predict:
+        text: Prever quanto tempo demorou essa viagem
+      compare:
+        text: Comparar a previsão com o tempo real
+      adjust:
+        text: Ajustar um pouco os parâmetros
+    hint: De que precisas antes de poderes medir um erro?
+    explanation: O modelo precisa de um exemplo para fazer uma previsão, e de uma previsão para comparar. Só o erro mostra em que direção se deve ajustar. Depois começa a ronda seguinte.
+
+  programmer-corrects:
+    prompt: Durante o treino, uma pessoa olha para cada previsão errada e escreve parâmetros melhores.
+    feedback: Imagina fazer isso num modelo com milhares de milhões de parâmetros.
+    hint: Quem, ou o quê, repete os passos milhares de vezes?
+    explanation: O computador mede o erro e ajusta os parâmetros sozinho. As pessoas escolhem os exemplos e o método, e não cada número.
+
+  many-small-steps:
+    title: Porque é que os passos são pequenos
+    body: |
+      Porque não corrigir logo cada erro por completo? Porque um só dia não conta a história toda. Talvez tenha chovido, ou havia um festival ali ao lado.
+
+      Se o modelo mudasse o suficiente para acertar em cheio nesse dia, podia piorar em todos os outros. Com mudanças pequenas, cada exemplo puxa um pouco, até os parâmetros servirem para a maioria.
+
+      Por isso, o treino percorre os exemplos vezes sem conta. O erro costuma diminuir depressa no início e mais devagar depois. Raramente chega a zero, porque a vida real não segue um padrão perfeito.
+    variants:
+      experienced:
+        title: Tamanho dos passos e quando parar
+        body: |
+          O tamanho de cada ajuste é definido pela **taxa de aprendizagem**. Se for demasiado grande, os parâmetros saltam por cima dos bons valores. Se for demasiado pequena, o treino demora muito tempo.
+
+          Na prática, cada passo usa geralmente o erro médio de um pequeno lote de exemplos, o que atenua os casos invulgares. O treino para quando já não ajuda, ou quando acaba o tempo ou o dinheiro. Normalmente fica algum erro, porque os dados reais incluem acaso.
+
+  one-odd-day:
+    prompt: Por causa de um festival, uma banca de chá vendeu 300 chávenas num só dia, em vez de cerca de 80. Porque não deve o treino mudar o modelo para acertar em cheio nesse dia?
+    options:
+      too-big:
+        text: Um modelo não consegue prever números tão grandes como 300
+        feedback: Um modelo pode dar qualquer número a que o seu cálculo chegue.
+      others-worse:
+        text: As previsões para os dias normais ficariam piores
+      no-error:
+        text: Nesse dia não houve erro
+        feedback: Compara o que o modelo preveria com o que se vendeu.
+    hint: Pensa no que os mesmos parâmetros preveriam para o dia seguinte.
+    explanation: Todos os dias partilham os mesmos parâmetros. Os números que dão 300 no dia do festival seriam demasiado altos num dia normal.
+
+  true-of-training:
+    prompt: O que acontece normalmente durante o treino?
+    options:
+      parameters-change:
+        text: Os parâmetros do modelo mudam
+      examples-repeat:
+        text: Os mesmos exemplos são usados mais do que uma vez
+      answers-change:
+        text: As respostas reais são alteradas para coincidirem com as previsões
+        feedback: As respostas reais mostram ao modelo a que distância ficou. O que aconteceria se mudassem?
+      error-zero:
+        text: No fim, o erro chega sempre a zero
+        feedback: Lembra-te de que a vida real inclui chuva e festivais.
+    hint: Pergunta o que está a ser melhorado, e com o que é comparado.
+    explanation: O treino ajusta os parâmetros, geralmente percorrendo os exemplos muitas vezes. As respostas reais não mudam, e quase sempre fica algum erro.
+
+  next-adjustment:
+    prompt: Um modelo prevê as chávenas de chá como 100 menos 3 por cada grau. Com 10 graus prevê 70 chávenas, mas venderam-se 80. Que pequena mudança no 3 reduz o erro?
+    options:
+      up:
+        text: Aumentá-lo para 3,5
+        feedback: Calcula a nova previsão. Está mais perto de 80?
+      down:
+        text: Diminuí-lo para 2,5
+      keep:
+        text: Mantê-lo em 3 e tentar de novo
+        feedback: Os mesmos números dão a mesma previsão.
+    hint: A previsão é demasiado baixa. O modelo deve tirar mais chávenas, ou menos?
+    explanation: Com 2,5, o modelo prevê 100 − 25 = 75 chávenas, por isso o erro desce de 10 para 5. Com 3,5 preveria 65, que fica mais longe.

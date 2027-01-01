@@ -49,3 +49,27 @@ export async function requestPersistentStorage() {
   if (!storage?.persist || (await storage.persisted())) return;
   await storage.persist();
 }
+
+/** The same name as in vite.config.ts. */
+const translationCache = 'ippo-translations';
+
+/**
+ * Keeps the learner's language for offline use, and no other.
+ *
+ * English comes with the app. The service worker can't do this alone, because
+ * on a first visit it starts after the language has loaded.
+ */
+export async function keepTranslation(files: string[]) {
+  // Browsers leave out the cache without HTTPS.
+  if (!import.meta.env.PROD || !('caches' in window)) return;
+  const cache = await caches.open(translationCache);
+  await Promise.all(
+    files.map(async (file) => {
+      if (!(await cache.match(file, { ignoreVary: true })))
+        await cache.add(file);
+    }),
+  );
+  for (const { url } of await cache.keys()) {
+    if (!files.includes(url)) await cache.delete(url, { ignoreVary: true });
+  }
+}

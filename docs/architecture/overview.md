@@ -15,17 +15,18 @@ learner's actions ──▶ events, saved on the device ──▶ progress ─�
 
 ## Folders
 
-| Folder         | Contains                                                                 |
-| -------------- | ------------------------------------------------------------------------ |
-| `content/`     | Lessons, one folder per course                                           |
-| `src/domain/`  | All the rules: content schema, checking answers, mastery, reviews and XP |
-| `src/storage/` | Saving events and settings in IndexedDB                                  |
-| `src/app/`     | Addresses, sessions, offline use and links between the other parts       |
-| `src/screens/` | One file per screen, and the steps of a session                          |
-| `src/ui/`      | Shared components, exercise controls and styles                          |
-| `tools/`       | Loading, checking and highlighting content                               |
-| `tests/`       | Browser tests, test courses and shared helpers                           |
-| `docs/`        | This guide                                                               |
+| Folder          | Contains                                                                 |
+| --------------- | ------------------------------------------------------------------------ |
+| `content/`      | Lessons, one folder per course                                           |
+| `src/domain/`   | All the rules: content schema, checking answers, mastery, reviews and XP |
+| `src/storage/`  | Saving events and settings in IndexedDB                                  |
+| `src/app/`      | Addresses, sessions, offline use and links between the other parts       |
+| `src/screens/`  | One file per screen, and the steps of a session                          |
+| `src/ui/`       | Shared components, exercise controls and styles                          |
+| `src/messages/` | The texts of the app, one file per language                              |
+| `tools/`        | Loading, checking and highlighting content                               |
+| `tests/`        | Browser tests, test courses and shared helpers                           |
+| `docs/`         | This guide                                                               |
 
 ## One rule about dependencies
 
@@ -39,14 +40,21 @@ That makes every rule testable without a browser, including what happens after 3
 2. `tools/content/validate.ts` checks everything that involves several files, such as references and the order of lessons.
 3. `tools/content/highlight.ts` colours the code. The phone doesn't have to do this, and downloads no highlighter.
 4. `tools/content/images.ts` checks the drawings. They become part of the page, so it allows only shapes, text and the app's own colours.
-5. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`.
-6. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
+5. `tools/content/loadTranslations.ts` puts the words of each [translation](../content/translate) into a copy of the course. Lessons without one stay in English.
+6. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`. Each course has one file per language, and one for its code and drawings, so nobody downloads a language they don't read.
+7. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
 
 ## A session
 
 A lesson, review or placement quiz is a **session**, shown by `SessionScreen`. It remembers the mode it was started in, so changing the mode doesn't affect a lesson in progress.
 
 The session itself isn't saved separately. After a restart, Ippo works out the next step from the recorded events.
+
+## Languages
+
+`src/app/language.ts` loads the texts of the app and of every course in one language, before the first screen appears. Components get them from `useMessages` and `useCourses`. When the learner chooses another language, `LanguageProvider` loads it and then switches, and keeps the old one if that fails.
+
+Rules in `src/domain` return what happened, such as how many pairs are right, and never a sentence. `src/messages` puts it into words.
 
 ## Addresses
 
@@ -55,5 +63,7 @@ Addresses start with `#`, such as `#/path`. A static host always serves the same
 ## Offline use
 
 In the production build, a service worker downloads the whole app on the first visit. `src/app/offline.ts` decides when to switch to a new version: when the learner moves between screens outside a session. An update never interrupts a lesson.
+
+English is part of that download, because it stands in for anything that isn't translated. Of the other languages, the app keeps only the one in use, in a separate cache.
 
 This guide is published next to the app, under `docs/`. The service worker leaves those addresses alone, as set in `vite.config.ts`.

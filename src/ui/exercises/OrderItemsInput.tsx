@@ -1,6 +1,7 @@
 import type { OrderItems } from '../../domain/content/schema.ts';
 import { RichText } from '../RichText.tsx';
 import { SortableList } from '../SortableList.tsx';
+import { useMessages } from '../../app/language.ts';
 import type { ExerciseInputProps } from './ExerciseInput.tsx';
 import styles from './inputs.module.css';
 
@@ -9,10 +10,11 @@ export function OrderItemsInput({
   answer,
   ...props
 }: ExerciseInputProps<OrderItems, string[]>) {
+  const { exercise: texts } = useMessages();
   return (
     <SortableList
       {...props}
-      label="Your order"
+      label={texts.yourOrder}
       order={answer}
       items={exercise.items.map(({ id, text }) => ({
         id,

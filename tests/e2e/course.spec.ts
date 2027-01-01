@@ -8,26 +8,38 @@ import {
 } from '../../src/domain/learning/resolve.ts';
 import { modeDescriptionsFor } from '../../src/screens/modes.ts';
 import { loadCourse } from '../../tools/content/load.ts';
-import { expectHeading, press, startCourse } from '../support/app.ts';
+import type { Course } from '../../src/domain/content/schema.ts';
+import { en, type Messages } from '../../src/messages/en.ts';
+import { messages as ptPT } from '../../src/messages/pt-PT.ts';
+import { expectHeading, press } from '../support/app.ts';
 
 async function putInOrder(
   page: Page,
   list: string,
   start: string[],
   items: { id: string }[],
+  { exercise }: Messages,
 ) {
   const order = [...start];
   const rows = page.getByRole('list', { name: list }).getByRole('listitem');
   for (const [target, { id }] of items.entries()) {
     for (let row = order.indexOf(id); row > target; row--) {
-      await rows.nth(row).getByRole('button', { name: 'Move up' }).click();
+      await rows
+        .nth(row)
+        .getByRole('button', { name: exercise.moveUp('') })
+        .click();
       order.splice(row - 1, 0, ...order.splice(row, 1));
     }
   }
 }
 
 /** Gives the right answer through the real controls. */
-async function answer(page: Page, { step }: ResolvedExercise) {
+async function answer(
+  page: Page,
+  { step }: ResolvedExercise,
+  messages: Messages,
+) {
+  const { exercise } = messages;
   const solution = handlerFor(step).solution(step);
   switch (step.type) {
     case 'multiple-choice':
@@ -41,12 +53,14 @@ async function answer(page: Page, { step }: ResolvedExercise) {
     }
     case 'true-false':
       await page
-        .getByRole('radio', { name: step.answer ? 'True' : 'False' })
+        .getByRole('radio', {
+          name: step.answer ? exercise.true : exercise.false,
+        })
         .check();
       break;
     case 'predict-output':
       await page
-        .getByLabel('Output', { exact: true })
+        .getByLabel(exercise.output, { exact: true })
         .fill(step.snippet.expect.output);
       break;
     case 'fill-code':
@@ -56,17 +70,29 @@ async function answer(page: Page, { step }: ResolvedExercise) {
       }
       break;
     case 'reorder-code':
-      await putInOrder(page, 'Code blocks', step.start, step.blocks);
+      await putInOrder(
+        page,
+        exercise.codeBlocks,
+        step.start,
+        step.blocks,
+        messages,
+      );
       break;
     case 'order-items':
-      await putInOrder(page, 'Your order', step.start, step.items);
+      await putInOrder(
+        page,
+        exercise.yourOrder,
+        step.start,
+        step.items,
+        messages,
+      );
       break;
     case 'match-pairs': {
       const side = (name: string) =>
         page.getByRole('list', { name }).getByRole('button');
       for (const [index, { id }] of step.pairs.entries()) {
-        await side('Items').nth(index).click();
-        await side('Matches').nth(step.start.indexOf(id)).click();
+        await side(exercise.items).nth(index).click();
+        await side(exercise.matches).nth(step.start.indexOf(id)).click();
       }
     }
   }
@@ -81,56 +107,80 @@ async function expectToFit(page: Page, where: string) {
   expect(overflow, `${where} scrolls sideways`).toBe(0);
 }
 
-const courses = await Promise.all(
-  [
-    'content/rust',
-    'content/ai',
-    'content/electricity',
-    'content/electronics',
-  ].map(async (directory) => {
-    const { course } = await loadCourse(directory);
-    return course;
-  }),
-);
+interface Subject {
+  course: Course;
+  messages: Messages;
+}
+
+const translated = { 'pt-PT': ptPT };
+
+// Each course in every language it has.
+const subjects = (
+  await Promise.all(
+    [
+      'content/rust',
+      'content/ai',
+      'content/electricity',
+      'content/electronics',
+    ].map(async (directory): Promise<Subject[]> => {
+      const { course, translations } = await loadCourse(directory);
+      return [
+        { course, messages: en },
+        ...Object.entries(translated).flatMap(([locale, messages]) => {
+          const translation = translations[locale as keyof typeof translated];
+          return translation ? [{ course: translation.course, messages }] : [];
+        }),
+      ];
+    }),
+  )
+).flat();
 
 // Follows Ippo's own recommendations, so this also checks the lesson order.
-for (const course of courses) {
-  for (const mode of modesFor(course)) {
-    test(`the whole ${course.name} course in the "${mode}" mode`, async ({
-      page,
-    }, { project }) => {
-      test.skip(project.name !== 'phone', 'One narrow screen is enough');
-      test.setTimeout(120_000);
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.setViewportSize({ width: 360, height: 740 });
-      const context = {
-        mode,
-        ...(mode === 'transition' && { familiarLanguage: 'kotlin' }),
-      };
+for (const { course, messages } of subjects) {
+  const { locale = 'en' } = course;
+  test.describe(locale, () => {
+    test.use({ locale });
 
-      const { name } = modeDescriptionsFor(course)[mode];
-      await startCourse(page, name, courseUrl, course.name);
-      for (const lesson of course.units.flatMap((unit) => unit.lessons)) {
-        await expect(
-          page.getByRole('heading', { level: 2, name: lesson.title }),
-        ).toBeVisible();
-        await press(page, 'Start lesson');
-        for (const resolved of resolveLesson(lesson, context)) {
-          if (resolved.step.type !== 'explanation') {
-            await answer(page, resolved as ResolvedExercise);
-            await press(page, 'Check answer');
-            await expect(
-              page.getByText('Correct', { exact: true }),
-              resolved.ref,
-            ).toBeVisible();
+    for (const mode of modesFor(course)) {
+      test(`the whole ${course.name} course in the "${mode}" mode`, async ({
+        page,
+      }, { project }) => {
+        test.skip(project.name !== 'phone', 'One narrow screen is enough');
+        test.setTimeout(120_000);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.setViewportSize({ width: 360, height: 740 });
+        const context = {
+          mode,
+          ...(mode === 'transition' && { familiarLanguage: 'kotlin' }),
+        };
+
+        const { name } = modeDescriptionsFor(course, messages)[mode];
+        await page.goto(courseUrl);
+        await page.getByRole('radio', { name: course.name }).check();
+        await page.getByRole('radio', { name }).check();
+        await press(page, messages.enrol.start);
+        for (const lesson of course.units.flatMap((unit) => unit.lessons)) {
+          await expect(
+            page.getByRole('heading', { level: 2, name: lesson.title }),
+          ).toBeVisible();
+          await press(page, messages.lesson.start);
+          for (const resolved of resolveLesson(lesson, context)) {
+            if (resolved.step.type !== 'explanation') {
+              await answer(page, resolved as ResolvedExercise, messages);
+              await press(page, messages.exercise.check);
+              await expect(
+                page.getByText(messages.exercise.correct, { exact: true }),
+                resolved.ref,
+              ).toBeVisible();
+            }
+            await expectToFit(page, resolved.ref);
+            await press(page, messages.continue);
           }
-          await expectToFit(page, resolved.ref);
-          await press(page, 'Continue');
+          await expectHeading(page, messages.session.lessonComplete);
+          await press(page, messages.session.backToHome);
         }
-        await expectHeading(page, 'Lesson complete');
-        await press(page, 'Back to home');
-      }
-      await expect(page.getByText('You’re up to date')).toBeVisible();
-    });
-  }
+        await expect(page.getByText(messages.home.upToDate)).toBeVisible();
+      });
+    }
+  });
 }

@@ -1,0 +1,28 @@
+source: 1ed2ff82-5c258e55
+name: Noções básicas de IA
+summary: Como os computadores aprendem com exemplos, e porque às vezes se enganam.
+
+concepts:
+  rules-and-examples:
+    name: Regras e exemplos
+    summary: Alguns programas seguem regras escritas por pessoas. A aprendizagem automática encontra padrões em exemplos.
+  models:
+    name: Modelos
+    summary: Um modelo transforma uma entrada numa previsão, usando números definidos pela aprendizagem.
+  training:
+    name: Treino
+    summary: O treino repete três passos, prever, medir o erro e ajustar, até o modelo melhorar.
+  training-data:
+    name: Dados de treino
+    summary: Um modelo só pode aprender com os exemplos que recebe, incluindo as suas falhas e enviesamentos.
+  generalisation:
+    name: Generalização
+    summary: Um bom modelo também funciona com exemplos novos, e não só com os do treino.
+  training-and-use:
+    name: Treino e utilização
+    summary: Um modelo aprende durante o treino. Normalmente, usá-lo não o altera.
+
+units:
+  foundations:
+    title: Aprender com exemplos
+    summary: Descobre o que é um modelo, como aprende e porque comete erros.

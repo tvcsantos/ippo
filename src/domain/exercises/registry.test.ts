@@ -108,9 +108,9 @@ describe('multiple answer', () => {
   });
 
   it('says when something is missing', () => {
-    expect(evaluate(['a'])).toMatchObject({
+    expect(evaluate(['a'])).toEqual({
       correct: false,
-      feedback: expect.stringContaining('missing') as string,
+      remark: { kind: 'incomplete' },
     });
   });
 });
@@ -199,7 +199,7 @@ describe('match pairs', () => {
     expect(handler.isAnswered(exercise, { a: 'a', b: 'b' })).toBe(false);
     expect(handler.evaluate(exercise, { a: 'a', b: 'c', c: 'b' })).toEqual({
       correct: false,
-      feedback: expect.stringContaining('1 of 3') as string,
+      remark: { kind: 'pairs-right', right: 1, total: 3 },
     });
     expect(handler.evaluate(exercise, handler.solution(exercise)).correct).toBe(
       true,
@@ -297,11 +297,11 @@ describe('order items', () => {
     expect(evaluate(['b', 'a', 'c']).correct).toBe(true);
     expect(evaluate(['c', 'b', 'a'])).toEqual({
       correct: false,
-      feedback: expect.stringContaining('1 of 3') as string,
+      remark: { kind: 'items-in-place', right: 1, total: 3 },
     });
     expect(evaluate(['c', 'a', 'b'])).toEqual({
       correct: false,
-      feedback: expect.stringContaining('1 of 3') as string,
+      remark: { kind: 'items-in-place', right: 1, total: 3 },
     });
   });
 
@@ -310,9 +310,9 @@ describe('order items', () => {
       ...source,
       alternatives: undefined,
     });
-    expect(
-      handlerFor(strict).evaluate(strict, ['b', 'c', 'a']).feedback,
-    ).toContain('Nothing');
+    expect(handlerFor(strict).evaluate(strict, ['b', 'c', 'a']).remark).toEqual(
+      { kind: 'items-in-place', right: 0, total: 3 },
+    );
   });
 
   it.each([
@@ -329,9 +329,14 @@ describe('order items', () => {
   });
 });
 
-it('accepts the solution of every exercise in the course', () => {
-  const exercises = courses
-    .flatMap(allLessons)
+it('accepts the solution of every exercise in every language', async () => {
+  const loaded = await Promise.all(
+    courses.flatMap(({ texts }) =>
+      Object.values(texts).map((load) => load?.()),
+    ),
+  );
+  const exercises = loaded
+    .flatMap((text) => (text ? allLessons(text.course) : []))
     .flatMap((lesson) => lesson.steps)
     .filter(isExercise);
   expect(exercises.length).toBeGreaterThan(0);

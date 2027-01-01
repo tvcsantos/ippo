@@ -1,3 +1,4 @@
+import { useMessages } from '../app/language.ts';
 import { comparisonLanguages, modesFor } from '../domain/content/course.ts';
 import {
   familiarLanguages,
@@ -29,12 +30,14 @@ interface ModeFieldsProps {
 /** Chooses how to learn a course. */
 export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
   const { mode, familiar } = value;
-  const descriptions = modeDescriptionsFor(course);
+  const messages = useMessages();
+  const { modes } = messages;
+  const descriptions = modeDescriptionsFor(course, messages);
   const compared = comparisonLanguages(course);
   return (
     <>
       <ChoiceGroup
-        legend={`How do you want to learn ${course.name}?`}
+        legend={modes.label(course.name)}
         name="mode"
         value={mode}
         onChange={(next) => {
@@ -48,7 +51,7 @@ export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
       />
       {mode === 'transition' && (
         <SelectField
-          label="Which language do you know best?"
+          label={modes.familiar}
           value={familiar}
           onChange={(next) => {
             onChange({ ...value, familiar: next });
@@ -59,7 +62,10 @@ export function ModeFields({ course, value, onChange }: ModeFieldsProps) {
           }))}
           note={
             !compared.includes(familiar) &&
-            `There are no ${languageName(familiar)} comparisons yet, so you’ll see the standard explanations. Available now: ${compared.map(languageName).join(', ')}.`
+            modes.noComparisons(
+              languageName(familiar),
+              compared.map(languageName).join(', '),
+            )
           }
         />
       )}

@@ -1,3 +1,4 @@
+import { baseLocale, type Locale } from './locales.ts';
 import {
   learningModes,
   type Course,
@@ -47,4 +48,16 @@ export function comparisonLanguages(course: Course): string[] {
   return [
     ...new Set(steps.flatMap((step) => Object.keys(step.comparisons ?? {}))),
   ];
+}
+
+/** The language of a course's own texts, such as its name and concepts. */
+export function courseLocale(course: Course): Locale {
+  return course.locale ?? baseLocale;
+}
+
+/** The language that a lesson is written in. */
+export function lessonLocale(course: Course, lessonId: string): Locale {
+  return course.untranslated?.includes(lessonId)
+    ? baseLocale
+    : courseLocale(course);
 }

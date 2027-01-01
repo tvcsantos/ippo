@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
-import { contentPlugin } from './tools/content/vitePlugin.ts';
+import { contentPlugin, translationChunk } from './tools/content/vitePlugin.ts';
 
 // GitHub Pages serves the app from a sub-path, such as /ippo/.
 const base = process.env.BASE_PATH ?? '/';
@@ -27,6 +27,19 @@ export default defineConfig({
       registerType: 'prompt',
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,svg,png}'],
+        // Only the learner's own language is kept, by src/app/offline.ts.
+        globIgnores: ['**/translation-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/translation-[^/]+\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ippo-translations',
+              // Every learner gets the same file, whatever a host says.
+              matchOptions: { ignoreVary: true },
+            },
+          },
+        ],
         // The developer guide shares the site. Without this, the app would
         // open in its place.
         navigateFallbackDenylist: [new RegExp(`^${base}docs(/|$)`)],
@@ -51,6 +64,14 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        chunkFileNames: ({ facadeModuleId }) =>
+          translationChunk(facadeModuleId) ?? 'assets/[name]-[hash].js',
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     include: [

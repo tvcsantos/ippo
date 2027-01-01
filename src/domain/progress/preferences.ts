@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { locales } from '../content/locales.ts';
 import { learningModeSchema } from '../content/schema.ts';
 
 export const preferencesSchema = z.object({
@@ -13,6 +14,11 @@ export const preferencesSchema = z.object({
       familiarLanguage: z.string().optional(),
     }),
   ),
+  /**
+   * The language of the app and lessons. Follows the browser when omitted, or
+   * when a newer version saved one that this version doesn't know.
+   */
+  locale: z.enum(locales).optional().catch(undefined),
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   motion: z.enum(['system', 'reduced']).default('system'),
   text: z.enum(['standard', 'large']).default('standard'),

@@ -14,6 +14,8 @@ You need the project running on your computer. See the setup in the [README](htt
 | `content/rust/units/<unit>/<lesson>.yaml` | One lesson, named after its `id`             |
 | `content/rust/images/<name>.svg`          | Drawings, if the course has any              |
 
+A course can also have [translations](./translate), in a folder of their own. You only need to write in English.
+
 ::: warning IDs are permanent
 Learners' saved progress refers to the `id` of lessons, steps and concepts. Never change one once it's published.
 :::

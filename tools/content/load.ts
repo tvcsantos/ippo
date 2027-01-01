@@ -14,6 +14,10 @@ import {
 import type { Images } from '../../src/domain/content/images.ts';
 import { allLessons } from '../../src/domain/content/course.ts';
 import { findImageProblem } from './images.ts';
+import {
+  loadTranslations,
+  type LoadedTranslations,
+} from './loadTranslations.ts';
 import { findProblems } from './validate.ts';
 
 /** Lists everything wrong with a course, so it can be fixed in one go. */
@@ -29,11 +33,25 @@ export class ContentError extends Error {
 export interface LoadedCourse {
   course: Course;
   images: Images;
+  translations: LoadedTranslations['translations'];
   files: string[];
 }
 
-/** Reads and validates one course folder. */
+/** Reads and validates one course folder, with its translations. */
 export async function loadCourse(directory: string): Promise<LoadedCourse> {
+  const english = await loadEnglishCourse(directory);
+  const { translations, files, problems } = await loadTranslations(
+    directory,
+    english.course,
+  );
+  if (problems.length > 0) throw new ContentError(problems);
+  return { ...english, translations, files: [...english.files, ...files] };
+}
+
+/** Reads a course without its translations, which may need work. */
+export async function loadEnglishCourse(
+  directory: string,
+): Promise<Omit<LoadedCourse, 'translations'>> {
   const files: string[] = [];
   const problems: string[] = [];
 

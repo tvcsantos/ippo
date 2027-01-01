@@ -8,7 +8,7 @@ interface SharedProps<T extends Id> {
   legend: string;
   hideLegend?: boolean;
   name: string;
-  options: { id: T; label: ReactNode; description?: string }[];
+  options: { id: T; label: ReactNode; description?: ReactNode }[];
   inline?: boolean;
   note?: string;
   disabled?: boolean;

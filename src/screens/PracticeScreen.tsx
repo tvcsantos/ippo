@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useProgress, useProgressStore } from '../app/progressContext.ts';
+import { useMessages } from '../app/language.ts';
 import { startSession } from '../app/sessions.ts';
 import { today } from '../app/today.ts';
 import type { Course } from '../domain/content/schema.ts';
@@ -24,6 +25,7 @@ interface PracticeScreenProps {
 export function PracticeScreen({ course, settings }: PracticeScreenProps) {
   const store = useProgressStore();
   const { progress } = useProgress();
+  const { practice, navigation, exercises: exerciseCount } = useMessages();
   const topics = course.concepts.filter(({ id }) =>
     progress.mastery.has(masteryKey(course.id, id)),
   );
@@ -40,53 +42,19 @@ export function PracticeScreen({ course, settings }: PracticeScreenProps) {
     });
   };
 
-  const options: {
-    choice: PracticeChoice;
-    title: string;
-    description: string;
-    empty: string;
-    action: string;
-  }[] = [
-    {
-      choice: { kind: 'due' },
-      title: 'Due reviews',
-      description: 'Concepts you’re about to forget.',
-      empty: 'Nothing is due today.',
-      action: 'Start due reviews',
-    },
-    {
-      choice: { kind: 'mistakes' },
-      title: 'Mistakes',
-      description:
-        'Get each one right first time, without a hint, to clear it.',
-      empty: 'No mistakes to put right.',
-      action: 'Review mistakes',
-    },
-    {
-      choice: { kind: 'weak' },
-      title: 'Weak concepts',
-      description: 'What you know least, first.',
-      empty: 'No weak concepts right now.',
-      action: 'Strengthen weak concepts',
-    },
-    {
-      choice: { kind: 'random' },
-      title: 'Mixed',
-      description: 'A surprise from everything you’ve learned.',
-      empty: '',
-      action: 'Start mixed practice',
-    },
-  ];
+  const options = [
+    { choice: { kind: 'due' }, ...practice.due },
+    { choice: { kind: 'mistakes' }, ...practice.mistakes },
+    { choice: { kind: 'weak' }, ...practice.weak },
+    { choice: { kind: 'random' }, ...practice.random },
+  ] as const;
 
   return (
     <Page>
       <div className={styles.list}>
-        <StepHeading>Practice</StepHeading>
+        <StepHeading>{navigation.practice}</StepHeading>
         {topics.length === 0 ? (
-          <p>
-            Practice uses what you’ve already learned. Finish your first lesson,
-            then come back here.
-          </p>
+          <p>{practice.nothingYet}</p>
         ) : (
           <>
             {options.map(({ choice, title, description, empty, action }) => {
@@ -99,11 +67,7 @@ export function PracticeScreen({ course, settings }: PracticeScreenProps) {
                   ) : (
                     <>
                       <p>{description}</p>
-                      <p className={styles.soft}>
-                        {exercises === 1
-                          ? '1 exercise'
-                          : `${exercises} exercises`}
-                      </p>
+                      <p className={styles.soft}>{exerciseCount(exercises)}</p>
                       <Button
                         variant="secondary"
                         onClick={() => {
@@ -118,9 +82,9 @@ export function PracticeScreen({ course, settings }: PracticeScreenProps) {
               );
             })}
             <Card>
-              <h2>One topic</h2>
+              <h2>{practice.oneTopic}</h2>
               <SelectField
-                label="Topic"
+                label={practice.topic}
                 value={topic}
                 onChange={setTopic}
                 options={topics.map(({ id, name }) => ({ id, label: name }))}
@@ -132,7 +96,7 @@ export function PracticeScreen({ course, settings }: PracticeScreenProps) {
                   start({ kind: 'topic', concept: topic });
                 }}
               >
-                Practise topic
+                {practice.practiseTopic}
               </Button>
             </Card>
           </>

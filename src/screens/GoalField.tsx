@@ -1,4 +1,5 @@
 import { dailyGoals } from '../domain/progress/events.ts';
+import { useMessages } from '../app/language.ts';
 import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
 
 export type Goal = (typeof dailyGoals)[number];
@@ -9,18 +10,19 @@ interface GoalFieldProps {
 }
 
 export function GoalField({ value, onChange }: GoalFieldProps) {
+  const { goal, sessions } = useMessages();
   return (
     <ChoiceGroup
-      legend="How much do you want to do each day?"
+      legend={goal.label}
       name="goal"
       value={value}
       onChange={onChange}
       options={dailyGoals.map((count) => ({
         id: count,
-        label: count === 1 ? '1 session' : `${count} sessions`,
+        label: sessions(count),
       }))}
       inline
-      note="A session is one lesson or one review, usually under 10 minutes."
+      note={goal.note}
     />
   );
 }

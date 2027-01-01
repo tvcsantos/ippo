@@ -341,5 +341,6 @@ The check also reports:
 - an exercise about a concept that its lesson doesn't list
 - a lesson without an exercise for one of the course's modes
 - a comparison with a language that Ippo doesn't know
+- a [translation](./translate) with a text that is missing or has no place in the English lesson
 - code or a comparison in a course without a `codeLanguage`
 - an image that is missing, isn't used, or contains something that isn't allowed

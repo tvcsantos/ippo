@@ -1,0 +1,116 @@
+source: f0372740-0e0148db
+review: unreviewed
+title: O que falta nos exemplos
+summary: Descobre falhas e enviesamentos nos exemplos com que um modelo aprende.
+
+steps:
+  only-the-examples:
+    title: Um modelo só conhece os seus exemplos
+    body: |
+      Imagina uma aplicação que identifica aves em fotografias. Foi treinada com milhares de imagens, todas tiradas no verão.
+
+      No inverno, algumas aves têm outra plumagem, e pode haver neve atrás delas. A aplicação começa a cometer erros. Não tem nada avariado. Simplesmente nunca teve oportunidade de aprender como é o inverno.
+
+      Aos exemplos usados no treino chama-se **dados de treino**. Tudo o que lhes falta é uma falha naquilo que o modelo pode aprender.
+    variants:
+      experienced:
+        title: O que os dados de treino abrangem
+        body: |
+          Um modelo ajusta-se aos padrões dos seus **dados de treino**. Quando as entradas que recebe na utilização são diferentes desses dados, as previsões tendem a piorar. Chama-se a isto **mudança de distribuição** (distribution shift).
+
+          Uma aplicação de aves treinada só com fotografias de verão é um exemplo. O mundo também se pode afastar dos dados: os preços sobem e surgem palavras novas, enquanto o modelo fica como estava.
+
+  winter-birds:
+    prompt: Uma aplicação de aves foi treinada só com fotografias de verão e comete muitos erros no inverno. O que ajudaria mais?
+    options:
+      more-summer:
+        text: Treiná-la com muito mais fotografias de verão
+        feedback: Essas fotografias mostrariam alguma coisa que a aplicação ainda não viu?
+      add-winter:
+        text: Treiná-la também com fotografias de inverno
+      same-longer:
+        text: Treiná-la durante mais tempo com as mesmas fotografias
+        feedback: Repetir as fotografias não lhes acrescenta nada de novo.
+    hint: O que é que a aplicação nunca teve oportunidade de aprender?
+    explanation: O que falta é o inverno, por isso a aplicação precisa de exemplos do inverno. Ter mais do mesmo não preenche a falha.
+
+  find-the-gap:
+    prompt: Liga cada conjunto de exemplos de treino ao caso em que um modelo treinado com ele mais provavelmente se engana.
+    pairs:
+      day:
+        left: Fotografias de ruas tiradas de dia
+        right: Uma rua à noite
+      adults:
+        left: Gravações de vozes de adultos
+        right: Uma criança a falar
+      city:
+        left: Rendas de apartamentos numa grande cidade
+        right: Uma casa numa aldeia
+    hint: Para cada conjunto, pergunta quem ou o que não está lá.
+    explanation: Cada modelo tem uma falha onde os seus exemplos acabam. É aí que as suas previsões são menos fiáveis.
+
+  more-is-enough:
+    prompt: Com exemplos de treino suficientes, deixa de importar o que eles mostram.
+    feedback: Imagina um milhão de fotografias, todas tiradas no verão.
+    hint: Uma coleção grande é sempre uma coleção variada?
+    explanation: Um milhão de fotografias de verão continua a não dizer nada sobre o inverno. O número de exemplos importa, mas o que abrangem também.
+
+  learned-habits:
+    title: Exemplos injustos, previsões injustas
+    body: |
+      Os dados de treino também podem conter algo que não queres que um modelo aprenda.
+
+      Supõe que uma empresa treina um modelo com as suas decisões de contratação passadas, para fazer a triagem de novas candidaturas. Durante anos, escolheu sobretudo pessoas de uma certa universidade. O modelo encontra esse padrão e prefere a mesma universidade, mesmo quando outras pessoas são igualmente boas.
+
+      Chama-se a isto **enviesamento**: previsões que pendem para um dos lados, muitas vezes de forma injusta. O modelo não tem más intenções. Copia o padrão dos exemplos, quer esse padrão seja justo ou não.
+    variants:
+      experienced:
+        title: Entra enviesamento, sai enviesamento
+        body: |
+          Se as decisões passadas foram injustas, um modelo treinado para as reproduzir também aprende a injustiça. Essa é uma das origens do **enviesamento** (bias). Outras são os grupos que faltam nos dados e as etiquetas que medem a coisa errada.
+
+          Muitas vezes, não basta retirar um campo sensível. Outros campos, como o código postal, podem fazer as suas vezes. Chamam-se **variáveis proxy**, e por isso também se devem comparar os resultados entre grupos.
+
+  copied-pattern:
+    prompt: Um modelo foi treinado com as decisões de contratação passadas de uma empresa e prefere pessoas de uma certa universidade. Qual é a razão mais provável?
+    options:
+      opinion:
+        text: O modelo formou a sua própria opinião sobre a universidade
+        feedback: Onde é que um modelo vai buscar os seus padrões?
+      past-choices:
+        text: No passado, a empresa escolheu sobretudo pessoas de lá
+      proof:
+        text: O modelo demonstrou que as pessoas de lá trabalham melhor
+        feedback: Os exemplos mostram quem foi contratado. Mostram quem teria trabalhado bem?
+    hint: Pensa no que eram, ao certo, os exemplos.
+    explanation: O modelo aprendeu a repetir decisões passadas. Não consegue saber se essas decisões foram boas ou justas.
+
+  useful-questions:
+    prompt: Uma clínica quer usar um modelo que deteta problemas de pele em fotografias. Que perguntas ajudam a encontrar falhas ou enviesamentos nos dados de treino?
+    options:
+      skin-tones:
+        text: As fotografias mostram muitos tons de pele diferentes?
+      ages:
+        text: As fotografias incluem pessoas de todas as idades?
+      speed:
+        text: Com que rapidez responde o modelo?
+        feedback: É útil saber a rapidez, mas será que te diz o que os exemplos abrangiam?
+      app-colour:
+        text: A aplicação é agradável à vista?
+        feedback: O aspeto da aplicação não tem efeito no que o modelo aprendeu.
+    hint: Que perguntas são sobre os próprios exemplos?
+    explanation: Se alguns tons de pele ou idades forem raros nas fotografias, o modelo pode não detetar problemas precisamente nesses doentes. A rapidez e o aspeto também importam, mas não dizem nada sobre os dados.
+
+  good-average:
+    prompt: Um assistente de voz compreende 95 em cada 100 pedidos. As pessoas com um certo sotaque regional dizem que quase nunca as compreende. Como podem as duas coisas ser verdade?
+    options:
+      impossible:
+        text: Não podem ser as duas verdade
+        feedback: Quem fez os 100 pedidos? Pensa em quantos tinham esse sotaque.
+      speak-wrong:
+        text: Essas pessoas não estão a falar com clareza suficiente
+        feedback: O assistente foi criado para compreender pessoas. O que é que pode nunca ter ouvido?
+      few-in-average:
+        text: As pessoas com esse sotaque são só uma pequena parte dos 100
+    hint: Um resultado para toda a gente junta pode esconder algo sobre uma minoria.
+    explanation: Se poucos pedidos vierem de pessoas com esse sotaque, o resultado geral continua alto mesmo que a maioria dos pedidos delas falhe. Uma causa provável é o sotaque também ser raro nos dados de treino. Verificar cada grupo em separado torna isto visível.

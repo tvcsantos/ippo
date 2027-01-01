@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useProgress, useProgressStore } from '../app/progressContext.ts';
+import { useMessages } from '../app/language.ts';
 import { startSession } from '../app/sessions.ts';
 import { openHome } from '../app/useHashRoute.ts';
 import type { Course, LearningMode } from '../domain/content/schema.ts';
@@ -22,6 +23,7 @@ interface EnrolFormProps {
 export function EnrolForm({ course, firstVisit = false }: EnrolFormProps) {
   const store = useProgressStore();
   const { preferences } = useProgress();
+  const { enrol: texts } = useMessages();
   const [choice, setChoice] = useState(initialModeChoice);
   const [goal, setGoal] = useState<Goal>(1);
   const { mode, familiar } = choice;
@@ -56,21 +58,18 @@ export function EnrolForm({ course, firstVisit = false }: EnrolFormProps) {
       {firstVisit && <GoalField value={goal} onChange={setGoal} />}
       <div className={styles.actions}>
         <Button type="submit" disabled={!mode}>
-          Start learning
+          {texts.start}
         </Button>
         {mode && mode !== 'scratch' && questions > 0 && (
           <>
-            <p>
-              Already know some {course.name}? Answer {questions} questions to
-              skip what you know.
-            </p>
+            <p>{texts.quiz(course.name, questions)}</p>
             <Button
               variant="secondary"
               onClick={() => {
                 enrol(mode, true);
               }}
             >
-              Take the quiz first
+              {texts.takeQuiz}
             </Button>
           </>
         )}
@@ -81,7 +80,7 @@ export function EnrolForm({ course, firstVisit = false }: EnrolFormProps) {
               enrol('scratch');
             }}
           >
-            Skip and start from scratch
+            {texts.skip}
           </Button>
         )}
       </div>

@@ -10,6 +10,7 @@ import { defaultPreferences } from './preferences.ts';
 
 const preferences = (day: number, languages: string[], theme = 'light') => ({
   ...defaultPreferences,
+  currentLanguage: languages[0] ?? '',
   updatedAt: `2026-01-0${day}T00:00:00.000Z`,
   theme: theme as 'light' | 'dark',
   languages: Object.fromEntries(
@@ -29,16 +30,13 @@ describe('reading a backup', () => {
   });
 
   it.each([
-    ['not json', 'isn’t an Ippo backup'],
-    ['{"format":"other","version":1}', 'isn’t an Ippo backup'],
-    [JSON.stringify({ ...backup, version: 2 }), 'newer version'],
+    ['not json', 'not-a-backup'],
+    ['{"format":"other","version":1}', 'not-a-backup'],
+    [JSON.stringify({ ...backup, version: 2 }), 'newer-version'],
     [JSON.stringify({ ...backup, events: [{ id: 'x' }] }), 'damaged'],
     [JSON.stringify({ ...backup, preferences: {} }), 'damaged'],
   ])('refuses %.40s', (text, reason) => {
-    expect(parseBackup(text)).toEqual({
-      ok: false,
-      reason: expect.stringContaining(reason) as string,
-    });
+    expect(parseBackup(text)).toEqual({ ok: false, reason });
   });
 });
 
@@ -50,6 +48,24 @@ describe('merging preferences', () => {
     const older = mergeBackup([], preferences(3, ['go']), backup);
     expect(older.preferences.theme).toBe('light');
     expect(Object.keys(older.preferences.languages)).toEqual(['rust', 'go']);
+  });
+
+  it('restores the settings on a device without a course', () => {
+    const { preferences: merged } = mergeBackup(
+      [],
+      { ...preferences(3, []), locale: 'pt-PT' },
+      backup,
+    );
+    expect(merged.currentLanguage).toBe('rust');
+    expect(merged.theme).toBe('dark');
+  });
+
+  it('ignores a language from a newer version', () => {
+    const text = JSON.stringify({
+      ...backup,
+      preferences: { ...backup.preferences, locale: 'xx' },
+    });
+    expect(parseBackup(text)).toMatchObject({ ok: true });
   });
 });
 

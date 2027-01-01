@@ -1,0 +1,118 @@
+source: 6b50e3ce-80ac6bd8
+review: unreviewed
+title: Treino e utilização
+summary: Distingue quando um modelo está a aprender de quando está só a responder.
+
+steps:
+  two-stages:
+    title: Primeiro aprende, depois trabalha
+    body: |
+      A vida de um modelo tem normalmente duas fases. Durante o **treino**, vê exemplos e os seus parâmetros mudam. Depois, as pessoas começam a usá-lo, e os parâmetros ficam como estão.
+
+      Pensa num livro de receitas impresso. Escrevê-lo exigiu muitas tentativas na cozinha. Depois de impresso, podes cozinhar com ele todos os dias, e as páginas não mudam.
+
+      Da mesma forma, um modelo que identifica aves não melhora por lhe mostrares uma fotografia. Usa o que aprendeu antes. Para lhe ensinar algo novo, é preciso treiná-lo outra vez.
+    variants:
+      experienced:
+        title: Treino e inferência
+        body: |
+          Usar um modelo treinado para obter previsões chama-se **inferência**. Os parâmetros são apenas lidos, e não alterados, por isso o mesmo modelo pode servir muitas pessoas ao mesmo tempo.
+
+          Treinar um modelo grande é um esforço enorme que acontece de vez em quando, enquanto cada utilização custa pouco em comparação. Alguns sistemas continuam a atualizar-se à medida que chegam dados, o que se chama **aprendizagem online**, mas a maioria dos modelos que as pessoas usam hoje não funciona assim.
+
+  which-stage:
+    prompt: Liga cada fase de um modelo de aves ao que acontece nela.
+    pairs:
+      training:
+        left: Treino
+        right: Os seus parâmetros mudam para reduzir os erros
+      use:
+        left: Utilização
+        right: Identifica a ave na fotografia de um visitante
+      retraining:
+        left: Novo treino
+        right: Aprende uma ave que antes não conhecia
+    hint: Em que fase é que o modelo só responde?
+    explanation: Os parâmetros mudam no treino, e também quando um modelo volta a ser treinado. Entretanto, o modelo só os usa para responder.
+
+  each-photo-teaches:
+    prompt: Sempre que alguém usa uma aplicação de aves, o modelo que ela contém fica normalmente um pouco melhor.
+    feedback: Pensa num livro de receitas impresso. O que lhe acontece quando cozinhas?
+    hint: Quando é que os parâmetros de um modelo mudam?
+    explanation: Normalmente, usar um modelo deixa os seus parâmetros como estão. Só melhora quando volta a ser treinado.
+
+  unknown-news:
+    prompt: O treino de um modelo acabou na primavera. No outono, alguém lhe pergunta por uma tempestade que aconteceu no verão, e ele não tem outra fonte de informação. O que se deve esperar?
+    options:
+      knows:
+        text: Sabe da tempestade, porque outras pessoas já perguntaram por ela
+        feedback: Será que a pergunta de outra pessoa altera o modelo?
+      cannot-know:
+        text: Não pode ter aprendido nada sobre a tempestade
+      updates-itself:
+        text: Treina-se sozinho durante a noite, por isso sabe no dia seguinte
+        feedback: Quem decide quando é que um modelo volta a ser treinado?
+    hint: O que aconteceu primeiro, a tempestade ou o fim do treino?
+    explanation: A tempestade aconteceu depois de o treino acabar, por isso não estava em nenhum dos exemplos. Mesmo assim, o modelo pode dar uma resposta que parece certa, por isso confirma-a.
+
+  remembering-a-chat:
+    title: Mas lembrou-se do que eu disse!
+    body: |
+      Dizes o teu nome a um chatbot e, dez mensagens depois, ele ainda o usa. Será que aprendeu?
+
+      Não da forma que talvez imagines. Sempre que escreves, o modelo costuma receber outra vez as mensagens anteriores, juntamente com a nova. Fazem parte da sua entrada. Os parâmetros não mudaram.
+
+      Algumas aplicações também guardam notas sobre ti e acrescentam-nas a conversas posteriores. Essa é uma função da aplicação à volta do modelo, e essas notas também são entrada.
+
+      Ainda assim, as tuas conversas podem vir a ter importância. Algumas empresas usam-nas como exemplos quando treinam uma nova versão, por isso vê as definições de privacidade da aplicação antes de partilhares algo pessoal.
+    variants:
+      experienced:
+        title: O contexto é entrada, não aprendizagem
+        body: |
+          Numa conversa, o modelo recebe tudo o que foi dito até ao momento como parte da sua entrada, a que se chama **contexto**. Uma correção feita aí pode mudar as respostas seguintes sem tocar nos parâmetros. Numa conversa nova, esse contexto desaparece.
+
+          As funções de memória guardam texto fora do modelo e acrescentam-no ao contexto mais tarde. À parte disso, um fornecedor pode usar conversas guardadas para treinar uma versão futura, dependendo da sua política e das tuas definições.
+
+  corrected-chatbot:
+    prompt: Corriges um erro de um chatbot, e ele responde bem durante o resto da conversa. Qual é a razão mais provável?
+    options:
+      in-input:
+        text: A tua correção faz parte da entrada para as respostas seguintes
+      parameters:
+        text: A tua correção mudou logo os seus parâmetros
+        feedback: Em que fase é que os parâmetros mudam?
+      everyone:
+        text: Agora já aprendeu isto para todas as pessoas que o usam
+        feedback: A conversa de outra pessoa conteria a tua mensagem?
+    hint: O que recebe o modelo sempre que envias uma mensagem?
+    explanation: O modelo volta a receber as mensagens anteriores, incluindo a tua correção. Outra pessoa, noutra conversa, ainda poderia ver o erro antigo.
+
+  what-changes-parameters:
+    prompt: O que altera os parâmetros de um modelo?
+    options:
+      first-training:
+        text: Treiná-lo com um conjunto de exemplos
+      new-version:
+        text: Treiná-lo outra vez com exemplos mais recentes
+      long-question:
+        text: Fazer-lhe uma pergunta muito longa
+        feedback: Uma pergunta é entrada, por mais longa que seja.
+      app-note:
+        text: Uma aplicação guardar uma nota com o teu nome
+        feedback: Onde fica essa nota, dentro do modelo ou à volta dele?
+    hint: Separa o que entra num modelo do que é alterado nele.
+    explanation: Só o treino altera os parâmetros. As perguntas e as notas guardadas são entrada, que o modelo usa para dar uma resposta.
+
+  new-chat-next-month:
+    prompt: Um chatbot não conhecia o novo museu da tua cidade, por isso falaste-lhe dele. Um mês depois, numa conversa nova, já o conhece. A aplicação não guarda notas. Que explicação é possível?
+    options:
+      old-chat:
+        text: Ainda tem na entrada a tua mensagem da conversa antiga
+        feedback: Esta é uma conversa nova, e a aplicação não guarda notas. O que está agora na entrada?
+      new-training:
+        text: A empresa usa agora uma versão treinada com exemplos mais recentes
+      thought-about-it:
+        text: Ficou a pensar na tua mensagem até a compreender
+        feedback: O que faz um modelo entre duas perguntas?
+    hint: A tua mensagem já não está na entrada. O que mais pode ter mudado?
+    explanation: A entrada já não contém a tua mensagem, por isso o conhecimento tem de vir de outro sítio. Uma possibilidade é uma versão mais recente, treinada com exemplos que mencionam o museu. Outra é uma aplicação que pesquisa na Web.

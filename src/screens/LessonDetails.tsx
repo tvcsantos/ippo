@@ -1,10 +1,13 @@
 import { useProgressStore } from '../app/progressContext.ts';
+import { useLanguage } from '../app/language.ts';
 import { startSession } from '../app/sessions.ts';
 import { openRoute } from '../app/useHashRoute.ts';
+import { lessonLocale } from '../domain/content/course.ts';
 import type { Course } from '../domain/content/schema.ts';
 import type { LessonState } from '../domain/learning/path.ts';
 import type { LearnerContext } from '../domain/learning/resolve.ts';
 import { Button } from '../ui/Button.tsx';
+import { ContentText } from '../ui/ContentText.tsx';
 import styles from './LessonDetails.module.css';
 
 interface LessonDetailsProps {
@@ -17,18 +20,22 @@ interface LessonDetailsProps {
 export function LessonDetails({ course, settings, state }: LessonDetailsProps) {
   const store = useProgressStore();
   const { lesson, session, completed, missing } = state;
+  const { locale, messages } = useLanguage();
+  const { lesson: texts, language } = messages;
+  const written = lessonLocale(course, lesson.id);
   return (
     <>
-      <p>{lesson.summary}</p>
+      <p>
+        <ContentText locale={written}>{lesson.summary}</ContentText>
+      </p>
       <p className={styles.meta}>
-        About {lesson.minutes} minutes
-        {lesson.review === 'unreviewed' &&
-          ' · Not yet reviewed by the community'}
+        {texts.minutes(lesson.minutes)}
+        {written !== locale && ` · ${language.lessonInEnglish}`}
+        {lesson.review === 'unreviewed' && ` · ${texts.unreviewed}`}
       </p>
       {missing.length > 0 && !completed && (
         <p className={styles.meta}>
-          Easier after: {missing.map(({ name }) => name).join(', ')}. You can
-          still start it now.
+          {texts.easierAfter(missing.map(({ name }) => name).join(', '))}
         </p>
       )}
       <Button
@@ -42,11 +49,7 @@ export function LessonDetails({ course, settings, state }: LessonDetailsProps) {
           }
         }}
       >
-        {session
-          ? 'Continue lesson'
-          : completed
-            ? 'Practise again'
-            : 'Start lesson'}
+        {session ? texts.continue : completed ? texts.again : texts.start}
       </Button>
     </>
   );
