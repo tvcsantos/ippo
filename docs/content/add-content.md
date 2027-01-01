@@ -143,7 +143,7 @@ Add a step to an existing lesson. Its `id` must be new within that lesson, and i
 
 The schema has [an example of every type](./schema#exercise-types).
 
-To put an exercise in the placement quiz, add `lesson-id/step-id` to `placement` in `course.yaml`.
+To put an exercise in the placement quiz, add `lesson-id/step-id` to `placement` in `course.yaml`. Keep the order of the lessons, because the quiz [leaves out questions](../architecture/learning-rules#placement-quiz) that build on several wrong answers. If learners may know a later topic without the earlier ones, put its questions first. Cover each concept that no later question builds on, or learners can't skip its lesson.
 
 ## Add an image
 

@@ -4,6 +4,10 @@ name: Electronics basics
 summary: What the parts on a circuit board do. Learn about electricity first if volts and amps are new to you.
 units: [parts, switching, logic]
 placement:
+  # First, because programmers may know these without knowing circuits.
+  - logic-gates/follow-the-values
+  - binary-numbers/read-binary
+  - memory/at-the-rise
   - resistors/two-in-a-row
   - voltage-dividers/share-five-volts
   - leds/choose-the-resistor
@@ -12,6 +16,3 @@ placement:
   - mosfets/choose-a-mosfet
   - motors-and-relays/diode-direction
   - buttons/pull-up-levels
-  - logic-gates/follow-the-values
-  - binary-numbers/read-binary
-  - memory/at-the-rise

@@ -16,5 +16,7 @@ export const learningRules = {
     knownLevel: 3,
     /** Starting level when at least half are right. */
     partlyKnownLevel: 1,
+    /** Wrong answers in a row that rule out the questions building on them. */
+    skipAfterWrong: 3,
   },
 } as const;

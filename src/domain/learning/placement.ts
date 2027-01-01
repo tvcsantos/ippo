@@ -53,3 +53,27 @@ export function scorePlacement(
     return level === undefined ? [] : [{ concept: id, level }];
   });
 }
+
+/**
+ * Whether the answers so far make a question pointless, because the last few
+ * that it builds on were all wrong. Questions on other topics don't count.
+ */
+export function isOutOfReach(
+  course: Course,
+  concepts: readonly string[],
+  answers: Pick<EventOf<'exercise-answered'>, 'concepts' | 'correct'>[],
+): boolean {
+  const { skipAfterWrong } = learningRules.placement;
+  const foundation = new Set(concepts);
+  // A set also visits what is added to it during the loop.
+  for (const id of foundation) {
+    const concept = course.concepts.find((other) => other.id === id);
+    concept?.prerequisites.forEach((other) => foundation.add(other));
+  }
+  const latest = answers
+    .filter((answer) => answer.concepts.some((id) => foundation.has(id)))
+    .slice(-skipAfterWrong);
+  return (
+    latest.length === skipAfterWrong && latest.every(({ correct }) => !correct)
+  );
+}

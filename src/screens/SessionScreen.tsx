@@ -8,6 +8,7 @@ import { sessionSteps } from '../app/sessions.ts';
 import { openHome } from '../app/useHashRoute.ts';
 import { findLesson, lessonLocale } from '../domain/content/course.ts';
 import type { Course } from '../domain/content/schema.ts';
+import { isOutOfReach } from '../domain/learning/placement.ts';
 import type { Session } from '../domain/progress/derive.ts';
 import { ContentLocaleContext } from '../ui/ContentText.tsx';
 import { Button } from '../ui/Button.tsx';
@@ -56,9 +57,27 @@ function Player({ course, session }: SessionScreenProps) {
   const { locale, messages } = useLanguage();
   const { session: texts } = messages;
   const steps = sessionSteps(course, session);
-  // After a reload, continue from the first unfinished step.
+  const isQuiz = session.start.content.kind === 'placement';
+  /** The next question in the quiz that isn't out of reach, or the end. */
+  const questionFrom = (
+    start: number,
+    answers: Parameters<typeof isOutOfReach>[2],
+  ) => {
+    const next = steps.findIndex(
+      ({ step }, position) =>
+        position >= start &&
+        step.type !== 'explanation' &&
+        !isOutOfReach(course, step.concepts, answers),
+    );
+    return next === -1 ? steps.length : next;
+  };
+  // After a reload, continue from the first unfinished step. A quiz continues
+  // after the last answer, because it may have left out earlier questions.
   const [index, setIndex] = useState(() => {
-    const next = steps.findIndex(({ ref }) => !session.doneSteps.has(ref));
+    const isDone = ({ ref }: { ref: string }) => session.doneSteps.has(ref);
+    if (isQuiz)
+      return questionFrom(steps.findLastIndex(isDone) + 1, session.answers);
+    const next = steps.findIndex((step) => !isDone(step));
     return next === -1 ? steps.length : next;
   });
   const current = steps[index];
@@ -74,6 +93,10 @@ function Player({ course, session }: SessionScreenProps) {
   const finish = () => {
     void store.record({ type: 'session-completed', sessionId: session.id });
   };
+  const goTo = (position: number) => {
+    if (position < steps.length) setIndex(position);
+    else finish();
+  };
   const next = () => {
     if (!current) return;
     void store.record({
@@ -81,8 +104,7 @@ function Player({ course, session }: SessionScreenProps) {
       sessionId: session.id,
       step: current.ref,
     });
-    if (index + 1 < steps.length) setIndex(index + 1);
-    else finish();
+    goTo(index + 1);
   };
 
   return (
@@ -114,7 +136,7 @@ function Player({ course, session }: SessionScreenProps) {
           <ExerciseStep
             key={current.ref}
             exercise={{ ...current, step: current.step }}
-            quiz={session.start.content.kind === 'placement'}
+            quiz={isQuiz}
             familiarLanguage={session.start.familiarLanguage}
             previousAttempts={
               session.answers.filter((a) => a.exercise === current.ref).length
@@ -127,6 +149,9 @@ function Player({ course, session }: SessionScreenProps) {
                 exercise: current.ref,
                 ...result,
               });
+              if (isQuiz) {
+                goTo(questionFrom(index + 1, [...session.answers, result]));
+              }
             }}
             onContinue={next}
           />

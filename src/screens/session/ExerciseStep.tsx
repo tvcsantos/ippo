@@ -29,7 +29,7 @@ interface ExerciseStepProps {
   familiarLanguage: string | undefined;
   /** Attempts already saved, for example before a reload. */
   previousAttempts: number;
-  /** One attempt, without help or feedback. */
+  /** One attempt, without help or feedback. Answering ends the step. */
   quiz?: boolean;
   onAnswer: (result: AnswerResult) => void;
   onContinue: () => void;
@@ -66,10 +66,7 @@ export function ExerciseStep({
       attempt: previousAttempts + 1,
       assisted: help.hint || help.reminder,
     });
-    if (quiz) {
-      onContinue();
-      return;
-    }
+    if (quiz) return;
     setStatus(result.correct ? 'correct' : 'wrong');
     setEvaluation(result);
   };
@@ -209,7 +206,6 @@ export function ExerciseStep({
                 attempt: previousAttempts + 1,
                 assisted: false,
               });
-              onContinue();
             }}
           >
             {texts.dontKnow}

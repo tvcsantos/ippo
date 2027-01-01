@@ -20,3 +20,7 @@ placement:
   - vec-loops/build-a-list
   - custom-errors/name-the-error-type
   - question-mark/write-the-operator
+  - generic-types/write-the-impl
+  - display/write-the-text
+  - from/which-way-round
+  - trait-objects/put-it-in-a-box

@@ -88,6 +88,8 @@ The quiz is optional and suggests a starting level for each concept it covers:
 
 Knowing a concept at level 3 also gives level 3 to its prerequisites, unless the quiz tested those directly. Nothing changes until the learner accepts, and a level is never lowered. Lessons whose concepts were all placed at level 3 aren't recommended.
 
+The quiz leaves out a question when the last three answers it builds on were all wrong. An answer counts if its question tests one of the same concepts or one of their prerequisites. So a beginner gets a short quiz, and wrong answers on one topic don't hide questions about another. Concepts that weren't tested get no level, unless a right answer implies them.
+
 Quiz answers earn no XP and don't count as mistakes.
 
 ## XP and levels

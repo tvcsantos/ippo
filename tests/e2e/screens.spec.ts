@@ -11,13 +11,14 @@ import {
 
 const root = (page: Page) => page.locator('html');
 
-test('a quiz without right answers starts at the beginning', async ({
+test('a quiz without right answers ends early and starts at the beginning', async ({
   page,
 }) => {
   await startCourse(page, 'Experienced developer');
   await visit(page, 'Path');
   await press(page, 'Take the quiz');
-  for (let i = 0; i < 4; i++) {
+  // The fourth question builds on the three before it.
+  for (let i = 0; i < 3; i++) {
     const heading = page.getByRole('heading', { level: 1 });
     const before = await heading.innerText();
     await press(page, 'I don’t know');

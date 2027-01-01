@@ -103,7 +103,7 @@ export const en = {
   enrol: {
     start: 'Start learning',
     quiz: (course: string, questions: number) =>
-      `Already know some ${course}? Answer ${questions} questions to skip what you know.`,
+      `Already know some ${course}? Answer up to ${questions} questions to skip what you know.`,
     takeQuiz: 'Take the quiz first',
     skip: 'Skip and start from scratch',
   },
@@ -195,7 +195,7 @@ export const en = {
     title: (course: string) => `${course} path`,
     quiz: (course: string) => `Know some ${course} already?`,
     quizNote: (questions: number) =>
-      `Answer ${questions} questions to skip what you know.`,
+      `Answer up to ${questions} questions to skip what you know.`,
     takeQuiz: 'Take the quiz',
     inProgress: 'In progress',
     reviewDue: 'Completed, review due',

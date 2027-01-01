@@ -86,7 +86,7 @@ export const messages: Messages = {
   enrol: {
     start: 'Começar a aprender',
     quiz: (course, questions) =>
-      `Já sabes alguma coisa de ${course}? Responde a ${questions} perguntas para saltar o que já sabes.`,
+      `Já sabes alguma coisa de ${course}? Responde a ${questions} perguntas, no máximo, para saltar o que já sabes.`,
     takeQuiz: 'Fazer primeiro o teste',
     skip: 'Saltar e começar do zero',
   },
@@ -175,7 +175,7 @@ export const messages: Messages = {
     title: (course) => `Percurso: ${course}`,
     quiz: (course) => `Já sabes alguma coisa de ${course}?`,
     quizNote: (questions) =>
-      `Responde a ${questions} perguntas para saltar o que já sabes.`,
+      `Responde a ${questions} perguntas, no máximo, para saltar o que já sabes.`,
     takeQuiz: 'Fazer o teste',
     inProgress: 'Em curso',
     reviewDue: 'Concluída, com revisão por fazer',
