@@ -9,7 +9,7 @@ Ippo is in early development. This is what to expect for now.
 - **There are only four courses so far,** Rust, AI basics, Electricity basics and Electronics basics. AI basics has one unit, about how models learn. It doesn't explain chatbots in depth yet. Electricity basics has three units. It explains how the wiring in a home protects you, with European values, but it isn't a guide to doing electrical work. Electronics basics has three units, from simple parts to digital logic. It doesn't teach how to solder, or how to program a microcontroller.
 - **Courses that aren't about programming have fewer kinds of exercise.** They can't have code, and three of the nine exercise types need it.
 - **Images are drawings only.** Lessons can have SVG drawings, but no photos. Only the electricity and electronics courses have some so far.
-- **Only part of Ippo is translated.** The app, AI basics, Electricity basics and Electronics basics are also in European Portuguese, drafted by an AI model and not yet reviewed by a fluent speaker. Rust appears in English.
+- **The translation is a draft.** The app and all four courses are also in European Portuguese, drafted by an AI model and not yet reviewed by a fluent speaker. Code, and technical terms such as "ownership", stay in English.
 - **Starting a course needs a connection,** and so does changing the language of its lessons. After that, they work offline, until an update of Ippo needs a connection once to download them again.
 - **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.
 

@@ -1,0 +1,87 @@
+source: cc56dcc9-19c92123
+review: unreviewed
+title: Borrowing
+summary: Deixa o código usar um valor sem o dares.
+steps:
+  lend-a-value:
+    comparisons:
+      kotlin:
+        body: O Kotlin passa references para objetos constantemente, sem nada que o assinale. Em Rust, escolhes de cada vez se emprestas o valor com `&` ou se o entregas.
+    title: Empresta-o em vez de o dares
+    body: |-
+      Passar uma `String` a uma função faz move dela. Muitas vezes, a função só precisa de a ver por um momento.
+
+      Põe `&` antes de um valor para criares uma **reference** para ele. Uma reference deixa alguém usar o valor enquanto tu continuas a ser o owner. A isto chama-se **borrowing**, como quando emprestas um livro e ele te é devolvido.
+
+      O `&` fica nos dois sítios: no tipo do parâmetro e na chamada.
+    variants:
+      experienced:
+        title: As references fazem borrow
+        body: |-
+          `&value` cria uma reference: um pointer que não é owner daquilo para que aponta. Criar uma chama-se **borrowing**. Quando a reference desaparece, não é feito o drop do valor.
+
+          Ao contrário de um pointer em C, uma reference nunca é null e aponta sempre para um valor válido, e o compilador verifica isso. O borrowing vê-se na assinatura e na chamada.
+
+  still-the-owner:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Aqui, `len` conta as letras, e `usize` é o tipo que o Rust usa para comprimentos. Ainda podes usar `word` depois da chamada?
+    explanation: '`count_letters` só faz borrow do texto, por isso `word` pode ser mostrada depois. O comprimento de «stone» é 5.'
+
+  lend-in-the-call:
+    prompt: Completa a chamada para que `main` fique com o texto.
+    hint: O tipo do parâmetro começa com um certo símbolo. A chamada também precisa dele.
+    explanation: '`&guest` empresta o texto a `welcome`. `guest` continua a ser o owner, por isso pode voltar a ser usada.'
+    blanks:
+      argument:
+        label: O que passar
+
+  forgot-to-lend:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: A função espera um `&String`. O que recebe?
+    explanation: '`guest` é uma `String`, mas a função quer uma reference para uma. O Rust não faz o borrow por ti, para que possas ver na chamada o que acontece ao valor.'
+    options:
+      add-ampersand:
+        text: Escrever `welcome(&guest)`
+      rename:
+        text: Mudar o nome de uma das duas variáveis `guest`
+        feedback: Um parâmetro e uma variável podem ter o mesmo nome. Compara os seus tipos.
+      add-mut:
+        text: Escrever `let mut guest`
+        feedback: Nada altera o texto, por isso não é preciso `mut`.
+
+  move-or-borrow:
+    title: Ficar com ele ou fazer borrow?
+    body: |-
+      Como decides o que uma função deve pedir?
+
+      - `&String`, se só precisar de **ver** o texto. É o caso mais comum.
+      - `String`, se precisar de **ficar** com o texto, por exemplo para o guardar em algum sítio.
+
+      A primeira linha de uma função diz-te qual é o caso, antes de leres mais alguma coisa.
+    variants:
+      experienced:
+        title: Escolher o tipo de um parâmetro
+        body: |-
+          Por omissão, faz borrow, e fica com o ownership só quando a função tem de guardar ou consumir o valor. Quem chama pode então decidir se entrega o valor ou se passa um clone.
+
+          As chamadas a métodos fazem o borrow por ti: `book.len()` é a forma curta de `String::len(&book)`. Um parâmetro de texto em borrow escreve-se normalmente `&str`, e não `&String`. A lição sobre slices explica porquê.
+
+  who-can-use-it:
+    prompt: '`name` é uma `String`. Liga cada chamada ao que ela faz.'
+    hint: Só uma destas impede que `name` volte a ser usada.
+    explanation: Passar `name` faz move dela. `&name` apenas a empresta, e `.clone()` cria um segundo texto para dar.
+    pairs:
+      move:
+        left: '`show(name)`'
+        right: Dá o texto
+      borrow:
+        left: '`show(&name)`'
+        right: Empresta o texto
+      clone:
+        left: '`show(name.clone())`'
+        right: Dá um duplicado e fica com o original
+
+  borrow-then-move:
+    prompt: Ordena estas linhas para que o programa mostre `3 letters`, e depois `tea`.
+    hint: Qual das duas funções fica com o texto?
+    explanation: '`letters` faz borrow de `drink`, por isso tem de vir antes de `finish`, que fica com ela. Depois disso, `drink` já não pode ser usada.'

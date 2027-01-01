@@ -27,7 +27,7 @@ You only need a browser and a free GitHub account.
 - **If you know machine learning,** you can check the AI basics course, which no tool can check for you.
 - **If you're curious about AI but new to it,** you can tell us where that course loses you.
 - **If you know electricity,** for example as an electrician or a physics teacher, you can check the Electricity basics and Electronics basics courses. Their safety advice matters most.
-- **If you speak European Portuguese well,** you can check the translations of [AI basics](content/ai/translations/pt-PT), [Electricity basics](content/electricity/translations/pt-PT) and [Electronics basics](content/electronics/translations/pt-PT). Ippo shows them after you choose the language in Settings.
+- **If you speak European Portuguese well,** you can check the translations of [Rust](content/rust/translations/pt-PT), [AI basics](content/ai/translations/pt-PT), [Electricity basics](content/electricity/translations/pt-PT) and [Electronics basics](content/electronics/translations/pt-PT). Ippo shows them after you choose the language in Settings.
 - **If you know Kotlin,** you can check the comparisons, which no compiler has checked.
 
 ### 1. Choose a lesson

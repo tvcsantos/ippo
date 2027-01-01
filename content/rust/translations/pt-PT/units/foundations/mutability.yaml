@@ -1,0 +1,110 @@
+source: 640e79e1-397217a8
+review: unreviewed
+title: Mutability
+summary: Decide que variáveis podem mudar.
+steps:
+  fixed-by-default:
+    comparisons:
+      kotlin:
+        body: '`let` é como `val`, e `let mut` é como `var`. O Rust vai mais longe: sem `mut`, também não podes alterar o que está dentro do valor.'
+    title: As variáveis ficam iguais, a não ser que digas o contrário
+    body: |-
+      Em Rust, uma variável mantém normalmente o seu primeiro valor. Se souberes que um valor não pode mudar, é mais fácil seguir o código.
+
+      Quando o quiseres mudar, escreve `mut` depois de `let`. É a abreviatura de **mutable**, que significa «pode mudar».
+
+      Para mudares o valor, usa o nome e `=`, sem outro `let`.
+    variants:
+      experienced:
+        title: Immutable por omissão
+        body: |-
+          Os bindings são immutable, a não ser que os declares com `mut`, e o compilador faz cumprir isso. Assim, é fácil ver todas as variáveis que podem mudar.
+
+          O compilador também avisa quando um `mut` não é preciso. As formas abreviadas, como `score += 10`, funcionam como esperas, mas não existe `score++`.
+
+  change-without-mut:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Há algum `mut` no código?
+    explanation: '`level` foi criada sem `mut`, por isso dar-lhe um segundo valor é o erro **E0384**. `let mut level = 1;` resolvia o problema.'
+    options:
+      prints-one:
+        text: Mostra `1`
+        feedback: O Rust não salta uma linha sem dizer nada. Repara em como foi criada `level`.
+      prints-two:
+        text: Mostra `2`
+        feedback: Repara em como foi criada `level`. Pode mudar?
+      does-not-compile:
+        text: Não compila
+
+  allow-change:
+    prompt: Completa o código para que `lives` possa mudar.
+    hint: São as três primeiras letras da palavra inglesa para «pode mudar».
+    explanation: '`let mut lives` cria uma variável que pode receber um novo valor mais tarde.'
+    blanks:
+      keyword:
+        label: Palavra-chave depois de let
+
+  follow-changes:
+    prompt: O que mostra este programa?
+    hint: '`water -= 4` é uma forma curta de escrever `water = water - 4`.'
+    explanation: 10 − 4 = 6, e depois 6 + 1 = 7.
+
+  change-or-replace:
+    title: Mudá-la ou criar uma nova
+    body: |-
+      Já conheces duas formas de continuar com um novo valor.
+
+      - `mut` muda o valor de **uma** variável. O novo valor tem de ser do mesmo tipo, como um número em vez de outro número.
+      - Um segundo `let` cria uma variável **nova**. Pode guardar um valor de outro tipo.
+
+      Usa `mut` para algo que muda constantemente, como uma pontuação.
+    variants:
+      experienced:
+        title: mut ou shadowing
+        body: |-
+          `mut` permite voltar a atribuir um valor, mas o tipo fica fixado quando a variável é criada. O shadowing cria um novo binding, por isso o tipo pode ser outro.
+
+          Com o shadowing, ficas também com um resultado immutable: fazes o trabalho em alguns passos, e depois nada o pode alterar.
+
+  change-the-type:
+    prompt: Este programa não compila. Porquê?
+    hint: Com que tipo de valor começa `answer`?
+    explanation: '`mut` deixa mudar o valor, mas não o tipo. Escrever antes `let answer = 4;` funcionava, porque cria uma variável nova.'
+    options:
+      needs-mut:
+        text: '`answer` não pode mudar'
+        feedback: Tem `mut`, por isso pode mudar. Compara os dois valores.
+      different-type:
+        text: '`answer` guarda texto, por isso não pode passar a ser um número'
+      only-once:
+        text: Uma variável só pode ser mudada dentro de outro bloco
+        feedback: O sítio da linha não faz diferença. Compara os dois valores.
+
+  what-each-line-does:
+    prompt: Liga cada linha ao que ela faz.
+    hint: Procura primeiro o `let`. Sem ele, não se cria nada de novo.
+    explanation: '`let` cria sempre uma variável, e `mut` permite mudá-la. Um simples `x = 2;` precisa de um `x` que já exista e tenha sido criado com `mut`.'
+    pairs:
+      create-fixed:
+        left: '`let x = 1;`'
+        right: Cria uma variável que não pode mudar
+      create-mutable:
+        left: '`let mut x = 1;`'
+        right: Cria uma variável que pode mudar
+      change:
+        left: '`x = 2;`'
+        right: Muda uma variável que já existe
+
+  change-the-contents:
+    prompt: '`vec!` cria uma lista que pode crescer. O que acontece aqui?'
+    hint: O `push` altera a lista?
+    explanation: Sem `mut`, não pode mudar nem a variável nem a lista que ela guarda. O `push` precisa de alterar a lista, por isso este é o erro **E0596**. `let mut steps` resolve-o.
+    options:
+      prints-three:
+        text: Mostra `3`
+        feedback: É assim em muitas linguagens, onde só a variável é fixa. O Rust é mais rigoroso.
+      prints-two:
+        text: Mostra `2`
+        feedback: Uma chamada que não altera nada seria uma surpresa desagradável. O Rust não faz isso.
+      does-not-compile:
+        text: Não compila

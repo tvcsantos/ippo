@@ -1,0 +1,90 @@
+source: f725bde7-4718e6b3
+review: unreviewed
+title: Expressions e statements
+summary: Vê que código dá um valor, e o que pode mudar um só ponto e vírgula.
+steps:
+  value-or-action:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, um simples bloco não é uma expression, por isso escreverias `run { ... }`. A última linha é o resultado, tal como aqui.
+    title: Código que dá um valor
+    body: |-
+      Uma **expression** é código que dá um valor. `5 + 1` dá 6, e uma chamada como `double(4)` dá o seu resultado.
+
+      Um **statement** faz alguma coisa e não dá nenhum valor. `let x = 6;` é um statement.
+
+      Em Rust, até um bloco entre `{}` é uma expression. O seu valor é a última linha, se essa linha não tiver ponto e vírgula.
+    variants:
+      experienced:
+        title: O Rust assenta em expressions
+        body: |-
+          Quase tudo é uma expression, incluindo os blocos e o `if`. O valor de um bloco é o da sua última expression, e o corpo de uma função segue a mesma regra.
+
+          `let` é um statement, por isso `let a = (let b = 1);` não é válido. As variáveis de dentro de um bloco desaparecem quando ele acaba, o que mantém os valores auxiliares fora do caminho.
+
+  block-value:
+    prompt: O que mostra este programa?
+    hint: Calcula primeiro a última linha do bloco.
+    explanation: A última linha do bloco dá 5 × 5 = 25, por isso `area` é 25. Somar 1 dá 26.
+
+  find-expressions:
+    prompt: Quais destes dão um valor? Escolhe todos os que se aplicam.
+    hint: Poderias escrevê-lo do lado direito de `let y = ...`?
+    explanation: Uma soma, uma chamada e um bloco podem todos dar um valor, por isso são expressions. `let` é um statement.
+    options:
+      sum:
+        text: '`2 + 3`'
+      binding:
+        text: '`let x = 2;`'
+        feedback: Uma linha com `let` cria uma variável. Ela própria não dá um valor.
+      call:
+        text: '`double(4)`, em que `double` devolve um `i32`'
+      block:
+        text: '`{ 7 }`'
+
+  semicolon-drops:
+    comparisons:
+      kotlin:
+        body: '`()` faz o papel de `Unit`. Em Kotlin, o ponto e vírgula é opcional e não muda nada. Em Rust, muda o resultado.'
+    title: Um ponto e vírgula deita fora o valor
+    body: |-
+      Um ponto e vírgula transforma uma expression num statement. O seu valor é deitado fora.
+
+      Por isso, se a última linha de um bloco acabar em `;`, o bloco não dá nenhum valor útil. O Rust escreve este valor vazio como `()` e chama-lhe **unit**.
+
+      Quando o Rust se queixar de «expected `i32`, found `()`», ou seja, esperava um `i32` e encontrou `()`, procura um ponto e vírgula que não devia lá estar.
+    variants:
+      experienced:
+        title: Ponto e vírgula e unit
+        body: |-
+          Juntar `;` a uma expression deita fora o seu valor. Um bloco sem uma expression final dá `()`, o tipo **unit**, que só tem esse valor.
+
+          O erro «expected `i32`, found `()`» significa quase sempre que há um ponto e vírgula a mais. O `{:?}` do exemplo mostra um valor no formato de debug.
+
+  fix-the-block:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Que linha deve dar o valor ao bloco?
+    explanation: '`base + 1;` deita fora o seu valor, por isso o bloco dá `()` em vez de um `i32`. Sem o ponto e vírgula, o bloco dá 5.'
+    options:
+      remove-inner:
+        text: Tirar o `;` depois de `base + 1`
+      remove-outer:
+        text: Tirar o `;` depois do `}` que fecha o bloco
+        feedback: Esse termina a linha `let price`, por isso tem de ficar.
+      remove-type:
+        text: 'Tirar `: i32`'
+        feedback: Nesse caso, `price` guardava o valor vazio, que não se pode mostrar assim.
+
+  finish-the-block:
+    prompt: Completa o bloco para que `total` seja a soma de `a` e `b`.
+    hint: Soma as duas variáveis, e pensa no fim da linha.
+    explanation: '`a + b` sem ponto e vírgula passa a ser o valor do bloco.'
+    blanks:
+      last:
+        label: Última linha do bloco
+
+  semicolon-truth:
+    prompt: Juntar um ponto e vírgula à última linha do corpo de uma função pode mudar o que a função devolve.
+    hint: O corpo de uma função é um bloco.
+    explanation: Sem o ponto e vírgula, é devolvida a última expression. Com ele, o valor é deitado fora e o corpo dá `()`.
+    feedback: Compara `{ 5 }` com `{ 5; }`.

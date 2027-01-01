@@ -1,0 +1,115 @@
+source: d7ae4af8-08bdeaf2
+review: unreviewed
+title: Tipos primitivos
+summary: Conhece os tipos básicos de valores e vê porque é que o Rust os mantém separados.
+steps:
+  basic-types:
+    comparisons:
+      kotlin:
+        body: '`Int` é `i32`, `Long` é `i64` e `Double` é `f64`. Um `Char` em Kotlin tem 16 bits, por isso um emoji não cabe num só. Num `char` em Rust, cabe.'
+    title: Cada valor tem um tipo
+    body: |-
+      Um **tipo** diz que espécie de valor é uma coisa. Estes são os tipos simples mais comuns:
+
+      - `i32`: um número inteiro, como `-5`
+      - `f64`: um número com casas decimais, como `1.5`, com ponto em vez de vírgula
+      - `bool`: ou `true` ou `false`
+      - `char`: um só carácter entre plicas, como `'a'`
+
+      Normalmente, o Rust descobre o tipo por ti. Também o podes escrever depois do nome.
+    variants:
+      experienced:
+        title: Tipos escalares
+        body: |-
+          Os inteiros dizem o tamanho no nome: de `i8` a `i128` têm sinal, de `u8` a `u128` não têm, e `isize` e `usize` têm o tamanho de um pointer. Os comprimentos e os índices são sempre `usize`.
+
+          Sem outras pistas, os inteiros são `i32` e os decimais são `f64`. Um `char` é um carácter Unicode completo e ocupa quatro bytes.
+
+  match-types:
+    prompt: Liga cada valor ao seu tipo.
+    hint: Procura um ponto decimal, e depois plicas.
+    explanation: Um ponto decimal faz de um número um `f64`. As plicas fazem um `char`, e `true` e `false` são os únicos valores de `bool`.
+    pairs:
+      whole:
+        left: '`42`'
+        right: '`i32`'
+      decimal:
+        left: '`4.2`'
+        right: '`f64`'
+      truth:
+        left: '`false`'
+        right: '`bool`'
+      character:
+        left: "`'x'`"
+        right: '`char`'
+
+  write-the-type:
+    prompt: Completa o código com o tipo de `ready`.
+    hint: Este tipo só tem dois valores, `true` e `false`.
+    explanation: '`true` é um `bool`. O nome vem de George Boole, que estudou este tipo de lógica.'
+    blanks:
+      type:
+        label: Tipo de ready
+
+  no-mixing:
+    comparisons:
+      kotlin:
+        body: O Kotlin deixa-te somar diretamente um `Int` e um `Double`. O Rust precisa de uma conversão, um pouco como chamares sempre `toDouble()` à mão.
+    title: Os tipos não se misturam sozinhos
+    body: |-
+      O Rust nunca muda o tipo de um número sem tu saberes. Para somares um `i32` e um `f64`, converte primeiro um deles com `as`.
+
+      Dividir dois números inteiros dá um número inteiro, e o que sobra perde-se. `%` dá-te o que sobra, a que se chama **resto**.
+    variants:
+      experienced:
+        title: Sem conversões implícitas
+        body: |-
+          Contas com tipos misturados não compilam, nem sequer `i32` com `i64`. `as` converte explicitamente, mas pode perder dados sem avisar: `300 as u8` é 44. Quando nada se pode perder, prefere `f64::from(steps)`.
+
+          O overflow é tratado como um bug. Por omissão, as builds de debug param com um erro e as de release recomeçam do outro extremo.
+
+  whole-division:
+    prompt: O que mostra este programa?
+    hint: Os dois números são inteiros, por isso o resultado de `/` também é inteiro.
+    explanation: 11 ÷ 4 é 2, com resto 3. `/` ignora o resto e `%` devolve-o.
+
+  mixed-types:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara os tipos de `count` e `price`.
+    explanation: Não se pode multiplicar um `i32` por um `f64`. Escrever `count as f64 * price` converte primeiro a quantidade, e então mostra `3`.
+    options:
+      prints-three:
+        text: Mostra `3`
+        feedback: Muitas linguagens fariam isso. O Rust quer que sejas explícito.
+      prints-two:
+        text: Mostra `2`, porque as casas decimais se perdem
+        feedback: O Rust não deita fora parte de um número sem dizer nada.
+      does-not-compile:
+        text: Não compila
+
+  convert-a-number:
+    prompt: Completa o código para que `average` seja `2.5`.
+    hint: Escreve a variável, depois `as`, e depois o tipo que tem casas decimais.
+    explanation: '`total as f64` transforma `5` em `5.0`, por isso os dois lados da divisão têm o mesmo tipo.'
+    blanks:
+      converted:
+        label: total como número decimal
+
+  grouping-values:
+    title: Vários valores juntos
+    body: |-
+      Um **tuple** junta alguns valores, que podem ter tipos diferentes. Usa `.0` para o primeiro, `.1` para o segundo e assim por diante.
+
+      Um **array** guarda um número fixo de valores do mesmo tipo. Usa `[0]` para o primeiro. Em ambos, a contagem começa em zero.
+    variants:
+      experienced:
+        title: Tuples e arrays
+        body: |-
+          Um tuple como `(i32, char)` tem um tamanho fixo e tipos misturados. Um array como `[i32; 3]` tem o comprimento no tipo, por isso `[i32; 3]` e `[i32; 4]` são tipos diferentes.
+
+          O acesso a um array é verificado. Um índice fora dos limites para o programa, em vez de ler outra memória. Para uma lista que cresce, usa `Vec`.
+
+  read-a-group:
+    prompt: O que mostra este programa?
+    hint: A posição 1 não é a primeira posição.
+    explanation: A contagem começa em 0, por isso `.1` e `[1]` significam ambos o segundo valor. É 8 no tuple e 6 no array.

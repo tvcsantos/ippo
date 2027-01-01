@@ -1,0 +1,112 @@
+source: f2600170-4e8930d1
+review: unreviewed
+title: Moves
+summary: Vê o que acontece a um valor quando o atribuis ou o passas a alguém.
+steps:
+  assignment-moves:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, uma atribuição copia uma reference. Os dois nomes apontam para o mesmo objeto, e o garbage collector liberta-o mais tarde. Em Rust, o primeiro nome deixa de poder ser usado.
+    title: Uma atribuição pode fazer move de um valor
+    body: |-
+      Um valor só pode ter um owner de cada vez. Então o que acontece quando o atribuis a uma segunda variável?
+
+      O Rust faz **move** do valor. Neste exemplo, `second` passa a ser o owner do texto, e `first` já não pode ser usada.
+
+      Pensa em dar um livro a alguém: agora essa pessoa tem-no, e tu não.
+    variants:
+      experienced:
+        title: A atribuição transfere o ownership
+        body: |-
+          Cada valor tem exatamente um owner, e o drop é feito quando esse owner sai do scope.
+
+          Atribuir uma `String` transfere o ownership. Só é copiado o pequeno handle (pointer, comprimento e capacidade), e não o texto na heap. O compilador rejeita então qualquer uso de `first`, por isso o texto nunca pode ser libertado duas vezes.
+
+  follow-the-move:
+    prompt: O que mostra este programa?
+    hint: Segue o texto de uma variável para a seguinte. O move não o altera.
+    explanation: O texto passa de `a` para `b`, e depois para `c`. O owner muda duas vezes, mas o texto fica igual.
+
+  use-after-move:
+    comparisons:
+      kotlin:
+        body: Os mesmos passos em Kotlin mostrariam `Kyoto`, porque os dois nomes se referem ao mesmo objeto.
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Vê quem é o owner do texto quando o `println!` precisa dele.
+    explanation: '`let trip = city;` faz move do texto para `trip`. Usar `city` depois disso é o erro **E0382**, «borrow of moved value». Mostrar `trip` funcionava.'
+    options:
+      prints-city:
+        text: Mostra `Kyoto`
+        feedback: Repara em que variável é mostrada. Quem é o owner do texto nessa altura?
+      prints-empty:
+        text: Mostra uma linha vazia
+        feedback: O Rust não deixa um valor vazio para trás depois de um move.
+      does-not-compile:
+        text: Não compila
+      crashes:
+        text: Arranca, e depois vai abaixo
+        feedback: O Rust encontra este tipo de problema antes de o programa poder correr.
+
+  calls-move:
+    comparisons:
+      kotlin:
+        body: Uma função em Kotlin recebe uma reference, por isso quem a chama pode continuar a usar o objeto. Uma função em Rust que recebe uma `String` fica com ela.
+    title: Passar um valor também pode fazer move
+    body: |-
+      Dar um valor a uma função funciona como atribuí-lo a uma variável. O parâmetro da função passa a ser o novo owner.
+
+      Aqui, é feito o move do texto para `label`. Ele é libertado quando `print_label` acaba, por isso `main` não pode usar `name` depois da chamada.
+    variants:
+      experienced:
+        title: As chamadas fazem move dos argumentos
+        body: |-
+          Passar por valor segue a mesma regra que a atribuição. O parâmetro fica com o ownership, e o drop do valor é feito quando a função termina, a não ser que ela faça move dele para outro sítio.
+
+          A assinatura diz-te o que esperar: um parâmetro `String` fica com o ownership.
+
+  second-call:
+    prompt: Este programa não compila. Porquê?
+    hint: Depois de `greet(guest);` terminar, quem é o owner do texto?
+    explanation: A primeira chamada faz move do texto para `name`, e ele é libertado quando `greet` termina. A segunda chamada já não tem nada para passar.
+    options:
+      moved-by-first-call:
+        text: A primeira chamada fez move de `guest`, por isso a segunda não a pode usar
+      called-twice:
+        text: Uma função só pode ser chamada uma vez com o mesmo tipo
+        feedback: Podes chamar uma função as vezes que quiseres. Pensa antes no argumento.
+      names-differ:
+        text: O argumento tem de ter o mesmo nome do parâmetro
+        feedback: Os nomes não têm de coincidir. Podes passar `guest` a `name`.
+
+  returning-moves:
+    title: Receber um valor de volta
+    body: |-
+      Uma função também pode entregar um valor a quem a chama. Ao devolvê-lo, faz move dele para fora da função, e a variável que guarda o resultado passa a ser o owner.
+
+      Portanto, o drop de um valor nem sempre é feito onde ele foi criado. É feito onde o seu **último** owner sai do scope.
+    variants:
+      experienced:
+        title: Devolver transfere o ownership para fora
+        body: |-
+          Devolver um valor faz move dele para quem chamou. O texto na heap fica onde está, por isso isto é barato mesmo com uma `String` comprida.
+
+          Uma função podia receber um valor e voltar a devolvê-lo só para o ver, mas isso é pouco prático. O borrowing, que vem em breve, resolve isto como deve ser. `format!` funciona como `println!`, mas dá-te uma `String`.
+
+  take-it-back:
+    prompt: '`shout` recebe o texto e devolve-o com um ponto de exclamação. Completa o código para que `word` possa ser mostrada depois.'
+    hint: Passa a `word` antiga à função. O que ela devolve vai para a nova.
+    explanation: É feito o move do texto para `shout`, e outro de volta, como resultado. A nova `word` é o owner.
+    blanks:
+      call:
+        label: Chamada a shout
+
+  loop-keeps:
+    comparisons:
+      kotlin:
+        body: Percorrer uma lista em Kotlin nunca afeta se a podes usar mais tarde. Em Rust, um simples `for step in steps` consome o vetor.
+    prompt: Um loop `for` fica com o ownership daquilo que percorre. Completa-o para que `steps` ainda possa ser usada depois.
+    hint: Escrever só `steps` faria move dela. Pôr `&` antes de um valor deixa-te vê-lo sem ficares com ele.
+    explanation: '`&steps` faz borrow do vetor, por isso o loop lê os elementos sem ficar com o ownership. `steps.clone()` também funciona, mas duplica o vetor inteiro.'
+    blanks:
+      items:
+        label: O que percorrer

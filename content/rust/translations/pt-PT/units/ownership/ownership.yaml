@@ -1,0 +1,107 @@
+source: ca757831-be710e58
+review: unreviewed
+title: Ownership
+summary: Vê quem é responsável por um valor, e quando é que o Rust o liberta.
+steps:
+  one-owner:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, um objeto vive enquanto alguma coisa se referir a ele, e o garbage collector liberta-o mais tarde, num momento qualquer. Em Rust, o sítio exato vê-se no código.
+    title: Cada valor tem um owner
+    body: |-
+      Um programa guarda os seus dados na memória. Alguém tem de decidir quando é que essa memória pode ser libertada.
+
+      Em Rust, há uma variável responsável por cada valor, a que se chama **owner**. Quando o owner chega ao fim do seu bloco, marcado por `}`, o Rust liberta o valor por ti. A este sistema chama-se **ownership**.
+
+      Aqui, `drink` é o owner do texto «tea».
+    variants:
+      experienced:
+        title: As três regras do ownership
+        body: |-
+          A gestão de memória em Rust resume-se a três regras:
+
+          - Cada valor tem um owner.
+          - Há exatamente um owner de cada vez.
+          - Quando o owner sai do scope, é feito o drop do valor.
+
+          O compilador sabe onde acaba cada scope, por isso acrescenta aí a limpeza. Não é preciso um garbage collector, nem um `free` manual.
+
+  who-owns:
+    prompt: Que variável é o owner do texto «Kyoto»?
+    hint: Encontra a linha com `let` que cria o texto.
+    explanation: '`let city = ...` cria o texto e faz de `city` o seu owner. O texto é libertado quando `main` acaba.'
+    options:
+      days:
+        text: '`days`'
+        feedback: '`days` também é owner de um valor, mas repara em qual lhe foi dado.'
+      city:
+        text: '`city`'
+      main:
+        text: '`main`'
+        feedback: '`main` é a função que contém as variáveis. Não é uma variável.'
+
+  end-of-scope:
+    comparisons:
+      kotlin:
+        body: O drop de um ficheiro fecha-o, um pouco como o fim de um bloco `use { }`. Em Rust, isto acontece com todos os valores, sem ser preciso pedir.
+    title: Até à chaveta que fecha
+    body: |-
+      À parte do código onde uma variável existe chama-se o seu **scope**. Começa em `let` e acaba no `}` do bloco à sua volta.
+
+      Nesse ponto, o Rust faz **drop** do valor. Isso significa que liberta a memória, e que o nome já não pode ser usado.
+    variants:
+      experienced:
+        title: Scope e drop
+        body: |-
+          O drop de um valor acontece na chaveta que fecha o scope do seu owner. Com vários valores no mesmo scope, o drop é feito pela ordem inversa da criação.
+
+          O drop não serve só para a memória. Um `File` fecha-se sozinho e um lock é libertado da mesma forma, por isso não há nada de que te possas esquecer.
+
+  outside-the-block:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Onde acaba o scope de `snack`?
+    explanation: '`snack` só existe dentro do bloco interior. O drop do seu texto é feito no primeiro `}`, por isso depois o nome já não significa nada.'
+    options:
+      prints-mochi:
+        text: Mostra `mochi`
+        feedback: Repara no bloco a que `snack` pertence.
+      prints-empty:
+        text: Mostra uma linha vazia
+        feedback: O Rust nunca te deixa ler um valor que já não existe.
+      does-not-compile:
+        text: Não compila
+
+  when-dropped:
+    prompt: Liga cada variável ao momento em que é feito o drop do seu valor.
+    hint: Encontra para cada uma o `}` mais próximo que a fecha.
+    explanation: Um valor vive até ao `}` do bloco em que o seu owner foi criado. O corpo de um loop é um bloco que acaba uma vez em cada volta.
+    pairs:
+      in-main:
+        left: Uma variável criada diretamente em `main`
+        right: Quando `main` acaba
+      in-block:
+        left: Uma variável criada num bloco dentro de `main`
+        right: Quando esse bloco interior acaba
+      in-loop:
+        left: Uma variável criada no corpo de um loop
+        right: No fim de cada volta
+
+  free-by-hand:
+    prompt: Tens de chamar uma função para libertar a memória de cada `String` que crias.
+    hint: Pensa no `}` que fecha o bloco.
+    explanation: O Rust liberta a memória quando o owner sai do scope. Podes acabar mais cedo com a vida de um valor passando-o a `drop`, mas raramente precisas disso.
+    feedback: O que acontece quando acaba o scope de um owner?
+
+  owned-by-a-list:
+    prompt: Quem é o owner do texto «tea» depois da segunda linha de `main`?
+    hint: Onde é que o `push` põe o texto?
+    explanation: Uma lista é owner dos seus elementos, e `menu` é o owner da lista. Quando `menu` sai do scope, é feito o drop da lista, e com ela o de todos os seus elementos.
+    options:
+      nobody:
+        text: Ninguém, porque não tem uma variável própria
+        feedback: Cada valor tem um owner, mas não tem de ser uma variável.
+      list:
+        text: A lista, cujo owner é `menu`
+      push:
+        text: O método `push`
+        feedback: O `push` recebe o texto, mas entrega-o antes de terminar.

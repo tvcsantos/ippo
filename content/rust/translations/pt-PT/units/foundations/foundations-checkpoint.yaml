@@ -1,0 +1,75 @@
+source: 04cfc626-b78b38ae
+review: unreviewed
+title: Teste da unidade 1
+summary: Junta tudo o que aprendeste nesta unidade em alguns pequenos programas.
+steps:
+  shadow-or-change:
+    prompt: O que mostra este programa?
+    hint: Que `tea` está visível em cada linha?
+    explanation: '`total` começa em 2 × 3 = 6. A nova `tea` não muda isso, mas é ela que é somada a seguir: 6 + 10 = 16.'
+
+  right-keyword:
+    prompt: Liga cada necessidade ao início de linha certo.
+    hint: Começa pela que tem de mudar enquanto o programa corre.
+    explanation: '`mut` permite mudanças e `const` é para factos conhecidos de antemão. Um simples `let` serve para tudo o resto, e `fn` dá nome a código que podes voltar a correr.'
+    pairs:
+      changing:
+        left: Uma pontuação que aumenta
+        right: '`let mut score`'
+      fixed-fact:
+        left: Um limite que nunca muda, para todo o programa
+        right: '`const LIMIT: i32`'
+      result:
+        left: Um resultado calculado uma vez em `main`
+        right: '`let result`'
+      reuse:
+        left: Código para correr a partir de vários sítios
+        right: '`fn work()`'
+
+  average-price:
+    prompt: Isto mostra `3`, mas a média é 3,5. Porquê?
+    hint: Quais são os tipos de `sum` e `count`?
+    explanation: Ambas são `i32`, por isso o resto perde-se. Usar `7.0` e `2.0`, ou converter com `as f64`, dá 3,5.
+    options:
+      rounds-down:
+        text: '`println!` não mostra as casas decimais'
+        feedback: '`println!` mostra as casas decimais quando existem. Olha para a divisão.'
+      whole-numbers:
+        text: Dividir números inteiros dá um número inteiro
+      needs-mut:
+        text: '`sum` precisa de `mut`'
+        feedback: Aqui, nada muda `sum`.
+
+  complete-the-function:
+    prompt: Completa `area` para que devolva a largura vezes a altura.
+    hint: Precisas de uma seta com um tipo. A última linha dá então o valor.
+    explanation: '`-> i32` anuncia o resultado, e `width * height` sem ponto e vírgula devolve-o.'
+    blanks:
+      returns:
+        label: O que devolve area
+      result:
+        label: O resultado
+
+  find-the-problem:
+    prompt: O compilador diz «expected `i32`, found `()`». O que está errado?
+    hint: '`()` significa «nenhum valor». Que linha devia dar o valor?'
+    explanation: O ponto e vírgula deita fora o valor de `points + extra`, por isso a função dá `()`. Tira-o, e `bonus(50)` devolve 55.
+    options:
+      division:
+        text: '`points / 10` pode não ser um número inteiro'
+        feedback: Dividir dois valores `i32` dá sempre um `i32`.
+      last-semicolon:
+        text: A última linha de `bonus` acaba em ponto e vírgula
+      parameter:
+        text: '`points` não pode ser usado duas vezes'
+        feedback: Podes usar um número as vezes que quiseres.
+
+  build-a-sum:
+    prompt: Ordena estes blocos para que o programa mostre `6`.
+    hint: O loop precisa de alguma coisa a que somar.
+    explanation: '`sum` começa em 0, o loop soma 1, 2 e 3, e depois é mostrado o total.'
+
+  put-it-together:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: '`n % 2` é o resto da divisão por 2.'
+    explanation: O loop corre para 1, 2 e 3, porque `..=` inclui o fim. Só o 2 não tem resto quando é dividido por 2.

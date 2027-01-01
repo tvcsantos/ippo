@@ -1,0 +1,89 @@
+source: 7c57908d-0020d5fc
+review: unreviewed
+title: Constantes
+summary: Dá nome aos valores que nunca mudam.
+steps:
+  named-for-good:
+    comparisons:
+      kotlin:
+        body: É como `const val`, com menos limites. Uma constante em Rust também pode ser declarada dentro de uma função, e não se limita a strings e tipos primitivos.
+    title: Valores que nunca mudam
+    body: |-
+      Alguns valores são sempre iguais, como o número de dias de uma semana. Faz deles uma **constante** com `const`.
+
+      Uma constante precisa sempre do seu tipo depois do nome. Aqui, `u32` significa um número inteiro que não é negativo. Vais conhecer mais tipos na próxima lição.
+
+      As constantes escrevem-se em maiúsculas e podem ficar fora de `main`, para que todo o teu código as possa usar.
+    variants:
+      experienced:
+        title: Constantes em tempo de compilação
+        body: |-
+          `const` dá nome a um valor que o compilador calcula ao compilar. Tem de ter um tipo explícito, e não aceita `mut`.
+
+          As constantes podem ser declaradas em qualquer scope, mesmo fora de funções, onde não se pode usar `let`. O compilador põe o valor em cada sítio que o usa.
+
+  write-a-constant:
+    prompt: Completa o código para que `MAX_GUESTS` seja uma constante.
+    hint: É uma abreviatura da palavra «constante».
+    explanation: '`const` cria uma constante. A seguir vêm o nome, o tipo e o valor.'
+    blanks:
+      keyword:
+        label: Palavra-chave antes de MAX_GUESTS
+
+  change-a-constant:
+    prompt: Escrever `const mut LIMIT` cria uma constante que podes mudar mais tarde.
+    hint: Ainda lhe poderias chamar constante?
+    explanation: Uma constante nunca pode mudar, por isso o Rust não permite `mut` com `const`. Usa `let mut` para um valor que muda.
+    feedback: Pensa no que promete a palavra «constante».
+
+  known-early:
+    title: Conhecidas antes de o programa correr
+    body: |-
+      O Rust calcula uma constante enquanto compila o teu programa. O valor pode ser um cálculo, mas só pode usar outras constantes, e não variáveis.
+
+      Como escolhes?
+
+      - Usa `const` para um facto fixo que já conheces, como um limite.
+      - Usa `let` para um valor que surge enquanto o programa corre.
+    variants:
+      experienced:
+        title: Constant expressions
+        body: |-
+          O valor tem de ser uma constant expression: literais, outras constantes, operadores e chamadas a funções marcadas com `const fn`. Um binding com `let` nunca serve, nem sequer um immutable.
+
+          Uma variável immutable é um valor que não muda depois de definido. Uma constante é conhecida antes de o programa existir.
+
+  constant-calculation:
+    prompt: O que mostra este programa?
+    hint: Calcula primeiro `SEATS`.
+    explanation: '`SEATS` é 3 × 4 = 12. O Rust calcula-o enquanto compila o programa.'
+
+  constant-from-variable:
+    prompt: Este programa não compila. Porquê?
+    hint: Quando é que o Rust calcula uma constante, e quando é que `guests` recebe o seu valor?
+    explanation: Uma constante é calculada antes de o programa correr, e as variáveis só existem enquanto ele corre. Usa `let cups = guests * 2;`, ou faz também de `guests` uma constante.
+    options:
+      inside-main:
+        text: Não se pode criar uma constante dentro de `main`
+        feedback: As constantes também são permitidas aí. Repara em como é calculado o valor.
+      uses-variable:
+        text: Não se pode calcular uma constante a partir de uma variável
+      needs-mut:
+        text: '`guests` precisa de `mut`'
+        feedback: '`guests` nunca muda aqui, por isso não precisa de `mut`.'
+
+  const-or-let:
+    prompt: Quais destes servem para uma constante? Escolhe todos os que se aplicam.
+    hint: Quais conheces enquanto escreves o programa?
+    explanation: As horas de um dia e o limite que escolhes são conhecidos de antemão e nunca mudam. Uma pontuação e um nome escrito por alguém só existem enquanto o programa corre.
+    options:
+      hours:
+        text: O número de horas de um dia
+      score:
+        text: A pontuação de um jogador
+        feedback: Uma pontuação muda durante o jogo.
+      limit:
+        text: O nome mais comprido que a tua aplicação permite
+      typed-name:
+        text: O nome que um utilizador escreve
+        feedback: Não podes saber o que alguém vai escrever antes de o programa correr.

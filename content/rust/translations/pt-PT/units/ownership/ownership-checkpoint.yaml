@@ -1,0 +1,85 @@
+source: ba6a7b6f-b461edee
+review: unreviewed
+title: Teste da unidade 2
+summary: Usa move, borrow e slices em alguns pequenos programas.
+steps:
+  what-happens-to-it:
+    prompt: '`a` é uma `String` que pode mudar. Liga cada linha ao que ela faz.'
+    hint: Começa pelas linhas que têm `&`. Essas apenas fazem borrow.
+    explanation: Uma simples atribuição faz move do texto e `.clone()` duplica-o. `&` empresta-o para ler, e `&mut` empresta-o para alterar.
+    pairs:
+      move:
+        left: '`let b = a;`'
+        right: Faz de `b` o novo owner
+      clone:
+        left: '`let b = a.clone();`'
+        right: Cria um segundo texto
+      share:
+        left: '`let b = &a;`'
+        right: Deixa `b` ler o texto
+      edit:
+        left: '`let b = &mut a;`'
+        right: Deixa `b` alterar o texto
+
+  number-or-text:
+    prompt: Este programa não compila. Que linha causa o erro?
+    hint: De que valor foi feito o move, e onde volta a ser usado o seu nome antigo?
+    explanation: O número é copiado, por isso `age` continua a funcionar. O texto passou para `other_name`, por isso `name` não pode ser mostrada.
+    options:
+      copy-age:
+        text: '`let other_age = age;`'
+        feedback: '`age` é um número. O que faz a atribuição de um número?'
+      print-ages:
+        text: A linha que mostra as idades
+        feedback: Os números são copiados, por isso podem usar-se as duas idades.
+      print-names:
+        text: A linha que mostra os nomes
+
+  end-of-the-block:
+    prompt: O que acontece ao texto «mochi» na chaveta interior que fecha?
+    hint: De quem é o scope que acaba ali?
+    explanation: '`snack` é o owner do texto, e o seu scope acaba nessa chaveta. `day` pertence a `main`, por isso continua a viver.'
+    options:
+      moves-out:
+        text: É feito o move para `day`
+        feedback: Nada atribui `snack` a `day`.
+      freed:
+        text: É feito o drop, e a sua memória na heap é libertada
+      until-main:
+        text: Fica na memória até `main` acabar
+        feedback: Repara no bloco em que `snack` foi criada.
+
+  signature-and-call:
+    prompt: Completa o programa para que `measure` apenas faça borrow do texto.
+    hint: Os dois espaços começam com o mesmo símbolo.
+    explanation: '`&word` empresta o texto, e `measure` aceita-o como `&str`. `&String` também funciona, mas `&str` aceita mais tipos de texto.'
+    blanks:
+      type:
+        label: Tipo de text
+      argument:
+        label: O que passar
+
+  fix-the-order:
+    prompt: Ordena estas linhas para que o programa mostre `5`, e depois `stones`.
+    hint: O comprimento é 5 antes de o texto mudar.
+    explanation: '`reader` é usada pela última vez quando o comprimento é mostrado. Só então `word` pode ser emprestada para ser alterada.'
+
+  which-parameter:
+    prompt: Liga cada tarefa ao melhor tipo de parâmetro para uma função.
+    hint: Pergunta se cada função lê o texto, o altera ou fica com ele.
+    explanation: Para ler, basta `&str`. Alterar o texto de quem chama precisa de `&mut String`, e ficar com ele significa ser owner de uma `String`.
+    pairs:
+      read:
+        left: Contar as letras de um texto
+        right: '`&str`'
+      change:
+        left: Acrescentar um ponto final ao texto de quem chama
+        right: '`&mut String`'
+      keep:
+        left: Ficar com um texto e guardá-lo
+        right: '`String`'
+
+  predict-the-whole:
+    prompt: O que mostra este programa?
+    hint: Escreve o texto completo depois de `extend`, e só depois o corta.
+    explanation: '`word` passa a ser «highland», que tem 8 letras. Da posição 4 até ao fim, é «land».'

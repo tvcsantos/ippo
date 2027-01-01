@@ -49,6 +49,10 @@ You need the project running on your computer. See the setup in the [README](htt
 
 Leave `review: unreviewed`. Someone else who speaks the language well changes it after reading the lesson. Ippo says that a lesson isn't reviewed until both the English lesson and its translation are.
 
+### Code and technical terms
+
+Keep code between backticks exactly as it is, and use the names from the code in your sentences. Keep a technical term in English if that's the word learners will meet in documentation and error messages, such as "ownership" in Rust. Explain the idea in your own language.
+
 ### Words in drawings
 
 If a step has a drawing, its words are listed under `labels`, next to the description and caption. Keep the English on the left, and put the translation on the right:

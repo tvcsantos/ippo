@@ -1,0 +1,76 @@
+source: a972781f-1cef4cd7
+review: unreviewed
+title: Copy e clone
+summary: Descobre que valores são copiados, e como duplicar os outros.
+steps:
+  clone-or-copy:
+    comparisons:
+      kotlin:
+        body: Isto não é o mesmo que `copy()` numa data class em Kotlin, que copia as references para os objetos lá dentro. Fazer clone de uma `String` duplica o seu texto.
+    title: Ficar com os dois
+    body: |-
+      Às vezes, precisas do valor em dois sítios. Chamar `.clone()` cria um segundo texto, separado, por isso cada variável é owner do seu.
+
+      Os valores simples, como os números inteiros e `true` ou `false`, são diferentes. O Rust faz **copy** deles automaticamente, por isso podes continuar a usar as duas variáveis.
+    variants:
+      experienced:
+        title: Clone e Copy
+        body: |-
+          `.clone()` duplica um valor explicitamente. Numa `String`, isso inclui o texto na heap, por isso o custo está visível no código.
+
+          Os tipos que implementam `Copy`, como os inteiros, `bool` e `char`, são duplicados na atribuição e nunca sofrem um move. Um tipo que liberta recursos no drop, como `String` ou `Vec`, não pode ser `Copy`.
+
+  copies-are-separate:
+    prompt: O que mostra este programa?
+    hint: Os dois nomes partilham um número, ou cada um tem o seu?
+    explanation: '`now` recebe a sua própria cópia de 5. Mudá-la para 7 deixa `start` como estava.'
+
+  keep-both:
+    prompt: Completa o código para que cada variável seja owner do seu próprio texto.
+    hint: Chama o método que cria uma cópia separada de um valor.
+    explanation: '`title.clone()` cria um segundo texto para `backup`. `title` continua a ser o owner do original, por isso ambos podem ser mostrados.'
+    blanks:
+      copy:
+        label: Uma segunda cópia de title
+
+  number-after-call:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: O tipo de `steps` é dos que o Rust copia?
+    explanation: Cada chamada recebe uma cópia do número, por isso podes continuar a usar `steps`. Com uma `String`, a segunda chamada não compilava.
+    options:
+      prints-twice:
+        text: Mostra `4` duas vezes
+      does-not-compile:
+        text: Não compila, porque foi feito o move de `steps`
+        feedback: Isso seria verdade para uma `String`. De que tipo é `steps`?
+      prints-once:
+        text: Mostra `4` uma vez
+        feedback: As duas chamadas correm. A questão é se são permitidas.
+
+  which-moves:
+    prompt: Atribuir uma variável de um destes tipos faz move dela. Qual?
+    hint: Procura o tipo que gere memória na heap.
+    explanation: '`Vec<i32>` é owner de memória na heap que tem de ser libertada exatamente uma vez, por isso não pode ser `Copy`. Os números lá dentro são `Copy`, mas o vetor não.'
+    options:
+      integer:
+        text: '`i32`'
+        feedback: Um inteiro não é owner de nada que precise de ser libertado, por isso o Rust pode copiá-lo.
+      tuple:
+        text: '`(i32, char)`'
+        feedback: Um tuple é `Copy` quando todas as suas partes o são.
+      vector:
+        text: '`Vec<i32>`'
+      boolean:
+        text: '`bool`'
+        feedback: Um `bool` é um valor simples, que o Rust copia.
+
+  clone-leaves-original:
+    prompt: Depois de `let second = first.clone();`, alterar `second` também altera `first`.
+    hint: Um clone é separado do original.
+    explanation: '`clone` cria um segundo texto com o seu próprio espaço na heap. A partir daí, os dois não têm nada a ver um com o outro.'
+    feedback: Quantos textos existem depois do clone?
+
+  clone-before-move:
+    prompt: Ordena estas linhas para que o programa mostre `tea and tea`.
+    hint: Só podes fazer clone de `first` enquanto ela ainda for o owner do texto.
+    explanation: Depois do move de `first` para `third`, ela já não pode ser usada, por isso o clone tem de vir antes.

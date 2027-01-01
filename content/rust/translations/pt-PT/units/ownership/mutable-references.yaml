@@ -1,0 +1,119 @@
+source: 27f8682f-6bbf26dc
+review: unreviewed
+title: Mutable references
+summary: Deixa outro código alterar o teu valor, um de cada vez.
+steps:
+  lend-to-change:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, qualquer função que receba uma `MutableList` pode alterá-la, e a chamada tem o mesmo aspeto em qualquer dos casos. Em Rust, o `&mut` na chamada diz-to.
+    title: Empresta-o para ser alterado
+    body: |-
+      Às vezes, queres que uma função altere o teu valor. Empresta-o com `&mut`, que cria uma **mutable reference**.
+
+      Precisas de `mut` em três sítios:
+
+      - a variável: `let mut word`
+      - o tipo do parâmetro: `&mut String`
+      - a chamada: `add_bang(&mut word)`
+
+      Pode parecer muito, mas significa que nada muda de surpresa.
+    variants:
+      experienced:
+        title: Mutable borrows
+        body: |-
+          `&mut T` empresta um valor para ser alterado. O próprio owner tem de ser `mut`, e a chamada mostra `&mut`, por isso vês todos os sítios onde um valor pode mudar.
+
+          Para atribuíres ao valor por trás da reference, faz dereference: `*count += 1`. As chamadas a métodos, como `text.push_str("!")`, fazem isto por ti.
+
+  changed-by-call:
+    prompt: O que mostra este programa?
+    hint: Cada chamada altera o mesmo texto.
+    explanation: As duas chamadas fazem borrow da mesma `String`, uma a seguir à outra. Cada uma acrescenta um `>` no fim.
+
+  write-the-borrow:
+    prompt: Completa a chamada para que a função possa alterar `list`.
+    hint: Deve corresponder ao tipo do parâmetro, com o nome da variável no fim.
+    explanation: '`&mut list` empresta o texto e permite alterações. Um simples `&list` só permitiria ler.'
+    blanks:
+      argument:
+        label: O que passar
+
+  change-a-number:
+    prompt: Completa `add_point` para que some 1 ao número de quem a chama.
+    hint: '`score` é uma reference. Que símbolo te leva ao valor para que ela aponta?'
+    explanation: '`*score` significa «o número para que `score` aponta». Sem o `*`, estarias a tentar somar 1 à própria reference.'
+    blanks:
+      target:
+        label: O número por trás da reference
+
+  one-at-a-time:
+    comparisons:
+      kotlin:
+        body: Alterar uma lista em Kotlin enquanto a percorres lança uma `ConcurrentModificationException` quando o programa corre. Em Rust, o mesmo erro não compila.
+    title: Só uma de cada vez
+    body: |-
+      Uma mutable reference traz uma regra rigorosa. Enquanto está a ser usada, **mais ninguém** pode usar o valor, nem sequer para o ler.
+
+      Em cada momento, podes ter uma destas coisas, mas não as duas:
+
+      - qualquer número de references `&`
+      - exatamente uma reference `&mut`
+
+      Pensa num documento partilhado. Muitas pessoas podem lê-lo juntas, mas enquanto alguém o reescreve, as outras têm de esperar.
+    variants:
+      experienced:
+        title: Acesso exclusivo
+        body: |-
+          `&mut` significa acesso **exclusivo**. Um valor tem ou qualquer número de shared references ou uma só mutable, e nunca as duas coisas ao mesmo tempo.
+
+          Isto exclui as data races, e também bugs como alterar uma lista enquanto se percorre. A regra aplica-se até cada reference ser usada pela última vez, por isso mudar uma linha de sítio é muitas vezes o suficiente para satisfazer o borrow checker.
+
+  two-editors:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: '`first` ainda é precisa depois de `second` ser criada.'
+    explanation: Haveria duas mutable references em uso ao mesmo tempo, o que é o erro **E0499**. Acaba de usar `first` antes de criares `second`, e funciona.
+    options:
+      prints-abc:
+        text: Mostra `abc`
+        feedback: Quantas mutable references estão em uso ao mesmo tempo?
+      prints-ac:
+        text: Mostra `ac`
+        feedback: Ambas apontariam para o mesmo texto. Mas são as duas permitidas?
+      does-not-compile:
+        text: Não compila
+
+  read-while-changing:
+    prompt: Este programa não compila. Porquê?
+    hint: Onde é que `reader` é usada pela última vez?
+    explanation: '`push_str` precisa de uma mutable reference para `plan`, mas `reader` volta a ser precisa na linha seguinte. Mostra primeiro `reader`, e o programa compila.'
+    options:
+      still-reading:
+        text: '`plan` é alterada enquanto `reader` ainda está em uso'
+      not-mutable:
+        text: '`plan` não pode mudar'
+        feedback: Foi criada com `mut`, por isso pode mudar. O problema é o momento.
+      moved:
+        text: Foi feito o move de `plan` para `reader`
+        feedback: '`&plan` apenas faz borrow do texto. O owner continua a ser o mesmo.'
+
+  order-the-borrows:
+    prompt: Ordena estas linhas para que o programa mostre `one`, e depois `one two`.
+    hint: Acaba de ler antes de alterares o texto.
+    explanation: '`reader` é usada pela última vez quando é mostrada. Depois disso, `text` já pode mudar. Também podias mostrar primeiro `text`, e depois alterá-la e fazer borrow dela.'
+
+  allowed-together:
+    prompt: Quais destas podem estar em uso ao mesmo tempo para um só valor? Escolhe todas as que se aplicam.
+    hint: Muitos leitores, ou um só editor.
+    explanation: Qualquer número de leitores pode partilhar um valor. Um editor precisa dele só para si.
+    options:
+      two-readers:
+        text: Duas references `&`
+      reader-and-editor:
+        text: Uma reference `&` e uma `&mut`
+        feedback: Alguém estaria a ler enquanto o valor muda.
+      two-editors:
+        text: Duas references `&mut`
+        feedback: Dois editores ao mesmo tempo podiam desfazer o trabalho um do outro.
+      one-editor:
+        text: Uma só reference `&mut`

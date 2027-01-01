@@ -1,0 +1,88 @@
+source: 329e7286-e2358473
+review: unreviewed
+title: Control flow
+summary: Escolhe o que corre com if, e repete-o com loops.
+steps:
+  decide-with-if:
+    comparisons:
+      kotlin:
+        body: O `if` funciona da mesma forma, e é uma expression nas duas linguagens. O Rust dispensa os parênteses e precisa sempre das chavetas.
+    title: Toma uma decisão
+    body: |-
+      `if` só corre um bloco quando a sua condição é `true`. Caso contrário, corre o bloco `else`.
+
+      As condições mais comuns comparam dois valores: `<` é menor do que, `>` é maior do que, e `==` significa igual. Um só `=` dá antes um valor a uma variável.
+    variants:
+      experienced:
+        title: Condições com if
+        body: |-
+          A condição não precisa de parênteses, mas as chavetas são obrigatórias. Tem de ser um `bool`: os números e as listas nunca são tratados como verdadeiros ou falsos.
+
+          `if` é uma expression, por isso pode produzir um valor. Não existe um operador `? :` à parte.
+
+  which-branch:
+    prompt: O que mostra este programa?
+    hint: 12 é menor do que 12?
+    explanation: 12 não é menor do que 12, por isso o primeiro bloco é saltado. 12 é menor do que 18, por isso corre o segundo bloco, e o resto é ignorado.
+
+  number-as-condition:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Que tipo tem de ter uma condição?
+    explanation: Uma condição tem de ser um `bool`, e `lives` é um número. Diz o que queres dizer, por exemplo `if lives > 0`.
+    options:
+      prints:
+        text: Mostra `Keep going`
+        feedback: Algumas linguagens tratam 3 como verdadeiro. O Rust não.
+      prints-nothing:
+        text: Não mostra nada
+        feedback: O Rust também não trata 3 como falso.
+      does-not-compile:
+        text: Não compila
+
+  choose-a-value:
+    prompt: '`if` também pode dar um valor. Completa o código para que `size` tenha sempre um.'
+    hint: Que palavra-chave introduz o bloco para «caso contrário»?
+    explanation: Cada bloco dá um valor, e `size` recebe o valor do bloco que corre. Sem `else`, não haveria valor quando a condição é falsa.
+    blanks:
+      otherwise:
+        label: Palavra-chave para o outro caso
+
+  repeat-with-loops:
+    comparisons:
+      kotlin:
+        body: 'Cuidado com os ranges: `1..4` em Kotlin inclui o 4, mas em Rust não. `1..4` em Rust corresponde a `1..<4` em Kotlin, e `1..=4` corresponde a `1..4`.'
+    title: Repete com loops
+    body: |-
+      Um loop `for` corre o seu bloco uma vez para cada valor. `1..4` conta de 1 até 4, mas **sem incluir** o 4. Escreve `1..=4` para o incluir.
+
+      Um loop `while` repete enquanto a sua condição for verdadeira. Garante que alguma coisa no bloco muda a condição, ou nunca mais acaba.
+    variants:
+      experienced:
+        title: for, while e loop
+        body: |-
+          `for` funciona com ranges e com tudo o que se possa iterar. `a..b` deixa de fora o fim e `a..=b` inclui-o. Não existe a forma `for (i = 0; ...)`.
+
+          `while` verifica uma condição antes de cada volta. `loop` repete até ao `break`, e `break value` faz com que o loop inteiro dê um valor. `continue` salta para a volta seguinte.
+
+  count-the-range:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: O range começa em 2. Inclui o 5?
+    explanation: '`2..5` para antes do 5, por isso o loop corre para 2, 3 e 4.'
+
+  include-the-end:
+    prompt: Completa o range para que a última linha mostrada seja `3`.
+    hint: Podes incluir o fim com `=`, ou parar um número mais à frente.
+    explanation: '`1..=3` inclui o 3. `1..4` dá os mesmos números, porque para antes do 4.'
+    blanks:
+      range:
+        label: Um range de 1 a 3
+
+  while-countdown:
+    prompt: O que mostra este programa?
+    hint: Anota `coins` e `days` depois de cada volta.
+    explanation: As moedas passam de 10 para 7, 4 e 1. São três voltas. 1 é menor do que 3, por isso o loop acaba.
+
+  loop-with-a-result:
+    prompt: O que mostra este programa?
+    hint: Segue `n` até passar de 10, e depois vê o que devolve o `break`.
+    explanation: '`n` passa a 2, 4, 8 e 16. Em 16, o loop para, e `break n + 1` faz de 17 o valor do loop inteiro.'

@@ -1,0 +1,104 @@
+source: 458dc08d-bb7e7f39
+review: unreviewed
+title: Immutable references
+summary: Partilha um valor com muitos leitores, em segurança.
+steps:
+  many-readers:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, um parâmetro `List` impede-te de alterar a lista, mas outra pessoa ainda a pode alterar através de uma `MutableList`. Com `&`, ninguém pode, enquanto tiveres a reference.
+    title: Muitos podem ler ao mesmo tempo
+    body: |-
+      Uma reference criada com `&` é uma **immutable reference**. Deixa-te ler um valor, mas não o deixa alterar.
+
+      Podes ter quantas quiseres. Ninguém pode alterar o texto enquanto outros o estão a ler, por isso não se atrapalham uns aos outros.
+
+      Pensa num cartaz numa parede. Todos o podem ler, e ninguém escreve nele.
+    variants:
+      experienced:
+        title: Shared references
+        body: |-
+          A `&T` também se chama **shared** reference. Pode haver qualquer número delas ao mesmo tempo, e o owner também pode continuar a ler o valor. Enquanto estão a ser usadas, ninguém o pode alterar, nem sequer o owner.
+
+          As references são `Copy`, por isso passar uma a alguém não a gasta. Para chegares ao próprio valor, escreve `*reference`, embora `println!` e as chamadas a métodos façam isso por ti.
+
+  read-twice:
+    prompt: O que mostra este programa?
+    hint: Copiar uma reference copia o texto, ou tira-o a alguém?
+    explanation: '`a` e `b` apontam ambas para o texto de que `word` é owner. As references são copiadas quando as atribuis, por isso também podes continuar a usar `a`.'
+
+  change-through-reference:
+    prompt: Este programa não compila. Porquê?
+    hint: O que permite `&`?
+    explanation: '`&String` é uma immutable reference, e `push_str` altera o texto. É o erro **E0596**. A próxima lição mostra como emprestar alguma coisa para que possa ser alterada.'
+    options:
+      moved:
+        text: A chamada fez move de `word`
+        feedback: '`&word` apenas empresta o texto. Olha para dentro da função.'
+      read-only:
+        text: '`text` só pode ler, e não alterar'
+      no-return:
+        text: '`add_bang` não devolve nada'
+        feedback: Uma função não tem de devolver um valor.
+
+  owner-must-stay:
+    title: O owner tem de ficar
+    body: |-
+      Uma reference aponta para um valor de que outra variável é owner. Se o owner desaparecesse, a reference apontaria para nada.
+
+      O Rust impede isso. Enquanto uma reference ainda vai ser usada, o seu valor não pode ser alterado, nem sofrer move ou drop.
+
+      Neste exemplo, `note` é usada pela última vez antes de `text` ser entregue, por isso está tudo bem.
+    variants:
+      experienced:
+        title: Sem dangling references
+        body: |-
+          O **borrow checker** garante que uma reference nunca vive mais do que o seu valor. Enquanto um borrow está ativo, o owner não pode alterar o valor, nem fazer move ou drop dele.
+
+          Um borrow dura até a reference ser **usada pela última vez**, e não até ao fim do bloco. É por isso que este exemplo compila.
+
+          Também significa que uma função não pode devolver uma reference para uma variável local sua. Devolve antes a própria `String`.
+
+  outlives-the-owner:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Quem é o owner do texto, e onde acaba o scope desse owner?
+    explanation: O drop de `page` é feito no fim do bloco interior, mas `reader` ainda apontaria para ela. O Rust diz que `page` «does not live long enough», ou seja, não vive o tempo suficiente, erro **E0597**.
+    options:
+      prints-one:
+        text: Mostra `one`
+        feedback: O que acontece a `page` na primeira chaveta que fecha?
+      prints-garbage:
+        text: Mostra uma coisa qualquer ao acaso
+        feedback: Algumas linguagens permitem este tipo de erro. O Rust encontra-o mais cedo.
+      does-not-compile:
+        text: Não compila
+
+  move-while-borrowed:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Onde é que `note` é usada pela última vez?
+    explanation: Não pode ser feito o move de `text` enquanto `note` ainda é precisa. Depois de `note` ser usada pela última vez, o move já não é problema.
+    options:
+      print-earlier:
+        text: Mostrar `note` antes da linha que cria `new_owner`
+      add-mut:
+        text: Escrever `let mut text`
+        feedback: Nada altera o próprio texto. Repara na ordem das linhas.
+      second-reference:
+        text: Criar primeiro uma segunda reference para `text`
+        feedback: Ter mais leitores não ajuda. O texto continua a ser retirado cedo demais.
+
+  true-of-references:
+    prompt: O que é verdade sobre as references criadas com `&`? Escolhe todas as que se aplicam.
+    hint: Pensa no cartaz na parede.
+    explanation: Qualquer número de leitores pode partilhar um valor, e o owner é um deles. Só podem ler, e o valor vive tanto como o seu owner.
+    options:
+      many:
+        text: Pode haver várias para o mesmo valor
+      change:
+        text: Podes usá-las para alterar o valor
+        feedback: '`&` só permite ler.'
+      free:
+        text: O drop do valor é feito quando a reference desaparece
+        feedback: Só o owner decide isso. Uma reference apenas faz borrow.
+      owner-reads:
+        text: O owner ainda pode ler o valor

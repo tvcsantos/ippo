@@ -1,0 +1,93 @@
+source: 11fa816c-68031053
+review: unreviewed
+title: Funções
+summary: Dá nome a um pedaço de código, passa-lhe valores e recebe um resultado.
+steps:
+  define-and-call:
+    comparisons:
+      kotlin:
+        body: '`fn` é `fun`, e os parâmetros são iguais. O Rust não tem valores por omissão, argumentos com nome nem overloads, por isso as diferentes versões de uma função precisam de nomes diferentes.'
+    title: Escreve uma vez, usa muitas
+    body: |-
+      Uma **função** é um pedaço de código com nome. Crias uma com `fn`, e para a correres escreves o seu nome com `()`. A isso chama-se **chamar** a função.
+
+      Uma função pode receber valores através dos seus **parâmetros**. Cada um precisa de um nome e de um tipo.
+
+      Aqui, `count` é `3` na primeira chamada e `5` na segunda.
+    variants:
+      experienced:
+        title: Definir funções
+        body: |-
+          Os tipos dos parâmetros são sempre obrigatórios. O compilador nunca deduz a assinatura de uma função, por isso podes confiar nela sem ler o corpo.
+
+          Os nomes usam `snake_case`, e as funções podem ser definidas por qualquer ordem. Não há overloading, nem argumentos por omissão ou com nome.
+
+  follow-the-calls:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Começa em `main`, e percorre as linhas uma a uma. `&str` é o tipo do texto entre aspas.
+    explanation: O programa começa em `main`. Cada chamada corre `greet` com um nome diferente, e depois `main` continua na linha seguinte.
+
+  missing-argument:
+    prompt: Este programa não compila. Porquê?
+    hint: Conta os parâmetros, e depois conta os valores na chamada.
+    explanation: '`show_sum` tem dois parâmetros, `a` e `b`, por isso cada chamada tem de lhe dar dois valores, como `show_sum(4, 1)`.'
+    options:
+      needs-two:
+        text: '`show_sum` precisa de dois valores, mas só recebe um'
+      wrong-order:
+        text: '`show_sum` tem de ser escrita depois de `main`'
+        feedback: As funções podem ser escritas por qualquer ordem. Olha para a própria chamada.
+      wrong-name:
+        text: O valor tem de se chamar `a`
+        feedback: Podes passar qualquer valor do tipo certo. Conta os parâmetros.
+
+  return-a-value:
+    comparisons:
+      kotlin:
+        body: 'É parecido com `fun double(n: Int) = n * 2`. Em Rust, até um corpo com várias linhas devolve a sua última expression, por isso o `return` é raro.'
+    title: Recebe um resultado
+    body: |-
+      Uma função também pode devolver um valor. Escreve o tipo dele depois de `->`.
+
+      A última linha da função é o resultado, desde que **não tenha ponto e vírgula**. A chamada é então substituída por esse resultado, por isso podes guardá-lo numa variável.
+
+      `println!` também pode mostrar um resultado diretamente. Deixa as `{}` vazias e põe a chamada depois de uma vírgula.
+    variants:
+      experienced:
+        title: Valores devolvidos
+        body: |-
+          O tipo devolvido vem depois de `->`. A última expression do corpo, sem ponto e vírgula, é o valor devolvido. É esse o estilo habitual.
+
+          Também existe `return`, usado sobretudo para sair mais cedo. Uma função sem `->` devolve `()`, o tuple vazio, chamado **unit**.
+
+  write-the-return-type:
+    prompt: Completa a função para que possa devolver o seu resultado.
+    hint: Precisas de uma seta e de um tipo. Somar dois valores `i32` dá outro `i32`.
+    explanation: '`-> i32` promete que `add` devolve um número inteiro. A linha `a + b` não tem ponto e vírgula, por isso é o resultado.'
+    blanks:
+      returns:
+        label: O que devolve add
+
+  stray-semicolon:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que faz com que a última linha seja o resultado de uma função?
+    explanation: O ponto e vírgula deita fora o valor, por isso `half` não devolve nada, apesar de ter prometido um `i32`. Sem ele, `n / 2` é o resultado.
+    options:
+      remove-semicolon:
+        text: Tirar o `;` depois de `n / 2`
+      remove-arrow:
+        text: Tirar `-> i32`
+        feedback: Nesse caso, `half` não devolvia nada, e não havia nada para mostrar.
+      store-first:
+        text: Guardar primeiro `half(10)` numa variável
+        feedback: O problema está dentro de `half`, antes de se mostrar alguma coisa.
+
+  use-results:
+    prompt: Ordena estas linhas para que o programa mostre `12`.
+    hint: De que valor precisa `double`?
+    explanation: '`add(2, 4)` dá 6. `double` transforma-o em 12, que já pode ser mostrado.'
+
+  leave-early:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: '`return` sai logo da função.'
+    explanation: 4 não é maior do que 10, por isso a última linha devolve 4 + 1. Com 40, `return 10;` termina a chamada antes de a última linha correr.

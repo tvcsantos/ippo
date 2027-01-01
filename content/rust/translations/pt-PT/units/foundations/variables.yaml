@@ -1,0 +1,99 @@
+source: a79e62ba-85a90fbe
+review: unreviewed
+title: Variáveis
+summary: Dá um nome a um valor, usa-o e volta a usar o nome.
+steps:
+  naming-values:
+    comparisons:
+      kotlin:
+        body: O `let` é mais parecido com o `val`. Os string templates são semelhantes, mas o Rust só os preenche dentro de macros como `println!`, e entre as chavetas só podem estar nomes simples.
+    title: Dá um nome a um valor
+    body: |-
+      Um programa em Rust começa em `fn main()` e corre as linhas entre `{` e `}`, de cima para baixo.
+
+      `let` cria uma **variável**, que é um nome para um valor. Depois disso, podes usar o nome em vez do valor.
+
+      `println!` mostra uma linha de texto. Um nome dentro de `{}` é substituído pelo seu valor.
+    variants:
+      experienced:
+        title: Bindings com let
+        body: |-
+          `let` associa um valor a um nome, o que se chama um binding. O compilador descobre o tipo, e não podes voltar a atribuir um valor ao binding, a não ser que o peças, como mostra a próxima lição.
+
+          `println!` é uma macro, e é isso que significa o `!`. Aceita nomes de variáveis diretamente dentro de `{}`.
+
+  use-a-name:
+    prompt: O que mostra este programa?
+    hint: Substitui cada nome entre chavetas pelo seu valor. Tudo o resto fica como está.
+    explanation: '`{count}` passa a `2` e `{animal}` passa a `cat`. O ` x ` entre eles é texto normal.'
+
+  create-a-variable:
+    prompt: Completa o código para que crie a variável `drink`.
+    hint: Todas as linhas que criam uma variável começam pela mesma palavra curta.
+    explanation: '`let drink = "tea";` cria a variável e dá-lhe um valor.'
+    blanks:
+      keyword:
+        label: Palavra-chave antes de drink
+
+  unknown-name:
+    prompt: Este programa não compila. Porquê?
+    hint: Lê com atenção o nome em cada linha.
+    explanation: A variável chama-se `city`. Antes de um programa correr, o Rust verifica se todos os nomes existem. Esta verificação faz parte de **compilar**, que transforma o teu código num programa.
+    options:
+      no-such-variable:
+        text: Não existe nenhuma variável chamada `town`
+      needs-number:
+        text: Uma variável só pode guardar um número
+        feedback: As variáveis também podem guardar texto. Compara os nomes nas duas linhas.
+      needs-quotes:
+        text: Faltam aspas em `town`
+        feedback: Os nomes dentro de `{}` nunca precisam de aspas.
+
+  unset-variable:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Pensa no que o Rust poderia mostrar aqui com segurança.
+    explanation: Podes declarar uma variável sem valor, mas lê-la antes de ela ter um é o erro **E0381**. Não há valor predefinido nem null.
+    options:
+      prints-zero:
+        text: Mostra `0`
+        feedback: O Rust não dá um valor inicial automático às variáveis.
+      prints-garbage:
+        text: Mostra o que estivesse na memória
+        feedback: Isso pode acontecer em C. O Rust não o permite.
+      does-not-compile:
+        text: Não compila
+      crashes:
+        text: Arranca, e depois vai abaixo
+        feedback: O Rust consegue encontrar este problema antes de o programa correr.
+
+  reuse-a-name:
+    comparisons:
+      kotlin:
+        body: O Kotlin não permite duas variáveis com o mesmo nome no mesmo bloco, e avisa quando isso acontece em blocos dentro de outros. Em Rust, o shadowing é normal e muitas vezes usado de propósito.
+    title: Volta a usar o mesmo nome
+    body: |-
+      Podes voltar a usar `let` com um nome que já tens. Isto cria uma variável **nova** e esconde a antiga. Chama-se **shadowing**.
+
+      O novo valor pode ser calculado a partir do antigo, como neste exemplo.
+    variants:
+      experienced:
+        title: Shadowing
+        body: |-
+          Um segundo `let` com o mesmo nome cria um novo binding que faz **shadowing** do primeiro. O novo até pode ter um tipo diferente, por isso não precisas de nomes como `input_text` e `input_number`.
+
+          O shadowing acaba com o bloco em que acontece. Depois disso, o binding de fora volta a estar visível, sem alterações.
+
+  shadow-result:
+    prompt: O que mostra este programa?
+    hint: Vai linha a linha. Cada linha usa o `size` mais recente.
+    explanation: O primeiro `size` é 2, o segundo é 2 × 3 = 6, e o terceiro é 6 + 1 = 7. É mostrado o último.
+
+  order-the-lines:
+    prompt: Ordena estas linhas para que o programa mostre `Total 6`.
+    hint: Uma variável tem de existir antes de outra linha a poder usar.
+    explanation: '`total` precisa de `price`, e `println!` precisa de `total`, por isso só esta ordem funciona.'
+
+  inner-shadow:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Que `level` está visível depois de o bloco de dentro acabar?
+    explanation: O `level` de dentro é outra variável, que só existe no seu bloco. Depois do bloco, o nome volta a ser o da variável de fora, que nunca mudou.

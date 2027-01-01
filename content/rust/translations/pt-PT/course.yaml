@@ -1,0 +1,58 @@
+source: 6baf06dc-851b9337
+name: Rust
+summary: Uma linguagem rápida que apanha erros de memória antes de o teu programa correr.
+
+concepts:
+  variables:
+    name: Variáveis
+    summary: Uma variável dá um nome a um valor, para o poderes usar mais tarde.
+  mutability:
+    name: Mutability
+    summary: As variáveis mantêm o seu valor, a não ser que as marques com `mut`.
+  constants:
+    name: Constantes
+    summary: Uma constante é um valor com nome, fixado antes de o programa correr.
+  primitive-types:
+    name: Tipos primitivos
+    summary: Cada valor tem um tipo, como um número inteiro, um número decimal ou um carácter.
+  functions:
+    name: Funções
+    summary: Uma função é um pedaço de código com nome, que pode receber valores e devolver um.
+  expressions:
+    name: Expressions e statements
+    summary: Uma expression dá um valor. Um statement faz alguma coisa e não dá nenhum.
+  control-flow:
+    name: Control flow
+    summary: As condições e os loops decidem que código corre, e quantas vezes.
+  stack-and-heap:
+    name: Stack e heap
+    summary: Os valores de tamanho fixo ficam na stack. Os dados que podem crescer ficam na heap.
+  ownership:
+    name: Ownership
+    summary: Cada valor tem um só owner, que decide quanto tempo o valor vive.
+  moves:
+    name: Moves
+    summary: Atribuir ou passar um valor pode entregar o seu ownership a outra variável.
+  copy-and-clone:
+    name: Copy e clone
+    summary: Os valores simples são copiados automaticamente. Os outros precisam de um clone explícito.
+  borrowing:
+    name: Borrowing
+    summary: Uma reference permite-te usar um valor sem seres o owner dele.
+  shared-references:
+    name: Immutable references
+    summary: Qualquer número de references `&` pode ler um valor ao mesmo tempo.
+  mutable-references:
+    name: Mutable references
+    summary: Uma reference `&mut`, e só uma de cada vez, pode alterar um valor de que não é owner.
+  slices:
+    name: Slices
+    summary: Uma slice faz borrow de parte de um texto ou de uma lista.
+
+units:
+  foundations:
+    title: Fundamentos
+    summary: Aprende as peças de que é feito qualquer programa em Rust.
+  ownership:
+    title: Ownership
+    summary: Aprende como é que o Rust decide quem é responsável por um valor.

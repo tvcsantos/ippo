@@ -1,0 +1,100 @@
+source: a2e47316-cda551b9
+review: unreviewed
+title: Slices
+summary: Faz borrow de apenas uma parte de um texto ou de uma lista.
+steps:
+  part-of-a-text:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `substring(0, 5)` cria uma nova string. Uma slice em Rust aponta para dentro do texto original, por isso o original tem de ficar inalterado enquanto a usas.
+    title: Borrow de uma parte
+    body: |-
+      Às vezes, só precisas de parte de um texto, como a primeira palavra. Uma **slice** faz borrow só dessa parte, sem copiar nada.
+
+      Escreve um range entre parênteses retos depois de `&`. A contagem começa em 0, e o fim não está incluído, tal como num loop `for`. Assim, `[0..5]` dá as primeiras cinco letras.
+
+      Podes omitir o início ou o fim: `[..5]` começa no princípio, e `[6..]` vai até ao fim.
+    variants:
+      experienced:
+        title: String slices
+        body: |-
+          Uma slice é uma reference para parte de um valor: um pointer e um comprimento. Uma slice de texto tem o tipo `&str`, e não é copiado nenhum texto.
+
+          As posições contam **bytes**, e não caracteres. Em UTF-8, `é` ocupa dois bytes e `歩` ocupa três. Um range que corta um carácter ao meio para o programa, por isso obtém as posições com métodos como `find`, em vez de adivinhares.
+
+  cut-the-text:
+    prompt: O que mostra este programa?
+    hint: '`[..4]` abrange as posições 0 a 3.'
+    explanation: '`start` são as primeiras quatro letras, «note», e `end` é tudo a partir da posição 4, «book». O programa mostra primeiro `end`.'
+
+  write-the-range:
+    prompt: Completa a slice para que o programa mostre `cat`.
+    hint: Conta a partir de 0, e conta também o espaço. O fim não está incluído.
+    explanation: A letra `c` está na posição 3 e `t` está na posição 5. O range `3..6` para antes do 6.
+    blanks:
+      range:
+        label: Range das letras
+
+  text-parameters:
+    title: Um tipo para qualquer texto
+    body: |-
+      O tipo de uma slice de texto é `&str`. Já o conheces: o texto entre aspas, como `"tea"`, também é um `&str`.
+
+      Por isso, uma função que recebe `&str` aceita tudo: texto entre aspas, uma slice, e uma `String` inteira que emprestes com `&`.
+
+      É por isso que as funções que só leem texto costumam pedir `&str` em vez de `&String`.
+    variants:
+      experienced:
+        title: Prefere &str a &String
+        body: |-
+          `&String` converte-se automaticamente em `&str`, mas não ao contrário. Um parâmetro `&str` aceita assim literais, slices e `String`s em borrow, sem custo adicional.
+
+          Com as listas é igual: `&Vec<i32>` converte-se na slice `&[i32]`, que também aceita arrays.
+
+  accepts-any-text:
+    prompt: 'Uma função começa com `fn show(text: &str)`, e `name` é uma `String`. Que chamadas funcionam? Escolhe todas as que se aplicam.'
+    hint: Qual destas não é uma reference?
+    explanation: O texto entre aspas, uma `String` em borrow e uma slice servem todos como `&str`. Uma `String` sem `&` não serve, porque os tipos são diferentes.
+    options:
+      literal:
+        text: '`show("tea")`'
+      owned:
+        text: '`show(name)`'
+        feedback: Isto daria a `String`, mas `show` só quer fazer borrow.
+      borrowed:
+        text: '`show(&name)`'
+      part:
+        text: '`show(&name[1..])`'
+
+  slices-of-lists:
+    title: Slices de listas
+    body: |-
+      As slices também funcionam com arrays e listas. Uma slice de valores `i32` tem o tipo `&[i32]`.
+
+      Uma slice é uma reference, por isso aplicam-se as regras que já conheces. Enquanto uma slice está em uso, o original não pode ser alterado, nem pode ser feito o seu drop.
+    variants:
+      experienced:
+        title: Slices de arrays e vetores
+        body: |-
+          `&[T]` é uma vista sobre um array, um `Vec<T>` ou outra slice. Um range que passa do fim para o programa, e `get(0..3)` deixa-te verificar primeiro.
+
+          Uma slice faz borrow do original inteiro. Enquanto está em uso, não podes chamar `clear` nem `push`, que poderiam libertar ou mudar de sítio a memória para que a slice aponta.
+
+  part-of-a-list:
+    prompt: O que mostra este programa?
+    hint: Uma slice tem as suas próprias posições, a começar em 0.
+    explanation: '`[1..3]` abrange as posições 1 e 2, por isso `middle` contém 20 e 30. O primeiro elemento é 20, e tem 2 elementos.'
+
+  clear-while-sliced:
+    prompt: '`clear` apaga todo o texto de uma `String`. Porque é que este programa não compila?'
+    hint: Para onde aponta `first`?
+    explanation: Uma slice é uma immutable reference, e `clear` precisa de alterar o texto. Como `first` é mostrada mais tarde, o Rust não permite a alteração. Muitas linguagens só revelam este tipo de bug enquanto o programa corre.
+    options:
+      slice-in-use:
+        text: '`first` ainda precisa do texto que `clear` apagaria'
+      needs-clone:
+        text: '`clear` só funciona num clone'
+        feedback: '`clear` funciona em qualquer `String` que possa mudar. Olha para a última linha.'
+      wrong-range:
+        text: '`[..5]` precisa de um número antes dos pontos'
+        feedback: Podes omitir o início. Nesse caso, começa no princípio.

@@ -1,0 +1,91 @@
+source: 7f7fe744-3becd3a3
+review: unreviewed
+title: Stack e heap
+summary: Descobre onde ficam os valores, e porque é que algum texto pode crescer.
+steps:
+  two-places:
+    comparisons:
+      kotlin:
+        body: Na JVM, os objetos vivem na heap e as variáveis guardam references para eles. Em Rust, um valor é guardado no próprio sítio, a não ser que o seu tipo peça a heap.
+    title: Dois sítios para os dados
+    body: |-
+      Um programa em execução guarda os seus dados em duas partes da memória.
+
+      A **stack** é como uma pilha de caixas bem arrumada. Cada chamada de função põe as suas variáveis no topo, e elas são retiradas quando a chamada acaba. É rápida, mas o tamanho de cada caixa tem de ser conhecido de antemão.
+
+      A **heap** é como um armazém. Pedes o espaço de que precisas, e recebes um papel a dizer onde está. Serve para dados que podem crescer, como o texto que alguém escreve.
+    variants:
+      experienced:
+        title: Stack e heap em Rust
+        body: |-
+          As variáveis locais vivem na stack frame da sua função, por isso o seu tamanho tem de ser conhecido em tempo de compilação. Os dados cujo tamanho pode mudar vão para a heap.
+
+          Em Rust, o tipo mostra-te qual é qual. `i32`, tuples e arrays são guardados no próprio sítio. `String`, `Vec<T>` e `Box<T>` guardam no próprio sítio um pequeno handle de tamanho fixo, e são owners de um bloco de memória na heap.
+
+  stack-or-heap:
+    prompt: '`String` é texto que pode crescer, e `Vec` é uma lista que pode crescer. Quais destes tipos guardam dados na heap? Escolhe todos os que se aplicam.'
+    hint: Quais podem ficar maiores enquanto o programa corre?
+    explanation: Uma `String` e um `Vec` podem crescer, por isso guardam o seu conteúdo na heap. Um `i32` e um `bool` têm tamanho fixo.
+    options:
+      number:
+        text: '`i32`'
+        feedback: Um `i32` tem sempre o mesmo tamanho, por isso não precisa da heap.
+      string:
+        text: '`String`'
+      truth:
+        text: '`bool`'
+        feedback: Um `bool` é `true` ou `false`, por isso o seu tamanho nunca muda.
+      vector:
+        text: '`Vec<i32>`'
+
+  text-that-grows:
+    comparisons:
+      kotlin:
+        body: A `String` do Rust pode mudar, por isso está mais próxima do `StringBuilder` do Kotlin do que da sua `String`.
+    title: Dois tipos de texto
+    body: |-
+      O texto entre aspas, como `"tea"`, faz parte do teu programa e não pode mudar. O seu tipo é `&str`.
+
+      `String::from("tea")` copia esse texto para a heap e dá-te uma `String`, que pode crescer. `push_str` acrescenta mais texto no fim.
+
+      A variável em si é pequena. Guarda apenas onde está o texto e que comprimento tem.
+    variants:
+      experienced:
+        title: String e &str
+        body: |-
+          Uma `String` é formada por três valores: um pointer para a heap, um comprimento e uma capacidade. São esses três que a variável guarda. Quando o texto já não cabe na capacidade, a `String` obtém um bloco maior e copia o texto para lá.
+
+          Um literal como `"tea"` é um `&str`: um pointer e um comprimento que se referem a texto guardado no próprio programa.
+
+  grow-the-text:
+    prompt: O que mostra este programa?
+    hint: Cada `push_str` acrescenta o seu texto no fim, incluindo os espaços.
+    explanation: A `String` começa como `step` e cresce duas vezes. O espaço vem de `" stone"`.
+
+  make-it-growable:
+    prompt: Completa o código para que `name` possa crescer.
+    hint: O texto entre aspas não pode crescer sozinho. Cria uma `String` a partir de `"Ip"`.
+    explanation: '`String::from("Ip")` põe o texto na heap, onde há espaço para mais. `"Ip".to_string()` faz o mesmo.'
+    blanks:
+      text:
+        label: O texto "Ip" como String
+
+  wrong-kind-of-text:
+    prompt: Este programa não compila. Porquê?
+    hint: Compara o tipo que pediste com o tipo do valor.
+    explanation: '`"Kyoto"` é um `&str`, e o Rust não o converte por ti. `String::from("Kyoto")` cria a `String`.'
+    options:
+      needs-mut:
+        text: Uma `String` precisa sempre de `mut`
+        feedback: '`mut` só é preciso se o texto mudar, e aqui não muda.'
+      not-a-string:
+        text: O texto entre aspas é um `&str`, e não uma `String`
+      too-long:
+        text: O texto é demasiado comprido
+        feedback: Uma `String` pode guardar tanto texto quanto couber na memória.
+
+  handle-size:
+    prompt: Quando o texto de uma `String` aumenta, o espaço que a variável ocupa na stack também aumenta.
+    hint: O tamanho de tudo o que está na stack tem de ser conhecido de antemão.
+    explanation: A variável guarda sempre um pointer, um comprimento e uma capacidade. Só cresce o bloco na heap.
+    feedback: O que contém a própria variável, além do texto?

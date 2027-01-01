@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { courseUrl } from '../../playwright.config.ts';
+import { courseUrl, samplesUrl } from '../../playwright.config.ts';
 import {
   expectHeading,
   keptCourses,
@@ -12,9 +12,9 @@ const html = (page: Page) => page.locator('html');
 const language = (page: Page, label: string) =>
   page.getByRole('combobox', { name: label });
 
-async function startInPortuguese(page: Page, course: string) {
-  await page.goto(courseUrl);
-  await page.getByRole('radio', { name: course }).check();
+async function startInPortuguese(page: Page, course?: string) {
+  await page.goto(course ? courseUrl : samplesUrl);
+  if (course) await page.getByRole('radio', { name: course }).check();
   await page.getByRole('radio', { name: 'Do zero' }).check();
   await press(page, 'Começar a aprender');
 }
@@ -33,6 +33,13 @@ test.describe('with a browser in Portuguese', () => {
     await expect(page.getByText('Por agora, em inglês')).toBeHidden();
   });
 
+  test('code and terms stay in English', async ({ page }) => {
+    await startInPortuguese(page, 'Rust');
+    await press(page, 'Começar lição');
+    await expectHeading(page, 'Dá um nome a um valor');
+    await expect(page.getByText('let city = "Kyoto";')).toBeVisible();
+  });
+
   test('the words in drawings are translated', async ({ page }) => {
     await startInPortuguese(page, 'Noções básicas de eletricidade');
     await press(page, 'Começar lição');
@@ -44,10 +51,8 @@ test.describe('with a browser in Portuguese', () => {
   test('a lesson without a translation is marked as English', async ({
     page,
   }) => {
-    await page.goto(courseUrl);
-    const rust = page.locator('label', { hasText: 'Rust' });
-    await expect(rust).toContainText('Por agora, as lições estão em inglês.');
-    await startInPortuguese(page, 'Rust');
+    // The course with samples is never translated.
+    await startInPortuguese(page);
     await expect(page.getByText('Por agora, em inglês')).toBeVisible();
     await press(page, 'Começar lição');
     await expect(
@@ -55,7 +60,7 @@ test.describe('with a browser in Portuguese', () => {
     ).toBeVisible();
     await expect(
       page.getByRole('link', { name: 'Comunicar um problema' }),
-    ).toHaveAttribute('href', /where=rust%2C\+variables%2F[\w-]+$/);
+    ).toHaveAttribute('href', /where=rust%2C\+exercise-types%2F[\w-]+$/);
   });
 
   test('works offline after one visit', async ({ page, context }) => {
