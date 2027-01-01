@@ -40,7 +40,7 @@ steps:
           It usually costs little. For types such as references and `Box`, `None` uses a bit pattern that can't otherwise occur, so the `Option` is as small as the value.
     comparisons:
       kotlin:
-        body: "'`Option<i32>` plays the role of `Int?`. But it is a type that wraps the value, so you write `Some(7)`, and a check such as `if (x != null)` doesn''t turn it into a plain number.'"
+        body: "`Option<i32>` plays the role of `Int?`. But it is a type that wraps the value, so you write `Some(7)`, and a check such as `if (x != null)` doesn't turn it into a plain number."
         code: |
           fun freeTable(guests: Int): Int? =
               if (guests <= 4) 7 else null
@@ -88,7 +88,7 @@ steps:
         label: The result for a sweet tea with 2 sugars
         accept: ['Some(2)', 'Option::Some(2)']
     hint: The function can't return a plain 2. Which variant holds a value?
-    explanation: "'`Some(2)` is an `Option<i32>` with a 2 inside. `is_some()` tells you whether there is a value.'"
+    explanation: '`Some(2)` is an `Option<i32>` with a 2 inside. `is_some()` tells you whether there is a value.'
     explainedBy: maybe-a-value
 
   - id: not-a-number
@@ -148,7 +148,7 @@ steps:
           Methods often say it best: `unwrap_or`, `map`, `and_then`. `unwrap()` stops the program with a panic on `None`, so keep it for tests and for cases that can't happen.
     comparisons:
       kotlin:
-        body: "'`unwrap_or(0)` is like `?: 0`, and `if let` is like `?.let { }`. `unwrap()` is like `!!`.'"
+        body: '`unwrap_or(0)` is like `?: 0`, and `if let` is like `?.let { }`. `unwrap()` is like `!!`.'
 
   - id: if-let-skips
     type: predict-output
@@ -193,24 +193,24 @@ steps:
         label: The case with its value
         accept: ['Some(seat)', 'Option::Some(seat)']
     hint: It looks like a case in a `match`. Which name does the block use?
-    explanation: "'`Some(seat)` fits only if there is a value, and gives it the name `seat`.'"
+    explanation: '`Some(seat)` fits only if there is a value, and gives it the name `seat`.'
     explainedBy: only-if-there
 
   - id: replace-missing
     type: multiple-choice
     concepts: [option]
     difficulty: 2
-    prompt: "'`tip` has the type `Option<i32>`. Which expression gives you its number, or 0 if there is none?'"
+    prompt: '`tip` has the type `Option<i32>`. Which expression gives you its number, or 0 if there is none?'
     options:
       - id: unwrap-or
-        text: "'`tip.unwrap_or(0)`'"
+        text: '`tip.unwrap_or(0)`'
       - id: plus-zero
-        text: "'`tip + 0`'"
+        text: '`tip + 0`'
         feedback: Is `tip` a number that you can add to?
       - id: some-zero
-        text: "'`Some(0)`'"
+        text: '`Some(0)`'
         feedback: This doesn't look at `tip` at all.
     answer: unwrap-or
     hint: You need to take the value out, and name a replacement.
-    explanation: "'`unwrap_or(0)` always gives you a plain `i32`: the one inside, or the replacement.'"
+    explanation: '`unwrap_or(0)` always gives you a plain `i32`: the one inside, or the replacement.'
     explainedBy: only-if-there

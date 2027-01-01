@@ -112,13 +112,13 @@ steps:
     prompt: Match each thing with the type that describes it best.
     pairs:
       - id: weekday
-        left: "'A day of the week'"
+        left: 'A day of the week'
         right: An enum with seven variants
       - id: address
-        left: "'An address with a street and a city'"
+        left: 'An address with a street and a city'
         right: A struct with two fields
       - id: age
-        left: "'An age in years'"
+        left: 'An age in years'
         right: A whole number
     start: [address, age, weekday]
     hint: Do all the parts exist at the same time, or is it only ever one of them?

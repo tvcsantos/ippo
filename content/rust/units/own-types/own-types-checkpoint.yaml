@@ -24,7 +24,7 @@ steps:
         left: A recipe with a name and a cooking time
         right: A struct with two fields
       - id: suit
-        left: "'One of four suits in a pack of cards'"
+        left: 'One of four suits in a pack of cards'
         right: An enum with four variants
       - id: payment
         left: Paying in cash, or by card with a card number
