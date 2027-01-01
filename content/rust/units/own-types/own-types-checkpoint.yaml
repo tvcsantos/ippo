@@ -1,0 +1,251 @@
+id: own-types-checkpoint
+title: Unit 3 checkpoint
+summary: Build, change and match your own types in a few small programs.
+minutes: 9
+concepts:
+  - structs
+  - struct-ownership
+  - methods
+  - derive
+  - enums
+  - match
+  - enums-with-data
+  - option
+review: unreviewed
+
+steps:
+  - id: pick-the-type
+    type: match-pairs
+    concepts: [structs, enums, enums-with-data, option]
+    difficulty: 1
+    prompt: Match each thing with the type that describes it best.
+    pairs:
+      - id: recipe
+        left: A recipe with a name and a cooking time
+        right: A struct with two fields
+      - id: suit
+        left: "'One of four suits in a pack of cards'"
+        right: An enum with four variants
+      - id: payment
+        left: Paying in cash, or by card with a card number
+        right: An enum where one variant stores a value
+      - id: nickname
+        left: A nickname that some people don't have
+        right: '`Option<String>`'
+    start: [nickname, payment, recipe, suit]
+    hint: For each one, ask whether its parts come together, are choices, or may be missing.
+    explanation: Parts that come together make a struct, and choices make an enum. A variant can store what only that choice needs. For "a value or nothing", Rust already has `Option`.
+
+  - id: what-is-missing
+    type: multiple-choice
+    concepts: [derive, enums]
+    difficulty: 1
+    prompt: This program doesn't compile. What does it need?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Seat {
+            Window,
+            Aisle,
+        }
+
+        fn main() {
+            let mine = Seat::Window;
+            let yours = Seat::Aisle;
+            println!("{}", mine == yours);
+        }
+      expect: { error: E0369 }
+    options:
+      - id: partial-eq
+        text: '`PartialEq` in the `derive` list'
+      - id: clone
+        text: '`Clone` in the `derive` list'
+        feedback: Nothing is duplicated here. What does the last line do with the two values?
+      - id: numbers
+        text: A number for each variant
+        feedback: Variants don't need numbers. Which ability does `==` rely on?
+    answer: partial-eq
+    hint: Which symbol in `main` does something that `Debug` doesn't cover?
+    explanation: '`==` works only for types with `PartialEq`. `Debug` is for printing with `:?`.'
+
+  - id: choose-receiver
+    type: fill-code
+    concepts: [methods, structs]
+    difficulty: 2
+    prompt: Complete the method and the variable so that the program prints `3`.
+    snippet:
+      code: |
+        struct Basket {
+            apples: i32,
+        }
+
+        impl Basket {
+            fn add([[receiver]], count: i32) {
+                self.apples += count;
+            }
+        }
+
+        fn main() {
+            let [[keyword]] basket = Basket { apples: 1 };
+            basket.add(2);
+            println!("{}", basket.apples);
+        }
+      expect: { output: '3' }
+    blanks:
+      receiver:
+        label: First parameter of add
+        accept: ['&mut self', 'self: &mut Self', 'self: &mut Basket']
+      keyword:
+        label: Word before basket
+        accept: [mut]
+    hint: The method changes a field, and the basket is still needed afterwards.
+    explanation: "`&mut self` borrows the basket for changing. That's allowed only if the variable is `mut`."
+
+  - id: after-the-field-moved
+    type: multiple-choice
+    concepts: [struct-ownership]
+    difficulty: 2
+    prompt: This program doesn't compile. Which line causes the error?
+    snippet:
+      code: |
+        struct Parcel {
+            address: String,
+            weight: i32,
+        }
+
+        fn send(parcel: Parcel) {
+            println!("{} kg to {}", parcel.weight, parcel.address);
+        }
+
+        fn main() {
+            let parcel = Parcel { address: String::from("Porto"), weight: 2 };
+            let label = parcel.address;
+            println!("{label}");
+            println!("{}", parcel.weight);
+            send(parcel);
+        }
+      expect: { error: E0382 }
+    options:
+      - id: take-address
+        text: '`let label = parcel.address;`'
+        feedback: Taking a field out is allowed. What does it mean for the lines after it?
+      - id: print-weight
+        text: '`println!("{}", parcel.weight);`'
+        feedback: The weight is a number, and it's still in its place.
+      - id: send-parcel
+        text: '`send(parcel);`'
+    answer: send-parcel
+    hint: Which line needs the parcel to be complete?
+    explanation: The address has moved to `label`, so `parcel` has a gap. You can still read the weight, but you can't pass on the whole parcel. That's error **E0382**.
+
+  - id: forgotten-variant
+    type: multiple-choice
+    concepts: [match, enums-with-data]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        enum Ticket {
+            Child,
+            Adult,
+            Group(i32),
+        }
+
+        fn price(ticket: Ticket) -> i32 {
+            match ticket {
+                Ticket::Adult => 8,
+                Ticket::Group(people) => people * 6,
+            }
+        }
+
+        fn main() {
+            println!("{}", price(Ticket::Group(3)));
+        }
+      expect: { error: E0004 }
+    options:
+      - id: prints-eighteen
+        text: It prints `18`
+        feedback: That arm would give 18. But is the `match` complete?
+      - id: prints-eight
+        text: It prints `8`
+        feedback: Which arm fits a group? And is the `match` complete?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the arms with the list of variants.
+    explanation: No arm covers `Ticket::Child`, which is error **E0004**. The compiler insists, even though this program never creates one.
+
+  - id: take-the-value-out
+    type: fill-code
+    concepts: [option]
+    difficulty: 2
+    prompt: Complete the line so that a missing discount counts as 0.
+    snippet:
+      code: |
+        fn to_pay(price: i32, discount: Option<i32>) -> i32 {
+            price - discount.[[call]]
+        }
+
+        fn main() {
+            println!("{}", to_pay(10, Some(3)));
+            println!("{}", to_pay(10, None));
+        }
+      expect: { output: "7\n10" }
+    blanks:
+      call:
+        label: Method call on discount
+        accept:
+          [
+            'unwrap_or(0)',
+            'unwrap_or_default()',
+            'unwrap_or(0i32)',
+            'unwrap_or(0_i32)',
+          ]
+    hint: You need the number inside, or a replacement for it.
+    explanation: '`unwrap_or(0)` gives you the number inside a `Some`, and 0 for `None`.'
+
+  - id: predict-the-whole
+    type: predict-output
+    concepts: [methods, match, enums-with-data, option]
+    difficulty: 3
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        enum Move {
+            Forward(i32),
+            Back(i32),
+            Rest,
+        }
+
+        struct Walker {
+            place: i32,
+        }
+
+        impl Walker {
+            fn step(&mut self, next: Move) {
+                match next {
+                    Move::Forward(steps) => self.place += steps,
+                    Move::Back(steps) => self.place -= steps,
+                    Move::Rest => {}
+                }
+            }
+
+            fn prize(&self) -> Option<i32> {
+                if self.place == 3 { Some(50) } else { None }
+            }
+        }
+
+        fn main() {
+            let mut walker = Walker { place: 0 };
+            walker.step(Move::Forward(5));
+            walker.step(Move::Rest);
+            walker.step(Move::Back(2));
+            println!("{}", walker.place);
+
+            if let Some(points) = walker.prize() {
+                println!("{points} points");
+            }
+        }
+      expect: { output: "3\n50 points" }
+    hint: Write down `place` after each step. Then work out what `prize` returns.
+    explanation: The place goes from 0 to 5, stays at 5, and goes back to 3. At 3, `prize` returns `Some(50)`, so the block runs with `points` as 50.

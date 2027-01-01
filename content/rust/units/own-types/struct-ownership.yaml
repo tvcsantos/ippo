@@ -1,0 +1,255 @@
+id: struct-ownership
+title: Structs and ownership
+summary: Tell which parts of a struct you can still use after a move.
+minutes: 7
+concepts: [struct-ownership, moves, borrowing]
+review: unreviewed
+
+steps:
+  - id: a-struct-owns-its-fields
+    type: explanation
+    title: A struct owns its fields
+    body: |
+      A struct is the owner of everything inside it. When the struct is dropped, its fields are dropped with it.
+
+      When you assign a struct to another variable or pass it to a function, it moves, like a `String` does. All of its fields go along.
+
+      Think of a suitcase. If you hand it to someone, they get everything in it.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trip = Trip {
+                city: String::from("Kyoto"),
+                days: 3,
+            };
+            let holiday = trip;
+            println!("{} days in {}", holiday.days, holiday.city);
+        }
+      expect: { output: 3 days in Kyoto }
+    variants:
+      experienced:
+        title: Structs move by default
+        body: |
+          A struct owns its fields and drops them, in the order of their declaration, when it goes out of scope.
+
+          Your own types move on assignment, even if every field is `Copy`. A type only becomes `Copy` if you ask for it, which the next lessons show, and only if all of its fields are `Copy`.
+    comparisons:
+      kotlin:
+        body: In Kotlin, `val holiday = trip` gives you two names for one object. In Rust, `trip` can't be used afterwards, because there is only one owner.
+
+  - id: numbers-only
+    type: multiple-choice
+    concepts: [struct-ownership, moves]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        struct Point {
+            x: i32,
+            y: i32,
+        }
+
+        fn main() {
+            let start = Point { x: 1, y: 2 };
+            let end = start;
+            println!("{} {}", start.x, end.y);
+        }
+      expect: { error: E0382 }
+    options:
+      - id: prints
+        text: It prints `1 2`
+        feedback: Numbers are copied. But what is assigned here, a number or a struct?
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: prints-zero
+        text: It prints `0 2`
+        feedback: Rust doesn't leave an empty value behind after a move.
+    answer: does-not-compile
+    hint: Which type does `start` have?
+    explanation: The fields are numbers, but `Point` is a type of your own, and those move. `start` can't be used any more, which is error **E0382**.
+    explainedBy: a-struct-owns-its-fields
+
+  - id: dropped-together
+    type: true-false
+    concepts: [struct-ownership]
+    difficulty: 1
+    prompt: When a struct is dropped, you have to free the text in its `String` fields yourself.
+    answer: false
+    feedback: Who owns the fields of a struct?
+    hint: Think of what happens to the items of a list when the list is dropped.
+    explanation: The struct owns its fields, so they are dropped with it, and their memory is freed.
+    explainedBy: a-struct-owns-its-fields
+
+  - id: taking-one-field
+    type: explanation
+    title: Taking out one field
+    body: |
+      You can also move a single field out of a struct. Here the text moves from `trip.city` to `city`.
+
+      The rest stays where it is, so you can still use `trip.days`. But `trip` has a gap now. You can't read `trip.city`, and you can't pass on `trip` as a whole.
+
+      Often you don't need to take the field at all. Borrow it with `&trip.city`, and the struct stays complete.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trip = Trip {
+                city: String::from("Nara"),
+                days: 2,
+            };
+            let city = trip.city;
+            println!("{city}");
+            println!("{}", trip.days);
+        }
+      expect: { output: "Nara\n2" }
+    variants:
+      experienced:
+        title: Partial moves
+        body: |
+          Moving a field out leaves the struct **partially moved**. The compiler tracks each field, so the others stay usable, but the struct as a whole doesn't.
+
+          This works only if you own the struct. Through a reference, moving a field out is error E0507. Borrow the field, or clone it.
+    comparisons:
+      kotlin:
+        body: Reading `trip.city` in Kotlin never changes `trip`. In Rust, reading a number copies it, but assigning a `String` field to a variable takes it out.
+
+  - id: what-is-left
+    type: multiple-answer
+    concepts: [struct-ownership]
+    difficulty: 2
+    prompt: '`book` has the fields `title`, a `String`, and `pages`, an `i32`. What can you still use after `let name = book.title;`? Choose all that apply.'
+    options:
+      - id: title
+        text: '`book.title`'
+        feedback: Who owns that text now?
+      - id: pages
+        text: '`book.pages`'
+      - id: name
+        text: '`name`'
+      - id: whole
+        text: '`book` as a whole, for example in `show(book)`'
+        feedback: One of its fields is missing.
+    answers: [pages, name]
+    hint: Follow the text. What did it leave behind?
+    explanation: The text now belongs to `name`, and the number of pages is still in its place. `book` has a gap, so it can't be used as a whole.
+    explainedBy: taking-one-field
+
+  - id: keep-it-complete
+    type: multiple-choice
+    concepts: [struct-ownership, borrowing]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn show(trip: Trip) {
+            println!("{} days in {}", trip.days, trip.city);
+        }
+
+        fn main() {
+            let trip = Trip {
+                city: String::from("Nara"),
+                days: 2,
+            };
+            let city = trip.city;
+            println!("Next stop: {city}");
+            show(trip);
+        }
+      expect: { error: E0382 }
+    options:
+      - id: borrow-field
+        text: Write `let city = &trip.city;`
+      - id: borrow-trip
+        text: Write `show(&trip);`
+        feedback: '`trip` would still have a gap, and `show` expects a `Trip`.'
+      - id: add-mut
+        text: Write `let mut trip`
+        feedback: No field gets a new value here. Where does the text go?
+    answer: borrow-field
+    hint: Which line leaves a gap in `trip`?
+    explanation: "`let city = trip.city;` moves the text out. With `&`, `city` only borrows it, and `trip` is still complete when it's passed to `show`."
+    explainedBy: taking-one-field
+
+  - id: borrow-a-field
+    type: fill-code
+    concepts: [struct-ownership, borrowing]
+    difficulty: 2
+    prompt: Complete the call so that it lends only the title, and `book` stays complete.
+    snippet:
+      code: |
+        struct Book {
+            title: String,
+            pages: i32,
+        }
+
+        fn print_title(title: &str) {
+            println!("{title}");
+        }
+
+        fn main() {
+            let book = Book { title: String::from("Stones"), pages: 90 };
+            print_title([[argument]]);
+            println!("{} has {} pages", book.title, book.pages);
+        }
+      expect: { output: "Stones\nStones has 90 pages" }
+    blanks:
+      argument:
+        label: What to pass
+        accept:
+          [
+            '&book.title',
+            '&(book.title)',
+            'book.title.as_str()',
+            '&book.title[..]',
+          ]
+    hint: Put the symbol for lending in front of the field.
+    explanation: '`&book.title` borrows a single field. `print_title` can read it, and `book` still owns it.'
+    explainedBy: taking-one-field
+
+  - id: order-the-moves
+    type: reorder-code
+    modes: [experienced, transition, refresher]
+    concepts: [struct-ownership, moves]
+    difficulty: 3
+    prompt: Put these lines in order so that the program prints `tea, 2`, then `tea`.
+    snippet:
+      code: |
+        struct Cup {
+            drink: String,
+            sugar: i32,
+        }
+
+        fn show(cup: &Cup) {
+            println!("{}, {}", cup.drink, cup.sugar);
+        }
+
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: "tea, 2\ntea" }
+    blocks:
+      - id: create
+        code: 'let cup = Cup { drink: String::from("tea"), sugar: 2 };'
+      - id: show
+        code: show(&cup);
+      - id: take
+        code: let drink = cup.drink;
+      - id: print
+        code: println!("{drink}");
+    start: [take, show, print, create]
+    hint: '`show` needs a complete cup.'
+    explanation: Lending the whole cup works only while nothing is missing from it. So `show` comes first, and then the drink can be taken out.
+    explainedBy: taking-one-field

@@ -171,7 +171,8 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 
 ## Later
 
-- [ ] Rust units 3 to 8
+- [x] Rust unit 3, about structs, methods and enums
+- [ ] Rust units 4 to 8
 - [ ] Achievements, daily challenges and personal bests
 - [ ] More exercise types
 - [x] Let a course be about any subject

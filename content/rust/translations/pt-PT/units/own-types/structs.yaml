@@ -1,0 +1,98 @@
+source: 9936c799-68f7238a
+review: unreviewed
+title: Structs
+summary: Junta valores que pertencem uns aos outros, e dá um nome a cada um.
+steps:
+  values-that-belong-together:
+    comparisons:
+      kotlin:
+        body: É parecido com uma `data class` sem os extras. Em Rust, escreves sempre os nomes dos fields quando crias um valor, e não podes mostrar, comparar nem copiar até o pedires.
+    title: Valores que pertencem uns aos outros
+    body: |-
+      Uma viagem tem uma cidade e um número de dias. Podias guardá-los em duas variáveis, mas nada diria que pertencem uma à outra.
+
+      Uma **struct** junta-os num tipo teu. Indicas os seus **fields**, ou campos, cada um com um nome e um tipo. Os nomes dos tipos começam com maiúscula.
+
+      Para criares um valor, escreve o nome da struct e dá um valor a cada field. Para leres um field, escreve um ponto e o nome dele.
+
+      Dentro de `{}`, `println!` só aceita nomes simples. Por isso, deixa as chavetas vazias, e põe `trip.city` depois de uma vírgula.
+    variants:
+      experienced:
+        title: Structs com fields com nome
+        body: |-
+          Uma `struct` é um product type com fields com nome. Não há constructor: um valor cria-se com um struct literal, que tem de definir todos os fields, por qualquer ordem. Nenhum field tem um valor por omissão.
+
+          Os nomes dos tipos usam `UpperCamelCase` e os dos fields `snake_case`. `println!` aceita nomes simples dentro de `{}`, mas não expressions como `trip.city`, por isso passa-as como argumentos.
+
+  read-the-fields:
+    prompt: O que mostra este programa?
+    hint: Olha para os nomes dos fields, e não para a sua ordem.
+    explanation: Cada valor vai para o field com esse nome, por isso a ordem não importa. A largura é 3 e o comprimento é 5.
+
+  define-a-struct:
+    prompt: Completa o código para que `Tea` seja um tipo com dois fields.
+    hint: É a abreviatura da palavra inglesa «structure».
+    explanation: '`struct` cria um tipo. Depois disso, podes criar quantos valores `Tea` quiseres.'
+    blanks:
+      keyword:
+        label: Palavra-chave antes de Tea
+
+  forgotten-field:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Quantos fields tem `Trip`, e quantos recebem um valor?
+    explanation: Todos os fields precisam de um valor, ou o programa não compila, com o erro **E0063**. Assim, uma `Trip` nunca pode ficar a meio.
+    options:
+      prints-city:
+        text: Mostra `Nara`
+        feedback: '`days` nunca é mostrado, mas compara as duas listas de fields.'
+      days-is-zero:
+        text: Mostra `Nara`, e `days` é 0
+        feedback: O Rust dá um valor inicial a uma variável normal?
+      does-not-compile:
+        text: Não compila
+
+  change-a-field:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, cada propriedade é um `val` ou um `var`, e uma variável `val` pode guardar um objeto cujas propriedades `var` mudam. Em Rust, é a variável que decide por todos os fields.
+    title: Mudar um field
+    body: |-
+      Podes mudar um field com `=`, tal como uma variável. Para isso, a variável que guarda a struct precisa de `mut`.
+
+      O `mut` vale para o valor **inteiro**. Não podes marcar um só field como podendo mudar.
+
+      Cada valor tem os seus próprios fields. Se criares duas viagens e mudares uma delas, a outra fica como estava.
+    variants:
+      experienced:
+        title: A mutability pertence ao binding
+        body: |-
+          Os fields não têm um `mut` próprio. Poderes atribuir-lhes um valor depende de como chegas à struct: através de um binding com `mut` ou de uma reference `&mut`.
+
+          Se uma variável tiver o mesmo nome de um field, podes escrever `Trip { city, days: 3 }` em vez de `city: city`. Chama-se field init shorthand.
+
+  change-without-mut:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Que palavra permite que alguma coisa mude, e onde fica?
+    explanation: O `mut` na variável permite mudar todos os fields do seu valor. Sem ele, é o erro **E0594**.
+    options:
+      mut-field:
+        text: 'Escrever `mut steps: i32` na struct'
+        feedback: Um field não pode ser marcado assim. O que guarda o valor inteiro?
+      mut-variable:
+        text: Escrever `let mut counter`
+      second-let:
+        text: Escrever `let counter.steps = 10;`
+        feedback: '`let` cria uma variável, mas `steps` é um field que já existe.'
+
+  two-values:
+    prompt: O que mostra este programa?
+    hint: As duas chávenas partilham um número, ou cada uma tem o seu?
+    explanation: '`yours` começa com uma cópia do número 1, e depois muda o seu próprio field para 3. `mine` é outro valor, por isso mantém o seu 1.'
+
+  short-form:
+    prompt: Completa a função com a forma curta, para que o parâmetro `days` preencha o field com o mesmo nome.
+    hint: Repara em como está escrito `city`.
+    explanation: 'Quando uma variável e um field têm o mesmo nome, basta escrevê-lo uma vez. `days: days` significa o mesmo.'
+    blanks:
+      field:
+        label: O field days

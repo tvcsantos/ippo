@@ -1,0 +1,281 @@
+id: derive
+title: Derive
+summary: Let Rust write the code to print, compare and copy your types.
+minutes: 7
+concepts: [derive, moves]
+review: unreviewed
+
+steps:
+  - id: ask-for-printing
+    type: explanation
+    title: Ask for what you need
+    body: |
+      Rust knows how to show a number or a text. But how should it show a `Trip`? It doesn't guess. You have to ask.
+
+      Write `#[derive(Debug)]` above the struct, and Rust writes the code for you. To print the value, put `:?` in the braces. You get the type's name and all of its fields.
+
+      This form is meant for you, while you look for mistakes. That's why it's called `Debug`.
+
+      An ability like this, which many types can share, is called a **trait**.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trip = Trip {
+                city: String::from("Nara"),
+                days: 2,
+            };
+            println!("{trip:?}");
+        }
+      expect: { output: 'Trip { city: "Nara", days: 2 }' }
+    variants:
+      experienced:
+        title: Derived traits
+        body: |
+          `#[derive(...)]` generates an implementation of a **trait** at compile time. Every field must implement the trait too.
+
+          `{:?}` uses `Debug`, and `{:#?}` prints it over several lines. Plain `{}` uses `Display`, which can't be derived, because only you know how a user should see the value.
+    comparisons:
+      kotlin:
+        body: A `data class` gives you `toString()`, `equals()` and `copy()` all at once. In Rust you choose each ability, and a type without `Debug` can't be printed at all.
+
+  - id: print-without-debug
+    type: multiple-choice
+    concepts: [derive]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        struct Cup {
+            sugar: i32,
+        }
+
+        fn main() {
+            let cup = Cup { sugar: 2 };
+            println!("{cup:?}");
+        }
+      expect: { error: E0277 }
+    options:
+      - id: prints-struct
+        text: 'It prints `Cup { sugar: 2 }`'
+        feedback: Who would have written the code for that? Look above the struct.
+      - id: prints-number
+        text: It prints `2`
+        feedback: Rust doesn't pick a field for you. Look above the struct.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Did anyone ask for a way to print a `Cup`?
+    explanation: "`Cup` has no `Debug`, so Rust doesn't know how to print it. That's error **E0277**. One line above the struct fixes it."
+    explainedBy: ask-for-printing
+
+  - id: derive-debug
+    type: fill-code
+    concepts: [derive]
+    difficulty: 1
+    prompt: Complete the code so that `room` can be printed.
+    snippet:
+      code: |
+        #[derive([[name]])]
+        struct Room {
+            width: i32,
+        }
+
+        fn main() {
+            let room = Room { width: 3 };
+            println!("{room:?}");
+        }
+      expect: { output: 'Room { width: 3 }' }
+    blanks:
+      name:
+        label: What to derive
+        accept: [Debug]
+    hint: This form of printing helps you find mistakes, which programmers call bugs.
+    explanation: '`Debug` is what `:?` needs. Its name starts with a capital letter, like the name of a type.'
+    explainedBy: ask-for-printing
+
+  - id: compare-and-clone
+    type: explanation
+    title: Compare and duplicate
+    body: |
+      You can ask for several things at once, with commas between them:
+
+      - `PartialEq` lets you compare two values with `==`
+      - `Clone` gives your type the `.clone()` that you know from `String`
+
+      Two values are equal if **all** of their fields are equal. A clone duplicates all of the fields, so afterwards you have two separate values.
+    snippet:
+      code: |
+        #[derive(Clone, PartialEq)]
+        struct Tea {
+            name: String,
+            minutes: i32,
+        }
+
+        fn main() {
+            let first = Tea { name: String::from("green"), minutes: 2 };
+            let mut second = first.clone();
+            println!("{}", first == second);
+
+            second.minutes = 3;
+            println!("{}", first == second);
+        }
+      expect: { output: "true\nfalse" }
+    variants:
+      experienced:
+        title: PartialEq and Clone
+        body: |
+          Derived `PartialEq` compares field by field, and derived `Clone` clones field by field.
+
+          There is also `Eq`, which promises that every value equals itself. `f64` can't promise that, because its "not a number" value isn't equal to itself. A type needs `Eq` and `Hash` to be a key in a `HashMap`.
+    comparisons:
+      kotlin:
+        body: '`==` compares the contents, like in Kotlin. But `copy()` in Kotlin duplicates only the references to nested objects, while a derived `clone()` also clones the fields.'
+
+  - id: equal-or-not
+    type: predict-output
+    concepts: [derive]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        #[derive(PartialEq)]
+        struct Step {
+            place: i32,
+            done: bool,
+        }
+
+        fn main() {
+            let a = Step { place: 1, done: true };
+            let b = Step { place: 1, done: false };
+            let c = Step { place: 1, done: true };
+            println!("{}", a == b);
+            println!("{}", a == c);
+        }
+      expect: { output: "false\ntrue" }
+    hint: Compare the two values field by field.
+    explanation: "`a` and `b` differ in `done`, so they aren't equal. `a` and `c` are separate values, but all of their fields are equal."
+    explainedBy: compare-and-clone
+
+  - id: compare-without-asking
+    type: multiple-choice
+    concepts: [derive]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        #[derive(Debug, Clone)]
+        struct Point {
+            x: i32,
+        }
+
+        fn main() {
+            let a = Point { x: 4 };
+            let b = a.clone();
+            println!("{}", a == b);
+        }
+      expect: { error: E0369 }
+    options:
+      - id: add-partial-eq
+        text: Add `PartialEq` to the list in `derive`
+      - id: remove-clone
+        text: Write `let b = a;`
+        feedback: Then `a` would have moved. And could the two be compared?
+      - id: debug-print
+        text: Write `{:?}` in place of `{}`
+        feedback: The result of `==` can be printed already. Is the comparison itself allowed?
+    answer: add-partial-eq
+    hint: What is asked for above the struct, and what does `main` use?
+    explanation: "`==` needs `PartialEq`, which isn't in the list. Without it, this is error **E0369**."
+    explainedBy: compare-and-clone
+
+  - id: copied-like-a-number
+    type: explanation
+    title: Copied like a number
+    body: |
+      Your own types move. For a small type made of numbers, you may prefer that Rust copies it, as it does with an `i32`.
+
+      Ask for `Clone` and `Copy` together. After that, assigning a value copies it, and the old variable stays usable.
+
+      This works only if **every field** can be copied. A `String` can't, so a struct with a `String` can't either.
+    snippet:
+      code: |
+        #[derive(Clone, Copy)]
+        struct Point {
+            x: i32,
+            y: i32,
+        }
+
+        fn main() {
+            let start = Point { x: 1, y: 2 };
+            let end = start;
+            println!("{} {}", start.x, end.y);
+        }
+      expect: { output: 1 2 }
+    variants:
+      experienced:
+        title: Opting in to Copy
+        body: |
+          `Copy` has no code of its own. It marks a type whose values may be duplicated bit by bit, and it requires `Clone`. All fields must be `Copy`.
+
+          Derive it for small plain values. Taking it away later breaks code that relies on it, so leave it out if the type might get a `String` or `Vec` one day.
+
+  - id: text-is-not-copied
+    type: multiple-choice
+    concepts: [derive, moves]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        #[derive(Clone, Copy)]
+        struct Guest {
+            name: String,
+            age: i32,
+        }
+
+        fn main() {
+            let guest = Guest { name: String::from("Aiko"), age: 30 };
+            println!("{} is {}", guest.name, guest.age);
+        }
+      expect: { error: E0204 }
+    options:
+      - id: clone-first
+        text: "`Clone` and `Copy` can't be used together"
+        feedback: They belong together. Look at the fields.
+      - id: string-field
+        text: "`name` is a `String`, which can't be copied"
+      - id: never-copied
+        text: "`guest` is never copied, so `Copy` isn't needed"
+        feedback: Asking for more than you use is allowed. Look at the fields.
+    answer: string-field
+    hint: What must be true of every field?
+    explanation: A `String` owns memory on the heap that must be freed exactly once, so it can't be `Copy`. Neither can a struct that contains it, which is error **E0204**.
+    explainedBy: copied-like-a-number
+
+  - id: which-trait
+    type: match-pairs
+    concepts: [derive]
+    difficulty: 2
+    prompt: Match each wish with what you ask for.
+    pairs:
+      - id: print
+        left: Look at all the fields while you search for a mistake
+        right: '`Debug`'
+      - id: compare
+        left: Check whether two values are equal
+        right: '`PartialEq`'
+      - id: duplicate
+        left: Call `.clone()` to get a second value
+        right: '`Clone`'
+      - id: keep
+        left: Keep using a value of numbers after you assign it
+        right: '`Copy`'
+    start: [compare, keep, print, duplicate]
+    hint: Start with the two that duplicate something. One of them works without a call.
+    explanation: '`Debug` prints and `PartialEq` compares. `Clone` duplicates when you ask for it, and `Copy` does it at every assignment.'
+    explainedBy: copied-like-a-number

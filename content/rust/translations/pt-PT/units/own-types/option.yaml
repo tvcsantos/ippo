@@ -1,0 +1,99 @@
+source: fefdd2d1-9f574a68
+review: unreviewed
+title: Option
+summary: Trabalha com um valor que pode faltar.
+steps:
+  maybe-a-value:
+    comparisons:
+      kotlin:
+        body: '`Option<i32>` faz o papel de `Int?`. Mas é um tipo que envolve o valor, por isso escreves `Some(7)`, e uma verificação como `if (x != null)` não o transforma num simples número.'
+    title: Um valor que pode faltar
+    body: |-
+      Às vezes, não há resposta. Um café pode ter uma mesa livre, ou nenhuma. Um número como 0 ou -1 podia significar «nenhuma», mas alguém se vai esquecer disso e fazer contas com ele.
+
+      O Rust tem um enum para isto, chamado **`Option`**. Tem duas variants:
+
+      - `Some(value)` tem um valor
+      - `None` significa que não há nada
+
+      `Option<i32>` é o tipo «talvez um `i32`». Usa-se tanto `Option` que podes escrever `Some` e `None` sem `Option::` antes.
+    variants:
+      experienced:
+        title: Option em vez de null
+        body: |-
+          `Option<T>` é um enum normal da biblioteca padrão: `enum Option<T> { None, Some(T) }`. `T` representa qualquer tipo. O safe Rust não tem null, por isso um simples `i32` ou `String` existe sempre.
+
+          Costuma custar pouco. Em tipos como references e `Box`, `None` usa um padrão de bits que não pode ocorrer de outra forma, por isso a `Option` é tão pequena como o valor.
+
+  some-or-none:
+    prompt: O que mostra este programa?
+    hint: Descobre primeiro o que a função devolve para 23.
+    explanation: 23 não é menor do que 22, por isso a função devolve `None`, e corre o segundo arm.
+
+  wrap-the-value:
+    prompt: Completa a função para que devolva o número de colheres de açúcar se o chá for doce.
+    hint: A função não pode devolver um simples 2. Que variant tem um valor?
+    explanation: '`Some(2)` é uma `Option<i32>` com um 2 lá dentro. `is_some()` diz-te se há um valor.'
+    blanks:
+      value:
+        label: O resultado para um chá doce com 2 colheres de açúcar
+
+  not-a-number:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara os tipos dos dois lados do `+`.
+    explanation: Uma `Option<i32>` não é um número, porque pode estar vazia. Somá-la a um é o erro **E0277**. Retira primeiro o valor, e decide o que acontece quando não há nenhum.
+    options:
+      prints-seven:
+        text: Mostra `7`
+        feedback: E se `extra` fosse `None`?
+      prints-five:
+        text: Mostra `5`
+        feedback: O Rust não deixa nada de fora de uma soma sem avisar.
+      does-not-compile:
+        text: Não compila
+
+  only-if-there:
+    comparisons:
+      kotlin:
+        body: '`unwrap_or(0)` é como `?: 0`, e `if let` é como `?.let { }`. `unwrap()` é como `!!`.'
+    title: Só se houver um
+    body: |-
+      Muitas vezes, só queres fazer alguma coisa se houver um valor. Um `match` funciona, mas o seu arm `None` ficaria vazio.
+
+      **`if let`** é mais curto. `if let Some(table) = booking` significa: se `booking` for um `Some`, chama `table` ao seu valor e corre o bloco. Caso contrário, salta-o. Podes acrescentar um `else`, como em qualquer `if`.
+
+      Se só precisas de um substituto para um valor em falta, usa `unwrap_or`. `extra.unwrap_or(0)` dá-te o número que está lá dentro, ou 0 se não houver nenhum.
+    variants:
+      experienced:
+        title: if let, let else e outras ajudas
+        body: |-
+          `if let` testa um só pattern, e funciona com qualquer enum. Em troca, perdes a verificação de que se trata de todos os casos. `let Some(x) = value else { return };` sai mais cedo e mantém `x` no scope a seguir.
+
+          Muitas vezes, os methods dizem-no melhor: `unwrap_or`, `map`, `and_then`. `unwrap()` para o programa com um panic se for `None`, por isso guarda-o para testes e para casos que não podem acontecer.
+
+  if-let-skips:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Para cada chamada, pergunta se há um valor lá dentro.
+    explanation: A primeira chamada recebe `None`, por isso corre o bloco `else`. A segunda recebe `Some(3)`, e `number` é 3.
+
+  write-if-let:
+    prompt: Completa a condição para que o bloco só corra se houver um lugar, e possa usar o seu número.
+    hint: É parecido com um caso num `match`. Que nome usa o bloco?
+    explanation: '`Some(seat)` só serve se houver um valor, e dá-lhe o nome `seat`.'
+    blanks:
+      pattern:
+        label: O caso com o seu valor
+
+  replace-missing:
+    prompt: '`tip` é do tipo `Option<i32>`. Que expression te dá o seu número, ou 0 se não houver nenhum?'
+    hint: Precisas de retirar o valor, e de indicar um substituto.
+    explanation: '`unwrap_or(0)` dá-te sempre um simples `i32`: o que está lá dentro, ou o substituto.'
+    options:
+      unwrap-or:
+        text: '`tip.unwrap_or(0)`'
+      plus-zero:
+        text: '`tip + 0`'
+        feedback: '`tip` é um número a que possas somar?'
+      some-zero:
+        text: '`Some(0)`'
+        feedback: Isto nem sequer olha para `tip`.

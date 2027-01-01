@@ -1,0 +1,266 @@
+id: enums-with-data
+title: Enums with data
+summary: Store values inside a variant, and take them out with match.
+minutes: 8
+concepts: [enums-with-data, match, moves]
+review: unreviewed
+
+steps:
+  - id: variants-that-store
+    type: explanation
+    title: Variants that store something
+    body: |
+      If you travel by bus, you want to know its number. If you walk, there is no number. An enum can say exactly that.
+
+      Write the type of the value in parentheses after the variant: `Bus(i32)`. To create one, put the value there: `Travel::Bus(28)`.
+
+      To get the value out, use `match`. In the arm, write a name where the value is, as in `Travel::Bus(number)`. That name is a new variable, which you can use in this arm only.
+    snippet:
+      code: |
+        enum Travel {
+            Walk,
+            Bus(i32),
+        }
+
+        fn show(travel: Travel) {
+            match travel {
+                Travel::Walk => println!("on foot"),
+                Travel::Bus(number) => println!("bus {number}"),
+            }
+        }
+
+        fn main() {
+            show(Travel::Bus(28));
+            show(Travel::Walk);
+        }
+      expect: { output: "bus 28\non foot" }
+    variants:
+      experienced:
+        title: Variants with a payload
+        body: |
+          Each variant can have its own data: none, values in order as in `Bus(i32)`, or named fields as in `Train { line: String, seat: i32 }`. All variants still form one type.
+
+          A pattern takes the value apart and binds its pieces. So you can reach the bus number only where you know that it's a bus. Use `_` for a value you don't need, and `..` for the remaining fields.
+    comparisons:
+      kotlin:
+        body: This does the job of a sealed class. `match` checks the variant and takes out its values in one step, where Kotlin uses `is` and a smart cast.
+        code: |
+          sealed class Travel {
+              object Walk : Travel()
+              data class Bus(val number: Int) : Travel()
+          }
+
+  - id: value-from-variant
+    type: predict-output
+    concepts: [enums-with-data, match]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        enum Order {
+            Water,
+            Tea(i32),
+        }
+
+        fn price(order: Order) -> i32 {
+            match order {
+                Order::Water => 0,
+                Order::Tea(cups) => cups * 3,
+            }
+        }
+
+        fn main() {
+            println!("{}", price(Order::Tea(2)));
+        }
+      expect: { output: '6' }
+    hint: Which number does `cups` stand for in this call?
+    explanation: The value is `Order::Tea(2)`, so the second arm runs and `cups` is 2. The result is 2 × 3 = 6.
+    explainedBy: variants-that-store
+
+  - id: name-the-value
+    type: fill-code
+    concepts: [enums-with-data, match]
+    difficulty: 2
+    prompt: Complete the case so that the arm can use the number of minutes.
+    snippet:
+      code: |
+        enum Timer {
+            Off,
+            Running(i32),
+        }
+
+        fn main() {
+            let timer = Timer::Running(4);
+            match timer {
+                Timer::Off => println!("off"),
+                [[pattern]] => println!("{minutes} minutes left"),
+            }
+        }
+      expect: { output: 4 minutes left }
+    blanks:
+      pattern:
+        label: The case with its value
+        accept: ['Timer::Running(minutes)']
+    hint: The code after the arrow tells you which name it needs.
+    explanation: '`Timer::Running(minutes)` fits a running timer, and gives its number the name `minutes`.'
+    explainedBy: variants-that-store
+
+  - id: value-is-missing
+    type: multiple-choice
+    concepts: [enums-with-data]
+    difficulty: 2
+    prompt: An enum has the variants `Walk` and `Bus(i32)`. Why can't you read the bus number without checking the variant first?
+    options:
+      - id: may-not-exist
+        text: The value may be a `Walk`, which has no number
+      - id: starts-at-zero
+        text: You can, and for a `Walk` the number is 0
+        feedback: Which values does `Walk` store?
+      - id: only-text
+        text: Variants can store text, but not numbers
+        feedback: Look at the type in the parentheses.
+    answer: may-not-exist
+    hint: Think about someone who goes on foot.
+    explanation: Only a `Bus` has a number. `match` gives you the number in the arm where it certainly exists, so you can't read one that isn't there.
+    explainedBy: variants-that-store
+
+  - id: match-can-move
+    type: explanation
+    title: Look without taking
+    body: |
+      The rules of ownership apply inside `match` too. If a variant stores a `String`, an arm such as `Message::Text(text)` **moves** the text into `text`. After that, you can't use the message as a whole.
+
+      If you only want to look, match on a reference: `match &message`. Then `text` is a reference too, and the message stays complete.
+
+      Numbers are copied as usual, so they don't cause this problem.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Message {
+            Text(String),
+            Empty,
+        }
+
+        fn main() {
+            let message = Message::Text(String::from("hello"));
+            match &message {
+                Message::Text(text) => println!("{} letters", text.len()),
+                Message::Empty => println!("nothing"),
+            }
+            println!("{message:?}");
+        }
+      expect: { output: "5 letters\nText(\"hello\")" }
+    variants:
+      experienced:
+        title: Matching by reference
+        body: |
+          Matching on a place doesn't move it by itself. The bindings in the pattern do, unless their type is `Copy`.
+
+          Match on `&value` and the bindings become references, or on `&mut value` to change the data in place. In a method with `&self`, `match self` already goes through a reference. `match self.field` with a binding that moves is error **E0507**, so write `match &self.field`.
+    comparisons:
+      kotlin:
+        body: In Kotlin, `when` never uses up the value that it looks at. In Rust, you decide with `&`.
+
+  - id: used-after-match
+    type: multiple-choice
+    concepts: [enums-with-data, moves]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Gift {
+            Card(String),
+            Nothing,
+        }
+
+        fn main() {
+            let gift = Gift::Card(String::from("Thank you"));
+            match gift {
+                Gift::Card(text) => println!("{text}"),
+                Gift::Nothing => println!("no gift"),
+            }
+            println!("{gift:?}");
+        }
+      expect: { error: E0382 }
+    options:
+      - id: match-reference
+        text: Write `match &gift`
+      - id: make-mutable
+        text: Write `let mut gift`
+        feedback: Nothing gets a new value here. Where does the text go?
+      - id: wildcard
+        text: Write `_` in place of `Gift::Nothing`
+        feedback: Every case is covered already. Look at the other arm.
+    answer: match-reference
+    hint: Who owns the text after the first arm has run?
+    explanation: The first arm moves the text out of `gift`, so the last line can't print it. That's error **E0382**. With `&gift`, the arm only borrows the text.
+    explainedBy: match-can-move
+
+  - id: still-usable
+    type: true-false
+    concepts: [enums-with-data, moves]
+    difficulty: 2
+    prompt: After this `match`, `timer` can still be used.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Timer {
+            Off,
+            Running(i32),
+        }
+
+        fn main() {
+            let timer = Timer::Running(4);
+            match timer {
+                Timer::Off => println!("off"),
+                Timer::Running(minutes) => println!("{minutes}"),
+            }
+            println!("{timer:?}");
+        }
+      expect: { output: "4\nRunning(4)" }
+    answer: true
+    feedback: What type does `minutes` have, and does that type move?
+    hint: Look at what the variant stores.
+    explanation: '`minutes` is an `i32`, which is copied. Nothing has left `timer`, so you can use it again.'
+    explainedBy: match-can-move
+
+  - id: borrow-the-field
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [enums-with-data, moves]
+    difficulty: 3
+    prompt: Complete the method so that it reads the drink without moving anything out of the table.
+    snippet:
+      code: |
+        enum Drink {
+            Water,
+            Named(String),
+        }
+
+        struct Table {
+            drink: Drink,
+        }
+
+        impl Table {
+            fn show(&self) {
+                match [[value]] {
+                    Drink::Water => println!("water"),
+                    Drink::Named(name) => println!("{name}"),
+                }
+            }
+        }
+
+        fn main() {
+            let table = Table { drink: Drink::Named(String::from("sencha")) };
+            table.show();
+            table.show();
+        }
+      expect: { output: "sencha\nsencha" }
+    blanks:
+      value:
+        label: What to match on
+        accept: ['&self.drink', '&(self.drink)']
+    hint: The method only borrows the table, so it may only borrow the drink as well.
+    explanation: '`match self.drink` would move the name out of a table that is only borrowed, which is error **E0507**. `&self.drink` borrows the field.'
+    explainedBy: match-can-move

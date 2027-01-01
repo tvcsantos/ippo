@@ -60,3 +60,37 @@
   name: Slices
   summary: A slice borrows part of some text or a list.
   prerequisites: [shared-references]
+
+# Unit 3: Your own types
+- id: structs
+  name: Structs
+  summary: A struct groups values that belong together, and gives each one a name.
+  prerequisites: [mutability, functions, stack-and-heap]
+- id: struct-ownership
+  name: Structs and ownership
+  summary: A struct owns its fields, and each field can be moved or borrowed by itself.
+  prerequisites: [structs, copy-and-clone, shared-references]
+- id: methods
+  name: Methods
+  summary: A method is a function that belongs to a type, and can read, change or use up its value.
+  prerequisites: [struct-ownership, mutable-references]
+- id: derive
+  name: Derive
+  summary: With `#[derive(...)]`, Rust writes the code to print, compare or copy your type.
+  prerequisites: [struct-ownership]
+- id: enums
+  name: Enums
+  summary: An enum is a type whose value is always one of a few choices.
+  prerequisites: [derive]
+- id: match
+  name: Match
+  summary: '`match` runs different code for each case, and the compiler checks that none is missing.'
+  prerequisites: [enums, expressions, control-flow]
+- id: enums-with-data
+  name: Enums with data
+  summary: A variant can store values, and `match` takes them out again.
+  prerequisites: [match, methods]
+- id: option
+  name: Option
+  summary: An `Option` holds a value or nothing, and the compiler makes you check which.
+  prerequisites: [enums-with-data]

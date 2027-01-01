@@ -1,0 +1,98 @@
+source: 596ecbfd-d53ad0f6
+review: unreviewed
+title: Match
+summary: Corre código diferente para cada caso, sem esquecer nenhum.
+steps:
+  code-for-each-variant:
+    comparisons:
+      kotlin:
+        body: É o `when` de Kotlin, com `=>` em vez de `->`.
+    title: Código para cada variant
+    body: |-
+      Um enum tem algumas opções, e muitas vezes queres fazer uma coisa diferente para cada uma. É para isso que serve o **`match`**.
+
+      Depois de `match` vem o valor. Dentro das chavetas, cada linha é um **arm**, ou ramo: um caso, depois `=>`, e depois o que fazer. O Rust percorre os arms de cima para baixo e corre o primeiro que servir. Só esse corre.
+
+      `match` é uma expression, como `if`. Devolve o valor do arm que correu, por isso uma função pode devolvê-lo.
+    variants:
+      experienced:
+        title: match é uma expression
+        body: |-
+          Cada arm é um **pattern**, `=>` e uma expression. Todos os arms têm de ter o mesmo tipo, e ganha o primeiro pattern que servir. Não há fall-through nem `break`.
+
+          Usa `|` para vários patterns partilharem um arm, como em `Light::Red | Light::Green => 30`. Um arm com várias statements precisa de um bloco.
+
+  follow-the-arms:
+    prompt: O que mostra este programa?
+    hint: Resolve cada chamada em separado, e depois soma os resultados.
+    explanation: A primeira chamada corre só o arm de `Size::Small` e devolve 3. A segunda devolve 4, e 3 + 4 = 7.
+
+  write-an-arm:
+    prompt: Completa o arm para que uma porta aberta mostre `come in`.
+    hint: O outro arm tem a mesma forma.
+    explanation: Um arm é o caso, `=>` e o código a correr. Aqui, a variant também precisa do nome do seu enum.
+    blanks:
+      pattern:
+        label: O caso
+      arrow:
+        label: Entre o caso e o código
+
+  cover-every-case:
+    comparisons:
+      kotlin:
+        body: '`when` também tem de ser completo se o seu resultado for usado, e para um enum ou uma sealed class. `_` é o `else` de Kotlin.'
+    title: Nenhum caso de fora
+    body: |-
+      Um `match` tem de tratar de **todas** as variants. Se deixares uma de fora, o programa não compila, e o compilador diz qual é o caso em falta.
+
+      Isso ajuda sobretudo mais tarde. Imagina que acrescentas uma quarta variant no próximo mês. O compilador mostra-te então cada `match` que ainda não trata dela.
+
+      Se vários casos devem fazer o mesmo, escreve `_` como último arm. Serve para tudo o que resta. Usa-o com cuidado: uma nova variant também iria lá parar, e o compilador não te poderia avisar.
+    variants:
+      experienced:
+        title: Match exaustivo
+        body: |-
+          Um `match` tem de ser **exaustivo**. Nos teus próprios enums, indica as variants e evita `_`, para que acrescentar uma variant transforme cada `match` incompleto num erro de compilação.
+
+          Com números e texto, não podes indicar todos os valores, por isso precisas de `_` ou de um nome no fim. Os patterns também podem ser ranges, como `1..=5`.
+
+  missing-case:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Há um arm para cada variant?
+    explanation: Não há um arm para `Light::Yellow`, o que é o erro **E0004**. Não importa que, desta vez, o semáforo esteja vermelho.
+    options:
+      prints-stop:
+        text: Mostra `stop`
+        feedback: O semáforo está vermelho, mas o compilador verifica mais do que este valor.
+      does-not-compile:
+        text: Não compila
+      prints-nothing:
+        text: Não mostra nada
+        feedback: Há um arm para o vermelho. Agora conta os arms e as variants.
+
+  new-variant:
+    prompt: Um enum `Drink` tem as variants `Tea` e `Coffee`, e um `match` indica as duas sem `_`. Acrescentas a variant `Water`. O que acontece?
+    hint: Antes, o `match` estava completo. E agora?
+    explanation: O `match` já não trata de todas as variants, por isso o programa não compila até decidires o que fazer com `Water`. Com um arm `_`, ninguém te avisaria.
+    options:
+      compiler-tells:
+        text: O compilador mostra que o `match` não trata de `Water`
+      does-nothing:
+        text: O programa compila, e o `match` não faz nada com `Water`
+        feedback: Um `match` pode deixar um caso de fora?
+      first-arm:
+        text: O programa compila, e `Water` corre o primeiro arm
+        feedback: Um arm só corre para o caso que indica.
+
+  everything-else:
+    prompt: Completa o último arm para que sirva para todos os outros números.
+    hint: Um só carácter significa «tudo o que resta».
+    explanation: '`match` também funciona com números. Ninguém os consegue indicar todos, por isso `_` trata do resto.'
+    blanks:
+      pattern:
+        label: O caso para tudo o resto
+
+  order-of-arms:
+    prompt: O que mostra este programa?
+    hint: Percorre os arms de cima para baixo, e para no primeiro que servir.
+    explanation: 5 está no range `1..=10`, por isso corre esse arm, e o arm do 5 nunca tem a sua vez. 11 só serve em `_`.

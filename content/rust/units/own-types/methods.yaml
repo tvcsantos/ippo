@@ -1,0 +1,317 @@
+id: methods
+title: Methods
+summary: Give a type its own functions, and choose what they may do with the value.
+minutes: 8
+concepts: [methods, mutable-references, moves]
+review: unreviewed
+
+steps:
+  - id: functions-of-a-type
+    type: explanation
+    title: Functions that belong to a type
+    body: |
+      You've already used `text.len()` and `text.push_str("!")`. These are **methods**, functions that belong to a type. You can write some for your own types.
+
+      Put them in a block that starts with `impl` and the type's name. The first parameter is `&self`, which stands for the value before the dot.
+
+      Inside the method, you read its fields with `self.width`. In the call, you don't pass `self`. Rust does that for you.
+    snippet:
+      code: |
+        struct Room {
+            width: i32,
+            length: i32,
+        }
+
+        impl Room {
+            fn area(&self) -> i32 {
+                self.width * self.length
+            }
+        }
+
+        fn main() {
+            let room = Room { width: 3, length: 5 };
+            println!("{}", room.area());
+        }
+      expect: { output: '15' }
+    variants:
+      experienced:
+        title: impl blocks and self
+        body: |
+          Methods live in an `impl` block, separate from the data. `&self` is short for `self: &Self`, and `Self` is the type that the block is for.
+
+          A method always names its receiver, and fields are never in scope without `self.`. At the call, Rust borrows or dereferences the value as needed, so `room.area()` means `Room::area(&room)`.
+    comparisons:
+      kotlin:
+        body: Methods aren't written inside the type's own braces, but in an `impl` block next to it. `self` plays the role of `this`, and you can't leave it out.
+        code: |
+          class Room(val width: Int, val length: Int) {
+              fun area(): Int = width * length
+          }
+
+  - id: call-with-an-argument
+    type: predict-output
+    concepts: [methods]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Walk {
+            steps: i32,
+        }
+
+        impl Walk {
+            fn left(&self, goal: i32) -> i32 {
+                goal - self.steps
+            }
+        }
+
+        fn main() {
+            let walk = Walk { steps: 300 };
+            println!("{}", walk.left(1000));
+        }
+      expect: { output: '700' }
+    hint: "`self` is the value before the dot, and `goal` is what's between the parentheses."
+    explanation: '`self.steps` is 300 and `goal` is 1000, so the method returns 1000 − 300 = 700.'
+    explainedBy: functions-of-a-type
+
+  - id: write-the-receiver
+    type: fill-code
+    concepts: [methods]
+    difficulty: 1
+    prompt: Complete the method so that it can read the fields of the tea.
+    snippet:
+      code: |
+        struct Tea {
+            name: String,
+            minutes: i32,
+        }
+
+        impl Tea {
+            fn describe([[receiver]]) {
+                println!("{}: {} minutes", self.name, self.minutes);
+            }
+        }
+
+        fn main() {
+            let tea = Tea { name: String::from("black"), minutes: 4 };
+            tea.describe();
+            tea.describe();
+        }
+      expect: { output: "black: 4 minutes\nblack: 4 minutes" }
+    blanks:
+      receiver:
+        label: First parameter of describe
+        accept: ['&self', 'self: &Self', 'self: &Tea']
+    hint: The method only looks at the value, and it's called twice.
+    explanation: "`&self` borrows the tea for reading. That's why you can call the method as often as you like."
+    explainedBy: functions-of-a-type
+
+  - id: read-change-or-use-up
+    type: explanation
+    title: Read it, change it or use it up
+    body: |
+      The first parameter says what the method does with the value. You know the three ways from functions:
+
+      - `&self` borrows the value and only **reads** it
+      - `&mut self` borrows it and may **change** it
+      - `self` **takes** the value, so you can't use it afterwards
+
+      Start with `&self`, and choose another one only if you need it.
+
+      To call a method with `&mut self`, the variable needs `mut`.
+    snippet:
+      code: |
+        struct Counter {
+            steps: i32,
+        }
+
+        impl Counter {
+            fn add(&mut self, steps: i32) {
+                self.steps += steps;
+            }
+
+            fn finish(self) -> i32 {
+                self.steps
+            }
+        }
+
+        fn main() {
+            let mut counter = Counter { steps: 0 };
+            counter.add(4);
+            counter.add(3);
+            let total = counter.finish();
+            println!("{total}");
+        }
+      expect: { output: '7' }
+    variants:
+      experienced:
+        title: Choosing a receiver
+        body: |
+          `&self`, `&mut self` and `self` are a shared borrow, an exclusive borrow and a move. All the borrowing rules apply: you can't call a `&mut self` method while another reference to the value is in use.
+
+          A method that takes `self` consumes the value. It suits conversions and final steps, such as `into_bytes` on `String`. Nobody can use the old value by mistake afterwards, because that doesn't compile.
+    comparisons:
+      kotlin:
+        body: In Kotlin, a method can change any `var` property, and its signature doesn't tell you. In Rust you see it in the first parameter, and there is no Kotlin counterpart to a method that uses up its object.
+
+  - id: change-through-self
+    type: multiple-choice
+    concepts: [methods, mutable-references]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        struct Counter {
+            steps: i32,
+        }
+
+        impl Counter {
+            fn add_one(&self) {
+                self.steps += 1;
+            }
+        }
+
+        fn main() {
+            let mut counter = Counter { steps: 0 };
+            counter.add_one();
+            println!("{}", counter.steps);
+        }
+      expect: { error: E0594 }
+    options:
+      - id: take-self
+        text: Write `fn add_one(self)`
+        feedback: Then the method would keep the counter. Could `main` still print it?
+      - id: mut-self
+        text: Write `fn add_one(&mut self)`
+      - id: mut-call
+        text: Write `mut counter.add_one();`
+        feedback: '`mut` belongs to the variable, which already has it. What does the method ask for?'
+    answer: mut-self
+    hint: What does `&self` allow?
+    explanation: "`&self` is an immutable reference, so the method can't change a field through it. That's error **E0594**. `&mut self` borrows the counter for changing."
+    explainedBy: read-change-or-use-up
+
+  - id: which-receiver
+    type: match-pairs
+    concepts: [methods]
+    difficulty: 2
+    prompt: Match each job with the first parameter that suits it.
+    pairs:
+      - id: read
+        left: Tell how many pages a book has
+        right: '`&self`'
+      - id: change
+        left: Put a bookmark on another page
+        right: '`&mut self`'
+      - id: take
+        left: Turn a draft into a finished book, so that the draft is gone
+        right: '`self`'
+    start: [take, read, change]
+    hint: Ask whether each one looks, changes something or uses the value up.
+    explanation: Looking needs only `&self`. A new bookmark changes the book, so it needs `&mut self`. The draft shouldn't be used again, so the method takes `self`.
+    explainedBy: read-change-or-use-up
+
+  - id: used-up
+    type: multiple-choice
+    concepts: [methods, moves]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        struct Note {
+            text: String,
+        }
+
+        impl Note {
+            fn into_text(self) -> String {
+                self.text
+            }
+        }
+
+        fn main() {
+            let note = Note { text: String::from("buy tea") };
+            let first = note.into_text();
+            let second = note.into_text();
+            println!("{first}, {second}");
+        }
+      expect: { error: E0382 }
+    options:
+      - id: moved
+        text: The first call used up `note`
+      - id: needs-mut
+        text: '`note` needs `mut`'
+        feedback: No field gets a new value. Look at the first parameter of `into_text`.
+      - id: same-name
+        text: A method can't be called twice in one function
+        feedback: Methods can be called often, unless they take something away.
+    answer: moved
+    hint: Is there an `&` in front of `self`?
+    explanation: '`into_text` takes `self`, so the call moves `note` into the method. The second call has nothing left to use, which is error **E0382**.'
+    explainedBy: read-change-or-use-up
+
+  - id: new-values
+    type: explanation
+    title: A function that creates the value
+    body: |
+      A function in an `impl` block doesn't need `self`. You call it with the type's name and `::`, as in `String::from("tea")`.
+
+      It's often used to create a value with a good start. By habit, people call such a function `new`. It's an ordinary name, and not a keyword.
+
+      Inside the block, `Self` with a capital letter is short for the type, here `Counter`.
+    snippet:
+      code: |
+        struct Counter {
+            steps: i32,
+        }
+
+        impl Counter {
+            fn new() -> Self {
+                Self { steps: 0 }
+            }
+        }
+
+        fn main() {
+            let counter = Counter::new();
+            println!("{}", counter.steps);
+        }
+      expect: { output: '0' }
+    variants:
+      experienced:
+        title: Associated functions
+        body: |
+          A function in an `impl` block without a receiver is an **associated function**, called as `Type::name()`. `new` is only a convention, and there is no overloading, so types often offer several constructors with telling names, such as `with_capacity`.
+
+          `Self` stands for the type being implemented.
+    comparisons:
+      kotlin:
+        body: This is like a function in a `companion object`. Rust has no constructors, so `new` is a function like any other.
+
+  - id: call-new
+    type: fill-code
+    concepts: [methods]
+    difficulty: 2
+    prompt: Complete the code so that it creates a tea with the function `new`.
+    snippet:
+      code: |
+        struct Tea {
+            minutes: i32,
+        }
+
+        impl Tea {
+            fn new(minutes: i32) -> Self {
+                Self { minutes }
+            }
+        }
+
+        fn main() {
+            let tea = [[call]];
+            println!("{} minutes", tea.minutes);
+        }
+      expect: { output: 3 minutes }
+    blanks:
+      call:
+        label: Create a tea of 3 minutes
+        accept: ['Tea::new(3)', 'Tea::new(3i32)', 'Tea::new(3_i32)']
+    hint: There's no value before the dot yet. Use the type's name and two colons.
+    explanation: '`new` has no `self`, so you call it on the type: `Tea::new(3)`. Inside, `Self { minutes }` fills the field with the parameter of the same name.'
+    explainedBy: new-values

@@ -1,0 +1,257 @@
+id: enums
+title: Enums
+summary: Describe a value that is always one of a few choices.
+minutes: 6
+concepts: [enums, derive]
+review: unreviewed
+
+steps:
+  - id: one-of-a-few
+    type: explanation
+    title: One of a few choices
+    body: |
+      A traffic light is red, yellow or green. You could store that as a text, but then nothing would stop you from writing `"gren"`.
+
+      An **enum** lists all the choices. Each one is called a **variant**. A value of the type `Light` is always exactly one of them.
+
+      To write a variant, put the enum's name and `::` in front of it, as in `Light::Red`. Variants start with a capital letter.
+
+      `derive` works here too. With `Debug`, you can print the variant's name.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Light {
+            Red,
+            Yellow,
+            Green,
+        }
+
+        fn main() {
+            let now = Light::Red;
+            let next = Light::Green;
+            println!("{now:?}, then {next:?}");
+        }
+      expect: { output: 'Red, then Green' }
+    variants:
+      experienced:
+        title: Enums and variants
+        body: |
+          An `enum` is a type with a closed set of **variants**. Nobody can add one from outside, so the compiler knows the complete list and can check that you handle all of it.
+
+          Variants live in the enum's namespace: `Light::Red`. An enum isn't a number, and there is no automatic conversion from one. A value moves unless you derive `Copy`, which suits enums like this one.
+    comparisons:
+      kotlin:
+        body: This looks like a Kotlin `enum class`, with `::` in place of the dot. The names usually use `Red` style and not `RED`. A Rust enum has no built-in `entries`, `name` or `ordinal`.
+        code: |
+          enum class Light { RED, YELLOW, GREEN }
+
+          val now = Light.RED
+
+  - id: write-a-variant
+    type: fill-code
+    concepts: [enums]
+    difficulty: 1
+    prompt: Complete the code so that `size` is the variant `Large`.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Size {
+            Small,
+            Large,
+        }
+
+        fn main() {
+            let size = [[value]];
+            println!("{size:?}");
+        }
+      expect: { output: Large }
+    blanks:
+      value:
+        label: The value of size
+        accept: ['Size::Large']
+    hint: The variant's name alone isn't enough. Say which enum it belongs to.
+    explanation: '`Size::Large` names the enum first and then the variant.'
+    explainedBy: one-of-a-few
+
+  - id: misspelt-variant
+    type: multiple-choice
+    concepts: [enums]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Season {
+            Spring,
+            Autumn,
+        }
+
+        fn main() {
+            let season = Season::Sprin;
+            println!("{season:?}");
+        }
+      expect: { error: E0599 }
+    options:
+      - id: prints-typo
+        text: It prints `Sprin`
+        feedback: That would happen with a text. Is this a text?
+      - id: prints-first
+        text: It prints `Spring`
+        feedback: Rust doesn't guess which one you meant.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the value with the list of variants.
+    explanation: '`Season` has no variant called `Sprin`, which is error **E0599**. With a text, the same typing mistake would go unnoticed.'
+    explainedBy: one-of-a-few
+
+  - id: struct-or-enum
+    type: match-pairs
+    concepts: [enums]
+    difficulty: 2
+    prompt: Match each thing with the type that describes it best.
+    pairs:
+      - id: weekday
+        left: "'A day of the week'"
+        right: An enum with seven variants
+      - id: address
+        left: "'An address with a street and a city'"
+        right: A struct with two fields
+      - id: age
+        left: "'An age in years'"
+        right: A whole number
+    start: [address, age, weekday]
+    hint: Do all the parts exist at the same time, or is it only ever one of them?
+    explanation: A struct has all of its fields at once, like a street **and** a city. An enum is one of its variants, like Monday **or** Tuesday.
+    explainedBy: one-of-a-few
+
+  - id: the-enum-is-the-type
+    type: explanation
+    title: The enum is the type
+    body: |
+      `Size` is a type, so you can use it for parameters and fields, like `i32` or `String`. `Size::Large` is a **value** of that type, as 5 is a value of `i32`.
+
+      So a parameter is written `size: Size`. It accepts every variant, and the function finds out which one it got.
+
+      To compare two values with `==`, derive `PartialEq`.
+    snippet:
+      code: |
+        #[derive(PartialEq)]
+        enum Size {
+            Small,
+            Large,
+        }
+
+        fn price(size: Size) -> i32 {
+            if size == Size::Large { 4 } else { 3 }
+        }
+
+        fn main() {
+            println!("{}", price(Size::Small));
+            println!("{}", price(Size::Large));
+        }
+      expect: { output: "3\n4" }
+    variants:
+      experienced:
+        title: Variants aren't types
+        body: |
+          Only the enum is a type. A function can't ask for `Size::Large` alone: if it needs one, give it a struct of its own.
+
+          `==` needs `PartialEq`. It's fine for a single check, but the next lesson shows `match`, which makes sure that no variant is forgotten.
+    comparisons:
+      kotlin:
+        body: It's the same with an `enum class`. But in a Kotlin sealed class, each subclass is a type of its own. In Rust, a variant never is.
+
+  - id: variant-as-type
+    type: multiple-choice
+    concepts: [enums]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Light {
+            Red,
+            Green,
+        }
+
+        fn show(light: Light::Red) {
+            println!("{light:?}");
+        }
+
+        fn main() {
+            show(Light::Red);
+        }
+      expect: { error: E0573 }
+    options:
+      - id: use-enum
+        text: 'Write `fn show(light: Light)`'
+      - id: only-variant
+        text: 'Write `fn show(light: Red)`'
+        feedback: After the colon comes a type. Is `Red` one?
+      - id: short-call
+        text: Write `show(Red);`
+        feedback: The call is fine. Look at what the function asks for.
+    answer: use-enum
+    hint: Which of the names is a type, and which is a value?
+    explanation: '`Light::Red` is a value, and a parameter needs a type. Using a variant as a type is error **E0573**.'
+    explainedBy: the-enum-is-the-type
+
+  - id: compare-variants
+    type: predict-output
+    concepts: [enums, derive]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        #[derive(PartialEq)]
+        enum Door {
+            Open,
+            Closed,
+        }
+
+        fn can_enter(door: Door) -> bool {
+            door != Door::Closed
+        }
+
+        fn main() {
+            println!("{}", can_enter(Door::Closed));
+            println!("{}", can_enter(Door::Open));
+        }
+      expect: { output: "false\ntrue" }
+    hint: '`!=` means "is not equal to".'
+    explanation: The function asks whether the door is anything other than closed. That's false for `Door::Closed` and true for `Door::Open`.
+    explainedBy: the-enum-is-the-type
+
+  - id: enum-in-a-struct
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [enums]
+    difficulty: 2
+    prompt: Complete the struct so that a cup has a size.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum Size {
+            Small,
+            Large,
+        }
+
+        #[derive(Debug)]
+        struct Cup {
+            size: [[type]],
+            sugar: i32,
+        }
+
+        fn main() {
+            let cup = Cup { size: Size::Small, sugar: 1 };
+            println!("{cup:?}");
+        }
+      expect: { output: 'Cup { size: Small, sugar: 1 }' }
+    blanks:
+      type:
+        label: Type of the field size
+        accept: [Size]
+    hint: A field needs a type. Which one do both choices belong to?
+    explanation: The field's type is the enum, `Size`. The variant is chosen when you create the cup.
+    explainedBy: the-enum-is-the-type

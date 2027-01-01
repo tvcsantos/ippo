@@ -1,0 +1,108 @@
+source: a506d926-658a6b8b
+review: unreviewed
+title: Enums
+summary: Descreve um valor que é sempre uma de algumas opções.
+steps:
+  one-of-a-few:
+    comparisons:
+      kotlin:
+        body: É parecido com uma `enum class` de Kotlin, com `::` em vez do ponto. Os nomes costumam escrever-se como `Red`, e não `RED`. Um enum de Rust não traz `entries`, `name` nem `ordinal`.
+    title: Uma de algumas opções
+    body: |-
+      Um semáforo está vermelho, amarelo ou verde. Podias guardar isso como um texto, mas nada te impediria de escrever `"gren"`.
+
+      Um **enum** indica todas as opções. A cada uma chama-se **variant**, ou variante. Um valor do tipo `Light` é sempre exatamente uma delas.
+
+      Para escreveres uma variant, põe antes dela o nome do enum e `::`, como em `Light::Red`. As variants começam com maiúscula.
+
+      `derive` também funciona aqui. Com `Debug`, podes mostrar o nome da variant.
+    variants:
+      experienced:
+        title: Enums e variants
+        body: |-
+          Um `enum` é um tipo com um conjunto fechado de **variants**. Ninguém pode acrescentar uma a partir de fora, por isso o compilador conhece a lista completa e pode verificar se tratas de todas.
+
+          As variants ficam no namespace do enum: `Light::Red`. Um enum não é um número, e não há conversão automática a partir de um. É feito um move do valor, a não ser que peças `Copy` com derive, o que faz sentido em enums como este.
+
+  write-a-variant:
+    prompt: Completa o código para que `size` seja a variant `Large`.
+    hint: O nome da variant não chega. Diz a que enum pertence.
+    explanation: '`Size::Large` indica primeiro o enum e depois a variant.'
+    blanks:
+      value:
+        label: O valor de size
+
+  misspelt-variant:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara o valor com a lista de variants.
+    explanation: '`Season` não tem nenhuma variant chamada `Sprin`, o que é o erro **E0599**. Com um texto, a mesma gralha passaria despercebida.'
+    options:
+      prints-typo:
+        text: Mostra `Sprin`
+        feedback: Isso aconteceria com um texto. Isto é um texto?
+      prints-first:
+        text: Mostra `Spring`
+        feedback: O Rust não adivinha qual querias escrever.
+      does-not-compile:
+        text: Não compila
+
+  struct-or-enum:
+    prompt: Liga cada coisa ao tipo que melhor a descreve.
+    hint: As partes existem todas ao mesmo tempo, ou é sempre só uma delas?
+    explanation: Uma struct tem todos os seus fields ao mesmo tempo, como uma rua **e** uma cidade. Um enum é uma das suas variants, como segunda **ou** terça.
+    pairs:
+      weekday:
+        left: Um dia da semana
+        right: Um enum com sete variants
+      address:
+        left: Uma morada com uma rua e uma cidade
+        right: Uma struct com dois fields
+      age:
+        left: Uma idade em anos
+        right: Um número inteiro
+
+  the-enum-is-the-type:
+    comparisons:
+      kotlin:
+        body: É igual numa `enum class`. Mas numa sealed class de Kotlin, cada subclasse é um tipo próprio. Em Rust, uma variant nunca o é.
+    title: O tipo é o enum
+    body: |-
+      `Size` é um tipo, por isso podes usá-lo em parâmetros e fields, como `i32` ou `String`. `Size::Large` é um **valor** desse tipo, tal como 5 é um valor de `i32`.
+
+      Por isso, um parâmetro escreve-se `size: Size`. Aceita todas as variants, e a função descobre qual recebeu.
+
+      Para comparares dois valores com `==`, pede `PartialEq` no derive.
+    variants:
+      experienced:
+        title: As variants não são tipos
+        body: |-
+          Só o enum é um tipo. Uma função não pode pedir apenas `Size::Large`: se precisares disso, cria uma struct própria para ela.
+
+          `==` precisa de `PartialEq`. Serve bem para uma só verificação, mas a próxima lição mostra `match`, que garante que nenhuma variant fica esquecida.
+
+  variant-as-type:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Qual dos nomes é um tipo, e qual é um valor?
+    explanation: '`Light::Red` é um valor, e um parâmetro precisa de um tipo. Usar uma variant como tipo é o erro **E0573**.'
+    options:
+      use-enum:
+        text: 'Escrever `fn show(light: Light)`'
+      only-variant:
+        text: 'Escrever `fn show(light: Red)`'
+        feedback: Depois dos dois pontos vem um tipo. `Red` é um tipo?
+      short-call:
+        text: Escrever `show(Red);`
+        feedback: A chamada está bem. Olha para o que a função pede.
+
+  compare-variants:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: '`!=` significa «é diferente de».'
+    explanation: A função pergunta se a porta está de qualquer forma que não fechada. É falso para `Door::Closed` e verdadeiro para `Door::Open`.
+
+  enum-in-a-struct:
+    prompt: Completa a struct para que uma chávena tenha um tamanho.
+    hint: Um field precisa de um tipo. A qual pertencem as duas opções?
+    explanation: O tipo do field é o enum, `Size`. A variant escolhe-se quando crias a chávena.
+    blanks:
+      type:
+        label: Tipo do field size

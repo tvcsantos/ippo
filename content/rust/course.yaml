@@ -3,7 +3,7 @@ id: rust
 name: Rust
 summary: A fast language that catches memory mistakes before your program runs.
 codeLanguage: rust
-units: [foundations, ownership]
+units: [foundations, ownership, own-types]
 placement:
   - constants/constant-from-variable
   - functions/stray-semicolon
@@ -13,3 +13,6 @@ placement:
   - shared-references/move-while-borrowed
   - mutable-references/two-editors
   - slices/clear-while-sliced
+  - methods/write-the-receiver
+  - enums-with-data/name-the-value
+  - option/write-if-let

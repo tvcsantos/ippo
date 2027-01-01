@@ -1,4 +1,4 @@
-source: 6baf06dc-851b9337
+source: 27432d7f-0152cb23
 name: Rust
 summary: Uma linguagem rápida que apanha erros de memória antes de o teu programa correr.
 
@@ -48,6 +48,30 @@ concepts:
   slices:
     name: Slices
     summary: Uma slice faz borrow de parte de um texto ou de uma lista.
+  structs:
+    name: Structs
+    summary: Uma struct junta valores que pertencem uns aos outros, e dá um nome a cada um.
+  struct-ownership:
+    name: Structs e ownership
+    summary: Uma struct é owner dos seus fields, e cada field pode sofrer move ou borrow sozinho.
+  methods:
+    name: Methods
+    summary: Um method é uma função que pertence a um tipo, e pode ler, alterar ou consumir o seu valor.
+  derive:
+    name: Derive
+    summary: Com `#[derive(...)]`, o Rust escreve o código para mostrar, comparar ou copiar o teu tipo.
+  enums:
+    name: Enums
+    summary: Um enum é um tipo cujo valor é sempre uma de algumas opções.
+  match:
+    name: Match
+    summary: '`match` corre código diferente para cada caso, e o compilador verifica que não falta nenhum.'
+  enums-with-data:
+    name: Enums com dados
+    summary: Uma variant pode guardar valores, e `match` volta a retirá-los.
+  option:
+    name: Option
+    summary: Uma `Option` tem um valor ou não tem nada, e o compilador obriga-te a verificar qual dos casos é.
 
 units:
   foundations:
@@ -56,3 +80,6 @@ units:
   ownership:
     title: Ownership
     summary: Aprende como é que o Rust decide quem é responsável por um valor.
+  own-types:
+    title: Os teus próprios tipos
+    summary: Descreve as coisas à tua maneira, e deixa o compilador verificar os pormenores.

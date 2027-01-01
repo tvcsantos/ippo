@@ -1,0 +1,129 @@
+source: 8211f99a-89f7270e
+review: unreviewed
+title: Methods
+summary: Dá a um tipo as suas próprias funções, e escolhe o que podem fazer com o valor.
+steps:
+  functions-of-a-type:
+    comparisons:
+      kotlin:
+        body: Os methods não se escrevem dentro das chavetas do próprio tipo, mas num bloco `impl` ao lado. `self` faz o papel de `this`, e não o podes omitir.
+    title: Funções que pertencem a um tipo
+    body: |-
+      Já usaste `text.len()` e `text.push_str("!")`. São **methods**, ou métodos, funções que pertencem a um tipo. Podes escrever alguns para os teus próprios tipos.
+
+      Põe-nos num bloco que começa com `impl` e o nome do tipo. O primeiro parâmetro é `&self`, que representa o valor antes do ponto.
+
+      Dentro do method, lês os fields com `self.width`. Na chamada, não passas `self`. O Rust faz isso por ti.
+    variants:
+      experienced:
+        title: Blocos impl e self
+        body: |-
+          Os methods ficam num bloco `impl`, separados dos dados. `&self` é a forma curta de `self: &Self`, e `Self` é o tipo a que o bloco se refere.
+
+          Um method indica sempre o seu receiver, e nunca podes usar os fields sem `self.`. Na chamada, o Rust faz borrow ou dereference do valor conforme for preciso, por isso `room.area()` significa `Room::area(&room)`.
+
+  call-with-an-argument:
+    prompt: O que mostra este programa?
+    hint: '`self` é o valor antes do ponto, e `goal` é o que está entre parênteses.'
+    explanation: '`self.steps` é 300 e `goal` é 1000, por isso o method devolve 1000 − 300 = 700.'
+
+  write-the-receiver:
+    prompt: Completa o method para que possa ler os fields do chá.
+    hint: O method só olha para o valor, e é chamado duas vezes.
+    explanation: '`&self` faz borrow do chá para o ler. É por isso que podes chamar o method as vezes que quiseres.'
+    blanks:
+      receiver:
+        label: Primeiro parâmetro de describe
+
+  read-change-or-use-up:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, um método pode alterar qualquer propriedade `var`, e a sua assinatura não to diz. Em Rust, vê-lo no primeiro parâmetro, e em Kotlin não há equivalente a um method que consome o seu objeto.
+    title: Ler, alterar ou consumir
+    body: |-
+      O primeiro parâmetro diz o que o method faz com o valor. Já conheces as três formas das funções:
+
+      - `&self` faz borrow do valor e apenas o **lê**
+      - `&mut self` faz borrow dele e pode **alterá-lo**
+      - `self` **fica** com o valor, por isso não o podes usar depois
+
+      Começa por `&self`, e escolhe outra forma só se precisares.
+
+      Para chamares um method com `&mut self`, a variável precisa de `mut`.
+    variants:
+      experienced:
+        title: Escolher um receiver
+        body: |-
+          `&self`, `&mut self` e `self` são um shared borrow, um borrow exclusivo e um move. Aplicam-se todas as regras do borrowing: não podes chamar um method com `&mut self` enquanto outra reference para o valor estiver em uso.
+
+          Um method que recebe `self` consome o valor. Serve para conversões e passos finais, como `into_bytes` em `String`. Depois disso, ninguém pode usar o valor antigo por engano, porque isso não compila.
+
+  change-through-self:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que permite `&self`?
+    explanation: '`&self` é uma immutable reference, por isso o method não pode alterar um field através dela. É o erro **E0594**. `&mut self` faz borrow do contador para o alterar.'
+    options:
+      take-self:
+        text: Escrever `fn add_one(self)`
+        feedback: Nesse caso, o method ficava com o contador. `main` ainda o poderia mostrar?
+      mut-self:
+        text: Escrever `fn add_one(&mut self)`
+      mut-call:
+        text: Escrever `mut counter.add_one();`
+        feedback: '`mut` pertence à variável, que já o tem. O que pede o method?'
+
+  which-receiver:
+    prompt: Liga cada tarefa ao primeiro parâmetro que lhe serve.
+    hint: Pergunta se cada uma só olha, se altera alguma coisa ou se consome o valor.
+    explanation: Para olhar, basta `&self`. Um novo marcador altera o livro, por isso precisa de `&mut self`. O rascunho não deve voltar a ser usado, por isso o method recebe `self`.
+    pairs:
+      read:
+        left: Dizer quantas páginas tem um livro
+        right: '`&self`'
+      change:
+        left: Pôr um marcador noutra página
+        right: '`&mut self`'
+      take:
+        left: Transformar um rascunho num livro acabado, de modo que o rascunho desapareça
+        right: '`self`'
+
+  used-up:
+    prompt: Este programa não compila. Porquê?
+    hint: Há um `&` antes de `self`?
+    explanation: '`into_text` recebe `self`, por isso a chamada faz move de `note` para o method. A segunda chamada já não tem nada para usar, o que é o erro **E0382**.'
+    options:
+      moved:
+        text: A primeira chamada consumiu `note`
+      needs-mut:
+        text: '`note` precisa de `mut`'
+        feedback: Nenhum field recebe um novo valor. Olha para o primeiro parâmetro de `into_text`.
+      same-name:
+        text: Um method não pode ser chamado duas vezes numa função
+        feedback: Os methods podem ser chamados muitas vezes, a não ser que fiquem com alguma coisa.
+
+  new-values:
+    comparisons:
+      kotlin:
+        body: É como uma função num `companion object`. O Rust não tem constructors, por isso `new` é uma função como as outras.
+    title: Uma função que cria o valor
+    body: |-
+      Uma função num bloco `impl` não precisa de `self`. Para a chamares, usas o nome do tipo e `::`, como em `String::from("tea")`.
+
+      Usa-se muitas vezes para criar um valor com um bom ponto de partida. Por hábito, chama-se `new` a uma função assim. É um nome normal, e não uma palavra-chave.
+
+      Dentro do bloco, `Self`, com maiúscula, é a forma curta de escrever o tipo, aqui `Counter`.
+    variants:
+      experienced:
+        title: Associated functions
+        body: |-
+          Uma função num bloco `impl` sem receiver é uma **associated function**, que se chama com `Type::name()`. `new` é apenas uma convenção, e não há overloading, por isso os tipos oferecem muitas vezes vários constructors com nomes esclarecedores, como `with_capacity`.
+
+          `Self` representa o tipo que está a ser implementado.
+
+  call-new:
+    prompt: Completa o código para que crie um chá com a função `new`.
+    hint: Ainda não há um valor antes do ponto. Usa o nome do tipo e dois pontos duas vezes.
+    explanation: '`new` não tem `self`, por isso a chamada usa o nome do tipo: `Tea::new(3)`. Lá dentro, `Self { minutes }` preenche o field com o parâmetro do mesmo nome.'
+    blanks:
+      call:
+        label: Cria um chá de 3 minutos

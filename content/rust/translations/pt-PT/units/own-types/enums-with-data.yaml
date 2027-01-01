@@ -1,0 +1,97 @@
+source: 0643ee03-01ea4818
+review: unreviewed
+title: Enums com dados
+summary: Guarda valores dentro de uma variant, e retira-os com match.
+steps:
+  variants-that-store:
+    comparisons:
+      kotlin:
+        body: Faz o papel de uma sealed class. `match` verifica a variant e retira os seus valores num só passo, enquanto Kotlin usa `is` e um smart cast.
+    title: Variants que guardam alguma coisa
+    body: |-
+      Se fores de autocarro, queres saber o número dele. Se fores a pé, não há número. Um enum consegue dizer exatamente isso.
+
+      Escreve o tipo do valor entre parênteses depois da variant: `Bus(i32)`. Para criares uma, põe lá o valor: `Travel::Bus(28)`.
+
+      Para retirares o valor, usa `match`. No arm, escreve um nome no lugar do valor, como em `Travel::Bus(number)`. Esse nome é uma nova variável, que só podes usar nesse arm.
+    variants:
+      experienced:
+        title: Variants com payload
+        body: |-
+          Cada variant pode ter os seus próprios dados: nenhuns, valores por ordem, como em `Bus(i32)`, ou fields com nome, como em `Train { line: String, seat: i32 }`. Todas as variants continuam a formar um só tipo.
+
+          Um pattern separa o valor nas suas partes e dá-lhes nomes. Por isso, só chegas ao número do autocarro onde sabes que é um autocarro. Usa `_` para um valor de que não precisas, e `..` para os fields restantes.
+
+  value-from-variant:
+    prompt: O que mostra este programa?
+    hint: Que número representa `cups` nesta chamada?
+    explanation: O valor é `Order::Tea(2)`, por isso corre o segundo arm e `cups` é 2. O resultado é 2 × 3 = 6.
+
+  name-the-value:
+    prompt: Completa o caso para que o arm possa usar o número de minutos.
+    hint: O código depois da seta diz-te de que nome precisa.
+    explanation: '`Timer::Running(minutes)` serve para um temporizador a contar, e dá ao seu número o nome `minutes`.'
+    blanks:
+      pattern:
+        label: O caso com o seu valor
+
+  value-is-missing:
+    prompt: Um enum tem as variants `Walk` e `Bus(i32)`. Porque não podes ler o número do autocarro sem verificar primeiro a variant?
+    hint: Pensa em alguém que vai a pé.
+    explanation: Só um `Bus` tem número. `match` dá-te o número no arm onde ele existe de certeza, por isso não podes ler um que não está lá.
+    options:
+      may-not-exist:
+        text: O valor pode ser um `Walk`, que não tem número
+      starts-at-zero:
+        text: Podes, e num `Walk` o número é 0
+        feedback: Que valores guarda `Walk`?
+      only-text:
+        text: As variants podem guardar texto, mas não números
+        feedback: Olha para o tipo entre parênteses.
+
+  match-can-move:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `when` nunca consome o valor para que olha. Em Rust, és tu que decides, com `&`.
+    title: Olhar sem tirar
+    body: |-
+      As regras de ownership também se aplicam dentro de `match`. Se uma variant guardar uma `String`, um arm como `Message::Text(text)` faz **move** do texto para `text`. Depois disso, não podes usar a mensagem inteira.
+
+      Se só queres olhar, faz match de uma reference: `match &message`. Assim, `text` também é uma reference, e a mensagem continua completa.
+
+      Os números são copiados, como sempre, por isso não causam este problema.
+    variants:
+      experienced:
+        title: Match por reference
+        body: |-
+          Fazer match de um valor não faz, por si só, move dele. Quem o faz são os bindings do pattern, a não ser que o seu tipo seja `Copy`.
+
+          Faz match de `&value` e os bindings passam a ser references, ou de `&mut value` para alterares os dados no lugar. Num method com `&self`, `match self` já passa por uma reference. `match self.field` com um binding que faz move é o erro **E0507**, por isso escreve `match &self.field`.
+
+  used-after-match:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Quem é o owner do texto depois de correr o primeiro arm?
+    explanation: O primeiro arm faz move do texto para fora de `gift`, por isso a última linha não o pode mostrar. É o erro **E0382**. Com `&gift`, o arm apenas faz borrow do texto.
+    options:
+      match-reference:
+        text: Escrever `match &gift`
+      make-mutable:
+        text: Escrever `let mut gift`
+        feedback: Aqui, nada recebe um novo valor. Para onde vai o texto?
+      wildcard:
+        text: Escrever `_` em vez de `Gift::Nothing`
+        feedback: Já se trata de todos os casos. Olha para o outro arm.
+
+  still-usable:
+    prompt: Depois deste `match`, `timer` ainda pode ser usado.
+    hint: Olha para o que a variant guarda.
+    explanation: '`minutes` é um `i32`, que é copiado. Nada saiu de `timer`, por isso podes voltar a usá-lo.'
+    feedback: De que tipo é `minutes`, e é feito o move desse tipo?
+
+  borrow-the-field:
+    prompt: Completa o method para que leia a bebida sem fazer move de nada para fora da mesa.
+    hint: O method só faz borrow da mesa, por isso também só pode fazer borrow da bebida.
+    explanation: '`match self.drink` faria move do nome para fora de uma mesa que só está emprestada, o que é o erro **E0507**. `&self.drink` faz borrow do field.'
+    blanks:
+      value:
+        label: De que valor fazer match

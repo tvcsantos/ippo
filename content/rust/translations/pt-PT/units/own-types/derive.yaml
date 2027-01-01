@@ -1,0 +1,134 @@
+source: e9c93bb9-fe2f70ea
+review: unreviewed
+title: Derive
+summary: Deixa o Rust escrever o código para mostrar, comparar e copiar os teus tipos.
+steps:
+  ask-for-printing:
+    comparisons:
+      kotlin:
+        body: Uma `data class` dá-te `toString()`, `equals()` e `copy()` de uma só vez. Em Rust, escolhes cada capacidade, e um tipo sem `Debug` nem sequer pode ser mostrado.
+    title: Pede aquilo de que precisas
+    body: |-
+      O Rust sabe mostrar um número ou um texto. Mas como deve mostrar uma `Trip`? Não adivinha. Tens de o pedir.
+
+      Escreve `#[derive(Debug)]` por cima da struct, e o Rust escreve o código por ti. Para mostrares o valor, põe `:?` dentro das chavetas. Aparece o nome do tipo e todos os seus fields.
+
+      Este formato é para ti, enquanto procuras erros. É por isso que se chama `Debug`.
+
+      A uma capacidade assim, que muitos tipos podem partilhar, chama-se **trait**.
+    variants:
+      experienced:
+        title: Traits com derive
+        body: |-
+          `#[derive(...)]` gera uma implementação de uma **trait** em tempo de compilação. Todos os fields também têm de implementar a trait.
+
+          `{:?}` usa `Debug`, e `{:#?}` mostra-o em várias linhas. Um simples `{}` usa `Display`, que não se pode obter com derive, porque só tu sabes como é que um utilizador deve ver o valor.
+
+  print-without-debug:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Alguém pediu uma forma de mostrar uma `Cup`?
+    explanation: '`Cup` não tem `Debug`, por isso o Rust não sabe como a mostrar. É o erro **E0277**. Uma linha por cima da struct resolve-o.'
+    options:
+      prints-struct:
+        text: 'Mostra `Cup { sugar: 2 }`'
+        feedback: Quem teria escrito o código para isso? Olha para cima da struct.
+      prints-number:
+        text: Mostra `2`
+        feedback: O Rust não escolhe um field por ti. Olha para cima da struct.
+      does-not-compile:
+        text: Não compila
+
+  derive-debug:
+    prompt: Completa o código para que `room` possa ser mostrada.
+    hint: Este formato ajuda-te a encontrar erros, a que os programadores chamam bugs.
+    explanation: '`Debug` é aquilo de que `:?` precisa. O nome começa com maiúscula, como o nome de um tipo.'
+    blanks:
+      name:
+        label: O que pedir no derive
+
+  compare-and-clone:
+    comparisons:
+      kotlin:
+        body: '`==` compara o conteúdo, como em Kotlin. Mas em Kotlin, `copy()` só duplica as references para os objetos lá dentro, enquanto um `clone()` obtido com derive também faz clone dos fields.'
+    title: Comparar e duplicar
+    body: |-
+      Podes pedir várias coisas de uma vez, separadas por vírgulas:
+
+      - `PartialEq` permite comparar dois valores com `==`
+      - `Clone` dá ao teu tipo o `.clone()` que já conheces de `String`
+
+      Dois valores são iguais se **todos** os seus fields forem iguais. Um clone duplica todos os fields, por isso ficas com dois valores separados.
+    variants:
+      experienced:
+        title: PartialEq e Clone
+        body: |-
+          O `PartialEq` obtido com derive compara field a field, e o `Clone` faz clone field a field.
+
+          Também existe `Eq`, que promete que cada valor é igual a si próprio. `f64` não o pode prometer, porque o seu valor «not a number» não é igual a si próprio. Um tipo precisa de `Eq` e de `Hash` para ser uma chave num `HashMap`.
+
+  equal-or-not:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Compara os dois valores field a field.
+    explanation: '`a` e `b` são diferentes em `done`, por isso não são iguais. `a` e `c` são valores separados, mas todos os seus fields são iguais.'
+
+  compare-without-asking:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que se pede por cima da struct, e o que usa `main`?
+    explanation: '`==` precisa de `PartialEq`, que não está na lista. Sem ele, é o erro **E0369**.'
+    options:
+      add-partial-eq:
+        text: Acrescentar `PartialEq` à lista do `derive`
+      remove-clone:
+        text: Escrever `let b = a;`
+        feedback: Nesse caso, era feito o move de `a`. E podiam os dois ser comparados?
+      debug-print:
+        text: Escrever `{:?}` em vez de `{}`
+        feedback: O resultado de `==` já pode ser mostrado. A própria comparação é permitida?
+
+  copied-like-a-number:
+    title: Copiado como um número
+    body: |-
+      Com os teus próprios tipos, é feito um move. Num tipo pequeno feito de números, podes preferir que o Rust o copie, como faz com um `i32`.
+
+      Pede `Clone` e `Copy` em conjunto. Depois disso, atribuir um valor copia-o, e podes continuar a usar a variável antiga.
+
+      Isto só funciona se **todos os fields** puderem ser copiados. Uma `String` não pode, por isso uma struct com uma `String` também não.
+    variants:
+      experienced:
+        title: Pedir Copy
+        body: |-
+          `Copy` não tem código próprio. Marca um tipo cujos valores podem ser duplicados bit a bit, e exige `Clone`. Todos os fields têm de ser `Copy`.
+
+          Pede-o para valores pequenos e simples. Retirá-lo mais tarde estraga o código que depende dele, por isso não o peças se o tipo puder vir a ter uma `String` ou um `Vec`.
+
+  text-is-not-copied:
+    prompt: Este programa não compila. Porquê?
+    hint: O que tem de ser verdade para todos os fields?
+    explanation: Uma `String` é owner de memória na heap que tem de ser libertada exatamente uma vez, por isso não pode ser `Copy`. Uma struct que a contenha também não, o que é o erro **E0204**.
+    options:
+      clone-first:
+        text: '`Clone` e `Copy` não podem ser usados em conjunto'
+        feedback: Andam sempre juntos. Olha para os fields.
+      string-field:
+        text: '`name` é uma `String`, que não pode ser copiada'
+      never-copied:
+        text: '`guest` nunca é copiada, por isso `Copy` não é preciso'
+        feedback: Podes pedir mais do que usas. Olha para os fields.
+
+  which-trait:
+    prompt: Liga cada desejo àquilo que deves pedir.
+    hint: Começa pelos dois que duplicam alguma coisa. Um deles funciona sem uma chamada.
+    explanation: '`Debug` mostra e `PartialEq` compara. `Clone` duplica quando o pedes, e `Copy` fá-lo em cada atribuição.'
+    pairs:
+      print:
+        left: Ver todos os fields enquanto procuras um erro
+        right: '`Debug`'
+      compare:
+        left: Verificar se dois valores são iguais
+        right: '`PartialEq`'
+      duplicate:
+        left: Chamar `.clone()` para obter um segundo valor
+        right: '`Clone`'
+      keep:
+        left: Continuar a usar um valor feito de números depois de o atribuir
+        right: '`Copy`'

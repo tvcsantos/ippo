@@ -1,0 +1,105 @@
+source: c3390a0d-472ad7d5
+review: unreviewed
+title: Structs e ownership
+summary: Diz que partes de uma struct ainda podes usar depois de um move.
+steps:
+  a-struct-owns-its-fields:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `val holiday = trip` dá-te dois nomes para um só objeto. Em Rust, `trip` já não pode ser usada depois disso, porque só há um owner.
+    title: Uma struct é owner dos seus fields
+    body: |-
+      Uma struct é owner de tudo o que tem dentro. Quando é feito o drop da struct, é feito também o dos seus fields.
+
+      Quando atribuis uma struct a outra variável ou a passas a uma função, o Rust faz move dela, tal como com uma `String`. Todos os seus fields vão com ela.
+
+      Pensa numa mala. Se a entregares a alguém, essa pessoa fica com tudo o que está lá dentro.
+    variants:
+      experienced:
+        title: Por omissão, as structs fazem move
+        body: |-
+          Uma struct é owner dos seus fields, e faz o drop deles, pela ordem em que foram declarados, quando sai do scope.
+
+          A atribuição faz move dos teus próprios tipos, mesmo que todos os fields sejam `Copy`. Um tipo só passa a ser `Copy` se o pedires, o que as próximas lições mostram, e só se todos os seus fields forem `Copy`.
+
+  numbers-only:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: De que tipo é `start`?
+    explanation: Os fields são números, mas `Point` é um tipo teu, e com esses é feito um move. `start` já não pode ser usada, o que é o erro **E0382**.
+    options:
+      prints:
+        text: Mostra `1 2`
+        feedback: Os números são copiados. Mas o que é atribuído aqui, um número ou uma struct?
+      does-not-compile:
+        text: Não compila
+      prints-zero:
+        text: Mostra `0 2`
+        feedback: O Rust não deixa um valor vazio para trás depois de um move.
+
+  dropped-together:
+    prompt: Quando é feito o drop de uma struct, tens de libertar tu o texto dos seus fields `String`.
+    hint: Pensa no que acontece aos elementos de uma lista quando é feito o drop da lista.
+    explanation: A struct é owner dos seus fields, por isso o drop deles é feito com o dela, e a sua memória é libertada.
+    feedback: Quem é o owner dos fields de uma struct?
+
+  taking-one-field:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, ler `trip.city` nunca altera `trip`. Em Rust, ler um número copia-o, mas atribuir um field `String` a uma variável retira-o da struct.
+    title: Retirar um só field
+    body: |-
+      Também podes fazer move de um só field para fora de uma struct. Aqui, o texto passa de `trip.city` para `city`.
+
+      O resto fica onde está, por isso ainda podes usar `trip.days`. Mas `trip` tem agora uma falha. Não podes ler `trip.city`, nem passar `trip` inteira a alguém.
+
+      Muitas vezes, nem precisas de retirar o field. Faz borrow dele com `&trip.city`, e a struct continua completa.
+    variants:
+      experienced:
+        title: Partial moves
+        body: |-
+          Fazer move de um field deixa a struct **partially moved**. O compilador acompanha cada field, por isso os outros continuam a poder ser usados, mas a struct inteira não.
+
+          Isto só funciona se fores o owner da struct. Através de uma reference, fazer move de um field é o erro E0507. Faz borrow do field, ou um clone.
+
+  what-is-left:
+    prompt: '`book` tem os fields `title`, uma `String`, e `pages`, um `i32`. O que ainda podes usar depois de `let name = book.title;`? Escolhe todos os que se aplicam.'
+    hint: Segue o texto. O que deixou ele para trás?
+    explanation: O owner do texto é agora `name`, e o número de páginas continua no seu lugar. `book` tem uma falha, por isso não pode ser usada inteira.
+    options:
+      title:
+        text: '`book.title`'
+        feedback: Quem é agora o owner desse texto?
+      pages:
+        text: '`book.pages`'
+      name:
+        text: '`name`'
+      whole:
+        text: '`book` inteira, por exemplo em `show(book)`'
+        feedback: Falta-lhe um dos fields.
+
+  keep-it-complete:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Que linha deixa uma falha em `trip`?
+    explanation: '`let city = trip.city;` faz move do texto para fora. Com `&`, `city` apenas faz borrow dele, e `trip` continua completa quando é passada a `show`.'
+    options:
+      borrow-field:
+        text: Escrever `let city = &trip.city;`
+      borrow-trip:
+        text: Escrever `show(&trip);`
+        feedback: '`trip` continuaria a ter uma falha, e `show` espera uma `Trip`.'
+      add-mut:
+        text: Escrever `let mut trip`
+        feedback: Aqui, nenhum field recebe um novo valor. Para onde vai o texto?
+
+  borrow-a-field:
+    prompt: Completa a chamada para que empreste só o título, e `book` continue completa.
+    hint: Põe antes do field o símbolo que serve para emprestar.
+    explanation: '`&book.title` faz borrow de um só field. `print_title` pode lê-lo, e `book` continua a ser o owner dele.'
+    blanks:
+      argument:
+        label: O que passar
+
+  order-the-moves:
+    prompt: Ordena estas linhas para que o programa mostre `tea, 2`, e depois `tea`.
+    hint: '`show` precisa de uma chávena completa.'
+    explanation: Só podes emprestar a chávena inteira enquanto não lhe faltar nada. Por isso, `show` vem primeiro, e só depois se pode retirar a bebida.

@@ -1,0 +1,253 @@
+id: match
+title: Match
+summary: Run different code for each case, without forgetting one.
+minutes: 7
+concepts: [match, enums]
+review: unreviewed
+
+steps:
+  - id: code-for-each-variant
+    type: explanation
+    title: Code for each variant
+    body: |
+      An enum has a few choices, and you often want to do something different for each. That's what **`match`** is for.
+
+      After `match` comes the value. Inside the braces, each line is an **arm**: a case, then `=>`, then what to do. Rust goes through the arms from top to bottom and runs the first one that fits. Only that one runs.
+
+      `match` is an expression, like `if`. It gives back the value of the arm that ran, so a function can return it.
+    snippet:
+      code: |
+        enum Light {
+            Red,
+            Yellow,
+            Green,
+        }
+
+        fn seconds(light: Light) -> i32 {
+            match light {
+                Light::Red => 30,
+                Light::Yellow => 3,
+                Light::Green => 20,
+            }
+        }
+
+        fn main() {
+            println!("{}", seconds(Light::Yellow));
+        }
+      expect: { output: '3' }
+    variants:
+      experienced:
+        title: match is an expression
+        body: |
+          Each arm is a **pattern**, `=>` and an expression. All arms must have the same type, and the first pattern that fits wins. There is no fall-through and no `break`.
+
+          Use `|` to let several patterns share an arm, as in `Light::Red | Light::Green => 30`. An arm with several statements needs a block.
+    comparisons:
+      kotlin:
+        body: This is Kotlin's `when` with `=>` in place of `->`.
+        code: |
+          fun seconds(light: Light) = when (light) {
+              Light.RED -> 30
+              Light.YELLOW -> 3
+              Light.GREEN -> 20
+          }
+
+  - id: follow-the-arms
+    type: predict-output
+    concepts: [match]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        enum Size {
+            Small,
+            Large,
+        }
+
+        fn price(size: Size) -> i32 {
+            match size {
+                Size::Small => 3,
+                Size::Large => 4,
+            }
+        }
+
+        fn main() {
+            println!("{}", price(Size::Small) + price(Size::Large));
+        }
+      expect: { output: '7' }
+    hint: Work out each call by itself, then add the results.
+    explanation: The first call runs only the arm for `Size::Small` and returns 3. The second returns 4, and 3 + 4 = 7.
+    explainedBy: code-for-each-variant
+
+  - id: write-an-arm
+    type: fill-code
+    concepts: [match]
+    difficulty: 1
+    prompt: Complete the arm so that an open door prints `come in`.
+    snippet:
+      code: |
+        enum Door {
+            Open,
+            Closed,
+        }
+
+        fn main() {
+            let door = Door::Open;
+            match door {
+                [[pattern]] [[arrow]] println!("come in"),
+                Door::Closed => println!("please knock"),
+            }
+        }
+      expect: { output: come in }
+    blanks:
+      pattern:
+        label: The case
+        accept: ['Door::Open']
+      arrow:
+        label: Between the case and the code
+        accept: ['=>']
+    hint: The other arm has the same form.
+    explanation: An arm is the case, `=>` and the code to run. The variant needs its enum's name here too.
+    explainedBy: code-for-each-variant
+
+  - id: cover-every-case
+    type: explanation
+    title: No case left out
+    body: |
+      A `match` must cover **every** variant. If you leave one out, the program doesn't compile, and the compiler names the missing case.
+
+      That helps most later on. Suppose you add a fourth variant next month. The compiler then shows you each `match` that doesn't handle it yet.
+
+      If several cases should do the same, write `_` as the last arm. It fits everything that's left. Use it with care: a new variant would end up there too, and the compiler couldn't warn you.
+    snippet:
+      code: |
+        enum Day {
+            Friday,
+            Saturday,
+            Sunday,
+        }
+
+        fn alarm(day: Day) -> i32 {
+            match day {
+                Day::Friday => 7,
+                _ => 9,
+            }
+        }
+
+        fn main() {
+            println!("{} {}", alarm(Day::Friday), alarm(Day::Sunday));
+        }
+      expect: { output: 7 9 }
+    variants:
+      experienced:
+        title: Exhaustive matching
+        body: |
+          A `match` must be **exhaustive**. For your own enums, list the variants and avoid `_`, so that adding a variant turns every unfinished `match` into a compile error.
+
+          For numbers and text, you can't list every value, so `_` or a name is needed at the end. Patterns can also be ranges, such as `1..=5`.
+    comparisons:
+      kotlin:
+        body: "`when` must be complete too if its result is used, and for an enum or a sealed class. `_` is Kotlin's `else`."
+
+  - id: missing-case
+    type: multiple-choice
+    concepts: [match]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        enum Light {
+            Red,
+            Yellow,
+            Green,
+        }
+
+        fn main() {
+            let light = Light::Red;
+            match light {
+                Light::Red => println!("stop"),
+                Light::Green => println!("go"),
+            }
+        }
+      expect: { error: E0004 }
+    options:
+      - id: prints-stop
+        text: It prints `stop`
+        feedback: The light is red, but the compiler checks more than this one value.
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: prints-nothing
+        text: It prints nothing
+        feedback: There is an arm for red. Now count the arms and the variants.
+    answer: does-not-compile
+    hint: Is there an arm for each variant?
+    explanation: There is no arm for `Light::Yellow`, which is error **E0004**. It doesn't matter that the light is red this time.
+    explainedBy: cover-every-case
+
+  - id: new-variant
+    type: multiple-choice
+    concepts: [match, enums]
+    difficulty: 2
+    prompt: An enum `Drink` has the variants `Tea` and `Coffee`, and a `match` lists both without `_`. You add the variant `Water`. What happens?
+    options:
+      - id: compiler-tells
+        text: The compiler shows that the `match` doesn't handle `Water`
+      - id: does-nothing
+        text: The program compiles, and the `match` does nothing for `Water`
+        feedback: May a `match` leave a case out?
+      - id: first-arm
+        text: The program compiles, and `Water` runs the first arm
+        feedback: An arm runs only for the case that it names.
+    answer: compiler-tells
+    hint: The `match` was complete before. Is it still?
+    explanation: The `match` no longer covers every variant, so the program doesn't compile until you decide what to do with `Water`. With a `_` arm, you wouldn't have been told.
+    explainedBy: cover-every-case
+
+  - id: everything-else
+    type: fill-code
+    concepts: [match]
+    difficulty: 2
+    prompt: Complete the last arm so that it fits every other number.
+    snippet:
+      code: |
+        fn main() {
+            let cups = 5;
+            match cups {
+                0 => println!("none"),
+                1 => println!("one"),
+                [[pattern]] => println!("many"),
+            }
+        }
+      expect: { output: many }
+    blanks:
+      pattern:
+        label: The case for everything else
+        accept: ['_', '_cups', 'other', '_other', 'n', '_n']
+    hint: A single character stands for "anything that's left".
+    explanation: '`match` works with numbers too. Nobody can list them all, so `_` takes care of the rest.'
+    explainedBy: cover-every-case
+
+  - id: order-of-arms
+    type: predict-output
+    modes: [experienced, transition, refresher]
+    concepts: [match]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn points(steps: i32) -> i32 {
+            match steps {
+                0 => 0,
+                1..=10 => 1,
+                5 => 50,
+                _ => 2,
+            }
+        }
+
+        fn main() {
+            println!("{} {}", points(5), points(11));
+        }
+      expect: { output: 1 2 }
+    hint: Go through the arms from top to bottom, and stop at the first one that fits.
+    explanation: 5 is in the range `1..=10`, so that arm runs and the arm for 5 never gets a turn. 11 fits only `_`.
+    explainedBy: code-for-each-variant

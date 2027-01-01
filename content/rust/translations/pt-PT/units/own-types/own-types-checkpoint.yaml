@@ -1,0 +1,87 @@
+source: ed162958-9244e11c
+review: unreviewed
+title: Teste da unidade 3
+summary: Cria, altera e faz match dos teus próprios tipos em alguns pequenos programas.
+steps:
+  pick-the-type:
+    prompt: Liga cada coisa ao tipo que melhor a descreve.
+    hint: Para cada uma, pergunta se as suas partes andam juntas, se são opções, ou se podem faltar.
+    explanation: Partes que andam juntas formam uma struct, e opções formam um enum. Uma variant pode guardar aquilo de que só essa opção precisa. Para «um valor ou nada», o Rust já tem `Option`.
+    pairs:
+      recipe:
+        left: Uma receita com um nome e um tempo de preparação
+        right: Uma struct com dois fields
+      suit:
+        left: Um dos quatro naipes de um baralho de cartas
+        right: Um enum com quatro variants
+      payment:
+        left: Pagar em dinheiro, ou com cartão e o número do cartão
+        right: Um enum em que uma variant guarda um valor
+      nickname:
+        left: Uma alcunha que algumas pessoas não têm
+        right: '`Option<String>`'
+
+  what-is-missing:
+    prompt: Este programa não compila. De que precisa?
+    hint: Que símbolo em `main` faz uma coisa de que `Debug` não trata?
+    explanation: '`==` só funciona em tipos com `PartialEq`. `Debug` serve para mostrar com `:?`.'
+    options:
+      partial-eq:
+        text: '`PartialEq` na lista do `derive`'
+      clone:
+        text: '`Clone` na lista do `derive`'
+        feedback: Aqui, nada é duplicado. O que faz a última linha com os dois valores?
+      numbers:
+        text: Um número para cada variant
+        feedback: As variants não precisam de números. De que capacidade depende `==`?
+
+  choose-receiver:
+    prompt: Completa o method e a variável para que o programa mostre `3`.
+    hint: O method altera um field, e o cesto ainda é preciso depois.
+    explanation: '`&mut self` faz borrow do cesto para o alterar. Isso só é permitido se a variável for `mut`.'
+    blanks:
+      receiver:
+        label: Primeiro parâmetro de add
+      keyword:
+        label: Palavra antes de basket
+
+  after-the-field-moved:
+    prompt: Este programa não compila. Que linha causa o erro?
+    hint: Que linha precisa da encomenda completa?
+    explanation: Foi feito o move da morada para `label`, por isso `parcel` tem uma falha. Ainda podes ler o peso, mas não podes passar a encomenda inteira. É o erro **E0382**.
+    options:
+      take-address:
+        text: '`let label = parcel.address;`'
+        feedback: Retirar um field é permitido. O que significa isso para as linhas seguintes?
+      print-weight:
+        text: '`println!("{}", parcel.weight);`'
+        feedback: O peso é um número, e continua no seu lugar.
+      send-parcel:
+        text: '`send(parcel);`'
+
+  forgotten-variant:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara os arms com a lista de variants.
+    explanation: Nenhum arm trata de `Ticket::Child`, o que é o erro **E0004**. O compilador insiste, mesmo que este programa nunca crie um.
+    options:
+      prints-eighteen:
+        text: Mostra `18`
+        feedback: Esse arm daria 18. Mas o `match` está completo?
+      prints-eight:
+        text: Mostra `8`
+        feedback: Que arm serve para um grupo? E o `match` está completo?
+      does-not-compile:
+        text: Não compila
+
+  take-the-value-out:
+    prompt: Completa a linha para que um desconto em falta conte como 0.
+    hint: Precisas do número que está lá dentro, ou de um substituto.
+    explanation: '`unwrap_or(0)` dá-te o número dentro de um `Some`, e 0 se for `None`.'
+    blanks:
+      call:
+        label: Chamada de um method em discount
+
+  predict-the-whole:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Anota `place` depois de cada passo. Depois, descobre o que devolve `prize`.
+    explanation: A posição passa de 0 para 5, fica em 5, e volta para 3. Em 3, `prize` devolve `Some(50)`, por isso o bloco corre com `points` igual a 50.

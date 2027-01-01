@@ -1,0 +1,216 @@
+id: option
+title: Option
+summary: Work with a value that may be missing.
+minutes: 7
+concepts: [option, match]
+review: unreviewed
+
+steps:
+  - id: maybe-a-value
+    type: explanation
+    title: A value that may be missing
+    body: |
+      Sometimes there is no answer. A café may have a free table, or none. A number such as 0 or -1 could stand for "none", but somebody will forget that and count with it.
+
+      Rust has an enum for this, called **`Option`**. It has two variants:
+
+      - `Some(value)` holds a value
+      - `None` means that there is nothing
+
+      `Option<i32>` is the type "perhaps an `i32`". You use `Option` so often that you can write `Some` and `None` without `Option::` in front.
+    snippet:
+      code: |
+        fn free_table(guests: i32) -> Option<i32> {
+            if guests <= 4 { Some(7) } else { None }
+        }
+
+        fn main() {
+            match free_table(2) {
+                Some(table) => println!("table {table}"),
+                None => println!("please wait"),
+            }
+        }
+      expect: { output: table 7 }
+    variants:
+      experienced:
+        title: Option in place of null
+        body: |
+          `Option<T>` is an ordinary enum from the standard library: `enum Option<T> { None, Some(T) }`. `T` stands for any type. Safe Rust has no null, so a plain `i32` or `String` is always there.
+
+          It usually costs little. For types such as references and `Box`, `None` uses a bit pattern that can't otherwise occur, so the `Option` is as small as the value.
+    comparisons:
+      kotlin:
+        body: "'`Option<i32>` plays the role of `Int?`. But it is a type that wraps the value, so you write `Some(7)`, and a check such as `if (x != null)` doesn''t turn it into a plain number.'"
+        code: |
+          fun freeTable(guests: Int): Int? =
+              if (guests <= 4) 7 else null
+
+  - id: some-or-none
+    type: predict-output
+    concepts: [option, match]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn bus_after(hour: i32) -> Option<i32> {
+            if hour < 22 { Some(hour + 1) } else { None }
+        }
+
+        fn main() {
+            match bus_after(23) {
+                Some(next) => println!("{next}"),
+                None => println!("walk"),
+            }
+        }
+      expect: { output: walk }
+    hint: Work out first what the function returns for 23.
+    explanation: 23 isn't less than 22, so the function returns `None`, and the second arm runs.
+    explainedBy: maybe-a-value
+
+  - id: wrap-the-value
+    type: fill-code
+    concepts: [option]
+    difficulty: 1
+    prompt: Complete the function so that it returns the number of sugars if the tea is sweet.
+    snippet:
+      code: |
+        fn sugars(sweet: bool) -> Option<i32> {
+            if sweet { [[value]] } else { None }
+        }
+
+        fn main() {
+            println!("{}", sugars(true).is_some());
+            println!("{}", sugars(false).is_some());
+        }
+      expect: { output: "true\nfalse" }
+    blanks:
+      value:
+        label: The result for a sweet tea with 2 sugars
+        accept: ['Some(2)', 'Option::Some(2)']
+    hint: The function can't return a plain 2. Which variant holds a value?
+    explanation: "'`Some(2)` is an `Option<i32>` with a 2 inside. `is_some()` tells you whether there is a value.'"
+    explainedBy: maybe-a-value
+
+  - id: not-a-number
+    type: multiple-choice
+    concepts: [option]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let extra: Option<i32> = Some(2);
+            let total = 5 + extra;
+            println!("{total}");
+        }
+      expect: { error: E0277 }
+    options:
+      - id: prints-seven
+        text: It prints `7`
+        feedback: What if `extra` were `None`?
+      - id: prints-five
+        text: It prints `5`
+        feedback: Rust doesn't quietly leave something out of a sum.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the types on both sides of the `+`.
+    explanation: An `Option<i32>` isn't a number, because it may be empty. Adding it to one is error **E0277**. Take the value out first, and decide what happens without one.
+    explainedBy: maybe-a-value
+
+  - id: only-if-there
+    type: explanation
+    title: Only if there is one
+    body: |
+      Often you want to do something only if there is a value. A `match` works, but its `None` arm would be empty.
+
+      **`if let`** is shorter. `if let Some(table) = booking` means: if `booking` is a `Some`, call its value `table` and run the block. Otherwise, skip it. You can add an `else`, as with any `if`.
+
+      If you only need a replacement for a missing value, use `unwrap_or`. `extra.unwrap_or(0)` gives you the number inside, or 0 if there is none.
+    snippet:
+      code: |
+        fn main() {
+            let booking = Some(7);
+            if let Some(table) = booking {
+                println!("table {table}");
+            }
+
+            let extra: Option<i32> = None;
+            println!("{}", 5 + extra.unwrap_or(0));
+        }
+      expect: { output: "table 7\n5" }
+    variants:
+      experienced:
+        title: if let, let else and helpers
+        body: |
+          `if let` tests a single pattern, and works with any enum. It gives up the check that every case is covered. `let Some(x) = value else { return };` leaves early and keeps `x` in scope afterwards.
+
+          Methods often say it best: `unwrap_or`, `map`, `and_then`. `unwrap()` stops the program with a panic on `None`, so keep it for tests and for cases that can't happen.
+    comparisons:
+      kotlin:
+        body: "'`unwrap_or(0)` is like `?: 0`, and `if let` is like `?.let { }`. `unwrap()` is like `!!`.'"
+
+  - id: if-let-skips
+    type: predict-output
+    concepts: [option]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn show(note: Option<i32>) {
+            if let Some(number) = note {
+                println!("note {number}");
+            } else {
+                println!("no note");
+            }
+        }
+
+        fn main() {
+            show(None);
+            show(Some(3));
+        }
+      expect: { output: "no note\nnote 3" }
+    hint: For each call, ask whether there is a value inside.
+    explanation: The first call gets `None`, so the `else` block runs. The second gets `Some(3)`, and `number` is 3.
+    explainedBy: only-if-there
+
+  - id: write-if-let
+    type: fill-code
+    concepts: [option]
+    difficulty: 2
+    prompt: Complete the condition so that the block runs only if there is a seat, and can use its number.
+    snippet:
+      code: |
+        fn main() {
+            let booked = Some(12);
+            if let [[pattern]] = booked {
+                println!("seat {seat}");
+            }
+        }
+      expect: { output: seat 12 }
+    blanks:
+      pattern:
+        label: The case with its value
+        accept: ['Some(seat)', 'Option::Some(seat)']
+    hint: It looks like a case in a `match`. Which name does the block use?
+    explanation: "'`Some(seat)` fits only if there is a value, and gives it the name `seat`.'"
+    explainedBy: only-if-there
+
+  - id: replace-missing
+    type: multiple-choice
+    concepts: [option]
+    difficulty: 2
+    prompt: "'`tip` has the type `Option<i32>`. Which expression gives you its number, or 0 if there is none?'"
+    options:
+      - id: unwrap-or
+        text: "'`tip.unwrap_or(0)`'"
+      - id: plus-zero
+        text: "'`tip + 0`'"
+        feedback: Is `tip` a number that you can add to?
+      - id: some-zero
+        text: "'`Some(0)`'"
+        feedback: This doesn't look at `tip` at all.
+    answer: unwrap-or
+    hint: You need to take the value out, and name a replacement.
+    explanation: "'`unwrap_or(0)` always gives you a plain `i32`: the one inside, or the replacement.'"
+    explainedBy: only-if-there

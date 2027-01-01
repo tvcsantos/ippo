@@ -1,0 +1,13 @@
+id: own-types
+title: Your own types
+summary: Describe things in your own words, and let the compiler check the details.
+lessons:
+  - structs
+  - struct-ownership
+  - methods
+  - derive
+  - enums
+  - match
+  - enums-with-data
+  - option
+  - own-types-checkpoint

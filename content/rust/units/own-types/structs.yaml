@@ -1,0 +1,245 @@
+id: structs
+title: Structs
+summary: Group values that belong together, and give each one a name.
+minutes: 7
+concepts: [structs]
+review: unreviewed
+
+steps:
+  - id: values-that-belong-together
+    type: explanation
+    title: Values that belong together
+    body: |
+      A trip has a city and a number of days. You could keep them in two variables, but nothing would say that they belong together.
+
+      A **struct** groups them into a type of your own. You list its **fields**, each with a name and a type. Names of types start with a capital letter.
+
+      To create a value, write the struct's name and give every field a value. To read a field, write a dot and its name.
+
+      Inside `{}`, `println!` takes only plain names. So leave the braces empty, and put `trip.city` after a comma.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trip = Trip {
+                city: String::from("Kyoto"),
+                days: 3,
+            };
+            println!("{} days in {}", trip.days, trip.city);
+        }
+      expect: { output: 3 days in Kyoto }
+    variants:
+      experienced:
+        title: Structs with named fields
+        body: |
+          A `struct` is a product type with named fields. There is no constructor: a value is created with a struct literal that must set every field, in any order. No field has a default value.
+
+          Type names use `UpperCamelCase` and fields use `snake_case`. `println!` can capture plain names inside `{}`, but not expressions such as `trip.city`, so pass those as arguments.
+    comparisons:
+      kotlin:
+        body: This is closest to a `data class` without its extras. In Rust you always write the field names when you create a value, and you don't get printing, comparing or copying until you ask for them.
+        code: |
+          data class Trip(val city: String, val days: Int)
+
+          val trip = Trip("Kyoto", 3)
+          println("${trip.days} days in ${trip.city}")
+
+  - id: read-the-fields
+    type: predict-output
+    concepts: [structs]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Room {
+            width: i32,
+            length: i32,
+        }
+
+        fn main() {
+            let room = Room { length: 5, width: 3 };
+            println!("{} x {}", room.width, room.length);
+        }
+      expect: { output: 3 x 5 }
+    hint: Look at the names of the fields, not at their order.
+    explanation: Each value goes to the field with that name, so the order doesn't matter. The width is 3 and the length is 5.
+    explainedBy: values-that-belong-together
+
+  - id: define-a-struct
+    type: fill-code
+    concepts: [structs]
+    difficulty: 1
+    prompt: Complete the code so that `Tea` is a type with two fields.
+    snippet:
+      code: |
+        [[keyword]] Tea {
+            name: String,
+            minutes: i32,
+        }
+
+        fn main() {
+            let tea = Tea { name: String::from("green"), minutes: 2 };
+            println!("{}: {} minutes", tea.name, tea.minutes);
+        }
+      expect: { output: 'green: 2 minutes' }
+    blanks:
+      keyword:
+        label: Keyword before Tea
+        accept: [struct]
+    hint: It's short for "structure".
+    explanation: '`struct` creates a type. After that, you can create as many `Tea` values as you like.'
+    explainedBy: values-that-belong-together
+
+  - id: forgotten-field
+    type: multiple-choice
+    concepts: [structs]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trip = Trip { city: String::from("Nara") };
+            println!("{}", trip.city);
+        }
+      expect: { error: E0063 }
+    options:
+      - id: prints-city
+        text: It prints `Nara`
+        feedback: '`days` is never printed, but compare the two lists of fields.'
+      - id: days-is-zero
+        text: It prints `Nara`, and `days` is 0
+        feedback: Does Rust give an ordinary variable a starting value?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: How many fields does `Trip` have, and how many get a value?
+    explanation: Every field needs a value, or the program doesn't compile, with error **E0063**. So a `Trip` can never be half finished.
+    explainedBy: values-that-belong-together
+
+  - id: change-a-field
+    type: explanation
+    title: Changing a field
+    body: |
+      You can change a field with `=`, just like a variable. For that, the variable that holds the struct needs `mut`.
+
+      `mut` counts for the **whole** value. You can't mark a single field as one that may change.
+
+      Each value has its own fields. If you create two trips and change one of them, the other stays as it was.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let mut trip = Trip {
+                city: String::from("Nara"),
+                days: 1,
+            };
+            trip.days += 2;
+            println!("{} days in {}", trip.days, trip.city);
+        }
+      expect: { output: 3 days in Nara }
+    variants:
+      experienced:
+        title: Mutability belongs to the binding
+        body: |
+          Fields have no `mut` of their own. Whether you can assign to them depends on how you reach the struct: through a `mut` binding or a `&mut` reference.
+
+          If a variable has the same name as a field, you can write `Trip { city, days: 3 }` instead of `city: city`. This is called field init shorthand.
+    comparisons:
+      kotlin:
+        body: In Kotlin, each property is a `val` or a `var`, and a `val` variable can still hold an object whose `var` properties change. In Rust, the variable decides for all of the fields.
+
+  - id: change-without-mut
+    type: multiple-choice
+    concepts: [structs]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        struct Counter {
+            steps: i32,
+        }
+
+        fn main() {
+            let counter = Counter { steps: 0 };
+            counter.steps = 10;
+            println!("{}", counter.steps);
+        }
+      expect: { error: E0594 }
+    options:
+      - id: mut-field
+        text: 'Write `mut steps: i32` in the struct'
+        feedback: A field can't be marked like that. What holds the whole value?
+      - id: mut-variable
+        text: Write `let mut counter`
+      - id: second-let
+        text: Write `let counter.steps = 10;`
+        feedback: '`let` creates a variable, but `steps` is a field that already exists.'
+    answer: mut-variable
+    hint: Which word allows something to change, and where does it go?
+    explanation: '`mut` on the variable allows changes to every field of its value. Without it, this is error **E0594**.'
+    explainedBy: change-a-field
+
+  - id: two-values
+    type: predict-output
+    concepts: [structs]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Cup {
+            sugar: i32,
+        }
+
+        fn main() {
+            let mine = Cup { sugar: 1 };
+            let mut yours = Cup { sugar: mine.sugar };
+            yours.sugar += 2;
+            println!("{} {}", mine.sugar, yours.sugar);
+        }
+      expect: { output: 1 3 }
+    hint: Do the two cups share one number, or does each have its own?
+    explanation: '`yours` starts with a copy of the number 1, and then changes its own field to 3. `mine` is a separate value, so it keeps its 1.'
+    explainedBy: change-a-field
+
+  - id: short-form
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [structs]
+    difficulty: 2
+    prompt: Complete the function with the short form, so that the parameter `days` fills the field of the same name.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn day_trip(city: String, days: i32) -> Trip {
+            Trip { city, [[field]] }
+        }
+
+        fn main() {
+            let trip = day_trip(String::from("Uji"), 1);
+            println!("{} {}", trip.city, trip.days);
+        }
+      expect: { output: Uji 1 }
+    blanks:
+      field:
+        label: The days field
+        accept: [days, 'days: days']
+    hint: Look at how `city` is written.
+    explanation: 'When a variable and a field have the same name, writing it once is enough. `days: days` means the same.'
+    explainedBy: change-a-field
