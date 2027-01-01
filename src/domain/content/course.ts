@@ -2,6 +2,7 @@ import { baseLocale, type Locale } from './locales.ts';
 import {
   learningModes,
   type Course,
+  type CourseSummary,
   type Exercise,
   type LearningMode,
   type Lesson,
@@ -36,14 +37,13 @@ export function findExercise(course: Course, ref: string) {
 }
 
 /** Comparisons are between programming languages, so other courses skip them. */
-export function modesFor(course: Course): LearningMode[] {
+export function modesFor(course: Pick<Course, 'codeLanguage'>): LearningMode[] {
   return learningModes.filter(
     (mode) => mode !== 'transition' || course.codeLanguage !== undefined,
   );
 }
 
-/** Languages with at least one comparison in the course. */
-export function comparisonLanguages(course: Course): string[] {
+function comparisonLanguages(course: Course): string[] {
   const steps = allLessons(course).flatMap((lesson) => lesson.steps);
   return [
     ...new Set(steps.flatMap((step) => Object.keys(step.comparisons ?? {}))),
@@ -51,7 +51,7 @@ export function comparisonLanguages(course: Course): string[] {
 }
 
 /** The language of a course's own texts, such as its name and concepts. */
-export function courseLocale(course: Course): Locale {
+export function courseLocale(course: Pick<Course, 'locale'>): Locale {
   return course.locale ?? baseLocale;
 }
 
@@ -60,4 +60,20 @@ export function lessonLocale(course: Course, lessonId: string): Locale {
   return course.untranslated?.includes(lessonId)
     ? baseLocale
     : courseLocale(course);
+}
+
+/** Everything that learners can see before they start a course. */
+export function summariseCourse(course: Course): CourseSummary {
+  const { id, name, summary, codeLanguage, placement, locale } = course;
+  return {
+    id,
+    name,
+    summary,
+    codeLanguage,
+    placement,
+    locale,
+    lessonCount: allLessons(course).length,
+    untranslatedCount: course.untranslated?.length ?? 0,
+    comparisonLanguages: comparisonLanguages(course),
+  };
 }

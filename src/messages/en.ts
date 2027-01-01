@@ -38,6 +38,7 @@ export const en = {
     count === 1 ? '1 exercise' : `${count} exercises`,
   dailyGoalReached: 'Daily goal reached.',
   streak: (count: number) => `${count}-day streak`,
+  loading: 'Loading…',
   tryAgain: 'Try again',
   continue: 'Continue',
   cancel: 'Cancel',
@@ -55,6 +56,9 @@ export const en = {
     language: (name: string) =>
       `Ippo couldn’t load ${name}. Check your connection, then reload the page.`,
     reload: 'Reload',
+    /** Lessons are downloaded when a course starts. */
+    course: (name: string) =>
+      `${name} couldn’t be downloaded. It needs a connection the first time. Your progress is safe.`,
   },
 
   navigation: {

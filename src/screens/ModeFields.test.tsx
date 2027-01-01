@@ -1,12 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { course } from '../../tests/support/learner.ts';
+import { summariseCourse } from '../domain/content/course.ts';
 import { initialModeChoice, ModeFields } from './ModeFields.tsx';
 
 function modesOffered(codeLanguage: string | undefined) {
   render(
     <ModeFields
-      course={{ ...course, codeLanguage }}
+      course={{ ...summariseCourse(course), codeLanguage }}
       value={initialModeChoice}
       onChange={() => undefined}
     />,

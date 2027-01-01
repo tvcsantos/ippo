@@ -51,22 +51,23 @@ export async function requestPersistentStorage() {
 }
 
 /** The same name as in vite.config.ts. */
-const translationCache = 'ippo-translations';
+const courseCache = 'ippo-courses';
 
 /**
- * Keeps the learner's language for offline use, and no other.
+ * Keeps the files of the learner's courses for offline use, and no others.
  *
- * English comes with the app. The service worker can't do this alone, because
- * on a first visit it starts after the language has loaded.
+ * The service worker can't do this alone, because on a first visit it starts
+ * after the files have loaded.
  */
-export async function keepTranslation(files: string[]) {
+export async function keepCourses(files: string[]) {
   // Browsers leave out the cache without HTTPS.
   if (!import.meta.env.PROD || !('caches' in window)) return;
-  const cache = await caches.open(translationCache);
+  const cache = await caches.open(courseCache);
   await Promise.all(
     files.map(async (file) => {
-      if (!(await cache.match(file, { ignoreVary: true })))
+      if (!(await cache.match(file, { ignoreVary: true }))) {
         await cache.add(file);
+      }
     }),
   );
   for (const { url } of await cache.keys()) {

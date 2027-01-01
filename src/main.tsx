@@ -1,6 +1,8 @@
 import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { loadCourse } from './app/courses.ts';
+import { CoursesProvider } from './app/CoursesProvider.tsx';
 import { browserLocale, loadLanguage } from './app/language.ts';
 import { LanguageProvider } from './app/LanguageProvider.tsx';
 import { startOfflineSupport } from './app/offline.ts';
@@ -30,22 +32,30 @@ async function start(): Promise<ReactNode> {
     console.error(error);
   });
   if (!store) {
-    const { messages } = await loadMessages(browserLocale()).catch(() =>
+    const messages = await loadMessages(browserLocale()).catch(() =>
       loadMessages(baseLocale),
     );
     return <Problem problem="storage" messages={messages} />;
   }
-  const locale = store.getSnapshot().preferences.locale ?? browserLocale();
+  const { preferences } = store.getSnapshot();
+  const locale = preferences.locale ?? browserLocale();
   const language = await loadLanguage(locale).catch((error: unknown) => {
     console.warn(error);
     // Better than nothing. LanguageProvider tells the learner.
     return loadLanguage(baseLocale);
   });
+  // Saves a loading screen. CoursesProvider tries again if this fails.
+  const id = preferences.currentLanguage;
+  const course = id
+    ? await loadCourse(id, language.locale).catch(() => undefined)
+    : undefined;
   return (
     <StrictMode>
       <ProgressContext value={store}>
         <LanguageProvider initial={language}>
-          <App />
+          <CoursesProvider initial={course ? { [id]: course } : {}}>
+            <App />
+          </CoursesProvider>
         </LanguageProvider>
       </ProgressContext>
     </StrictMode>

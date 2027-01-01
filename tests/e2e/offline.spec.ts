@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join } from 'node:path';
@@ -8,6 +8,7 @@ import {
   expectHeading,
   fill,
   finishRefresher,
+  keptCourses,
   press,
   startCourse,
   visit,
@@ -19,11 +20,11 @@ const serviceWorkerReady = (page: Page) =>
   });
 
 test('works offline after one visit', async ({ page, context }) => {
-  await page.goto('./');
+  await startCourse(page, 'Refresher');
   await serviceWorkerReady(page);
+  await expect.poll(() => keptCourses(page)).toHaveLength(2);
   await context.setOffline(true);
   await page.reload();
-  await startCourse(page, 'Refresher');
   await press(page, 'Start lesson');
   await finishRefresher(page);
   await page.reload();
@@ -32,6 +33,44 @@ test('works offline after one visit', async ({ page, context }) => {
     document.fonts.check('700 16px "Zen Maru Gothic"'),
   );
   expect(loaded).toBe(true);
+});
+
+async function startAnother(page: Page, course: string) {
+  await page.getByRole('link', { name: 'Courses' }).click();
+  await page
+    .getByRole('heading', { name: course })
+    .locator('..')
+    .getByRole('button')
+    .click();
+  await page.getByRole('radio', { name: 'From scratch' }).check();
+  await press(page, 'Start learning');
+}
+
+test('downloads only the courses that were started', async ({
+  page,
+  context,
+}) => {
+  await startCourse(page, 'From scratch', courseUrl, 'AI basics');
+  await serviceWorkerReady(page);
+  await expect.poll(() => keptCourses(page)).toEqual(['ai-assets', 'ai-en']);
+  await page.reload();
+  await expectHeading(page, 'AI basics');
+
+  // The catalogue works offline, but a new course needs a connection.
+  await context.setOffline(true);
+  await page.reload();
+  await startAnother(page, 'Electricity basics');
+  await expect(
+    page.getByText('Electricity basics couldn’t be downloaded'),
+  ).toBeVisible();
+  await context.setOffline(false);
+  await press(page, 'Reload');
+  await expect(
+    page.getByRole('button', { name: 'Start lesson' }),
+  ).toBeVisible();
+  await expect
+    .poll(() => keptCourses(page))
+    .toEqual(['ai-assets', 'ai-en', 'electricity-assets', 'electricity-en']);
 });
 
 test('the developer guide opens next to the app', async ({ page }) => {
@@ -81,10 +120,39 @@ test.describe('updates', () => {
   let server: Server;
   let url: string;
   let version: number;
+  /** Files that get a new name in the next version. */
+  let scripts: string[];
+
+  const renamed = (name: string) =>
+    version > 1 ? name.replace(/.{8}\.js$/, `version${version}.js`) : name;
+  /** Gives every script a new address, as a release with changes does. */
+  const release = (text: string) =>
+    version > 1
+      ? scripts
+          .reduce((all, name) => all.replaceAll(name, renamed(name)), text)
+          .replaceAll('revision:"', `revision:"${version}`)
+      : text;
+  const releaseNext = async (page: Page) => {
+    version += 1;
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.update();
+    });
+    await expect.poll(() => isWaiting(page)).toBe(true);
+  };
+  const isWaiting = (page: Page) =>
+    page.evaluate(async () =>
+      Boolean((await navigator.serviceWorker.ready).waiting),
+    );
+  const runs = (page: Page, text: string) =>
+    expect(page.locator(`script[src*="${text}"]`)).toBeAttached();
 
   // Serves the build, and can pretend that a new version was released.
   test.beforeEach(async () => {
     version = 1;
+    scripts = (await readdir('dist-first-lesson/assets')).filter((name) =>
+      name.endsWith('.js'),
+    );
     const base = process.env.BASE_PATH ?? '/';
     const types: Record<string, string> = {
       '.html': 'text/html',
@@ -93,13 +161,17 @@ test.describe('updates', () => {
       '.svg': 'image/svg+xml',
     };
     server = createServer((request, response) => {
-      const path = (request.url ?? '').slice(base.length) || 'index.html';
+      const wanted = (request.url ?? '').slice(base.length) || 'index.html';
+      const original = scripts.find((name) => wanted.endsWith(renamed(name)));
+      const path = original ? join('assets', original) : wanted;
       readFile(join('dist-first-lesson', path)).then(
         (body) => {
           const type = types[extname(path)] ?? 'application/octet-stream';
           response.writeHead(200, { 'content-type': type });
           response.end(
-            path === 'sw.js' ? `${body.toString()}\n// ${version}` : body,
+            ['.html', '.js'].includes(extname(path))
+              ? release(body.toString())
+              : body,
           );
         },
         () => response.writeHead(404).end(),
@@ -123,16 +195,7 @@ test.describe('updates', () => {
     await page.evaluate(() => {
       document.documentElement.dataset.mark = 'same page';
     });
-    version = 2;
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready;
-      await registration.update();
-    });
-    const waiting = () =>
-      page.evaluate(async () =>
-        Boolean((await navigator.serviceWorker.ready).waiting),
-      );
-    await expect.poll(waiting).toBe(true);
+    await releaseNext(page);
 
     await fill(page, 'Output', 'small steps');
     await press(page, 'Continue');
@@ -142,11 +205,30 @@ test.describe('updates', () => {
 
     await press(page, 'Leave');
     await expect(marked).not.toBeAttached();
-    await expect.poll(waiting).toBe(false);
+    await expect.poll(() => isWaiting(page)).toBe(false);
     await press(page, 'Continue lesson');
     await expectHeading(page, 'What happens when you try to build');
     await press(page, 'Leave');
     await visit(page, 'Path');
     await expect(page.getByText('In progress')).toBeVisible();
+  });
+
+  test('replace the files of a started course', async ({ page }) => {
+    await startCourse(page, 'Refresher', url);
+    await serviceWorkerReady(page);
+    await expect.poll(() => keptCourses(page)).toHaveLength(2);
+    await page.reload();
+    await releaseNext(page);
+
+    await visit(page, 'Path');
+    await runs(page, 'version2');
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const cache = await caches.open('ippo-courses');
+          return (await cache.keys()).map(({ url }) => url.slice(-11));
+        }),
+      )
+      .toEqual(['version2.js', 'version2.js']);
   });
 });

@@ -25,7 +25,7 @@ The learner's actual answer isn't saved, only whether it was right.
 `src/domain/progress/events.ts` defines the exact format.
 
 ::: tip A course is called `language` in saved data
-In events and settings, `language` holds a course's ID, even for a course such as `electricity`. The name is older than courses on other subjects, and changing it would break existing progress and backups. `familiarLanguage` is a real programming language, the one that comparisons use.
+In events and settings, `language` holds a course's ID, even for a course such as `electricity`. The name is older than courses on other subjects. `familiarLanguage` is a real programming language, the one that comparisons use.
 :::
 
 ## Calculated state
@@ -49,9 +49,9 @@ This has three benefits:
 - **Devices can be combined.** Joining two histories means joining two lists.
 - **Modes can change freely.** Mastery belongs to a course and concept, not to a mode.
 
-## Permanent IDs
+## IDs
 
-Events refer to exercises as `lesson-id/step-id`, and to concepts by ID. That's why a published ID must never change. If an exercise is removed, its past answers still count, because each one also stores its concepts.
+Events refer to exercises as `lesson-id/step-id`, and to concepts by ID. If an ID changes, learners start that part again, which is fine until version 1.0. If an exercise is removed, its past answers still count, because each one also stores its concepts.
 
 ## Settings
 
@@ -86,8 +86,4 @@ Ippo suggests a backup after 5 sessions that aren't in one yet, and at most once
 
 ## Changing the format
 
-People have saved events and backup files in the current format, so:
-
-- Add new fields as optional, or give them a default.
-- Don't rename or remove a field, or change what it means.
-- If you really need a different format, raise `version` in `backup.ts` and convert older files when they're read.
+Until version 1.0, a release can change the format without supporting data in the older one. Say so in the commit message, because learners can lose progress. Raise `version` in `backup.ts` if older backup files no longer work.

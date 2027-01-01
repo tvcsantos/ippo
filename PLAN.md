@@ -98,7 +98,7 @@ Progress is stored as an **append-only list of events**, such as "exercise answe
 
 Preferences are stored separately, and the most recent change wins on import. Export files carry a format version and are fully validated before anything is written.
 
-Content IDs are permanent. If an exercise is removed, its old events still count towards its concepts, because each event records the concept IDs.
+Content IDs can change until version 1.0, and learners then start that part again. If an exercise is removed, its old events still count towards its concepts, because each event records the concept IDs.
 
 Browsers may delete stored data. Ippo will request persistent storage, encourage installing, and occasionally suggest a backup.
 

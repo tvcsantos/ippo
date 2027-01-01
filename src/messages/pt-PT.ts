@@ -11,9 +11,6 @@ const transition = {
   description: 'Quero compará-la com uma linguagem que já conheço.',
 };
 
-/** Lets the app keep its own address for offline use. */
-export const url = import.meta.url;
-
 /** European Portuguese. It addresses the learner as "tu". */
 export const messages: Messages = {
   date: (date) =>
@@ -27,6 +24,7 @@ export const messages: Messages = {
   exercises,
   dailyGoalReached: 'Objetivo diário atingido.',
   streak: (count) => `${days(count)} ${count === 1 ? 'seguido' : 'seguidos'}`,
+  loading: 'A carregar…',
   tryAgain: 'Tentar de novo',
   continue: 'Continuar',
   cancel: 'Cancelar',
@@ -43,6 +41,8 @@ export const messages: Messages = {
     language: (name) =>
       `O Ippo não conseguiu carregar este idioma: ${name}. Verifica a ligação à Internet e recarrega a página.`,
     reload: 'Recarregar',
+    course: (name) =>
+      `Não foi possível transferir o curso ${name}. Da primeira vez, é precisa uma ligação à Internet. O teu progresso está guardado.`,
   },
 
   navigation: {

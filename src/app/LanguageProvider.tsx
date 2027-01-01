@@ -8,7 +8,6 @@ import {
   loadLanguage,
   type Language,
 } from './language.ts';
-import { keepTranslation } from './offline.ts';
 import { useProgress } from './progressContext.ts';
 
 interface LanguageProviderProps {
@@ -44,9 +43,6 @@ export function LanguageProvider({ initial, children }: LanguageProviderProps) {
   useEffect(() => {
     document.documentElement.lang = language.locale;
   }, [language]);
-  useEffect(() => {
-    if (!waiting) keepTranslation(language.files).catch(console.warn);
-  }, [waiting, language]);
 
   const { errors } = language.messages;
   return (

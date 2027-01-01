@@ -1,7 +1,7 @@
-import { useCourses, useLanguage } from '../app/language.ts';
+import { useCatalogue, useLanguage } from '../app/language.ts';
 import { useProgress, useProgressStore } from '../app/progressContext.ts';
 import { openHome, openRoute } from '../app/useHashRoute.ts';
-import { allLessons, courseLocale } from '../domain/content/course.ts';
+import { courseLocale } from '../domain/content/course.ts';
 import { Button } from '../ui/Button.tsx';
 import { Card } from '../ui/Card.tsx';
 import { ContentText } from '../ui/ContentText.tsx';
@@ -15,15 +15,14 @@ import { untranslatedNote } from './untranslated.ts';
 export function CoursesScreen() {
   const store = useProgressStore();
   const { preferences } = useProgress();
-  const { courses } = useCourses();
+  const { catalogue } = useCatalogue();
   const { locale, messages } = useLanguage();
   const { courses: texts } = messages;
   return (
     <Page>
       <div className={styles.list}>
         <StepHeading>{messages.titles.courses}</StepHeading>
-        {courses.map((course) => {
-          const lessons = allLessons(course).length;
+        {catalogue.map((course) => {
           const untranslated = untranslatedNote(course, locale, messages);
           const settings = preferences.languages[course.id];
           const current = course.id === preferences.currentLanguage;
@@ -36,7 +35,7 @@ export function CoursesScreen() {
                 </ContentText>
               </p>
               <p className={styles.soft}>
-                {texts.lessons(lessons)}
+                {texts.lessons(course.lessonCount)}
                 {current && ` · ${texts.current}`}
               </p>
               {untranslated && <p className={styles.soft}>{untranslated}</p>}

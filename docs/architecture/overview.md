@@ -1,6 +1,6 @@
 # Architecture
 
-Ippo is one web app made of static files. There is no server: lessons are part of the app, and progress stays in the browser.
+Ippo is one web app made of static files. There is no server: lessons are files next to the app, and progress stays in the browser.
 
 ## The main idea
 
@@ -41,7 +41,7 @@ That makes every rule testable without a browser, including what happens after 3
 3. `tools/content/highlight.ts` colours the code. The phone doesn't have to do this, and downloads no highlighter.
 4. `tools/content/images.ts` checks the drawings. They become part of the page, so it allows only shapes, text and the app's own colours.
 5. `tools/content/loadTranslations.ts` puts the words of each [translation](../content/translate) into a copy of the course. Lessons without one stay in English.
-6. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`. Each course has one file per language, and one for its code and drawings, so nobody downloads a language they don't read.
+6. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`. A small catalogue describes every course. Each course then has one file per language, and one for its code and drawings, so nobody downloads a course they don't take or a language they don't read.
 7. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
 
 ## A session
@@ -52,9 +52,13 @@ The session itself isn't saved separately. After a restart, Ippo works out the n
 
 ## Languages
 
-`src/app/language.ts` loads the texts of the app and of every course in one language, before the first screen appears. Components get them from `useMessages` and `useCourses`. When the learner chooses another language, `LanguageProvider` loads it and then switches, and keeps the old one if that fails.
+`src/app/language.ts` loads the texts of the app and the catalogue in one language, before the first screen appears. Components get them from `useMessages` and `useCatalogue`. When the learner chooses another language, `LanguageProvider` loads it and then switches, and keeps the old one if that fails.
 
 Rules in `src/domain` return what happened, such as how many pairs are right, and never a sentence. `src/messages` puts it into words.
+
+## Loading courses
+
+The catalogue is enough to choose a course and change its settings. `CoursesProvider` downloads the lessons of every course that the learner has started, and components get them from `useCourses`. Until a course is there, `CoursePending` takes its place.
 
 ## Addresses
 
@@ -62,8 +66,8 @@ Addresses start with `#`, such as `#/path`. A static host always serves the same
 
 ## Offline use
 
-In the production build, a service worker downloads the whole app on the first visit. `src/app/offline.ts` decides when to switch to a new version: when the learner moves between screens outside a session. An update never interrupts a lesson.
+In the production build, a service worker downloads the app on the first visit, with the catalogue and the texts of the app in every language. `src/app/offline.ts` decides when to switch to a new version: when the learner moves between screens outside a session. An update never interrupts a lesson.
 
-English is part of that download, because it stands in for anything that isn't translated. Of the other languages, the app keeps only the one in use, in a separate cache.
+The app keeps the courses that the learner has started in a separate cache, in the language they use. After an update, it downloads them again, and removes the files of the old version.
 
 This guide is published next to the app, under `docs/`. The service worker leaves those addresses alone, as set in `vite.config.ts`.

@@ -16,8 +16,8 @@ You need the project running on your computer. See the setup in the [README](htt
 
 A course can also have [translations](./translate), in a folder of their own. You only need to write in English.
 
-::: warning IDs are permanent
-Learners' saved progress refers to the `id` of lessons, steps and concepts. Never change one once it's published.
+::: tip IDs can change until version 1.0
+Learners' saved progress refers to the `id` of lessons, steps and concepts. If you change one, learners start that part again. Change it everywhere it's used, including translations. `npm run check:content` finds what you missed.
 :::
 
 ## Add a lesson
@@ -196,7 +196,7 @@ Learners can choose any language in the list. With one that has no comparisons, 
 
 A course can be about any subject. This is the one kind of content that also needs small changes to the project. Please [suggest it](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) first, because a course is a lot of work and needs reviewers.
 
-1. **Create the folder**, such as `content/go`, with `course.yaml`, `concepts.yaml` and at least one unit. Its `id` is permanent, like every other.
+1. **Create the folder**, such as `content/go`, with `course.yaml`, `concepts.yaml` and at least one unit.
 
    ```yaml
    formatVersion: 1

@@ -9,7 +9,7 @@ import type { Locale } from './locales.ts';
 
 const idPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** Permanent identifier. Saved progress refers to it, so never rename one. */
+/** Saved progress refers to these, so renaming one starts that part again. */
 export const idSchema = z
   .string()
   .regex(idPattern, 'Use lowercase words separated by hyphens');
@@ -415,6 +415,18 @@ export interface Unit {
   title: string;
   summary: string;
   lessons: Lesson[];
+}
+
+/** What the app knows about a course before downloading its lessons. */
+export interface CourseSummary extends Pick<
+  Course,
+  'id' | 'name' | 'summary' | 'codeLanguage' | 'placement' | 'locale'
+> {
+  lessonCount: number;
+  /** Lessons that aren't in the language of the course. */
+  untranslatedCount: number;
+  /** Languages with at least one comparison in the course. */
+  comparisonLanguages: string[];
 }
 
 export interface Course {

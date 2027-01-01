@@ -1,6 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { courseUrl } from '../../playwright.config.ts';
-import { expectHeading, press, startCourse, visit } from '../support/app.ts';
+import {
+  expectHeading,
+  keptCourses,
+  press,
+  startCourse,
+  visit,
+} from '../support/app.ts';
 
 const html = (page: Page) => page.locator('html');
 const language = (page: Page, label: string) =>
@@ -49,18 +55,12 @@ test.describe('with a browser in Portuguese', () => {
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
     });
-    // Ippo keeps the language right after showing it.
+    await startInPortuguese(page, 'Noções básicas de IA');
     await expect
-      .poll(() =>
-        page.evaluate(async () => {
-          const cache = await caches.open('ippo-translations');
-          return (await cache.keys()).length;
-        }),
-      )
-      .toBe(2);
+      .poll(() => keptCourses(page))
+      .toEqual(['ai-assets', 'ai-pt-PT']);
     await context.setOffline(true);
     await page.reload();
-    await startInPortuguese(page, 'Noções básicas de IA');
     await press(page, 'Começar lição');
     await expectHeading(page, 'Duas formas de ensinar um computador');
   });
@@ -91,7 +91,7 @@ test('the language can change in the middle of a course', async ({ page }) => {
 test('a language that cannot load leaves the app usable', async ({ page }) => {
   await startCourse(page, 'From scratch', courseUrl, 'AI basics');
   await visit(page, 'Settings');
-  await page.route('**/translation-*', (route) => route.abort());
+  await page.route('**/pt-PT-*', (route) => route.abort());
   await language(page, 'Language').selectOption('Português (Portugal)');
   await expect(
     page.getByText('couldn’t load Português (Portugal)'),

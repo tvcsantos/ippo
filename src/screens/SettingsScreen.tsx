@@ -4,7 +4,7 @@ import { useInstallOption } from '../app/install.ts';
 import { repositoryUrl } from '../app/links.ts';
 import { useProgress, useProgressStore } from '../app/progressContext.ts';
 import { formatDate } from '../app/today.ts';
-import type { Course } from '../domain/content/schema.ts';
+import type { CourseSummary } from '../domain/content/schema.ts';
 import type { LearnerContext } from '../domain/learning/resolve.ts';
 import { dailyGoals } from '../domain/progress/events.ts';
 import { Button } from '../ui/Button.tsx';
@@ -24,7 +24,7 @@ import { InstallInstructions } from './settings/InstallInstructions.tsx';
 import styles from './SettingsScreen.module.css';
 
 interface SettingsScreenProps {
-  course: Course;
+  course: CourseSummary;
   settings: LearnerContext;
 }
 

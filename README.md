@@ -39,7 +39,7 @@ Ippo turns that mountain into steps you can take over a coffee. You learn one id
 - **Fit learning into a spare moment.** Most lessons and reviews take under 10 minutes. Stop halfway through one when your train arrives, and pick it up at the same step later.
 - **Skip what you already know.** Answer a few questions first, and Ippo suggests where to start. If you know Kotlin, you can also see how Rust compares.
 - **Learn from a wrong answer.** Mix up two names in a program and Ippo tells you where to look. You never run out of tries, and you can practise your mistakes later.
-- **Keep going without a connection.** After your first visit, your lessons also work on a plane or in a tunnel.
+- **Keep going without a connection.** Once you've started a course, its lessons also work on a plane or in a tunnel.
 - **Keep your learning to yourself.** There's nothing to pay, no account to create, and no ads or tracking. Your progress stays on your device.
 
 ## Quick start

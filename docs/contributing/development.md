@@ -71,9 +71,7 @@ This still builds the app and the developer guide first. The tests use ports 417
 
 ### Download size
 
-The whole app is downloaded on the first visit, so that it works offline. `tests/e2e/downloadSize.spec.ts` fails if that takes 350 kB or more after compression, not counting the developer guide. Lessons and drawings are part of the app, so new content counts too.
-
-A [translation](../content/translate) is downloaded only by learners who use it, and can add up to 150 kB.
+Learners download the app on the first visit, and each course when they start it. `tests/e2e/downloadSize.spec.ts` fails if the app and any one course together take 350 kB or more after compression, not counting the developer guide. Every language of a course counts separately. The test prints the size of each course.
 
 ## Try the production build
 

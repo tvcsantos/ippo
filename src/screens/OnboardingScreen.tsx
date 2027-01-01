@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCourses, useLanguage } from '../app/language.ts';
+import { useCatalogue, useLanguage } from '../app/language.ts';
 import { courseLocale } from '../domain/content/course.ts';
 import { ChoiceGroup } from '../ui/ChoiceGroup.tsx';
 import { ContentText } from '../ui/ContentText.tsx';
@@ -12,11 +12,11 @@ import { untranslatedNote } from './untranslated.ts';
 import { ImportBackup } from './settings/ImportBackup.tsx';
 
 export function OnboardingScreen() {
-  const { courses, findCourse } = useCourses();
+  const { catalogue, findSummary } = useCatalogue();
   const { locale, messages } = useLanguage();
   const { onboarding } = messages;
-  const [courseId, setCourseId] = useState(courses[0]?.id ?? '');
-  const course = findCourse(courseId);
+  const [courseId, setCourseId] = useState(catalogue[0]?.id ?? '');
+  const course = findSummary(courseId);
   if (!course) return null;
 
   return (
@@ -26,21 +26,21 @@ export function OnboardingScreen() {
         <h1>Ippo</h1>
         <p>
           {onboarding.introduction(
-            courses.length === 1 ? course.name : undefined,
+            catalogue.length === 1 ? course.name : undefined,
           )}
         </p>
       </header>
       <div className={styles.course}>
         <LanguageField />
       </div>
-      {courses.length > 1 && (
+      {catalogue.length > 1 && (
         <div className={styles.course}>
           <ChoiceGroup
             legend={onboarding.course}
             name="course"
             value={courseId}
             onChange={setCourseId}
-            options={courses.map((option) => ({
+            options={catalogue.map((option) => ({
               id: option.id,
               label: option.name,
               description: (

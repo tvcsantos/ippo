@@ -10,7 +10,7 @@ Ippo is in early development. This is what to expect for now.
 - **Courses that aren't about programming have fewer kinds of exercise.** They can't have code, and three of the nine exercise types need it.
 - **Images are drawings only.** Lessons can have SVG drawings, but no photos. Only the electricity and electronics courses have some so far.
 - **Only part of Ippo is translated.** The app and the AI basics course are also in European Portuguese, drafted by an AI model and not yet reviewed by a fluent speaker. Other lessons, and the words in drawings, appear in English.
-- **A translation needs a connection once after an update.** Until then, Ippo may show English when you're offline.
+- **Starting a course needs a connection,** and so does changing the language of its lessons. After that, they work offline, until an update of Ippo needs a connection once to download them again.
 - **Not tried yet:** listening with a screen reader. The automated accessibility tests pass.
 
 If something else gets in your way, [report it](https://github.com/tvcsantos/ippo/issues/new?template=bug.yml).

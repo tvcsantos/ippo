@@ -6,7 +6,7 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 
 ## Common values
 
-- **ID:** lowercase words joined by hyphens, such as `use-after-move`. Permanent once published.
+- **ID:** lowercase words joined by hyphens, such as `use-after-move`.
 - **Text:** can't be empty. `` `code` `` and `**bold**` work. In longer texts, such as `body` and `explanation`, an empty line starts a new paragraph, and lines that start with `- ` make a list.
 - **Mode:** `scratch`, `experienced`, `transition` or `refresher`.
 
@@ -17,7 +17,7 @@ Unknown fields are errors, so a typing mistake can't go unnoticed.
 | Field           | Required | Meaning                                                     |
 | --------------- | -------- | ----------------------------------------------------------- |
 | `formatVersion` | Yes      | Always `1`                                                  |
-| `id`            | Yes      | Permanent, and different from every other course            |
+| `id`            | Yes      | Different from every other course                           |
 | `name`          | Yes      | Shown to learners                                           |
 | `summary`       | Yes      | One sentence for the catalogue                              |
 | `codeLanguage`  | No       | The language of the code, such as `rust`, by its Shiki name |

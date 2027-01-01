@@ -3,7 +3,7 @@ import { useProgress, useProgressStore } from '../app/progressContext.ts';
 import { useMessages } from '../app/language.ts';
 import { startSession } from '../app/sessions.ts';
 import { openHome } from '../app/useHashRoute.ts';
-import type { Course, LearningMode } from '../domain/content/schema.ts';
+import type { CourseSummary, LearningMode } from '../domain/content/schema.ts';
 import { Button } from '../ui/Button.tsx';
 import styles from './EnrolForm.module.css';
 import { GoalField, type Goal } from './GoalField.tsx';
@@ -14,7 +14,7 @@ import {
 } from './ModeFields.tsx';
 
 interface EnrolFormProps {
-  course: Course;
+  course: CourseSummary;
   /** Asks for a daily goal and offers to skip, for a first visit. */
   firstVisit?: boolean;
 }

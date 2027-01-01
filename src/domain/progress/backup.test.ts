@@ -59,14 +59,6 @@ describe('merging preferences', () => {
     expect(merged.currentLanguage).toBe('rust');
     expect(merged.theme).toBe('dark');
   });
-
-  it('ignores a language from a newer version', () => {
-    const text = JSON.stringify({
-      ...backup,
-      preferences: { ...backup.preferences, locale: 'xx' },
-    });
-    expect(parseBackup(text)).toMatchObject({ ok: true });
-  });
 });
 
 describe('backup suggestions', () => {

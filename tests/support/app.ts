@@ -15,6 +15,15 @@ export const visit = (page: Page, name: string) =>
     .getByRole('link', { name })
     .click();
 
+/** The course files that are kept for offline use, without their hashes. */
+export const keptCourses = (page: Page) =>
+  page.evaluate(async () => {
+    const cache = await caches.open('ippo-courses');
+    return (await cache.keys())
+      .map(({ url }) => url.replace(/^.*\/course-|-.{8}\.js$/g, ''))
+      .sort();
+  });
+
 export async function choose(
   page: Page,
   name: string,

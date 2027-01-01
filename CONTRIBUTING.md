@@ -93,7 +93,7 @@ A lesson changes to `review: reviewed` when someone who knows the subject, and d
 You can correct text without installing anything:
 
 1. Open the file on GitHub and choose the pencil, **Edit this file**. GitHub makes your own copy of the project if needed.
-2. Make the change. Don't change any `id`, because learners' saved progress depends on it.
+2. Make the change. Leave every `id` as it is, because other files can refer to it.
 3. Choose **Commit changes**, then **Propose changes**, and create the pull request.
 
 The checks run on GitHub. If one fails, open it to see what's wrong, or ask for help in the pull request.

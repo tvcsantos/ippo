@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
+import type { CourseAssets } from 'virtual:content';
 import { useLanguage } from '../app/language.ts';
 import { reportProblemUrl } from '../app/links.ts';
 import { useProgressStore } from '../app/progressContext.ts';
@@ -25,14 +26,17 @@ interface SessionScreenProps {
   session: Session;
 }
 
-export function SessionScreen({ course, session }: SessionScreenProps) {
-  const assets = useLanguage().assets[course.id];
+export function SessionScreen({
+  course,
+  assets,
+  session,
+}: SessionScreenProps & { assets: CourseAssets }) {
   return (
-    <ImagesContext value={assets?.images ?? {}}>
+    <ImagesContext value={assets.images}>
       <HighlightsContext
         value={{
           language: course.codeLanguage ?? '',
-          code: assets?.highlights ?? {},
+          code: assets.highlights,
         }}
       >
         {session.completed && session.start.content.kind === 'placement' ? (
