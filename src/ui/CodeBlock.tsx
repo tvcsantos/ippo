@@ -44,7 +44,7 @@ export function CodeLines({ code, language, renderBlank }: CodeLinesProps) {
             'blank' in token ? (
               <Fragment key={index}>{renderBlank?.(token.blank)}</Fragment>
             ) : (
-              <span key={index} style={{ color: token.color }}>
+              <span key={index} style={{ color: `var(--code-${token.color})` }}>
                 {token.text}
               </span>
             ),

@@ -1,8 +1,12 @@
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
-import type {
-  CodeLine,
-  CodeToken,
-  Highlights,
+import {
+  highlightKey,
+  isColor,
+  packLines,
+  type CodeLine,
+  type CodeToken,
+  type Color,
+  type Highlights,
 } from '../../src/domain/content/highlight.ts';
 import type {
   Course,
@@ -17,6 +21,13 @@ import {
 
 /** Colours come from CSS variables, so one result suits every theme. */
 const theme = createCssVariablesTheme({ variablePrefix: '--code-' });
+
+/** The name of a colour in the theme, without the CSS around it. */
+function colorName(css = 'var(--code-foreground)'): Color {
+  const name = css.replace(/^var\(--code-(.+)\)$/, '$1');
+  if (!isColor(name)) throw new Error(`Unknown colour in code: ${css}`);
+  return name;
+}
 
 /** Highlights every piece of code in a course ahead of time. */
 export async function highlightCourse(course: Course): Promise<Highlights> {
@@ -35,6 +46,16 @@ export async function highlightCourse(course: Course): Promise<Highlights> {
     langs: [...languages],
   });
   const highlights: Highlights = {};
+  const codeByKey = new Map<string, string>();
+
+  function store(lang: string, code: string, lines: CodeLine[]) {
+    const key = highlightKey(code);
+    if ((codeByKey.get(key) ?? code) !== code) {
+      throw new Error(`Two pieces of code have the same key: ${key}`);
+    }
+    codeByKey.set(key, code);
+    (highlights[lang] ??= {})[key] = packLines(lines);
+  }
 
   const tokenise = (lang: string, code: string) =>
     highlighter.codeToTokens(code, {
@@ -45,11 +66,12 @@ export async function highlightCourse(course: Course): Promise<Highlights> {
   function add(lang: string, code: string, blanks: FillCode['blanks'] = {}) {
     const { filled, ranges } = fillBlanks(code, blanks);
     const tokens = tokenise(lang, filled);
-    (highlights[lang] ??= {})[code] = tokens.map((line) =>
-      line.flatMap((token) =>
-        insertBlanks(token.content, token.offset, token.color, ranges),
+    const lines = tokens.map((line) =>
+      line.flatMap(({ content, offset, color }) =>
+        insertBlanks(content, offset, colorName(color), ranges),
       ),
     );
+    store(lang, code, lines);
   }
 
   /** Highlights blocks within the whole program, then stores each part. */
@@ -60,14 +82,19 @@ export async function highlightCourse(course: Course): Promise<Highlights> {
       lang,
       assembleCode(exercise, acceptedOrders(exercise)[0] ?? []),
     ).map((line) =>
-      line.map(({ content, color }): CodeToken => ({ text: content, color })),
+      line.map(({ content, color }): CodeToken => ({
+        text: content,
+        color: colorName(color),
+      })),
     );
-    const store = (highlights[lang] ??= {});
     const take = (code: string, indent = 0) => {
       if (code === '') return;
-      store[code] = lines
-        .splice(0, code.split('\n').length)
-        .map((line) => dropStart(line, indent));
+      const own = lines.splice(0, code.split('\n').length);
+      store(
+        lang,
+        code,
+        own.map((line) => dropStart(line, indent)),
+      );
     };
     take(parts.before);
     for (const { code } of exercise.blocks) take(code, parts.indent.length);
@@ -138,7 +165,7 @@ function fillBlanks(code: string, blanks: FillCode['blanks']) {
 function insertBlanks(
   text: string,
   offset: number,
-  color: string | undefined,
+  color: Color,
   ranges: BlankRange[],
 ): CodeLine {
   const result: CodeToken[] = [];

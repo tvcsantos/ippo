@@ -1,5 +1,10 @@
-import { createContext, useContext } from 'react';
-import type { CodeLine, Highlights } from '../domain/content/highlight.ts';
+import { createContext, useContext, useMemo } from 'react';
+import {
+  highlightKey,
+  unpackLines,
+  type CodeLine,
+  type Highlights,
+} from '../domain/content/highlight.ts';
 
 export const HighlightsContext = createContext<{
   language: string;
@@ -9,8 +14,9 @@ export const HighlightsContext = createContext<{
 /** Highlighted lines, or plain ones if the code was not prepared. */
 export function useHighlighted(code: string, language?: string): CodeLine[] {
   const context = useContext(HighlightsContext);
-  return (
-    context.code[language ?? context.language]?.[code] ??
-    code.split('\n').map((text) => [{ text }])
+  const colors = context.code[language ?? context.language];
+  return useMemo(
+    () => unpackLines(code, colors?.[highlightKey(code)]),
+    [code, colors],
   );
 }

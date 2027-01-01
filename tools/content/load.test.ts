@@ -3,6 +3,10 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  highlightKey,
+  unpackLines,
+} from '../../src/domain/content/highlight.ts';
 import type { Course } from '../../src/domain/content/schema.ts';
 import { highlightCourse } from './highlight.ts';
 import { ContentError, loadCourse } from './load.ts';
@@ -234,9 +238,10 @@ it('highlights all code without changing it', async () => {
   const highlights = await highlightCourse(course);
 
   for (const code of codeIn(course)) {
-    const lines = highlights.rust?.[code];
-    const text = lines
-      ?.map((line) =>
+    const packed = highlights.rust?.[highlightKey(code)];
+    expect(packed).toBeDefined();
+    const text = unpackLines(code, packed)
+      .map((line) =>
         line
           .map((token) =>
             'blank' in token ? `[[${token.blank}]]` : token.text,
@@ -253,12 +258,13 @@ it('highlights blocks as they appear in the program', async () => {
   const { course } = await loadCourse('tests/samples');
   const { rust = {} } = await highlightCourse(course);
 
-  expect(rust['let first = String::from("tea");']?.[0]?.[0]).toEqual({
+  const code = 'let first = String::from("tea");';
+  expect(unpackLines(code, rust[highlightKey(code)])[0]?.[0]).toEqual({
     text: 'let',
-    color: 'var(--code-token-keyword)',
+    color: 'token-keyword',
   });
   expect(Object.keys(rust)).toEqual(
-    expect.arrayContaining(['fn main() {', '}']),
+    expect.arrayContaining(['fn main() {', '}'].map(highlightKey)),
   );
 });
 
