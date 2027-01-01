@@ -1,0 +1,118 @@
+source: ccf68a5d-80537b9c
+review: unreviewed
+title: Circuitos
+summary: Percebe se a eletricidade pode circular, procurando um percurso fechado.
+
+steps:
+  complete-loop:
+    title: A eletricidade precisa de ida e volta
+    body: |-
+      Abre uma lanterna e encontras uma pilha, uma pequena lâmpada e algum metal que as liga. Porque é preciso metal dos dois lados da lâmpada?
+
+      O metal está cheio de partículas minúsculas chamadas eletrões, que transportam **carga** elétrica. Algumas podem mover-se. Uma pilha empurra-as, mas só se tiverem um percurso completo: saem por uma ponta da pilha, atravessam a lâmpada e voltam à outra ponta.
+
+      A esse percurso completo chama-se **circuito**. Se o interromperes num sítio qualquer, a carga para de circular em todo o lado.
+    image:
+      alt: Uma pilha e uma lâmpada acesa ligadas por dois fios. As setas mostram a carga a percorrer todo o circuito.
+      caption: Um percurso fechado. A lâmpada está acesa.
+      labels:
+        Battery: Pilha
+        Bulb on: Acesa
+    variants:
+      experienced:
+        title: Uma corrente estável precisa de um percurso fechado
+        body: |-
+          Num metal, alguns eletrões movem-se livremente entre os átomos. Uma fonte, como uma pilha, fá-los percorrer um caminho condutor fechado, um **circuito**. Sem um caminho fechado, a carga acumula-se quase de imediato e deixa de circular.
+
+          Os eletrões deslocam-se devagar, normalmente menos de um milímetro por segundo. Mesmo assim, uma lâmpada acende quase logo, porque o campo elétrico põe a carga em movimento em todo o circuito quase ao mesmo tempo.
+
+  which-bulbs-light:
+    prompt: Uma lâmpada pequena tem dois contactos e uma pilha tem duas pontas. Em quais destes casos é que a lâmpada pode acender?
+    hint: Segue um percurso desde uma ponta da pilha, pela lâmpada, até à outra ponta.
+    explanation: A carga precisa de um percurso fechado que passe pela lâmpada. Uma colher de metal pode fazer parte dele, tal como um fio.
+    options:
+      one-wire:
+        text: Um fio liga uma ponta da pilha a um contacto
+        feedback: Segue o percurso com o dedo. Consegues voltar ao ponto de partida?
+      both-ends:
+        text: Cada ponta da pilha está ligada a um contacto diferente
+      same-end:
+        text: Dois fios ligam a mesma ponta da pilha aos dois contactos
+        feedback: Os dois fios começam no mesmo sítio. Algum percurso chega à outra ponta da pilha?
+      through-a-spoon:
+        text: Cada ponta está ligada a um contacto diferente, e um dos percursos passa por uma colher de metal
+
+  gap-after-bulb:
+    prompt: Num circuito com uma pilha e uma lâmpada, a lâmpada continua acesa se cortares apenas o fio que vai da lâmpada de volta à pilha.
+    hint: O sítio onde se interrompe o circuito faz diferença?
+    explanation: Um corte em qualquer sítio abre o circuito, por isso a carga para de circular em todo ele. A lâmpada apaga-se, seja qual for o fio que cortes.
+    feedback: Depois do corte, ainda há um percurso completo?
+
+  conductors:
+    title: Caminhos, barreiras e interruptores
+    body: |-
+      A carga move-se bem em alguns materiais, chamados **condutores**. O cobre e os outros metais são condutores. Quase não se move noutros, chamados **isolantes**, como o plástico, o vidro, a borracha e o ar seco.
+
+      Um cabo usa os dois. Lá dentro, o cobre transporta a carga. Por fora, o plástico mantém-na longe de ti.
+
+      Um interruptor também usa os dois. Quando apagas um candeeiro, duas peças de metal afastam-se e deixam um espaço de ar. O circuito fica aberto até voltares a fechar esse espaço.
+
+      O teu corpo também conduz, e a pele molhada conduz melhor do que a pele seca. Por isso, nunca deves tocar em fios descarnados nem usar aparelhos elétricos com as mãos molhadas.
+    image:
+      alt: Uma pilha e uma lâmpada ligadas por dois fios. Um interruptor aberto deixa um espaço no fio de cima, e a lâmpada está apagada.
+      caption: Um interruptor aberto interrompe o circuito.
+      labels:
+        Battery: Pilha
+        Gap: Espaço
+        Bulb off: Apagada
+    variants:
+      experienced:
+        title: Condutores, isolantes e interruptores
+        body: |-
+          Os **condutores** têm muitas cargas móveis e os **isolantes** têm muito poucas. A diferença não é absoluta: com tensão suficiente, até o ar cede e conduz, como numa faísca ou num relâmpago.
+
+          Um interruptor é uma abertura controlada. As palavras podem confundir: um interruptor **aberto** está desligado, porque o circuito está aberto, e um interruptor **fechado** está ligado. O corpo humano também conduz, e a pele molhada reduz bastante a sua resistência.
+
+  sort-materials:
+    prompt: Quais destes objetos completariam um circuito com uma pilha suficientemente bem para acender uma lâmpada pequena?
+    hint: O que têm os fios em comum com alguns destes objetos?
+    explanation: O aço e o alumínio são metais, por isso conduzem. O vidro e o plástico são isolantes e deixam o circuito aberto.
+    options:
+      steel-key:
+        text: Uma chave de aço
+      glass-rod:
+        text: Uma vareta de vidro
+        feedback: Pensa se a carga se move bem no vidro.
+      foil:
+        text: Uma tira de papel de alumínio
+      plastic-ruler:
+        text: Uma régua de plástico
+        feedback: De que é feita a parte de fora de um cabo, e porquê?
+
+  what-a-switch-does:
+    prompt: O que faz um interruptor normal quando apagas um candeeiro?
+    hint: O que faz parar a carga em todas as partes de um circuito?
+    explanation: Duas peças de metal afastam-se dentro do interruptor. O ar preenche o espaço, o circuito abre-se e a carga para de circular.
+    options:
+      empties:
+        text: Esvazia a eletricidade dos fios
+        feedback: Os eletrões fazem parte do metal, por isso ficam nos fios.
+      blocks-lamp:
+        text: Tapa a lâmpada para que a luz não saia
+        feedback: O interruptor pode estar a metros do candeeiro. O que os liga?
+      makes-gap:
+        text: Deixa um espaço aberto no circuito
+
+  unscrewed-bulb:
+    prompt: Uma pilha e duas lâmpadas estão ligadas num único percurso, uma a seguir à outra. Desenroscas a primeira lâmpada. O que acontece à segunda?
+    hint: A primeira lâmpada fazia parte do percurso.
+    explanation: Num único percurso, toda a carga passa pelas duas lâmpadas. Tirar uma deixa um espaço aberto, por isso a carga para. Em casa, cada lâmpada tem o seu próprio percurso, e é por isso que uma se pode fundir sem apagar as outras.
+    options:
+      brighter:
+        text: Brilha mais, porque fica com a pilha só para si
+        feedback: Segue o percurso a partir da pilha. O que encontras onde estava a primeira lâmpada?
+      goes-out:
+        text: Apaga-se
+      unchanged:
+        text: Nada muda, porque continua a ter os seus dois fios
+        feedback: Um desses fios vai dar ao casquilho vazio. Por onde segue o percurso a partir daí?

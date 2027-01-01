@@ -49,6 +49,8 @@ export const imageSchema = z.strictObject({
   /** Says what the drawing shows, for learners who can't see it. */
   alt: text,
   caption: text.optional(),
+  /** The words in the drawing, by the English ones. Set while building. */
+  labels: z.record(z.string(), text).optional(),
 });
 export type Image = z.infer<typeof imageSchema>;
 

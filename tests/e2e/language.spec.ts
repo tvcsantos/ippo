@@ -33,6 +33,14 @@ test.describe('with a browser in Portuguese', () => {
     await expect(page.getByText('Por agora, em inglês')).toBeHidden();
   });
 
+  test('the words in drawings are translated', async ({ page }) => {
+    await startInPortuguese(page, 'Noções básicas de eletricidade');
+    await press(page, 'Começar lição');
+    const drawing = page.getByRole('img', { name: 'Uma pilha e uma lâmpada' });
+    await expect(drawing).toContainText('Pilha');
+    await expect(drawing).not.toContainText('Battery');
+  });
+
   test('a lesson without a translation is marked as English', async ({
     page,
   }) => {

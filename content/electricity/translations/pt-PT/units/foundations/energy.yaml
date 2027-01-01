@@ -1,0 +1,100 @@
+source: 5c6c2cc0-42ead74e
+review: unreviewed
+title: A energia e a tua fatura
+summary: Calcula quanta energia usa um aparelho, e quanto custa tê-lo ligado.
+
+steps:
+  power-times-time:
+    title: Potência multiplicada pelo tempo
+    body: |-
+      A potência é como a velocidade de um carro. Para saberes a distância que ele percorreu, também precisas de saber quanto tempo andou.
+
+      Da mesma forma, a **energia** que um aparelho usa depende da sua potência e do tempo que está ligado:
+
+      **energia = potência × tempo**
+
+      As empresas de eletricidade contam a energia em **quilowatts-hora**, com o símbolo kWh. Um kWh é o que um aparelho de 1 kW usa numa hora.
+
+      Um aquecedor de 2 kW ligado durante 3 horas usa 2 × 3 = 6 kWh. Se um kWh custar 0,20 euros, são 1,20 euros.
+    variants:
+      experienced:
+        title: Quilowatts-hora
+        body: |-
+          A **energia** é a potência multiplicada pelo tempo. A unidade científica é o joule, ou watt-segundo. As faturas usam o **quilowatt-hora**, que são 3,6 milhões de joules.
+
+          Um kWh são quilowatts **vezes** horas, e não quilowatts por hora. Se a potência variar, soma a energia de cada período, que é o que um contador faz o tempo todo.
+
+  heater-energy:
+    prompt: Um aquecedor de 1,5 kW está ligado durante 4 horas. Quanta energia usa?
+    hint: Quanta usa numa hora?
+    explanation: Usa 1,5 kWh em cada hora, por isso em 4 horas usa 1,5 × 4 = 6 kWh.
+    text: Usa [[energy]] kWh.
+    blanks:
+      energy:
+        label: Energia em quilowatts-hora
+    feedback: Começa por uma hora. Depois, pensa em quantas horas são.
+
+  kw-or-kwh:
+    prompt: Liga cada valor ao que ele te diz.
+    hint: Qual destes é como uma velocidade, e qual é como uma distância?
+    explanation: Os quilowatts dizem com que rapidez se usa energia num dado momento. Os quilowatts-hora dizem quanta se usou no total, e é isso que pagas.
+    pairs:
+      kilowatt:
+        left: 2 kW
+        right: A rapidez com que um jarro elétrico usa energia
+      kilowatt-hour:
+        left: 300 kWh
+        right: A energia que uma casa usou num mês
+      price:
+        left: 0,20 euros por kWh
+        right: O custo de cada unidade de energia
+
+  small-but-always-on:
+    title: O tempo conta tanto como a potência
+    body: |-
+      Um jarro elétrico de 2000 W parece caro de usar. Mas só precisa de cerca de 3 minutos, que são 0,05 horas. São 2 × 0,05 = 0,1 kWh.
+
+      Um router de Internet usa apenas 10 W, ou 0,01 kW, mas nunca se desliga. Num dia, usa 0,01 × 24 = 0,24 kWh, mais do que ferver água duas vezes no jarro. Num ano, são cerca de 88 kWh.
+
+      Por isso, não julgues um aparelho só pelos watts. Pergunta também quanto tempo está ligado. Os mais caros juntam uma potência alta a muitas horas, como o aquecimento elétrico.
+    variants:
+      experienced:
+        title: Olha para os watts e as horas em conjunto
+        body: |-
+          Um jarro de 2 kW durante 3 minutos usa 0,1 kWh. Um router de 10 W usa 0,24 kWh por dia, cerca de 88 kWh por ano. Uma regra prática é que cada watt ligado o ano inteiro usa 8,76 kWh.
+
+          A potência indicada é muitas vezes um máximo. Um frigorífico ou um forno liga e desliga o motor ou a resistência, por isso a sua potência média é muito menor. Um medidor de consumo ligado à tomada mostra o consumo real.
+
+  watts-decide:
+    prompt: Um aparelho com mais watts usa sempre mais energia num dia do que um com menos watts.
+    hint: Além da potência, o que mais determina a energia?
+    explanation: A energia depende da potência e do tempo. Um aparelho com poucos watts que está ligado o dia todo pode usar mais do que um potente ligado durante alguns minutos.
+    feedback: Compara um jarro elétrico com algo que nunca se desliga.
+
+  most-energy:
+    prompt: Qual destes usa mais energia?
+    hint: Multiplica os watts pelas horas em cada caso.
+    explanation: A televisão usa 100 × 5 = 500 watts-hora, ou 0,5 kWh. A lâmpada usa 200 watts-hora, e o micro-ondas 1000 × 0,1 = 100.
+    options:
+      microwave:
+        text: Um micro-ondas de 1000 W durante 6 minutos
+        feedback: 6 minutos são um décimo de hora. Quanta energia é isso?
+      lamp:
+        text: Uma lâmpada de 10 W durante 20 horas
+        feedback: Calcula os watts vezes as horas e compara com os outros.
+      television:
+        text: Uma televisão de 100 W durante 5 horas
+
+  old-bulb-cost:
+    prompt: Trocas uma lâmpada de 60 W por uma lâmpada LED de 10 W que dá uma luz parecida. Está acesa 1000 horas por ano, e um kWh custa 0,20 euros. Quanto poupas num ano?
+    hint: Começa pela diferença de watts entre as duas.
+    explanation: A LED usa menos 50 W, que são 0,05 kW. Em 1000 horas, isso poupa 50 kWh, e 50 × 0,20 = 10 euros.
+    options:
+      two:
+        text: 2 euros
+        feedback: Isso é o que custa usar a lâmpada LED. Quanto custava a lâmpada antiga?
+      ten:
+        text: 10 euros
+      twelve:
+        text: 12 euros
+        feedback: Esse é o custo da lâmpada antiga. A nova também usa alguma energia.

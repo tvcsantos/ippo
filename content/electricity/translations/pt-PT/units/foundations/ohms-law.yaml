@@ -1,0 +1,112 @@
+source: 0eef0b48-2ff506cc
+review: unreviewed
+title: Lei de Ohm
+summary: Calcula uma corrente, tensão ou resistência quando sabes as outras duas.
+
+steps:
+  one-formula:
+    title: A tensão a dividir pela resistência
+    body: |-
+      Mais tensão cria mais corrente. Mais resistência deixa passar menos. Uma fórmula curta diz as duas coisas:
+
+      **corrente = tensão ÷ resistência**
+
+      Liga uma bateria de 12 V a um componente com 6 Ω. A corrente é 12 ÷ 6 = 2 A.
+
+      Com uma bateria de 24 V, a tensão duplica, por isso a corrente duplica para 4 A. Com 12 V e 12 Ω, a resistência duplica, por isso a corrente desce para metade, 1 A.
+
+      Chama-se a isto a **lei de Ohm**.
+    variants:
+      experienced:
+        title: I = V ÷ R
+        body: |-
+          A **lei de Ohm** diz que a corrente num condutor é proporcional à tensão entre as suas pontas: `I = V ÷ R`. I é a corrente em amperes, V a tensão em volts e R a resistência em ohms. Em muitos livros europeus, incluindo portugueses, a tensão escreve-se U.
+
+          Usa a tensão nesse componente, e não em todo o circuito. Com 12 V em 6 Ω, a corrente é de 2 A.
+
+  find-the-current:
+    prompt: Uma pilha de 9 V está ligada a um componente com uma resistência de 3 Ω. Qual é o valor da corrente?
+    hint: Divide o que empurra pelo que trava.
+    explanation: A corrente é a tensão a dividir pela resistência, e 9 ÷ 3 = 3 A.
+    options:
+      twenty-seven:
+        text: 27 A
+        feedback: Isso é multiplicar os dois valores. Mais resistência deveria dar mais corrente?
+      three:
+        text: 3 A
+      third:
+        text: Cerca de 0,33 A
+        feedback: Confirma que número dividiste por qual.
+
+  double-resistance:
+    prompt: A tensão mantém-se, mas a resistência passa para o dobro. O que acontece à corrente?
+    hint: Experimenta com números, como 12 V e 6 Ω.
+    explanation: Dividir por um número duas vezes maior dá metade do resultado. Por exemplo, 12 ÷ 6 = 2 A, mas 12 ÷ 12 = 1 A.
+    options:
+      doubles:
+        text: Passa para o dobro
+        feedback: Uma palhinha mais fina deixaria passar mais?
+      same:
+        text: Fica igual
+        feedback: Experimenta com 12 V, primeiro com 6 Ω e depois com 12 Ω.
+      halves:
+        text: Passa para metade
+
+  turn-it-around:
+    title: Dar a volta à fórmula
+    body: |-
+      Se souberes dois dos três valores, consegues descobrir o terceiro:
+
+      **tensão = corrente × resistência**
+
+      **resistência = tensão ÷ corrente**
+
+      Imagina um aquecedor que usa 10 A de uma tomada de 230 V. A sua resistência é 230 ÷ 10 = 23 Ω.
+
+      Isto tem um limite. A lei de Ohm só dá uma previsão fiável se a resistência se mantiver. O fio de uma lâmpada antiga tem mais de dez vezes mais resistência quando está incandescente do que quando está frio. Um LED não segue a lei de todo: um pouco mais de tensão pode dar muito mais corrente.
+    variants:
+      experienced:
+        title: Transformar a fórmula, e onde ela falha
+        body: |-
+          `V = I × R` e `R = V ÷ I` deduzem-se diretamente. Um aquecedor de 230 V que usa 10 A tem uma resistência de 23 Ω.
+
+          A lei de Ohm descreve materiais cuja resistência não depende da tensão. A resistência de um filamento aumenta mais de dez vezes quando ele aquece. Os díodos e os LED são **não óhmicos**: a corrente sobe a pique acima de uma certa tensão, por isso tem de haver outra coisa a limitá-la.
+
+  find-the-resistance:
+    prompt: Um componente usa 0,5 A de uma bateria de 6 V. Qual é a sua resistência?
+    hint: Dividir por meio dá um número maior.
+    explanation: A resistência é a tensão a dividir pela corrente, e 6 ÷ 0,5 = 12 Ω. Para confirmar, 6 V ÷ 12 Ω são 0,5 A.
+    text: A sua resistência é de [[ohms]] Ω.
+    blanks:
+      ohms:
+        label: Resistência em ohms
+    feedback: Confirma a tua resposta. 6 V a dividir por ela dá 0,5 A?
+
+  match-the-results:
+    prompt: Liga o que sabes ao que consegues calcular.
+    hint: Primeiro, pergunta o que falta, a tensão, a corrente ou a resistência.
+    explanation: 10 V ÷ 5 Ω = 2 A, 2 A × 10 Ω = 20 V e 10 V ÷ 2 A = 5 Ω.
+    pairs:
+      amps:
+        left: 10 V e 5 Ω
+        right: 2 A
+      volts:
+        left: 2 A e 10 Ω
+        right: 20 V
+      ohms:
+        left: 10 V e 2 A
+        right: 5 Ω
+
+  cold-filament:
+    prompt: O fio de uma lâmpada antiga tem muito menos resistência quando está frio. O que acontece no momento em que a acendes?
+    hint: Usa a fórmula duas vezes, com uma resistência pequena e depois com uma maior.
+    explanation: A tensão mantém-se, mas a resistência começa baixa, por isso a corrente começa alta. À medida que o fio aquece, a resistência sobe e a corrente desce. É uma das razões pelas quais as lâmpadas antigas se fundem muitas vezes no momento em que se acendem.
+    options:
+      rush:
+        text: Por instantes, a corrente é muito maior do que depois
+      slow-start:
+        text: A corrente começa pequena e aumenta à medida que o fio aquece
+        feedback: Com a mesma tensão, uma resistência menor dá mais corrente ou menos?
+      constant:
+        text: A corrente é igual desde o início, porque a tensão também é
+        feedback: A tensão é só uma das duas coisas que determinam a corrente.

@@ -11,7 +11,7 @@ import {
   type Lesson,
   type Unit,
 } from '../../src/domain/content/schema.ts';
-import type { Images } from '../../src/domain/content/images.ts';
+import { wordsIn, type Images } from '../../src/domain/content/images.ts';
 import { allLessons } from '../../src/domain/content/course.ts';
 import { findImageProblem } from './images.ts';
 import {
@@ -137,7 +137,27 @@ export async function loadEnglishCourse(
   } = await loadImages(directory, course);
   const found = [...findProblems(course), ...imageProblems];
   if (found.length > 0) throw new ContentError(found);
+  addLabels(course, images);
   return { course, images, files: [...files, ...paths] };
+}
+
+/** Every drawing in a lesson, with the ID of its step. */
+function imagesOf(lesson: Lesson) {
+  return lesson.steps.flatMap((step) => {
+    const variants =
+      step.type === 'explanation' ? Object.values(step.variants ?? {}) : [];
+    return [step, ...variants].flatMap(({ image }) =>
+      image ? [{ id: step.id, image }] : [],
+    );
+  });
+}
+
+/** Puts the words of each drawing next to its caption, for translators. */
+function addLabels(course: Course, images: Images) {
+  for (const { image } of allLessons(course).flatMap(imagesOf)) {
+    const labels = wordsIn(images[image.file] ?? '');
+    if (Object.keys(labels).length > 0) image.labels = labels;
+  }
 }
 
 /** Reads the drawings that a course uses, and reports any it doesn't. */
@@ -147,12 +167,8 @@ async function loadImages(directory: string, course: Course) {
   const problems: string[] = [];
   const used = new Map<string, string>();
   for (const lesson of allLessons(course)) {
-    for (const step of lesson.steps) {
-      const variants =
-        step.type === 'explanation' ? Object.values(step.variants ?? {}) : [];
-      for (const { image } of [step, ...variants]) {
-        if (image) used.set(image.file, `${lesson.id}/${step.id}`);
-      }
+    for (const { id, image } of imagesOf(lesson)) {
+      used.set(image.file, `${lesson.id}/${id}`);
     }
   }
   const present = await readdir(folder).catch((error: unknown): string[] => {

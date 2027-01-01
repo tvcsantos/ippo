@@ -101,6 +101,46 @@ it('replaces the words and nothing else', async () => {
   expect(structure(after?.steps)).toBe(structure(before?.steps));
 });
 
+it('translates the words in drawings', async () => {
+  await mkdir(join(directory, 'images'));
+  await writeFile(
+    join(directory, 'images/cup.svg'),
+    '<svg viewBox="0 0 9 9"><text>Hot tea</text><text>20 °C</text></svg>',
+  );
+  await change(
+    lesson,
+    '    title: One plant, many teas\n',
+    '    title: One plant, many teas\n    image: { file: cup.svg, alt: A cup }\n',
+  );
+  const { course } = await loadEnglishCourse(directory);
+  const [english] = allLessons(course);
+  if (!english) throw new Error('There is no lesson');
+  const source = lessonSource(english);
+  const save = async (words: TextTree) => {
+    await writeFile(
+      join(directory, translatedLesson),
+      stringify({
+        source: fingerprint(source),
+        review: 'unreviewed',
+        ...words,
+      }),
+    );
+  };
+
+  await save(mark(textOf(source)));
+  const [translated] = allLessons((await translation()).course);
+  expect(translated?.steps[0]?.image).toEqual({
+    file: 'cup.svg',
+    alt: 'PT A cup',
+    labels: { 'Hot tea': 'PT Hot tea', '20 °C': 'PT 20 °C' },
+  });
+
+  await change(translatedLesson, 'Hot tea:', 'Warm tea:');
+  await expect(loadCourse(directory)).rejects.toThrow(
+    'image > labels > Hot tea: not translated',
+  );
+});
+
 it('needs a review of both the lesson and its translation', async () => {
   const review = async () =>
     allLessons((await translation()).course)[0]?.review;

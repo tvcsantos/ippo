@@ -1,0 +1,97 @@
+source: ba656cf8-1622b4b3
+review: unreviewed
+title: Teste da unidade 2
+summary: Segue a eletricidade desde a central elétrica até ao teu telemóvel.
+
+steps:
+  name-the-device:
+    prompt: Liga cada aparelho à sua função.
+    hint: Começa pelo que não faz nada à eletricidade.
+    explanation: Só o carregador e o inversor convertem entre AC e DC. Um transformador mantém AC como AC, e um adaptador de tomada não muda nada de elétrico.
+    pairs:
+      transformer:
+        left: Transformador
+        right: Muda a tensão de AC
+      charger:
+        left: Carregador de telemóvel
+        right: Transforma AC da tomada em DC de baixa tensão
+      inverter:
+        left: Inversor
+        right: Transforma DC em AC
+      plug-adapter:
+        left: Adaptador de tomada
+        right: Só muda o formato da ficha
+
+  swap-the-wires:
+    prompt: Ligas um pequeno aparelho a uma pilha ao contrário, com o positivo e o negativo trocados. Qual deles funciona igualmente bem?
+    hint: Qual deles só tem de aquecer?
+    explanation: A corrente aquece um fio em qualquer sentido. Um LED bloqueia a corrente no sentido errado, e um rádio pode até ficar danificado.
+    options:
+      radio:
+        text: Um rádio
+        feedback: Um rádio está cheio de chips. O sentido importa para eles?
+      heating-pad:
+        text: Uma almofada térmica com um simples fio lá dentro
+      led:
+        text: Um único LED
+        feedback: Em quantos sentidos é que um LED deixa passar a corrente?
+
+  sixty-hertz:
+    prompt: A 60 Hz, um ciclo completo demora mais tempo do que a 50 Hz.
+    hint: Os hertz contam os ciclos num segundo.
+    explanation: A 60 Hz cabem 60 ciclos em cada segundo, em vez de 50, por isso cada um é mais curto.
+    feedback: Se têm de caber mais ciclos num segundo, quanto tempo pode demorar cada um?
+
+  broken-idea:
+    prompt: Alguém quer ligar um transformador a uma bateria de automóvel, para obter 230 V para um candeeiro. Porque não funciona?
+    hint: O que precisa um transformador da corrente na sua primeira bobina?
+    explanation: Um transformador precisa de um magnetismo variável, e uma bateria dá corrente contínua. Um inversor consegue fazer isto, porque primeiro transforma DC em AC.
+    options:
+      too-few-turns:
+        text: Nenhuma bobina poderia ter espiras suficientes
+        feedback: É normal haver bobinas com milhares de espiras. E a corrente de uma bateria?
+      steady-current:
+        text: A corrente constante da bateria não cria um magnetismo variável
+      only-lower:
+        text: Os transformadores só podem reduzir uma tensão
+        feedback: O que acontece se a segunda bobina tiver mais espiras do que a primeira?
+
+  village-line:
+    prompt: Uma aldeia precisa de 2 000 000 W. Quanta corrente tem de levar a sua linha a 20 000 V?
+    hint: A corrente é a potência a dividir pela tensão.
+    explanation: 2 000 000 ÷ 20 000 = 100 A. A 230 V seriam cerca de 8700 A, que precisariam de cabos enormes. No fim, um transformador perto das casas reduz a tensão.
+    text: A linha leva [[amps]] A.
+    blanks:
+      amps:
+        label: Corrente em amperes
+    feedback: Multiplica a tua resposta por 20 000. Dá 2 000 000?
+
+  journey-order:
+    prompt: A eletricidade viaja de uma central elétrica até à bateria do teu telemóvel. Ordena os passos.
+    hint: Começa pelo que a linha longa precisa, e acaba no que a bateria precisa.
+    explanation: Uma tensão alta desperdiça menos energia na linha longa. Perto das casas, os transformadores reduzem-na, e o carregador dá o último passo mesmo antes da bateria.
+    items:
+      raise:
+        text: Um transformador aumenta a tensão
+      long-line:
+        text: Uma linha elétrica longa transporta a potência
+      lower:
+        text: Transformadores reduzem a tensão para 230 V
+      charger:
+        text: Um carregador transforma AC em DC de baixa tensão
+
+  speaker-adapter:
+    prompt: Uma coluna de som tem a indicação 15 V DC, 2 A. Vives num país com 230 V. Todas as fichas encaixam, com o positivo e o negativo nos sítios certos. Que adaptadores podes usar?
+    hint: Confirma as duas linhas de cada etiqueta, tanto a entrada como a saída.
+    explanation: A entrada tem de servir para as tuas tomadas, a tensão de saída tem de ser igual, e os amperes têm de ser pelo menos 2. O adaptador para 120 V podia ficar destruído a 230 V.
+    options:
+      wide-range:
+        text: Entrada 100–240 V AC, saída 15 V DC, 3 A
+      weak:
+        text: Entrada 100–240 V AC, saída 15 V DC, 1 A
+        feedback: Consegue dar tanta corrente como a coluna precisa?
+      american:
+        text: Entrada 120 V AC, saída 15 V DC, 2 A
+        feedback: A saída está certa. Repara no outro lado do adaptador.
+      exact:
+        text: Entrada 220–240 V AC, saída 15 V DC, 2 A

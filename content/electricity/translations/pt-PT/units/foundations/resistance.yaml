@@ -1,0 +1,112 @@
+source: d0174d27-47383de2
+review: unreviewed
+title: Resistência
+summary: Explica o que limita uma corrente, e porque é que um curto-circuito é perigoso.
+
+steps:
+  holding-back:
+    title: O que trava a carga
+    body: |-
+      Bebe por uma palhinha larga e depois por uma muito fina. Puxas com a mesma força, mas pela fina passa menos.
+
+      Os materiais travam a carga de uma forma parecida. À força com que o fazem chama-se **resistência**. Mede-se em **ohms**, com o símbolo Ω. Com a mesma tensão, mais resistência significa menos corrente.
+
+      Num fio, há três coisas que contam. Um fio comprido tem mais resistência do que um curto. Um fio fino tem mais do que um grosso. E alguns metais têm mais do que outros, e é por isso que a maioria dos cabos usa cobre, um dos melhores condutores.
+    variants:
+      experienced:
+        title: Comprimento, espessura e material
+        body: |-
+          A **resistência** é a razão entre a tensão e a corrente, em **ohms** (Ω). Num fio uniforme, aumenta com o comprimento, diminui quando a secção aumenta e depende da **resistividade** do material.
+
+          O dobro do comprimento dá o dobro da resistência. O dobro do diâmetro dá quatro vezes a secção e, por isso, um quarto da resistência. Na maioria dos metais, a resistência também aumenta com a temperatura.
+
+  more-resistance:
+    prompt: Com a mesma pilha, um componente com mais resistência deixa passar menos corrente.
+    hint: O empurrão é o mesmo. O que muda?
+    explanation: A tensão é a mesma, mas mais resistência trava mais a carga, por isso a corrente é menor.
+    feedback: Compara uma palhinha larga com uma fina.
+
+  longer-wire:
+    prompt: Qual destes fios de cobre tem mais resistência?
+    hint: Imagina que bebes por uma palhinha com cada uma destas formas.
+    explanation: A resistência aumenta com o comprimento, e os fios finos têm mais do que os grossos. Um fio que é comprido e fino é o que tem mais.
+    options:
+      short-thick:
+        text: Curto e grosso
+        feedback: Ambas as coisas facilitam a passagem da carga.
+      long-thick:
+        text: Comprido e grosso
+        feedback: O comprimento aumenta a resistência. O que faz a espessura?
+      long-thin:
+        text: Comprido e fino
+      short-thin:
+        text: Curto e fino
+        feedback: Ser fino aumenta a resistência. O que faz o comprimento?
+
+  heat-and-shorts:
+    title: A resistência produz calor
+    body: |-
+      Quando a corrente atravessa uma resistência, parte da sua energia transforma-se em calor. Uma torradeira faz isso de propósito. Os seus fios incandescentes têm muito mais resistência do que o cabo na parede, por isso a maior parte do calor aparece onde está o pão.
+
+      Os aparelhos de um circuito também mantêm a corrente num valor seguro. E se os dois fios de um cabo se tocarem antes de chegarem ao aparelho?
+
+      Nesse caso, a carga tem um caminho quase sem resistência, e a corrente torna-se enorme. Isso é um **curto-circuito**. Em poucos instantes, os fios podem aquecer o suficiente para provocar um incêndio.
+
+      As casas têm fusíveis ou disjuntores para evitar isto. Desligam o circuito quando a corrente se torna demasiado grande.
+    image:
+      alt: Dois fios vão de uma tomada até um candeeiro, mas tocam-se a meio. A corrente volta aí para a tomada e o candeeiro está apagado.
+      caption: Um curto-circuito não passa pelo candeeiro.
+      labels:
+        Socket: Tomada
+        Wires touch: Contacto
+        Lamp off: Apagado
+    variants:
+      experienced:
+        title: Aquecimento e curtos-circuitos
+        body: |-
+          A resistência transforma energia elétrica em calor. Os componentes de um único percurso têm a mesma corrente, por isso o que tem mais resistência é o que mais aquece. É por isso que a resistência de uma torradeira fica incandescente enquanto o cabo se mantém frio.
+
+          Um **curto-circuito** contorna a carga, ou seja, o aparelho. Resta apenas a pequena resistência dos fios e da rede, por isso a corrente pode chegar a centenas ou milhares de amperes. Os fusíveis e os disjuntores existem para a interromper antes de os fios sobreaquecerem.
+
+  high-or-low:
+    prompt: Liga cada parte à resistência que deve ter.
+    hint: Pergunta para que serve cada parte. Deve conduzir, aquecer ou proteger?
+    explanation: O cabo deve desperdiçar pouca energia, o fio incandescente deve transformá-la em calor e o plástico deve manter a corrente longe de ti.
+    pairs:
+      cable:
+        left: O cobre no cabo de uma torradeira
+        right: Muito baixa, para se manter frio
+      element:
+        left: O fio incandescente de uma torradeira
+        right: Mais alta, para aquecer
+      cover:
+        left: O plástico à volta de um cabo
+        right: Extremamente alta, para não passar quase nada
+
+  short-circuit:
+    prompt: Os dois fios dentro do cabo danificado de um candeeiro tocam-se. Porque é que isto é perigoso?
+    hint: A carga já não tem de passar pelo candeeiro.
+    explanation: A carga segue um caminho que não passa pelo candeeiro nem pela sua resistência. A corrente enorme aquece o cabo, a não ser que um fusível ou um disjuntor a corte.
+    options:
+      voltage-rises:
+        text: A tensão da tomada fica muito mais alta
+        feedback: A tomada empurra com mais ou menos a mesma força. O que muda ao longo do caminho?
+      current-rises:
+        text: O caminho tem muito pouca resistência, por isso a corrente torna-se muito grande
+      current-stops:
+        text: A corrente para, e a eletricidade acumula-se no cabo
+        feedback: O percurso foi interrompido ou ficou mais curto?
+
+  warm-extension:
+    prompt: Um aquecedor potente está ligado a uma extensão fina, e o cabo fica quente. Que cabo do mesmo comprimento aqueceria menos?
+    hint: O calor vem da corrente a atravessar uma resistência.
+    explanation: O cobre mais grosso tem menos resistência, por isso há menos energia a transformar-se em calor no cabo. Um cabo quente é um sinal de aviso. Desliga-o da tomada e usa um que seja feito para essa potência.
+    options:
+      thicker-copper:
+        text: Um com o cobre mais grosso
+      thicker-plastic:
+        text: Um com o mesmo cobre e o plástico mais grosso
+        feedback: O plástico não transporta a corrente. De onde vem o calor?
+      thinner-copper:
+        text: Um com o cobre mais fino
+        feedback: O que faz um fio mais fino à resistência?

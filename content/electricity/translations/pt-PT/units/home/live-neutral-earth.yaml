@@ -1,0 +1,114 @@
+source: a6607a05-f181c21f
+review: unreviewed
+title: Fase, neutro e terra
+summary: Diz para que serve cada um dos três fios por trás de uma tomada.
+
+steps:
+  three-jobs:
+    title: Três fios, três funções
+    body: |-
+      Um circuito precisa de dois fios, um para ir e outro para voltar. Então porque é que a maioria das tomadas tem três?
+
+      O fio de **fase** é o que empurra a carga. Na Europa, está a cerca de 230 V em relação ao chão que pisas.
+
+      O fio **neutro** completa o percurso. Está ligado à terra perto da origem da alimentação, por isso a sua tensão normalmente fica próxima de zero.
+
+      O fio de **terra** existe por segurança. Liga a caixa de metal de um aparelho à terra. Normalmente, não passa nele nenhuma corrente.
+    image:
+      alt: Três fios ligam uma tomada a um candeeiro de metal. Os fios de fase e neutro estão desenhados com linhas contínuas. O fio de terra está tracejado, porque normalmente não leva corrente.
+      caption: A fase e o neutro levam a corrente. A terra está à espera de uma avaria.
+      labels:
+        Socket: Tomada
+        Metal: Candeeiro
+        lamp: de metal
+        Live: Fase
+        Neutral: Neutro
+        Earth: Terra
+    variants:
+      experienced:
+        title: Fase, neutro e terra de proteção
+        body: |-
+          O condutor de **fase** alterna a cerca de 230 V em relação à terra. O **neutro** é o retorno e está ligado à terra na origem da alimentação, por isso normalmente fica perto de 0 V. A **terra de proteção** só leva corrente durante uma avaria, além de minúsculas correntes de fuga.
+
+          Muitas casas recebem três condutores de **fase**, cujas ondas estão desfasadas de um terço de ciclo. Há 230 V entre cada fase e o neutro, e 400 V entre duas fases.
+
+  match-the-wires:
+    prompt: Liga cada fio à sua função.
+    hint: Dois deles formam o circuito. O que sobra para o terceiro?
+    explanation: A corrente passa pela fase e pelo neutro enquanto um aparelho funciona. A terra só é precisa quando alguma coisa corre mal.
+    pairs:
+      live:
+        left: Fase
+        right: Empurra a carga com cerca de 230 V
+      neutral:
+        left: Neutro
+        right: Completa o percurso de volta à rede
+      earth:
+        left: Terra
+        right: Mantém seguras as caixas de metal se algo se avariar
+
+  earth-current:
+    prompt: Um jarro elétrico funciona normalmente e usa 9 A. Quanta corrente passa, mais ou menos, no seu fio de terra?
+    hint: Quando é que o fio de terra é preciso?
+    explanation: Os 9 A passam pelos fios de fase e neutro. O fio de terra só leva corrente quando há uma avaria.
+    options:
+      nine:
+        text: 9 A
+        feedback: Que dois fios formam o percurso?
+      third:
+        text: 3 A, porque se divide pelos três fios
+        feedback: Os fios não dividem o trabalho em partes iguais. Para que serve cada um?
+      none:
+        text: Praticamente nenhuma
+
+  colours-and-switches:
+    title: As cores, e o que significa «desligado»
+    body: |-
+      Nos cabos europeus modernos, a fase costuma ser castanha, o neutro azul, e a terra verde e amarela. As casas mais antigas podem ter outras cores, e as pessoas enganam-se. Por isso, uma cor é uma pista, e nunca uma prova de que um fio é seguro.
+
+      Um interruptor de luz deve interromper o fio de fase. Assim, nada empurra a carga no candeeiro quando está desligado. Se alguém pusesse o interruptor no fio neutro, o candeeiro também se apagava, mas as partes lá dentro continuavam a 230 V.
+
+      É por isso que um candeeiro apagado não é seguro para reparar. Mesmo para trocar uma lâmpada, desliga primeiro o circuito no quadro elétrico, ou tira a ficha do candeeiro da tomada.
+
+      Mexer na própria instalação é trabalho para um eletricista.
+    variants:
+      experienced:
+        title: Código de cores e corte da fase
+        body: |-
+          O código europeu é castanho, preto ou cinzento para as fases, azul para o neutro e verde-amarelo para a terra. As instalações mais antigas e outros países são diferentes, por isso os eletricistas confirmam que um circuito está sem tensão antes de lhe tocarem.
+
+          Os interruptores devem estar no condutor de fase. Se o neutro for o interrompido, o casquilho continua com tensão quando está desligado. As fichas que encaixam nos dois sentidos, comuns em grande parte da Europa, fazem com que um aparelho não possa saber qual dos contactos é a fase. Essa é uma das razões para o desligar da tomada, e não apenas no interruptor.
+
+  colour-proof:
+    prompt: Se um fio na tua parede for azul, podes ter a certeza de que é seguro tocar-lhe.
+    hint: A cor é uma garantia, ou apenas uma convenção?
+    explanation: O azul é normalmente o neutro, mas há instalações antigas e enganos. O neutro também leva corrente, e pode tornar-se perigoso quando alguma coisa está avariada.
+    feedback: Que idade pode ter a instalação, e quem a poderá ter feito?
+
+  wrong-switch:
+    prompt: O interruptor de um candeeiro foi instalado por engano no fio neutro. O interruptor está desligado e o candeeiro está apagado. O que é verdade?
+    hint: Que fio continua a chegar ao candeeiro?
+    explanation: O circuito está aberto, por isso o candeeiro está apagado. Mas o fio de fase continua a chegar lá, e quem lhe tocar dá à corrente um caminho até ao chão.
+    options:
+      still-live:
+        text: Há partes dentro do candeeiro que continuam a cerca de 230 V
+      safe:
+        text: É seguro tocar no interior do candeeiro, porque não passa corrente
+        feedback: Por agora, não passa corrente. O que aconteceria se o teu corpo completasse um caminho até ao chão?
+      glows:
+        text: O candeeiro ainda deve brilhar um pouco
+        feedback: O percurso através do candeeiro está completo?
+
+  changing-a-bulb:
+    prompt: Queres trocar a lâmpada de um candeeiro de teto. Qual é a forma mais segura de começar?
+    hint: Qual das opções elimina a tensão, sejam quais forem os erros na instalação?
+    explanation: Desligar o circuito tira a tensão do candeeiro, mesmo que o interruptor tenha sido instalado no fio errado. Depois, confirma que o candeeiro não acende e deixa a lâmpada arrefecer.
+    options:
+      wall-switch:
+        text: Desligá-lo apenas no interruptor da parede
+        feedback: Podes ter a certeza de que fio é que esse interruptor interrompe?
+      fuse-box:
+        text: Desligar o circuito no quadro elétrico
+      rubber-gloves:
+        text: Deixá-lo ligado e usar luvas de borracha
+        feedback: As luvas podem ter furos. Há alguma forma de eliminar o próprio perigo?

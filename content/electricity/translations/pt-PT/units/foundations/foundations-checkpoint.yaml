@@ -1,0 +1,99 @@
+source: f3b4f984-76517cc9
+review: unreviewed
+title: Teste da unidade 1
+summary: Junta tudo o que aprendeste nesta unidade em algumas situações novas.
+
+steps:
+  name-the-quantity:
+    prompt: Liga cada grandeza à sua unidade.
+    hint: Começa pelas que têm nomes parecidos com a unidade.
+    explanation: Os volts empurram, os amperes circulam e os ohms travam. Os watts dizem com que rapidez se usa energia, e os quilowatts-hora quanta se usou no total.
+    pairs:
+      voltage:
+        left: Tensão
+        right: Volt (V)
+      current:
+        left: Corrente
+        right: Ampere (A)
+      resistance:
+        left: Resistência
+        right: Ohm (Ω)
+      power:
+        left: Potência
+        right: Watt (W)
+      energy:
+        left: Energia
+        right: Quilowatt-hora (kWh)
+
+  dead-torch:
+    prompt: Uma lanterna com uma pilha nova não acende. Quais destas podem ser a razão?
+    hint: Procura alguma coisa que interrompa o percurso.
+    explanation: Um fio partido deixa um espaço aberto, e o plástico é um isolante, por isso ambos abrem o circuito. São os contactos de metal que o completam.
+    options:
+      broken-wire:
+        text: O fio fino dentro da lâmpada partiu-se
+      plastic-strip:
+        text: Ainda há uma tira fina de plástico entre a pilha e o contacto
+      metal-contact:
+        text: Os contactos são feitos de metal
+        feedback: O metal é um condutor ou um isolante?
+
+  current-around-the-loop:
+    prompt: Duas lâmpadas estão ligadas uma a seguir à outra num único percurso. A segunda recebe menos corrente, porque a primeira já gastou alguma.
+    hint: Pensa nos elos da corrente de uma bicicleta.
+    explanation: Num único percurso, a corrente é igual em todo o lado. As lâmpadas tiram energia à carga, e não a própria carga.
+    feedback: O que tira uma lâmpada à carga que passa?
+
+  safe-battery:
+    prompt: Com os dedos secos nas duas pontas de uma pilha de 1,5 V não se sente nada, mas tocar em 230 V pode matar. O corpo é o mesmo, então o que faz a diferença?
+    hint: A resistência é parecida nos dois casos. O que diz a lei de Ohm?
+    explanation: Com uma resistência parecida, mais de 150 vezes a tensão cria mais de 150 vezes a corrente, ou até mais. A resistência do corpo também diminui com tensões mais altas.
+    options:
+      more-push:
+        text: A tensão mais alta faz passar muito mais corrente pelo corpo
+      no-loop:
+        text: Uma pilha nunca forma um circuito completo com um corpo
+        feedback: Os dedos tocam nas duas pontas. Há um caminho entre elas?
+      battery-current:
+        text: As pilhas não contêm carga elétrica
+        feedback: Então como é que uma lanterna funcionaria?
+
+  heater-element:
+    prompt: Um aquecedor de campismo tem uma resistência de 4 Ω e funciona com uma bateria de 12 V. Calcula a corrente e a potência.
+    hint: Precisas de dois passos. Descobre primeiro a corrente.
+    explanation: A corrente é 12 ÷ 4 = 3 A, e a potência é 12 × 3 = 36 W.
+    text: A corrente é de [[amps]] A, por isso a potência é de [[watts]] W.
+    blanks:
+      amps:
+        label: Corrente em amperes
+      watts:
+        label: Potência em watts
+    feedback: Confirma primeiro a corrente, usando a tensão e a resistência. A potência resulta da tensão e da corrente.
+
+  extension-lead:
+    prompt: Uma extensão tem a indicação «máx. 10 A, 230 V». Queres ligar-lhe um aquecedor de 1500 W e um ferro de engomar de 1200 W. É seguro?
+    hint: Quantos watts aguenta a extensão?
+    explanation: A extensão aguenta 10 × 230 = 2300 W, mas os dois precisam de 2700 W, quase 12 A. A corrente a mais pode sobreaquecer a extensão.
+    options:
+      yes-each:
+        text: Sim, porque cada aparelho usa menos de 10 A
+        feedback: As duas correntes passam pela mesma extensão. Quanto somam?
+      no-total:
+        text: Não, porque juntos usam mais de 10 A
+      yes-voltage:
+        text: Sim, porque ambos são feitos para 230 V
+        feedback: A tensão está certa. E o outro número da extensão?
+
+  standby:
+    prompt: Uma aparelhagem antiga usa 15 W dia e noite, mesmo quando ninguém a ouve. Quanta energia são, mais ou menos, em 30 dias?
+    hint: Primeiro, calcula o número de horas em 30 dias.
+    explanation: 30 dias têm 720 horas. 15 W são 0,015 kW, e 0,015 × 720 = 10,8 kWh.
+    options:
+      under-one:
+        text: Cerca de 0,45 kWh
+        feedback: Isso são 15 W vezes 30. Quantas horas há em 30 dias?
+      eleven:
+        text: Cerca de 11 kWh
+      hundred:
+        text: Cerca de 108 kWh
+        feedback: Confirma quantos quilowatts são 15 W.

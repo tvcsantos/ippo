@@ -1,0 +1,113 @@
+source: 12511680-8eeab5fd
+review: unreviewed
+title: Os circuitos de uma casa
+summary: Percebe o que partilha um circuito, e quanto é que ele aguenta.
+
+steps:
+  many-circuits:
+    title: Uma casa, muitos circuitos
+    body: |-
+      Toda a eletricidade de uma casa chega a um só sítio, o **quadro elétrico**. Aí, divide-se em vários circuitos. Um pode alimentar as tomadas da cozinha, outro as luzes, e um forno grande costuma ter o seu.
+
+      Porquê dividir? Se um circuito tiver um problema, só essa parte fica sem luz. E cada circuito pode ter fios adequados à sua função.
+
+      Cada circuito tem o seu próprio interruptor no quadro elétrico, com um número como 16 A. Essa é a maior corrente que os fios devem levar de forma contínua. Na Europa, as tomadas têm muitas vezes 16 A e as luzes 10 A, mas varia.
+    image:
+      alt: A rede alimenta um quadro elétrico. Saem dele três circuitos, cada um com o seu interruptor. As tomadas da cozinha têm 16 A, o forno tem 32 A e as luzes têm 10 A.
+      caption: Cada circuito tem o seu limite.
+      labels:
+        Grid: Rede
+        Fuse: Quadro
+        box: elétrico
+        16 A: 16 A
+        32 A: 32 A
+        10 A: 10 A
+        Kitchen: Tomadas
+        sockets: da cozinha
+        Oven: Forno
+        Lights: Luzes
+    variants:
+      experienced:
+        title: O quadro de distribuição
+        body: |-
+          A alimentação entra num **quadro de distribuição**, passando por um interruptor geral e muitas vezes pelo contador. Divide-se em circuitos, cada um protegido de acordo com a secção do seu cabo, que é muitas vezes de 1,5 mm² de cobre para 10 A e de 2,5 mm² para 16 A. A forma como o cabo está instalado também conta.
+
+          A casa inteira também tem um limite, definido pela alimentação ou pelo contrato. Em alguns países, um contador inteligente corta a eletricidade se o ultrapassares durante demasiado tempo.
+
+  why-split:
+    prompt: Porque é que uma casa está dividida em vários circuitos?
+    hint: Pensa numa avaria na cozinha, e num forno comparado com um candeeiro.
+    explanation: Os circuitos separados mantêm um problema num só sítio, e permitem que um forno tenha fios mais grossos do que um candeeiro. A tensão e a energia usada não mudam.
+    options:
+      only-part:
+        text: Uma avaria só desliga uma parte da casa
+      suitable-wires:
+        text: Cada circuito pode ter fios adequados ao que alimenta
+      less-voltage:
+        text: Cada circuito recebe uma parte menor dos 230 V
+        feedback: Que tensão encontras em todas as tomadas?
+      free-energy:
+        text: O contador conta menos energia
+        feedback: Para um jarro elétrico, importa em que circuito está?
+
+  side-by-side:
+    title: Lado a lado
+    body: |-
+      Na unidade 1, duas lâmpadas num único percurso apagavam-se ao mesmo tempo. Em casa isso não acontece, porque cada aparelho tem o seu próprio caminho entre a fase e o neutro. A isto chama-se ligação **em paralelo**.
+
+      Cada aparelho recebe os 230 V completos, e podes ligar e desligar cada um separadamente.
+
+      Mas as suas correntes somam-se nos fios que partilham. Um jarro elétrico de 2300 W usa 10 A e uma torradeira de 920 W usa 4 A. Juntos, o circuito leva 14 A.
+
+      Uma extensão não aumenta a capacidade. Seis tomadas numa extensão continuam a partilhar o limite dessa extensão, e o do circuito por trás dela.
+    variants:
+      experienced:
+        title: Cargas em paralelo
+        body: |-
+          Os aparelhos estão ligados **em paralelo**, com a mesma tensão em cada um e correntes que se somam. Mais aparelhos em paralelo significam uma resistência total menor e, por isso, mais corrente.
+
+          Uma extensão tem o seu próprio limite, muitas vezes mais baixo quando está enrolada, porque um cabo enrolado não consegue libertar o calor. Não ligues uma extensão a outra. A primeira passa a levar a corrente das duas.
+
+  lamp-fails:
+    prompt: Quando a lâmpada de um candeeiro se funde, os outros candeeiros do mesmo circuito em casa normalmente continuam acesos.
+    hint: Compara com duas lâmpadas num único percurso.
+    explanation: Os candeeiros estão ligados em paralelo, por isso cada um tem o seu próprio caminho. Uma abertura num deles não interrompe os outros.
+    feedback: Cada candeeiro tem o seu próprio caminho entre a fase e o neutro?
+
+  add-the-currents:
+    prompt: A 230 V, um micro-ondas de 1150 W e uma fritadeira de ar de 1840 W funcionam no mesmo circuito. Quanta corrente leva o circuito?
+    hint: Calcula primeiro cada corrente, dividindo os watts pelos volts.
+    explanation: O micro-ondas usa 1150 ÷ 230 = 5 A e a fritadeira de ar 1840 ÷ 230 = 8 A. Nos fios que partilham, somam 13 A.
+    text: O circuito leva [[amps]] A.
+    blanks:
+      amps:
+        label: Corrente em amperes
+    feedback: Calcula a corrente de cada aparelho. Ambas passam pelos mesmos fios.
+
+  six-sockets:
+    prompt: Uma tomada da parede está num circuito de 16 A. Ligas-lhe uma extensão com seis tomadas, com a indicação 16 A. Quanto podem usar os seis aparelhos em conjunto?
+    hint: Segue a corrente desde os aparelhos até à parede.
+    explanation: Tudo passa pelo único cabo da extensão e pelo circuito por trás dela. Nenhum deles pode levar mais de 16 A, por muitas tomadas que haja. Os outros aparelhos do mesmo circuito também contam.
+    options:
+      ninety-six:
+        text: 96 A, ou seja, 16 A por tomada
+        feedback: Toda essa corrente teria de passar por uma só ficha. Quanto é que ela aguenta?
+      sixteen:
+        text: 16 A
+      thirty-two:
+        text: 32 A, ou seja, a extensão mais o circuito
+        feedback: A corrente passa pelos dois, um a seguir ao outro. Os limites somam-se?
+
+  which-circuit:
+    prompt: Um aquecedor de 2300 W funciona num circuito de 16 A, e também queres usar um jarro elétrico de 2070 W. Todas as tomadas têm 230 V. Qual é a melhor solução?
+    hint: Soma as duas correntes e pergunta que fios as levam.
+    explanation: O aquecedor usa 10 A e o jarro 9 A, por isso juntos precisam de 19 A. É demasiado para um só circuito de 16 A, mas não há problema se forem divididos por dois.
+    options:
+      other-circuit:
+        text: Ligar o jarro a uma tomada de outro circuito
+      other-socket:
+        text: Usar outra tomada do mesmo circuito
+        feedback: A corrente nos fios partilhados mudaria?
+      extension:
+        text: Ligar os dois a uma extensão grossa
+        feedback: A extensão talvez aguente. E os fios na parede?

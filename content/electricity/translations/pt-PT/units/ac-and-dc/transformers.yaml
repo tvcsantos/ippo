@@ -1,0 +1,101 @@
+source: 17acb23c-a5d3be04
+review: unreviewed
+title: Transformadores
+summary: Explica como se pode aumentar ou reduzir uma tensão, e porque é que isso exige corrente alternada.
+
+steps:
+  two-coils:
+    title: Duas bobinas que nunca se tocam
+    body: |-
+      Uma campainha pode precisar de 12 V, mas a rede dá 230 V. Como se passa de uma para a outra?
+
+      Enrola dois fios separados à volta da mesma peça de ferro, formando duas **bobinas**. A corrente alternada na primeira bobina magnetiza o ferro, ora num sentido, ora no outro. Este magnetismo variável cria uma tensão na segunda bobina, embora os dois fios nunca se toquem.
+
+      Isto é um **transformador**. O número de voltas de cada bobina, a que se chama **espiras**, determina a tensão. Com metade das espiras na segunda bobina, tens metade da tensão.
+    image:
+      alt: Um quadrado de ferro, aberto no meio, com uma bobina de cada lado. A bobina da esquerda tem 8 espiras e 230 V. A da direita tem 4 espiras e 115 V.
+      caption: Metade das espiras dá metade da tensão.
+      labels:
+        230 V: 230 V
+        8 turns: 8 espiras
+        115 V: 115 V
+        4 turns: 4 espiras
+        Iron: Ferro
+    variants:
+      experienced:
+        title: Indução e razão de transformação
+        body: |-
+          Uma corrente alternada no enrolamento primário cria um campo magnético variável no núcleo de ferro. Esse campo cria uma tensão no enrolamento secundário, um efeito chamado **indução**. A razão entre as tensões é a mesma que entre as espiras: `V₂ ÷ V₁ = N₂ ÷ N₁`.
+
+          Mais espiras no segundo lado aumentam a tensão, e menos reduzem-na. Na maioria dos transformadores, as bobinas não estão ligadas, por isso o segundo circuito também fica isolado da rede.
+
+  half-the-turns:
+    prompt: A primeira bobina de um transformador tem 1000 espiras e recebe 230 V. A segunda tem 100 espiras. Que tensão dá a segunda bobina?
+    hint: Compara primeiro o número de espiras.
+    explanation: A segunda bobina tem um décimo das espiras, por isso dá um décimo da tensão, e 230 ÷ 10 = 23 V.
+    options:
+      same:
+        text: 230 V
+        feedback: Para isso, as duas bobinas teriam de ter o mesmo número de espiras.
+      tenth:
+        text: 23 V
+      ten-times:
+        text: 2300 V
+        feedback: A segunda bobina tem mais espiras do que a primeira, ou menos?
+
+  doorbell:
+    prompt: O transformador de uma campainha tem 2300 espiras na primeira bobina, que está ligada a 230 V. Quantas espiras deve ter a segunda bobina para dar 12 V?
+    hint: Começa pela primeira bobina. Quantas espiras há por cada volt?
+    explanation: 2300 espiras para 230 V são 10 espiras por volt. Por isso, 12 V precisam de 12 × 10 = 120 espiras.
+    text: A segunda bobina precisa de [[turns]] espiras.
+    blanks:
+      turns:
+        label: Número de espiras
+    feedback: Calcula quantas espiras correspondem a um volt, e depois a 12.
+
+  nothing-for-free:
+    title: Nada é de graça
+    body: |-
+      Um transformador consegue fazer muita potência a partir de pouca? Não. Pode aumentar a tensão, mas então a segunda bobina consegue fornecer menos corrente.
+
+      A potência é a tensão vezes a corrente, e a potência que sai nunca é maior do que a que entra. Se entrarem 230 V e 1 A, são 230 W. A 23 V, podes obter até 10 A, que continuam a ser 230 W. Uma pequena parte perde-se em calor.
+
+      Há outro limite: um transformador precisa de corrente **alternada**. Uma corrente constante cria um magnetismo constante, e só um magnetismo variável cria uma tensão na segunda bobina. Com uma pilha, a segunda bobina não dá nada, exceto por um instante quando a ligas ou desligas.
+    variants:
+      experienced:
+        title: A potência conserva-se, e com DC não funciona
+        body: |-
+          Idealmente, `V₁ × I₁ = V₂ × I₂`, por isso aumentar a tensão reduz a corrente na mesma proporção. Os transformadores grandes perdem apenas cerca de 1% ou menos, e os pequenos bastante mais.
+
+          A indução precisa de um campo variável. Uma corrente contínua estável não dá nada à saída e, como só a pequena resistência do fio limita a corrente, um transformador ligado a DC pode sobreaquecer.
+
+  battery-transformer:
+    prompt: Um transformador ligado a uma bateria de 12 V consegue dar 24 V estáveis, se a segunda bobina tiver o dobro das espiras.
+    hint: O que tem de estar sempre a mudar dentro do ferro?
+    explanation: O número de espiras está certo, mas uma bateria dá uma corrente constante. Sem magnetismo variável, não há uma tensão duradoura na segunda bobina.
+    feedback: Que tipo de magnetismo cria uma corrente constante?
+
+  up-and-down:
+    prompt: Um transformador não tem perdas. Liga cada mudança na segunda bobina ao seu resultado.
+    hint: As espiras determinam a tensão. Depois, pergunta o que tem de acontecer à corrente.
+    explanation: A tensão acompanha o número de espiras. A potência mantém-se, por isso a corrente muda no sentido contrário.
+    pairs:
+      more-turns:
+        left: Mais espiras do que a primeira bobina
+        right: Tensão mais alta, e menos corrente para a mesma potência
+      fewer-turns:
+        left: Menos espiras do que a primeira bobina
+        right: Tensão mais baixa, e mais corrente para a mesma potência
+      same-turns:
+        left: Tantas espiras como a primeira bobina
+        right: A mesma tensão e a mesma corrente
+
+  current-out:
+    prompt: Um transformador reduz 230 V para 11,5 V, para uma lâmpada que usa 4 A. Sem contar com as perdas, quanta corrente usa o transformador da rede?
+    hint: Calcula primeiro a potência da lâmpada.
+    explanation: A lâmpada usa 11,5 × 4 = 46 W, e 46 ÷ 230 = 0,2 A. O lado da rede tem 20 vezes a tensão, por isso só precisa de um vigésimo da corrente.
+    text: Usa [[amps]] A.
+    blanks:
+      amps:
+        label: Corrente em amperes
+    feedback: A potência é a mesma dos dois lados. Quanta usa a lâmpada?

@@ -1,0 +1,109 @@
+source: f3d69e9c-8f37599a
+review: unreviewed
+title: O que faz o fio de terra
+summary: Explica como é que um fio de terra te protege de um aparelho avariado.
+
+steps:
+  live-case:
+    title: Quando a caixa fica com tensão
+    body: |-
+      Dentro de uma máquina de lavar, um fio de fase solta-se e toca na caixa de metal. A máquina pode até continuar a funcionar. O que acontece quando lhe tocas?
+
+      Sem fio de terra, toda a caixa está agora a 230 V. Fica à espera de alguém que lhe dê um caminho até ao chão, e essa pessoa podes ser tu.
+
+      Com fio de terra, o caminho já lá está, e tem muito pouca resistência. Passa logo por ele uma grande corrente, e um disjuntor ou outro interruptor de segurança corta a eletricidade. A máquina desliga-se antes de alguém ter de lhe tocar.
+    image:
+      alt: Um fio de fase solto toca na caixa de metal de uma máquina. A corrente passa pela caixa e volta pelo fio de terra.
+      caption: O fio de terra dá à avaria um caminho seguro.
+      labels:
+        Socket: Tomada
+        Metal: Caixa
+        case: de metal
+        Loose live wire: Fio de fase solto
+        Earth wire: Fio de terra
+    variants:
+      experienced:
+        title: Eliminar um defeito à terra
+        body: |-
+          Quando um condutor de fase toca numa caixa ligada à terra, a corrente de defeito passa pela **terra de proteção**. Tem de ser suficientemente grande para fazer disparar a proteção depressa, normalmente em 0,4 segundos para tomadas a 230 V. Até lá, a ligação à terra mantém mais baixa a tensão da caixa.
+
+          Em alguns sistemas de alimentação, o caminho de terra passa mesmo pelo solo. A sua resistência é demasiado alta para fazer disparar um disjuntor, por isso aí um diferencial é indispensável.
+
+  without-earth:
+    prompt: Um fio de fase toca na caixa de metal de uma máquina sem ligação à terra. Ninguém está a tocar-lhe. O que acontece?
+    hint: Procura um percurso completo. Há algum antes de alguém tocar na caixa?
+    explanation: Sem um caminho, não passa corrente de defeito, por isso nada dispara. O perigo fica invisível até uma pessoa completar o caminho.
+    options:
+      trips:
+        text: O disjuntor dispara logo
+        feedback: Há um caminho completo para uma grande corrente?
+      waits:
+        text: Nada que se veja, mas a caixa está a cerca de 230 V
+      drains:
+        text: A eletricidade escapa-se pelo ar
+        feedback: O ar é um condutor ou um isolante?
+
+  why-low-resistance:
+    prompt: Porque é que o fio de terra tem de ter uma resistência muito baixa?
+    hint: Usa a lei de Ohm com 230 V e uma resistência pequena.
+    explanation: Com 230 V, uma resistência baixa dá uma corrente grande, e isso faz a proteção reagir logo. Também dá à corrente um caminho muito melhor do que o teu corpo.
+    options:
+      large-current:
+        text: Para que uma avaria cause uma corrente suficientemente grande para cortar depressa a eletricidade
+      save-energy:
+        text: Para que o aparelho use menos energia
+        feedback: Quanta corrente passa no fio de terra enquanto o aparelho funciona normalmente?
+      keep-out:
+        text: Para que nunca possa entrar nele nenhuma corrente
+        feedback: O que impediria a corrente de entrar, uma resistência baixa ou alta?
+
+  double-insulation:
+    title: Porque é que algumas fichas não têm terra
+    body: |-
+      Um carregador de telemóvel ou um secador de cabelo tem muitas vezes uma ficha sem contacto de terra. É perigoso?
+
+      Não, se for feito para isso. Esses aparelhos têm **isolamento duplo**, ou seja, duas camadas de proteção entre as partes com tensão e as tuas mãos, geralmente com uma caixa de plástico. Um símbolo na etiqueta mostra-o, um quadrado pequeno dentro de um maior.
+
+      Um aparelho com um contacto de terra na ficha **precisa** dele. Nunca retires esse contacto, não o tapes com fita nem uses um adaptador que não o tenha. O aparelho pareceria funcionar normalmente, mas a sua proteção teria desaparecido.
+    variants:
+      experienced:
+        title: Classe I e classe II
+        body: |-
+          Os aparelhos da **classe I** têm isolamento básico e uma caixa ligada à terra. Os da **classe II** têm isolamento duplo ou reforçado e não têm terra, e estão marcados com um quadrado dentro de outro. Os da **classe III** funcionam com uma tensão muito baixa e segura.
+
+          A falta de terra num aparelho da classe I passa despercebida, porque nada muda no uso normal. O mesmo acontece com tomadas antigas que têm um contacto de terra sem nenhum fio por trás, por isso devem ser testadas por um eletricista.
+
+  double-square:
+    prompt: Um secador de cabelo marcado com um quadrado dentro de outro tem de ser ligado a uma tomada com terra para ser seguro.
+    hint: Tem duas camadas de alguma coisa.
+    explanation: O símbolo significa isolamento duplo. Duas camadas mantêm as partes com tensão longe de ti, por isso não precisa de terra. Mesmo assim, tem de ficar longe da água.
+    feedback: O que te diz esse símbolo sobre a forma como é feito?
+
+  earth-or-not:
+    prompt: Liga cada aparelho à sua proteção habitual.
+    hint: Pergunta qual deles podia pôr 230 V em metal onde tocas.
+    explanation: As caixas de metal grandes são ligadas à terra, e os pequenos aparelhos de plástico têm isolamento duplo. 3 V não conseguem criar uma corrente perigosa no teu corpo.
+    pairs:
+      washing-machine:
+        left: Uma máquina de lavar com caixa de metal
+        right: Um fio de terra ligado à caixa
+      phone-charger:
+        left: Um carregador de telemóvel de plástico
+        right: Duas camadas de isolamento
+      torch:
+        left: Uma lanterna com duas pilhas AA
+        right: Não precisa de nenhuma, porque a tensão é muito baixa
+
+  cut-off-contact:
+    prompt: Alguém usa um adaptador sem contacto de terra, para que a ficha de uma torradeira de metal encaixe numa tomada antiga. A torradeira funciona na perfeição. Qual é o problema?
+    hint: Imagina uma avaria lá dentro, e procura o caminho da corrente.
+    explanation: No uso normal, não se nota que falta a terra. Depois de uma avaria, a caixa ficava a 230 V, pronta a dar um choque a alguém. A tomada antiga deve ser substituída por um eletricista.
+    options:
+      no-problem:
+        text: Não há nenhum, porque a torradeira funciona
+        feedback: O fio de terra não faz nada enquanto está tudo bem. Quando é preciso?
+      more-power:
+        text: A torradeira passa a usar mais energia
+        feedback: O fio de terra não leva corrente no uso normal, então o que mudaria?
+      silent-danger:
+        text: Se um fio de fase tocar na caixa, o disjuntor não dá por isso

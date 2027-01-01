@@ -1,0 +1,104 @@
+source: 6a26fb56-cadb9f83
+review: unreviewed
+title: Tensão
+summary: Distingue o que empurra a eletricidade daquilo que circula, e vê porque são precisos dois pontos.
+
+steps:
+  the-push:
+    title: O que empurra a carga
+    body: |-
+      A água corre num cano quando uma ponta está mais alta do que a outra. Quanto maior for a diferença de altura, com mais força a água é empurrada.
+
+      A carga também precisa de ser empurrada. A esse empurrão chama-se **tensão**, e mede-se em **volts**, com o símbolo V. No mesmo circuito, mais tensão cria mais corrente. No dia a dia, também se diz «voltagem».
+
+      Uma pilha AA pequena dá cerca de 1,5 V e um carregador USB simples dá 5 V. Uma tomada na Europa dá cerca de 230 V. Nalguns países, como os Estados Unidos, são cerca de 120 V.
+
+      O empurrão pode existir sem que nada circule, como a água atrás de uma torneira fechada. Uma tomada sem nada ligado tem tensão, mas não tem corrente.
+    variants:
+      experienced:
+        title: Energia por cada unidade de carga
+        body: |-
+          A **tensão** é a energia transferida por cada unidade de carga que se move entre dois pontos. Um **volt** é um joule por coulomb. Também se chama diferença de potencial.
+
+          Uma fonte mantém a sua tensão quer haja corrente quer não, pelo menos aproximadamente. A rede europeia tem uma tensão nominal de 230 V, que é um valor eficaz, porque a tensão da rede está sempre a mudar de sentido. Na América do Norte são cerca de 120 V nas tomadas normais.
+
+  push-or-flow:
+    prompt: Compara a eletricidade com a água num cano. Liga cada ideia da eletricidade ao seu par.
+    hint: Qual delas empurra, e qual delas circula?
+    explanation: A tensão empurra e a corrente circula. Um interruptor desligado faz parar a corrente, mas o empurrão continua lá.
+    pairs:
+      volts:
+        left: Tensão
+        right: A diferença de altura que empurra a água
+      amps:
+        left: Corrente
+        right: A quantidade de água que passa em cada segundo
+      switch:
+        left: Um interruptor desligado
+        right: Uma torneira fechada
+
+  empty-socket:
+    prompt: Numa casa europeia, uma tomada que funciona não tem nada ligado. O que é verdade?
+    hint: Pensa numa torneira fechada com água por trás.
+    explanation: O empurrão está sempre pronto, mas não há um percurso fechado, por isso nada circula. É por isso que continua a ser perigoso enfiar alguma coisa numa tomada vazia.
+    options:
+      both:
+        text: Tem tensão e corrente
+        feedback: Há um percurso fechado por onde a carga possa circular?
+      voltage-only:
+        text: Tem tensão, mas não tem corrente
+      neither:
+        text: Não tem nenhuma das duas até se ligar alguma coisa
+        feedback: Então o que poria a carga a circular quando ligasses alguma coisa?
+
+  between-two-points:
+    title: Sempre entre dois pontos
+    body: |-
+      Uma altura só faz sentido em comparação com alguma coisa, como o mar ou o chão. Com a tensão é igual. É sempre uma diferença **entre dois pontos**, como as duas pontas de uma pilha.
+
+      Põe duas pilhas de 1,5 V em fila, com o polo positivo de uma encostado ao negativo da outra, e as tensões somam-se: 3 V. É por isso que muitas lanternas precisam de duas.
+
+      Isto também explica como é que um pássaro consegue pousar numa linha elétrica. As duas patas estão no mesmo fio, quase sem tensão entre elas, por isso quase não passa corrente pelo pássaro.
+
+      Uma pessoa no chão que toque nesse fio está noutra situação. Há uma grande tensão entre o fio e o chão, e o corpo completa o percurso. Até os 230 V de uma casa podem matar.
+    variants:
+      experienced:
+        title: Uma diferença, nunca um valor absoluto
+        body: |-
+          A tensão mede-se sempre entre dois pontos. «Este fio está a 230 V» não diz qual é a referência, que normalmente é a terra.
+
+          As tensões de fontes em série somam-se, por isso duas pilhas de 1,5 V dão 3 V. Em paralelo, duas pilhas iguais continuam a dar 1,5 V, mas conseguem fornecer corrente durante mais tempo. Um choque precisa de uma tensão aplicada ao corpo, entre dois fios ou entre um fio e o chão, e 230 V chegam para ser fatais.
+
+  three-batteries:
+    prompt: Um brinquedo usa três pilhas de 1,5 V em fila, cada uma com o polo positivo encostado ao negativo da seguinte. Que tensão recebe o brinquedo?
+    hint: As pilhas em fila empurram no mesmo sentido.
+    explanation: As tensões somam-se, por isso 1,5 + 1,5 + 1,5 = 4,5 V.
+    options:
+      one-and-half:
+        text: 1,5 V
+        feedback: Essa é a tensão de uma pilha. As outras empurram no mesmo sentido.
+      three:
+        text: 3 V
+        feedback: Conta outra vez as pilhas.
+      four-and-half:
+        text: 4,5 V
+
+  volts-flow:
+    prompt: Num circuito, circulam 230 volts pelo fio.
+    hint: Que unidade usamos para algo que circula?
+    explanation: É a corrente que circula num fio, e mede-se em amperes. A tensão é o que empurra, entre dois pontos.
+    feedback: Qual das grandezas circula, e qual delas empurra?
+
+  bird-on-a-line:
+    prompt: Um pássaro está pousado em segurança numa linha de alta tensão sem isolamento. Quando estaria em perigo?
+    hint: A tensão é uma diferença entre dois pontos. Quais são os dois pontos no pássaro?
+    explanation: Com as duas patas no mesmo fio, quase não há tensão aplicada ao pássaro. Se tocar noutro fio, o corpo fica sujeito a uma grande tensão e a corrente passa por ele.
+    options:
+      second-bird:
+        text: Se outro pássaro pousar ao lado dele, no mesmo fio
+        feedback: Há tensão entre dois sítios próximos no mesmo fio?
+      two-wires:
+        text: Se tocar num segundo fio com uma tensão diferente
+      long-stay:
+        text: Se ficar ali durante várias horas
+        feedback: O tempo não cria uma tensão no pássaro. O que a criaria?

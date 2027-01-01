@@ -1,0 +1,117 @@
+source: 3594b4ce-0fa2698e
+review: unreviewed
+title: Potência
+summary: Calcula quantos watts usa um aparelho, e de quanta corrente precisa.
+
+steps:
+  volts-times-amps:
+    title: A rapidez com que se usa energia
+    body: |-
+      Um jarro elétrico e um carregador de telemóvel usam a mesma tomada. O jarro ferve água em minutos, enquanto o carregador mal aquece. O jarro usa energia muito mais depressa.
+
+      À rapidez com que um aparelho usa energia chama-se **potência**. Mede-se em **watts**, com o símbolo W, e calcula-se a partir do que empurra e do que circula:
+
+      **potência = tensão × corrente**
+
+      Um carregador USB que dá 5 V e 2 A fornece 5 × 2 = 10 W. Um aquecedor que usa 10 A a 230 V usa 230 × 10 = 2300 W.
+
+      1000 W também se chamam 1 quilowatt, ou 1 kW.
+    variants:
+      experienced:
+        title: P = V × I
+        body: |-
+          A **potência** é o ritmo a que se transfere energia. Um **watt** é um joule por segundo, e `P = V × I`. Junta-lhe a lei de Ohm, e o calor produzido numa resistência é `P = I² × R`. O dobro da corrente produz quatro vezes mais calor.
+
+          Com a eletricidade da rede, a fórmula é exata para aquecedores. Os motores e muitas fontes de alimentação usam um pouco mais de corrente do que ela sugere, o que se descreve pelo **fator de potência**.
+
+  charger-power:
+    prompt: Um carregador dá 9 V e 2 A. Qual é a sua potência?
+    hint: Tanto uma tensão maior como uma corrente maior dão mais potência.
+    explanation: A potência é a tensão vezes a corrente, e 9 × 2 = 18 W.
+    options:
+      eleven:
+        text: 11 W
+        feedback: Isso é somar os dois números. Como se combinam a tensão e a corrente?
+      four-and-half:
+        text: 4,5 W
+        feedback: Isso é dividi-los, o que daria uma resistência.
+      eighteen:
+        text: 18 W
+
+  match-units:
+    prompt: A etiqueta de um aquecedor mostra quatro valores. Liga cada um ao que descreve.
+    hint: A letra a seguir a cada número é a unidade.
+    explanation: Os volts são da tensão, os amperes da corrente, os watts da potência e os ohms da resistência. Batem certo, porque 230 × 5 = 1150 e 230 ÷ 5 = 46.
+    pairs:
+      volts:
+        left: 230 V
+        right: A tensão para que foi feito
+      amps:
+        left: 5 A
+        right: A corrente de que precisa
+      watts:
+        left: 1150 W
+        right: A rapidez com que usa energia
+      ohms:
+        left: 46 Ω
+        right: Quanto trava a carga
+
+  too-much-at-once:
+    title: De watts para amperes
+    body: |-
+      A maioria dos aparelhos indica os watts, mas aos fios interessam os amperes, porque é a corrente que os aquece. Por isso, dá a volta à fórmula:
+
+      **corrente = potência ÷ tensão**
+
+      Um jarro elétrico de 2300 W a 230 V usa 2300 ÷ 230 = 10 A.
+
+      Os aparelhos do mesmo circuito somam-se. Se o jarro funcionar ao mesmo tempo que um aquecedor de 2300 W, os fios na parede levam 20 A. Na Europa, muitos circuitos de tomadas são feitos para 16 A, por isso é demasiado. Chama-se a isto uma **sobrecarga**.
+
+      Um disjuntor desliga o circuito antes de os fios sobreaquecerem. Se isso acontecer, desliga algum aparelho. Nunca troques um disjuntor por um maior só para que deixe de disparar, porque os fios continuam a ser os mesmos.
+    variants:
+      experienced:
+        title: Carga, corrente e sobrecargas
+        body: |-
+          `I = P ÷ V` converte a potência de um aparelho numa corrente. Os aparelhos de um circuito estão ligados em paralelo, por isso as suas correntes somam-se. Um circuito de 16 A a 230 V consegue fornecer cerca de 3680 W, embora os valores e a organização dos circuitos variem entre países.
+
+          Uma **sobrecarga** é corrente a mais num circuito em bom estado. Um curto-circuito é uma avaria com uma corrente muito maior. O disjuntor é escolhido para proteger o cabo, por isso instalar um maior elimina essa proteção.
+
+  hairdryer-current:
+    prompt: Um secador de cabelo de 1840 W funciona a 230 V. Quanta corrente usa?
+    hint: Que número, multiplicado por 230, dá 1840?
+    explanation: A corrente é a potência a dividir pela tensão, e 1840 ÷ 230 = 8 A.
+    text: Usa [[amps]] A.
+    blanks:
+      amps:
+        label: Corrente em amperes
+    feedback: Multiplica a tua resposta por 230. Dá 1840?
+
+  overloaded-circuit:
+    prompt: Um circuito a 230 V é feito para 16 A, ou seja, 3680 W. Quais destas combinações o sobrecarregariam?
+    hint: Soma os watts em cada caso.
+    explanation: As duas primeiras precisam de 4200 W e 3900 W, mais do que 3680 W. O portátil com as lâmpadas precisa de 200 W, e o aquecedor com a televisão de 2150 W. Os aparelhos que produzem calor costumam ser os que precisam de mais.
+    options:
+      kettle-and-heater:
+        text: Um jarro elétrico de 2200 W e um aquecedor de 2000 W
+      oven-and-toaster:
+        text: Um forno de 3000 W e uma torradeira de 900 W
+      laptop-and-lamps:
+        text: Um portátil de 100 W e dez lâmpadas de 10 W cada
+        feedback: Conta os watts, e não os aparelhos.
+      heater-and-tv:
+        text: Um aquecedor de 2000 W e uma televisão de 150 W
+        feedback: Soma os dois e compara o resultado com o limite.
+
+  lower-voltage:
+    prompt: Dois jarros elétricos usam ambos 1150 W. Um é feito para 230 V e o outro para 115 V. Como se comparam as suas correntes?
+    hint: Se a tensão for metade, o que tem de fazer a corrente para dar a mesma potência?
+    explanation: As correntes são 1150 ÷ 115 = 10 A e 1150 ÷ 230 = 5 A. Uma tensão mais alta fornece a mesma potência com menos corrente, e é por isso que as linhas elétricas longas usam tensões muito altas.
+    options:
+      equal:
+        text: São iguais, porque a potência é igual
+        feedback: A potência resulta de multiplicar dois números. Aqui, um deles é diferente.
+      low-voltage-more:
+        text: O jarro de 115 V usa o dobro da corrente
+      high-voltage-more:
+        text: O jarro de 230 V usa o dobro da corrente
+        feedback: Calcula cada corrente, dividindo a potência pela tensão.

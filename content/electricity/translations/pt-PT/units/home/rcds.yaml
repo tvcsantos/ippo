@@ -1,0 +1,111 @@
+source: 3236ee43-f5cffcaf
+review: unreviewed
+title: O interruptor que te protege
+summary: Explica como é que um diferencial deteta uma fuga perigosa, e o que ele não consegue fazer.
+
+steps:
+  compare-the-currents:
+    title: O que sai tem de voltar
+    body: |-
+      Em casa, um choque pode matar com menos de 0,1 A. Um disjuntor de 16 A nunca daria por uma corrente tão pequena. Então o que protege uma pessoa?
+
+      Um **diferencial**, ou interruptor diferencial. Compara a corrente que sai pela fase com a corrente que volta pelo neutro. Normalmente, são iguais.
+
+      Se faltar alguma, é porque está a escapar-se por algum lado, talvez através de uma pessoa até ao chão. Quando faltam cerca de 0,03 A, o diferencial corta a eletricidade numa fração de segundo.
+
+      Ainda podes sentir um choque. Mas normalmente é cortado antes de conseguir parar-te o coração.
+    image:
+      alt: Um diferencial envia 10 A a um aparelho pelo fio de fase. Só voltam 9,97 A pelo fio neutro. Os 0,03 A que faltam vão do aparelho para o chão.
+      caption: O diferencial repara que faltam 0,03 A.
+      labels:
+        RCD: Diferencial
+        Device: Aparelho
+        10 A out: Saem 10 A
+        9.97 A back: Voltam 9,97 A
+        0.03 A to the ground: 0,03 A para o chão
+    variants:
+      experienced:
+        title: Corrente residual
+        body: |-
+          Num **diferencial**, a fase e o neutro atravessam o mesmo núcleo magnético em sentidos contrários, por isso os seus campos anulam-se. Uma diferença, a **corrente residual**, cria um campo que solta o interruptor.
+
+          Para proteger pessoas, a sensibilidade costuma ser de 30 mA. O aparelho tem de disparar algures entre 15 e 30 mA, em menos de 0,3 segundos a 30 mA e muito mais depressa com correntes maiores. Um **disjuntor diferencial** combina um diferencial e um disjuntor numa só unidade.
+
+  how-it-knows:
+    prompt: Como é que um diferencial sabe que alguma coisa está mal?
+    hint: O que deve ser verdade sobre as correntes na fase e no neutro?
+    explanation: Num circuito em bom estado, toda a corrente que sai volta. Uma diferença significa que alguma está a seguir outro caminho.
+    options:
+      too-large:
+        text: A corrente é maior do que os fios aguentam
+        feedback: É a isso que um disjuntor está atento. O que compara um diferencial?
+      difference:
+        text: Volta menos corrente do que a que sai
+      senses-people:
+        text: Sente quando uma pessoa se aproxima de um fio
+        feedback: Só mede a corrente. Para que duas correntes olha?
+
+  leak-size:
+    prompt: Um circuito tem um diferencial que dispara a 0,03 A. Saem 6,00 A pela fase, e voltam 5,95 A pelo neutro. O que faz o diferencial?
+    hint: Subtrai as duas correntes.
+    explanation: Faltam 0,05 A, que são mais do que 0,03 A. Podem estar a passar por uma pessoa, por isso o diferencial corta logo a eletricidade.
+    options:
+      stays-on:
+        text: Continua ligado, porque 6 A é uma corrente normal
+        feedback: Um diferencial não avalia o tamanho da corrente. Calcula o que falta.
+      trips:
+        text: Dispara
+      waits:
+        text: Espera até os fios aquecerem
+        feedback: Que aparelho reage ao calor?
+
+  limits:
+    title: O que um diferencial não consegue fazer
+    body: |-
+      Um diferencial não substitui um disjuntor. Com demasiados aparelhos num circuito, toda a corrente continua a voltar, por isso o diferencial não vê nada de errado. Uma casa precisa dos dois.
+
+      Também não pode ajudar se tocares na fase e no neutro ao mesmo tempo. Nesse caso, a corrente sai e volta através de ti, tal como faria através de um candeeiro.
+
+      E pode avariar-se sem dar sinal. É por isso que tem um **botão de teste**, que cria de propósito uma pequena fuga. Carrega nele com a frequência que as instruções indicarem, geralmente de poucos em poucos meses. A eletricidade deve desligar-se logo. Se não se desligar, chama um eletricista.
+    variants:
+      experienced:
+        title: Limites e testes
+        body: |-
+          Um diferencial sem proteção contra sobreintensidades não reage a uma sobrecarga nem a um curto-circuito entre a fase e o neutro. Também não limita a intensidade de um choque, apenas a sua duração.
+
+          O **botão de teste** verifica o mecanismo, e não a ligação à terra da casa, que tem de ser medida. As casas antigas podem não ter nenhum diferencial, ou ter apenas um de 300 mA, que protege contra incêndios, mas não protege pessoas. Acrescentar um de 30 mA é uma das melhorias mais úteis.
+
+  which-device-reacts:
+    prompt: Um circuito tem um disjuntor de 16 A e um diferencial de 0,03 A. Liga cada problema ao que corta a eletricidade.
+    hint: Em cada caso, pergunta se a corrente é demasiado grande, e se falta alguma.
+    explanation: Os aquecedores usam demasiada corrente, mas ela volta toda. Um choque para o chão faz com que falte alguma. Entre a fase e o neutro, um corpo parece apenas mais um aparelho, por isso nada o protege.
+    pairs:
+      overload:
+        left: Três aquecedores funcionam ao mesmo tempo
+        right: O disjuntor, ao fim de algum tempo
+      leak:
+        left: Uma pessoa com os pés no chão toca num fio de fase
+        right: O diferencial, quase de imediato
+      both-wires:
+        left: Uma pessoa segura a fase numa mão e o neutro na outra, em cima de madeira seca
+        right: Provavelmente nenhum
+
+  rcd-overload:
+    prompt: Um diferencial sem disjuntor incorporado dispara quando há demasiados aparelhos a funcionar num circuito.
+    hint: Lembra-te de que duas correntes ele compara.
+    explanation: A corrente é grande, mas volta tanta como a que sai. Só um disjuntor ou um fusível reage a uma sobrecarga.
+    feedback: Falta alguma corrente quando há muitos aparelhos a funcionar?
+
+  test-button:
+    prompt: Carregas no botão de teste de um diferencial com a eletricidade ligada, e não acontece nada. O que significa isto?
+    hint: O que deve acontecer quando o botão cria uma pequena fuga?
+    explanation: O botão imita uma fuga, por isso um diferencial que funcione tem de cortar logo a eletricidade. Se não o fizer, também pode não reagir a um choque a sério.
+    options:
+      no-leaks:
+        text: Está tudo bem, porque não há fugas
+        feedback: O que cria o botão de propósito?
+      may-not-protect:
+        text: Pode não te proteger, por isso um eletricista deve verificá-lo em breve
+      press-longer:
+        text: Tens de esperar até os fios aquecerem
+        feedback: Com que rapidez deve um diferencial reagir a uma fuga?

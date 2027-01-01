@@ -12,7 +12,7 @@ A language has its full code, such as `pt-PT` for European Portuguese, so that `
 | `content/ai/translations/pt-PT/course.yaml`                | The names of the course, its units and its concepts |
 | `content/ai/translations/pt-PT/units/<unit>/<lesson>.yaml` | One lesson                                          |
 
-A translated lesson contains only words. Answers, code, drawings, difficulty and the order of steps come from the English lesson, so you can't break them by accident, and learners keep their progress when they change the language.
+A translated lesson contains only words. Answers, code, the shapes in drawings, difficulty and the order of steps come from the English lesson, so you can't break them by accident, and learners keep their progress when they change the language.
 
 ## Translate a lesson
 
@@ -49,16 +49,28 @@ You need the project running on your computer. See the setup in the [README](htt
 
 Leave `review: unreviewed`. Someone else who speaks the language well changes it after reading the lesson. Ippo says that a lesson isn't reviewed until both the English lesson and its translation are.
 
-The words in drawings can't be translated yet. Their descriptions and captions can.
+### Words in drawings
+
+If a step has a drawing, its words are listed under `labels`, next to the description and caption. Keep the English on the left, and put the translation on the right:
+
+```yaml
+image:
+  alt: Uma pilha e uma lâmpada acesa ligadas por dois fios.
+  labels:
+    Battery: Pilha
+    Bulb on: Acesa
+```
+
+Words in a drawing don't wrap, so keep them about as short as the English ones. Look at the drawing in the app to see that they fit.
 
 ## When the English changes
 
 `source` identifies the English version that the translation was made from. `npm run check:content` warns when it no longer matches:
 
-| What changed in English                          | What learners see        |
-| ------------------------------------------------ | ------------------------ |
-| Only words                                       | The existing translation |
-| Anything else, such as an answer, a step or code | The lesson in English    |
+| What changed in English                                                  | What learners see        |
+| ------------------------------------------------------------------------ | ------------------------ |
+| Only words                                                               | The existing translation |
+| Anything else, such as an answer, a step, code or the words in a drawing | The lesson in English    |
 
 A warning doesn't fail the check, so nobody has to speak every language to improve a lesson. To get rid of it, compare the translation with the English lesson, correct it, then run the command from step 1 again. It leaves your text alone, and updates `source`.
 

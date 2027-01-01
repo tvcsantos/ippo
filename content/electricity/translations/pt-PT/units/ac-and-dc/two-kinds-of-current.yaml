@@ -1,0 +1,132 @@
+source: 334dd905-1dc92096
+review: unreviewed
+title: Dois tipos de corrente
+summary: Distingue a corrente contínua da corrente alternada, e sabe de onde vem cada uma.
+
+steps:
+  one-way-or-both:
+    title: Num só sentido, ou para trás e para a frente
+    body: |-
+      Numa lanterna, a corrente percorre o circuito sempre no mesmo sentido. Uma pilha tem um polo positivo e um polo negativo, que nunca trocam. Isto é **corrente contínua**, ou **DC**.
+
+      Uma tomada em casa é diferente. Empurra a carga ora num sentido, ora no outro, muitas vezes por segundo. A corrente vai para um lado, depois para o outro, e volta ao início. Isto é **corrente alternada**, ou **AC**.
+
+      As pilhas e os painéis solares dão corrente contínua, tal como uma porta USB. As tomadas da parede dão corrente alternada.
+
+      AC e DC são as siglas inglesas, que aparecem na maioria das etiquetas. Em português também se usa CA e CC.
+    image:
+      alt: Dois gráficos ao longo do tempo. O gráfico DC é uma linha reta que fica sempre acima do meio. O gráfico AC é uma onda que passa repetidamente acima e abaixo do meio.
+      caption: Acima da linha do meio, a corrente vai num sentido. Abaixo dela, vai no outro.
+      labels:
+        DC: DC
+        AC: AC
+        Time →: Tempo →
+    variants:
+      experienced:
+        title: Sentido constante ou alternado
+        body: |-
+          A **corrente contínua** (DC ou CC) mantém o mesmo sentido. A **corrente alternada** (AC ou CA) inverte-o periodicamente, e a da rede segue uma onda suave chamada sinusoide.
+
+          Os nomes descrevem a corrente, mas também se usam para a tensão, como em «230 V AC». A corrente contínua não tem de ser perfeitamente estável. O que importa é que o seu sentido não muda.
+
+  sort-the-sources:
+    prompt: Quais destes dão corrente contínua?
+    hint: Quais têm um polo positivo e um negativo que nunca trocam?
+    explanation: As baterias, os painéis solares e as portas USB empurram sempre no mesmo sentido. A rede, nas tuas tomadas, alterna.
+    options:
+      car-battery:
+        text: Uma bateria de automóvel
+      wall-socket:
+        text: Uma tomada na parede de casa
+        feedback: Pensa no que acontece numa tomada muitas vezes por segundo.
+      solar-panel:
+        text: Um painel solar
+      usb-port:
+        text: Uma porta USB
+
+  what-alternates:
+    prompt: O que significa «alternada» em corrente alternada?
+    hint: Pensa na onda que passa acima e abaixo do meio.
+    explanation: A corrente percorre o circuito num sentido e depois no outro, muitas vezes por segundo.
+    options:
+      on-off:
+        text: A corrente só aparece quando um aparelho precisa dela
+        feedback: Isso é verdade em qualquer circuito com interruptor. O que faz esta corrente enquanto circula?
+      direction:
+        text: A corrente está sempre a mudar de sentido
+      two-wires:
+        text: Duas correntes revezam-se em dois fios separados
+        feedback: É um único percurso. O que muda ao longo dele?
+
+  name-both-kinds:
+    prompt: Completa a frase com os nomes dos dois tipos de corrente.
+    hint: Também podes usar as siglas.
+    explanation: Uma pilha empurra sempre no mesmo sentido, por isso a sua corrente é contínua. Uma tomada está sempre a mudar de sentido, por isso a sua corrente é alternada.
+    text: Uma pilha dá corrente [[battery]], e uma tomada dá corrente [[socket]].
+    blanks:
+      battery:
+        label: Tipo de corrente de uma pilha
+        accept:
+          - contínua
+          - continua
+          - DC
+          - CC
+      socket:
+        label: Tipo de corrente de uma tomada
+        accept:
+          - alternada
+          - alterna
+          - AC
+          - CA
+    feedback: Qual das duas está sempre a mudar de sentido? Confirma também a ortografia.
+
+  like-a-saw:
+    title: Porque é que para trás e para a frente também serve
+    body: |-
+      Se a carga só se move para trás e para a frente, como consegue ferver água? Pensa num serrote. A lâmina anda para a frente e para trás e acaba onde começou. Mesmo assim, corta nos dois sentidos.
+
+      Da mesma forma, a corrente aquece um jarro elétrico seja qual for o seu sentido. Os eletrões no cabo quase não saem do sítio, mas a energia chega à água.
+
+      Para algumas coisas, o sentido conta. Uma bateria só se carrega num sentido, e um chip de computador pode ficar destruído se trocares o positivo com o negativo. Estes precisam de corrente contínua.
+    variants:
+      experienced:
+        title: Energia sem deslocação
+        body: |-
+          A carga num cabo de corrente alternada apenas oscila numa distância minúscula. Mesmo assim, a energia é entregue nas duas metades da onda, porque num aquecedor a tensão e a corrente se invertem ao mesmo tempo, e o seu produto continua positivo.
+
+          Os 230 V da rede são um valor **eficaz** (RMS): aquecem uma resistência tanto como 230 V de corrente contínua. Os picos chegam a cerca de 325 V. As baterias e a eletrónica dependem do sentido, por isso precisam de corrente contínua.
+
+  energy-from-ac:
+    prompt: A corrente alternada não consegue aquecer um jarro elétrico, porque a carga só se move para trás e para a frente.
+    hint: A resistência só produz calor num dos sentidos?
+    explanation: A corrente numa resistência produz calor seja qual for o seu sentido. É por isso que um jarro elétrico funciona com corrente alternada.
+    feedback: Pensa num serrote. Quando é que a lâmina corta?
+
+  direction-matters:
+    prompt: Liga cada componente à razão pela qual precisa, ou não, de corrente contínua.
+    hint: Qual destes só tem de aquecer?
+    explanation: O calor não depende do sentido da corrente. Carregar uma bateria depende, tal como as partes minúsculas dentro de um chip.
+    pairs:
+      heater:
+        left: O fio de uma torradeira
+        right: Funciona com qualquer uma, porque aquece nos dois sentidos
+      battery:
+        left: A bateria de um telemóvel a carregar
+        right: Precisa de DC, porque só se carrega num sentido
+      chip:
+        left: Um chip de computador
+        right: Precisa de DC, porque trocar os polos pode destruí-lo
+
+  bulb-on-both:
+    prompt: Uma lâmpada antiga, de filamento, é feita para 12 V AC. Em vez disso, liga-la a uma bateria de automóvel de 12 V. O que acontece?
+    hint: A lâmpada brilha porque o fio aquece.
+    explanation: Ao fio quente não interessa o sentido, e 12 V AC define-se de modo a aquecer tanto como 12 V DC. Uma lâmpada LED é diferente, porque os LED só funcionam num sentido.
+    options:
+      lights:
+        text: Acende com mais ou menos o mesmo brilho
+      stays-dark:
+        text: Fica apagada, porque a corrente nunca muda de sentido
+        feedback: O que faz o fio brilhar? Isso depende do sentido?
+      burns-out:
+        text: Funde-se, porque DC é mais forte do que AC
+        feedback: Ambas têm 12 V. Algum dos tipos empurra com mais força?

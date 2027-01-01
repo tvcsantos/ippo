@@ -1,0 +1,100 @@
+source: 81872b26-e2876596
+review: unreviewed
+title: Teste da unidade 3
+summary: Decide o que acontece, e o que fazer, em algumas situações em casa.
+
+steps:
+  who-protects-what:
+    prompt: Liga cada parte à forma como protege.
+    hint: Duas delas são interruptores. A que está atento cada um?
+    explanation: Trabalham em equipa. O isolamento mantém o perigo afastado, o fio de terra dá um caminho a uma avaria, e os dois interruptores cortam a eletricidade.
+    pairs:
+      breaker:
+        left: Disjuntor
+        right: Corta a eletricidade quando a corrente é demasiado grande para os fios
+      rcd:
+        left: Diferencial
+        right: Corta a eletricidade quando falta parte da corrente
+      earth:
+        left: Fio de terra
+        right: Dá um caminho até ao chão a uma avaria numa caixa de metal
+      insulation:
+        left: Isolamento duplo
+        right: Põe duas camadas entre ti e as partes com tensão
+
+  normal-currents:
+    prompt: Um ferro de engomar funciona normalmente, e passam 8 A no seu fio de fase. O que passa nos outros dois?
+    hint: O que sai tem de voltar. Por que fio?
+    explanation: A fase e o neutro formam o percurso, por isso levam a mesma corrente. A terra só leva corrente quando há uma avaria.
+    options:
+      none-neutral:
+        text: Nada no neutro, e 8 A na terra
+        feedback: Que fio completa o percurso no uso normal?
+      split:
+        text: 4 A no neutro e 4 A na terra
+        feedback: Um diferencial disparava se faltasse metade da corrente.
+      all-neutral:
+        text: 8 A no neutro, e praticamente nada na terra
+
+  winter-evening:
+    prompt: Um circuito de 16 A a 230 V alimenta a sala. Estão ligados um aquecedor de 2300 W e uma televisão de 230 W. Juntas-lhes um aspirador de 1840 W. O que acontece?
+    hint: Calcula as três correntes e soma-as.
+    explanation: Os aparelhos usam 10, 1 e 8 A, ou seja, 19 A no total. É uma pequena sobrecarga, por isso o disjuntor permite-a durante algum tempo e depois dispara.
+    options:
+      fine:
+        text: Nada, porque cada aparelho usa menos de 16 A
+        feedback: Partilham os mesmos fios. Quanto somam as correntes?
+      trips-later:
+        text: O disjuntor provavelmente dispara ao fim de algum tempo
+      rcd-trips:
+        text: O diferencial dispara, porque a corrente é demasiado grande
+        feedback: Falta alguma da corrente?
+
+  wet-garden:
+    prompt: Depois de uma chuva forte, o diferencial dispara sempre que se liga à tomada um candeeiro de exterior. Qual é a causa mais provável?
+    hint: Em que repara um diferencial, e o que faz a água?
+    explanation: A água com sujidade conduz, por isso alguma corrente segue um caminho até ao chão. Deixa o candeeiro desligado da tomada, e manda-o reparar ou substitui-o.
+    options:
+      overload:
+        text: O candeeiro precisa de demasiada corrente
+        feedback: Que aparelho reage a demasiada corrente?
+      leak:
+        text: A água no candeeiro deixa escapar alguma corrente para o chão
+      power-cut:
+        text: A chuva causou uma falha de eletricidade na rua
+        feedback: O diferencial ficaria ligado sem o candeeiro?
+
+  old-kitchen:
+    prompt: Mudas-te para um apartamento antigo. Quais destas coisas devem ser vistas por um eletricista?
+    hint: Em cada uma, pergunta que proteção falta.
+    explanation: Sem diferencial, nada corta uma fuga pequena e mortal. Sem terra, as caixas de metal podem ficar com tensão. E um disjuntor demasiado grande deixa os fios sobreaquecer. Um forno com o seu próprio circuito é uma boa prática.
+    options:
+      no-rcd:
+        text: Não há nenhum diferencial no quadro elétrico
+      two-hole:
+        text: As tomadas da cozinha não têm contacto de terra
+      big-breaker:
+        text: Alguém trocou um disjuntor de 16 A por um de 32 A, mas manteve os fios antigos
+      two-circuits:
+        text: O forno tem um circuito só para si
+        feedback: É bom ou mau dar fios próprios a um aparelho potente?
+
+  kettle-shock:
+    prompt: Um fio de fase solta-se dentro de um jarro elétrico de metal. O jarro está ligado à terra, e o circuito tem um disjuntor e um diferencial. Quando é cortada a eletricidade?
+    hint: Que caminho até ao chão já existe?
+    explanation: O fio de terra dá logo um caminho à corrente. Ela sai pela fase e não volta pelo neutro, por isso o diferencial dispara, e a corrente grande também pode fazer disparar o disjuntor.
+    options:
+      when-touched:
+        text: Quando alguém toca no jarro
+        feedback: A corrente tem de esperar por uma pessoa para encontrar um caminho?
+      at-once:
+        text: Assim que o fio toca no metal
+      when-hot:
+        text: Quando os fios na parede aquecem
+        feedback: É assim que se deteta uma sobrecarga. Será o caso?
+
+  true-safety:
+    prompt: Numa casa com disjuntores, terra e um diferencial, é seguro reparar uma tomada sem desligar a eletricidade.
+    hint: Há algum choque que nenhum deles consiga detetar?
+    explanation: Estas proteções reduzem o perigo, mas não o eliminam. Um diferencial não deteta a corrente entre a fase e o neutro, e qualquer aparelho pode falhar. Deixa o trabalho nas tomadas para um eletricista.
+    feedback: O que acontece se tocares na fase e no neutro ao mesmo tempo?

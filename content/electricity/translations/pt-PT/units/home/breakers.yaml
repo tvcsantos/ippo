@@ -1,0 +1,104 @@
+source: 3b927d50-4c993a26
+review: unreviewed
+title: Fusíveis e disjuntores
+summary: Distingue uma sobrecarga de um curto-circuito, e sabe o que protege um disjuntor.
+
+steps:
+  too-much-current:
+    title: Cortar a tempo
+    body: |-
+      Os fios numa parede não te avisam quando aquecem demasiado. Alguma coisa tem de vigiar a corrente e cortá-la.
+
+      Um **fusível** é um fio fino que derrete quando a corrente é demasiado grande. Só funciona uma vez, e depois tens de o substituir.
+
+      Um **disjuntor** é um interruptor que se desliga sozinho. Diz-se que **dispara**. Depois de resolvido o problema, podes voltar a ligá-lo.
+
+      Ambos protegem os **fios** e, assim, a casa contra incêndios. É por isso que o número que têm escrito deve ser adequado aos fios. Um disjuntor de 32 A em fios feitos para 16 A deixava-os sobreaquecer sem nunca disparar.
+    variants:
+      experienced:
+        title: Proteção contra sobreintensidades
+        body: |-
+          Os **fusíveis** derretem, e os **disjuntores** desligam-se mecanicamente. Ambos são escolhidos de modo a que a sua corrente nominal não seja superior à que o cabo aguenta.
+
+          Os fusíveis não estão ultrapassados. São baratos, rápidos com correntes muito grandes e ainda comuns antes do contador. As fichas britânicas têm um, para proteger o cabo mais fino do aparelho.
+
+  what-is-protected:
+    prompt: O que protege principalmente o disjuntor de 16 A de um circuito?
+    hint: O que aquece quando a corrente é demasiado grande?
+    explanation: O disjuntor atua quando há mais corrente do que os fios conseguem levar em segurança. Um choque perigoso precisa de muito menos corrente, por isso exige outro tipo de proteção.
+    options:
+      wires:
+        text: Os fios na parede, contra o sobreaquecimento
+      person:
+        text: Qualquer pessoa que toque num fio de fase
+        feedback: Muito menos de 1 A através do corpo pode matar. Este disjuntor daria por isso?
+      bill:
+        text: A ti, de uma fatura de eletricidade alta
+        feedback: Deixa passar 16 A durante o tempo que quiseres. O que acontece acima disso?
+
+  bigger-breaker:
+    prompt: Se um disjuntor de 16 A estiver sempre a disparar, instalar um de 25 A é uma boa solução.
+    hint: Porque foram escolhidos os 16 A?
+    explanation: Os fios foram feitos para 16 A. Um disjuntor maior deixava-os sobreaquecer dentro da parede. Usa menos aparelhos nesse circuito, ou pede a um eletricista que descubra a causa.
+    feedback: O disjuntor mudaria. E os fios?
+
+  slow-and-fast:
+    title: Duas razões para disparar
+    body: |-
+      Um disjuntor está atento a dois problemas diferentes.
+
+      Uma **sobrecarga** acontece quando há demasiados aparelhos ao mesmo tempo, por exemplo 20 A num circuito de 16 A. Os fios aquecem devagar, por isso o disjuntor pode esperar vários minutos. Lá dentro, uma lâmina de metal dobra-se à medida que aquece, até soltar o interruptor.
+
+      Um **curto-circuito** acontece quando a fase toca diretamente no neutro. A corrente salta para centenas de amperes, e não há tempo para esperar. Um pequeno eletroíman abre o interruptor em cerca de um centésimo de segundo.
+
+      Por isso, o momento em que dispara dá-te uma pista. Se o disjuntor disparar ao fim de algum tempo, pensa numa sobrecarga. Se disparar logo, pensa numa avaria.
+    variants:
+      experienced:
+        title: Disparo térmico e magnético
+        body: |-
+          Um disjuntor combina um disparador **térmico**, uma lâmina bimetálica para as sobrecargas, com um **magnético** para os curtos-circuitos. Uma pequena sobrecarga pode durar muito tempo. Com 1,13 vezes a corrente nominal, um disjuntor normal tem de aguentar uma hora, e com 1,45 vezes tem de disparar em menos de uma hora.
+
+          A letra antes da corrente nominal diz quando atua a parte magnética. São 3 a 5 vezes a corrente nominal no tipo B, e 5 a 10 vezes no tipo C, que tolera o pico de corrente do arranque de um motor.
+
+  slow-or-instant:
+    prompt: Um aquecedor, um ferro de engomar e um jarro elétrico funcionam no mesmo circuito. Ao fim de cerca de dez minutos, o disjuntor dispara. Qual é a razão mais provável?
+    hint: Repara no tempo que demorou, e no tipo de aparelhos.
+    explanation: Três aparelhos que produzem calor precisam, em conjunto, de muita corrente. A lâmina do disjuntor aqueceu devagar e acabou por soltar o interruptor.
+    options:
+      short:
+        text: Um curto-circuito num deles
+        feedback: Quanto tempo espera um disjuntor quando passam centenas de amperes?
+      overload:
+        text: Uma sobrecarga
+      old-breaker:
+        text: O disjuntor gastou a sua energia
+        feedback: Um disjuntor não guarda energia. O que estava a aquecer durante esses minutos?
+
+  match-the-problem:
+    prompt: Liga cada situação num circuito de 16 A ao que o disjuntor faz.
+    hint: Compara cada corrente com 16 A. Quanto está acima?
+    explanation: 12 A estão dentro do limite. 24 A aquecem os fios com o tempo, por isso o disjuntor dispara passado algum tempo. Um curto-circuito tem muito mais corrente, por isso tem de ser cortado logo.
+    pairs:
+      normal:
+        left: Os aparelhos usam 12 A no total
+        right: Continua ligado
+      overload:
+        left: Os aparelhos usam 24 A no total
+        right: Dispara ao fim de algum tempo
+      short:
+        left: A fase e o neutro tocam-se num cabo danificado
+        right: Dispara quase instantaneamente
+
+  trips-at-once:
+    prompt: Um disjuntor dispara no momento em que ligas à tomada um candeeiro antigo, apesar de não haver mais nada ligado. O que deves fazer?
+    hint: Um pequeno candeeiro não pode ser uma sobrecarga. O que mais faz disparar logo um disjuntor?
+    explanation: Um candeeiro precisa de muito pouca corrente, por isso isto é provavelmente um curto-circuito no candeeiro ou no cabo. Também faria disparar o disjuntor seguinte, e podia provocar um incêndio.
+    options:
+      hold:
+        text: Voltar a ligar o disjuntor e segurá-lo nessa posição
+        feedback: O disjuntor está a proteger-te de alguma coisa. A causa desapareceu?
+      unplug:
+        text: Desligar o candeeiro da tomada e não o usar até estar reparado
+      other-circuit:
+        text: Ligar o candeeiro a outro circuito
+        feedback: A avaria ficaria na primeira tomada, ou iria com o candeeiro?

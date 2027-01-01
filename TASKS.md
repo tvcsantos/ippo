@@ -185,6 +185,7 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 - [x] Electronics basics unit 3, about digital logic
 - [x] Exercise types for filling in words and ordering items, without code
 - [ ] A second programming language
-- [ ] Review the European Portuguese texts and AI basics with a fluent speaker
-- [ ] European Portuguese for the other courses, including the words in drawings
+- [x] European Portuguese for Electricity basics, including the words in drawings
+- [ ] Review the European Portuguese texts, AI basics and Electricity basics with a fluent speaker
+- [ ] European Portuguese for Electronics basics and Rust
 - [ ] Comparisons from languages other than Kotlin

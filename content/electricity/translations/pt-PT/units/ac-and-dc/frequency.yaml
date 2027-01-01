@@ -1,0 +1,104 @@
+source: f6dac634-4570a80d
+review: unreviewed
+title: Frequência
+summary: Diz o que significam 50 Hz, e quando é que isso importa.
+
+steps:
+  cycles-each-second:
+    title: Contar os ciclos
+    body: |-
+      Empurra uma criança num baloiço. O baloiço vai para a frente, depois para trás, e chega onde começou. É um **ciclo** completo.
+
+      A corrente alternada também tem ciclos: uma vez num sentido, uma vez no outro. O número de ciclos por segundo é a sua **frequência**, medida em **hertz**, com o símbolo Hz.
+
+      As tomadas na Europa funcionam a 50 Hz, ou seja, há 50 ciclos completos por segundo. Nos Estados Unidos e em alguns outros países são 60 Hz.
+    image:
+      alt: Uma onda com dois ciclos completos. Uma marca indica um ciclo, desde que a onda começa a subir acima da linha do meio até ao fim da descida abaixo dela.
+      caption: Um ciclo é uma vez acima da linha e uma vez abaixo.
+      labels:
+        1 cycle: 1 ciclo
+    variants:
+      experienced:
+        title: Ciclos por segundo
+        body: |-
+          A **frequência** é o número de ciclos completos por segundo, em **hertz**. A 50 Hz, um ciclo demora 1 ÷ 50 = 0,02 segundos, ou 20 milissegundos. A este tempo chama-se **período**.
+
+          A maior parte do mundo usa 50 Hz, enquanto a América do Norte e alguns outros países usam 60 Hz. O Japão tem as duas, com 50 Hz no leste e 60 Hz no oeste.
+
+  fifty-hertz:
+    prompt: O que te dizem 50 Hz sobre uma tomada?
+    hint: Pensa em contar quantas vezes volta um baloiço.
+    explanation: Hertz significa ciclos por segundo. Não diz nada sobre a força que empurra, nem sobre a corrente que passa.
+    options:
+      push:
+        text: A força com que empurra a carga
+        feedback: Isso mede-se em volts. O que contam os hertz?
+      cycles:
+        text: Que a corrente faz 50 ciclos completos por segundo
+      limit:
+        text: Que consegue fornecer 50 A
+        feedback: Os amperes medem a corrente. O que contam os hertz?
+
+  changes-each-second:
+    prompt: A corrente num circuito tem uma frequência de 50 Hz. Quantas vezes muda de sentido por segundo?
+    hint: Cada ciclo vai num sentido e depois no outro.
+    explanation: Cada ciclo tem duas mudanças de sentido, uma a meio e outra no fim. Por isso, 50 ciclos têm 100 mudanças.
+    options:
+      twenty-five:
+        text: 25 vezes
+        feedback: Segue um ciclo completo. Quantas vezes muda o sentido?
+      fifty:
+        text: 50 vezes
+        feedback: Esse é o número de ciclos completos. O que acontece a meio de cada um?
+      hundred:
+        text: 100 vezes
+
+  when-it-matters:
+    title: Quando é que a frequência importa
+    body: |-
+      Duas vezes em cada ciclo, a corrente passa por zero. Então porque não se apaga uma lâmpada 100 vezes por segundo?
+
+      Numa lâmpada antiga, o fio não tem tempo de arrefecer. Uma boa lâmpada LED guarda um pouco de energia para preencher as falhas. Uma fraca pisca mesmo, demasiado depressa para a maioria das pessoas reparar, mas a câmara de um telemóvel pode mostrá-lo como riscas.
+
+      Os aquecedores funcionam igual a 50 Hz e a 60 Hz. Alguns motores e relógios não, porque giram ao ritmo da rede. É por isso que muitos aparelhos têm «50/60 Hz» na etiqueta: são feitos para as duas.
+    variants:
+      experienced:
+        title: O que depende da frequência
+        body: |-
+          A potência da rede pulsa ao dobro da frequência, ou seja, a 100 Hz numa rede de 50 Hz. O calor de um filamento suaviza isto, enquanto as lâmpadas LED dependem de condensadores no seu circuito de alimentação. Os circuitos baratos deixam uma **cintilação** visível, sobretudo em vídeo.
+
+          Os motores síncronos e os relógios de tomada mais antigos seguem a frequência da rede, por isso um relógio de 60 Hz atrasa-se a 50 Hz. Os transformadores feitos só para 60 Hz podem sobreaquecer a 50 Hz.
+
+  camera-stripes:
+    prompt: Filmas uma lâmpada LED barata, e há riscas escuras a atravessar o vídeo. A olho nu, a luz parece estável. Qual é a razão mais provável?
+    hint: O que acontece à corrente duas vezes em cada ciclo?
+    explanation: A 50 Hz, a corrente passa por zero 100 vezes por segundo. Se a lâmpada não preencher essas falhas, a luz pulsa, e a câmara grava algumas linhas durante os momentos escuros.
+    options:
+      flicker:
+        text: A lâmpada pisca demasiado depressa para a veres, mas a câmara apanha-o
+      magnetism:
+        text: O magnetismo da lâmpada perturba a câmara
+        feedback: O que faz a corrente na lâmpada muitas vezes por segundo?
+      dc-lamp:
+        text: A lâmpada está a funcionar com uma pilha
+        feedback: Uma corrente estável faria uma lâmpada piscar?
+
+  heater-abroad:
+    prompt: Um simples fio de aquecimento a 230 V dá muito menos calor a 60 Hz do que a 50 Hz.
+    hint: Será que o fio nota quantas vezes muda o sentido?
+    explanation: O calor depende da tensão e da resistência, e aqui são ambas iguais. A frequência importa para coisas que se movem ao ritmo da rede, como alguns motores.
+    feedback: De que depende o calor de um fio?
+
+  slow-clock:
+    prompt: Um relógio antigo conta os ciclos de uma rede de 60 Hz para medir o tempo. Alguém o usa numa rede de 50 Hz, com a tensão certa. O que lhe acontece?
+    hint: O relógio avança um segundo ao fim de cada 60 ciclos.
+    explanation: Precisa de 60 ciclos para um segundo, mas só recebe 50. Ao fim de uma hora, mostra apenas 50 minutos.
+    options:
+      fast:
+        text: Adianta-se
+        feedback: Recebe mais ciclos por segundo do que espera, ou menos?
+      slow:
+        text: Atrasa-se
+      right:
+        text: Anda certo, porque a tensão está certa
+        feedback: O relógio não conta volts. O que conta ele?

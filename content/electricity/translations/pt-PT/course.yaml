@@ -1,0 +1,73 @@
+source: a8048eab-be0999b9
+name: Noções básicas de eletricidade
+summary: O que significam tensão, corrente e potência, e o que acontece quando ligas alguma coisa à tomada.
+
+concepts:
+  circuits:
+    name: Circuitos
+    summary: A carga só continua a circular num percurso fechado.
+  current:
+    name: Corrente
+    summary: A corrente é a quantidade de carga que passa num ponto em cada segundo, medida em amperes.
+  voltage:
+    name: Tensão
+    summary: A tensão é o que empurra a carga entre dois pontos, e mede-se em volts.
+  resistance:
+    name: Resistência
+    summary: A resistência limita a corrente que uma tensão consegue criar, e mede-se em ohms.
+  ohms-law:
+    name: Lei de Ohm
+    summary: A corrente é igual à tensão a dividir pela resistência.
+  power:
+    name: Potência
+    summary: A potência é a rapidez com que se usa energia, e é igual à tensão vezes a corrente.
+  energy:
+    name: Energia
+    summary: A energia é a potência multiplicada pelo tempo. As faturas da eletricidade contam-na em quilowatts-hora.
+  ac-and-dc:
+    name: Corrente alternada e contínua
+    summary: A corrente contínua circula sempre no mesmo sentido. A corrente alternada está sempre a mudar de sentido.
+  frequency:
+    name: Frequência
+    summary: A frequência é o número de ciclos completos que uma corrente alternada faz por segundo, em hertz.
+  transformers:
+    name: Transformadores
+    summary: Um transformador aumenta ou reduz uma tensão alternada, usando duas bobinas de fio.
+  power-lines:
+    name: Linhas elétricas
+    summary: Uma tensão alta transporta a mesma potência com menos corrente, por isso as linhas desperdiçam menos energia.
+  converting:
+    name: Converter corrente alternada e contínua
+    summary: A eletrónica e as baterias precisam de corrente contínua, por isso os carregadores convertem a corrente alternada da tomada.
+  adapter-labels:
+    name: Etiquetas dos adaptadores
+    summary: A etiqueta de um adaptador diz o que ele aceita e o que fornece a um aparelho.
+  three-wires:
+    name: Fase, neutro e terra
+    summary: A fase e o neutro transportam a corrente. A terra existe por segurança e normalmente não transporta nenhuma.
+  home-circuits:
+    name: Circuitos em casa
+    summary: Uma casa está dividida em vários circuitos, cada um com o seu limite.
+  breakers:
+    name: Fusíveis e disjuntores
+    summary: Desligam um circuito quando a corrente é demasiado grande para os fios.
+  earthing:
+    name: Ligação à terra
+    summary: O fio de terra permite tocar em segurança nas caixas de metal quando algo se avaria lá dentro.
+  rcds:
+    name: Diferenciais
+    summary: Um diferencial corta a eletricidade quando parte da corrente se escapa, por exemplo através de uma pessoa.
+  staying-safe:
+    name: Segurança
+    summary: Descobre porque faltou a luz, sabe quando chamar um eletricista e ajuda numa emergência.
+
+units:
+  foundations:
+    title: Fundamentos
+    summary: Aprende o que circula, o que o empurra, o que o trava e o que pagas.
+  ac-and-dc:
+    title: Corrente alternada e contínua
+    summary: Aprende porque é que as tomadas e as pilhas são diferentes, e o que acontece entre elas.
+  home:
+    title: Eletricidade em casa
+    summary: Aprende como funciona a instalação elétrica de uma casa, e o que a protege a ela e a ti.

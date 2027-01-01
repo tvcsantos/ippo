@@ -1,0 +1,120 @@
+source: d9f52a6e-056f4c3d
+review: unreviewed
+title: Quando a luz vai abaixo
+summary: Descobre a causa em segurança, e sabe quando parar e pedir ajuda.
+
+steps:
+  find-the-cause:
+    title: Descobrir a causa
+    body: |-
+      Metade da tua casa fica às escuras. Primeiro, olha para o quadro elétrico. O que está desligado, um disjuntor ou o diferencial? Se não for nenhum, pergunta aos vizinhos, porque pode ser uma falha de eletricidade na zona.
+
+      Se algum disparou, desliga da tomada tudo o que estiver nos circuitos que ele alimenta. Depois, volta a ligá-lo uma vez.
+
+      **Continua ligado?** A causa era um dos aparelhos, ou eram demasiados. Liga-os à tomada um de cada vez. Se a luz voltar a ir abaixo com um certo aparelho, deixa de o usar.
+
+      **Dispara outra vez sem nada ligado?** Então a avaria pode estar na instalação. Deixa-o desligado e chama um eletricista.
+
+      Nunca prendas com fita nem segures um disjuntor ou diferencial na posição de ligado.
+    variants:
+      experienced:
+        title: Isolar o problema
+        body: |-
+          Repara no que disparou. Um disjuntor aponta para uma sobrecarga ou um curto-circuito, e um diferencial para uma fuga à terra. Tira as fichas das tomadas, porque desligar os aparelhos no interruptor pode deixar o neutro ligado, e volta a ligar uma vez.
+
+          Se um diferencial alimentar vários circuitos, desliga os disjuntores deles, liga o diferencial e depois os disjuntores, um a um. Os diferenciais também podem disparar por causa de muitas pequenas fugas que se somam, ou da humidade, por exemplo numa tomada exterior depois da chuva. Se disparar sem nada ligado, para e chama um eletricista.
+
+  first-step:
+    prompt: O diferencial disparou e não sabes porquê. Qual é um bom passo a seguir?
+    hint: Como podes descobrir se a causa é um aparelho ou a instalação?
+    explanation: Com tudo desligado das tomadas, consegues distinguir as duas coisas. Se continuar ligado, liga os aparelhos à tomada um de cada vez até encontrares o avariado.
+    options:
+      keep-trying:
+        text: Ligá-lo vezes sem conta até ficar ligado
+        feedback: De cada vez, a avaria volta. Como a poderias encontrar?
+      unplug-all:
+        text: Desligar da tomada os aparelhos dos seus circuitos e depois ligá-lo uma vez
+      replace:
+        text: Trocá-lo por um que dispare com menos facilidade
+        feedback: Pode ter disparado por uma boa razão. Quem é que ele protege?
+
+  steps-after-tripping:
+    prompt: Um disjuntor disparou. Ordena os passos para descobrir a causa.
+    hint: O que precisas de saber antes de poderes desligar da tomada as coisas certas?
+    explanation: Primeiro descobre qual é o circuito, e depois tira-lhe os aparelhos. Se o disjuntor continuar ligado, liga-os à tomada um de cada vez, e o avariado revela-se.
+    items:
+      look:
+        text: Ver que disjuntor está desligado no quadro elétrico
+      unplug:
+        text: Desligar da tomada tudo o que está no seu circuito
+      reset:
+        text: Ligar o disjuntor uma vez
+      one-by-one:
+        text: Voltar a ligar os aparelhos à tomada, um de cada vez
+
+  nothing-plugged-in:
+    prompt: Desligaste da tomada tudo o que estava num circuito, mas o disjuntor volta a disparar assim que o ligas. E agora?
+    hint: Se não há nenhum aparelho ligado, o que resta nesse circuito?
+    explanation: A avaria está provavelmente na instalação, numa tomada ou num candeeiro fixo. Um eletricista tem as ferramentas para a encontrar em segurança.
+    options:
+      wait:
+        text: Esperar uma hora e continuar a usá-lo se ficar ligado
+        feedback: Mesmo que mais tarde fique ligado, a causa teria desaparecido?
+      open-socket:
+        text: Desaparafusar as tomadas e procurar um fio solto
+        feedback: Quem deve mexer na instalação das paredes?
+      electrician:
+        text: Deixá-lo desligado e chamar um eletricista
+
+  warning-signs:
+    title: Sinais de aviso e emergências
+    body: |-
+      Alguns sinais não devem esperar: cheiro a queimado, uma tomada que está quente, acastanhada ou a estalar, ou um formigueiro quando tocas num aparelho. Se for seguro, desliga esse circuito e chama um eletricista.
+
+      **Se algo elétrico estiver a arder,** desliga a eletricidade se o conseguires fazer em segurança. Nunca uses água enquanto ela puder estar ligada. Se o fogo não for minúsculo, sai e chama os bombeiros.
+
+      **Se alguém estiver a apanhar um choque,** não lhe toques, ou a corrente pode passar também por ti. Desliga primeiro a eletricidade. Depois, liga para o número de emergência, o 112 na UE. Se a pessoa não estiver a respirar normalmente, começa as compressões torácicas. Quem te atender vai orientar-te.
+
+      Mesmo que pareça estar bem, a pessoa deve ser vista por um médico, porque um choque pode perturbar o coração.
+    variants:
+      experienced:
+        title: Reage aos sinais, e corta primeiro a eletricidade
+        body: |-
+          Calor, mudança de cor, estalidos e formigueiro apontam para uma ligação solta ou um defeito à terra. Uma ligação solta pode sobreaquecer **sem** fazer disparar nada, porque a corrente pode ser perfeitamente normal.
+
+          Numa emergência, corta a eletricidade antes de tocares em alguém ou de usares um extintor, a não ser que este tenha a indicação de que serve para equipamento sob tensão. Se não conseguires desligar a rede de baixa tensão, alguns guias de primeiros socorros descrevem como afastar a fonte com algo seco que não conduza. Mantém-te bem longe das linhas de alta tensão, porque a corrente pode saltar pelo ar. Liga para o 112 na UE, e garante que a pessoa é vista por um médico mesmo que se sinta bem.
+
+  shock-first-action:
+    prompt: Em casa, alguém está a apanhar um choque e não consegue largar um aparelho avariado. O que fazes primeiro?
+    hint: Não podes ajudar ninguém se também apanhares um choque.
+    explanation: Com a eletricidade desligada, já é seguro tocar na pessoa. Depois, liga para o número de emergência, e começa as compressões torácicas se ela não estiver a respirar normalmente.
+    options:
+      pull:
+        text: Puxar a pessoa pelo braço
+        feedback: O que poderia fazer a corrente quando lhe tocasses?
+      power-off:
+        text: Desligar a eletricidade
+      water:
+        text: Deitar água no aparelho
+        feedback: A água torna as coisas mais seguras quando há eletricidade?
+
+  serious-signs:
+    prompt: Quais destas são razões para deixar de usar alguma coisa e mandar verificá-la?
+    hint: Quais delas nunca aconteceriam no uso normal?
+    explanation: As marcas castanhas e o cheiro a queimado vêm de algo que sobreaquece, e um formigueiro significa que há uma fuga de corrente. Um carregador um pouco morno é normal, mas um que queime a mão não é.
+    options:
+      brown-socket:
+        text: Uma tomada tem marcas castanhas à volta dos furos
+      tingle:
+        text: Sentes um formigueiro quando tocas na máquina de lavar
+      warm-charger:
+        text: Um carregador de telemóvel fica um pouco morno enquanto carrega
+        feedback: Cada conversão perde um pouco de energia. Para onde vai ela?
+      smell:
+        text: O quadro elétrico cheira a queimado
+
+  warm-socket:
+    prompt: Se uma tomada aquecer, mas nenhum disjuntor disparar, não há perigo.
+    hint: Pensa num fio solto na tomada. O que acontece ali à resistência?
+    explanation: Um contacto solto tem mais resistência, por isso aquece mesmo com uma corrente normal. O disjuntor não vê nada de estranho, mas a tomada podia provocar um incêndio. Deixa de a usar e chama um eletricista.
+    feedback: O que mede um disjuntor? Essa é a única forma de algo aquecer?

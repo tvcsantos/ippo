@@ -1,0 +1,122 @@
+source: db64c915-69531b1b
+review: unreviewed
+title: Porque é que a rede usa corrente alternada
+summary: Explica porque é que as linhas elétricas usam tensões tão altas, e o que tem a corrente alternada a ver com isso.
+
+steps:
+  less-current:
+    title: Uma tensão alta desperdiça menos
+    body: |-
+      Uma central elétrica pode estar a centenas de quilómetros da tua casa. Fios tão compridos têm alguma resistência, por isso aquecem, e essa energia perde-se. Como podemos perder menos?
+
+      O calor depende da corrente. A potência é a tensão vezes a corrente, por isso, se a tensão for 10 vezes mais alta, basta um décimo da corrente para transportar a mesma potência.
+
+      O ganho é ainda maior do que parece. Com um décimo da corrente, as linhas perdem apenas um **centésimo** da energia. Isto acontece porque passa menos corrente e, além disso, cada troço do fio precisa de menos tensão para a deixar passar.
+
+      É por isso que as grandes linhas elétricas na Europa usam até cerca de 400 000 V.
+    variants:
+      experienced:
+        title: As perdas diminuem com o quadrado da corrente
+        body: |-
+          O calor perdido numa linha é `P = I² × R`. Para uma potência fixa, 10 vezes a tensão significa um décimo da corrente e, por isso, um centésimo das perdas no mesmo fio.
+
+          As grandes linhas europeias funcionam até cerca de 400 kV. Existem tensões ainda mais altas, mas precisam de mais isolamento, postes mais altos e mais distância, por isso a melhor tensão é um compromisso.
+
+  ten-times-the-voltage:
+    prompt: Uma linha transporta a mesma potência que antes, mas com 10 vezes a tensão. O que acontece à corrente?
+    hint: A tensão vezes a corrente tem de dar o mesmo resultado que antes.
+    explanation: A potência é a tensão vezes a corrente. Se uma passar a ser 10 vezes maior e a potência não mudar, a outra tem de descer para um décimo.
+    options:
+      tenth:
+        text: Desce para um décimo
+      ten-times:
+        text: Passa a ser 10 vezes maior
+        feedback: Com uma resistência fixa, mais tensão faria isso. Aqui, a potência é que se mantém.
+      same:
+        text: Fica igual
+        feedback: Nesse caso, a potência também seria 10 vezes maior.
+
+  why-high-voltage:
+    prompt: Porque é que as linhas elétricas longas usam uma tensão tão alta?
+    hint: O que faz um fio aquecer?
+    explanation: Com uma tensão mais alta, a mesma potência precisa de menos corrente. Menos corrente significa muito menos calor nos fios.
+    options:
+      faster:
+        text: Para a eletricidade chegar mais depressa
+        feedback: Já chega quase de imediato. O que se perde pelo caminho?
+      less-heat:
+        text: Para se perder menos energia em calor nos fios
+      more-power:
+        text: Para as linhas criarem mais potência pelo caminho
+        feedback: As linhas só podem perder potência. Como se mantém essa perda pequena?
+
+  up-then-down:
+    title: Sobe para a viagem, desce para a casa
+    body: |-
+      400 000 V são perigosos de mais para uma casa. Por isso, a tensão tem de subir para a viagem e voltar a descer antes de chegar a ti.
+
+      Os transformadores fazem isto bem. São fiáveis, desperdiçam pouco e não têm de ter peças em movimento. Mas precisam de corrente alternada. Essa é uma das grandes razões pelas quais a rede foi construída com corrente alternada, há mais de cem anos.
+
+      Hoje, a eletrónica também consegue mudar a tensão da corrente contínua. Algumas linhas muito longas e cabos submarinos usam corrente contínua, porque perde menos nessas distâncias. O resto da rede continua a usar corrente alternada.
+    image:
+      alt: Uma central elétrica dá 20 000 V. Um transformador aumenta a tensão para 400 000 V na linha longa. Outro reduz a tensão, e uma casa recebe 230 V.
+      caption: Na realidade, a tensão desce em várias etapas.
+      labels:
+        Power: Central
+        station: elétrica
+        Raise: Sobe
+        Lower: Desce
+        Home: Casa
+        400,000 V: 400 000 V
+        20,000 V: 20 000 V
+        230 V: 230 V
+    variants:
+      experienced:
+        title: Os transformadores deram a vitória à corrente alternada
+        body: |-
+          Os geradores dão normalmente 10 a 25 kV. Os transformadores aumentam a tensão para o transporte e depois reduzem-na por etapas, muitas vezes passando por cerca de 110 kV e 10 a 20 kV, até aos 230 V entre uma fase e o neutro. Na década de 1890, só a corrente alternada podia mudar de tensão com eficiência.
+
+          Hoje, as ligações **HVDC**, em corrente contínua de alta tensão, usam eletrónica de potência. São adequadas para linhas muito longas e cabos submarinos, e podem ligar redes que não estão sincronizadas. As estações de conversão são caras, por isso a corrente alternada continua a ser a norma no resto da rede.
+
+  order-of-voltages:
+    prompt: Liga cada sítio de uma rede europeia a uma tensão típica.
+    hint: Onde é que a distância é maior, e onde é que as pessoas tocam nas coisas?
+    explanation: A tensão é mais alta na viagem mais longa. Depois, os transformadores reduzem-na por etapas até chegar às casas.
+    pairs:
+      line:
+        left: Uma linha elétrica de longa distância
+        right: 400 000 V
+      street:
+        left: Um cabo que alimenta um bairro
+        right: 20 000 V
+      home:
+        left: Uma tomada em casa
+        right: 230 V
+
+  why-ac-won:
+    prompt: Qual foi uma das grandes razões para construir as primeiras grandes redes com corrente alternada, e não contínua?
+    hint: Que aparelho precisa de um magnetismo variável?
+    explanation: Era preciso uma tensão alta para a distância e uma tensão baixa para as casas. Na altura, só a corrente alternada podia passar de uma para a outra com eficiência.
+    options:
+      safer:
+        text: A corrente alternada é inofensiva para as pessoas
+        feedback: É seguro tocar numa tomada em casa?
+      no-loss:
+        text: A corrente alternada não perde energia nos fios
+        feedback: A resistência produz calor com os dois tipos de corrente.
+      easy-to-change:
+        text: Com transformadores, era possível aumentar e reduzir a tensão da corrente alternada
+
+  compare-losses:
+    prompt: Uma linha perde 400 W em calor. Agora, a mesma potência é enviada pela mesma linha com o dobro da tensão. Quanto se perde?
+    hint: Com um décimo da corrente, a perda desce para um centésimo. E com metade?
+    explanation: O dobro da tensão significa metade da corrente. Metade da corrente dá um quarto do calor, porque ½ × ½ = ¼, e 400 ÷ 4 = 100 W.
+    options:
+      two-hundred:
+        text: 200 W
+        feedback: A corrente desce para metade, mas o calor diminui mais depressa do que a corrente.
+      hundred:
+        text: 100 W
+      eight-hundred:
+        text: 800 W
+        feedback: Agora a linha leva mais corrente, ou menos?

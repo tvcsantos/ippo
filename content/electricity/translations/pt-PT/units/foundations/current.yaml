@@ -1,0 +1,106 @@
+source: 918b5ce3-4827ce8c
+review: unreviewed
+title: Corrente
+summary: Diz o que medem os amperes, e porque é que uma lâmpada não gasta corrente.
+
+steps:
+  charge-each-second:
+    title: Quanto passa em cada segundo
+    body: |-
+      Imagina que estás numa ponte a olhar para um rio. Podias descrever o caudal pela quantidade de água que passa debaixo de ti em cada segundo.
+
+      A eletricidade descreve-se da mesma forma. À quantidade de carga que passa num ponto em cada segundo chama-se **corrente**. Mede-se em **amperes**, com o símbolo A.
+
+      Uma lâmpada LED em casa precisa de cerca de 0,04 A. Um carregador de telemóvel pode enviar 2 A pelo cabo, e um jarro elétrico usa cerca de 9 A.
+
+      As correntes pequenas indicam-se muitas vezes em miliamperes, com o símbolo mA. Há 1000 mA em 1 A.
+    variants:
+      experienced:
+        title: A corrente é um caudal
+        body: |-
+          A **corrente** é o ritmo a que a carga passa num ponto. Um **ampere** é um coulomb por segundo, ou seja, cerca de 6,2 milhões de biliões de eletrões por segundo.
+
+          Por convenção, a corrente vai do polo positivo para o negativo fora da pilha. Os eletrões foram descobertos mais tarde e, num fio, movem-se no sentido contrário. Os cálculos dão o mesmo resultado, desde que mantenhas sempre o mesmo sentido.
+
+  what-amps-measure:
+    prompt: O que te diz uma corrente de 2 A?
+    hint: Imagina que estás numa ponte a ver a água passar.
+    explanation: A corrente é um caudal, por isso é uma quantidade por segundo. Os próprios eletrões movem-se surpreendentemente devagar, mas são muitíssimos.
+    options:
+      speed:
+        text: A velocidade a que se move cada eletrão
+        feedback: Um rio largo e lento pode levar mais água do que um ribeiro rápido. O que se está a contar?
+      amount-per-second:
+        text: A quantidade de carga que passa num ponto em cada segundo
+      stored:
+        text: A quantidade de carga guardada na pilha
+        feedback: Pensa na ponte sobre o rio. Estás a medir o lago ou o caudal?
+
+  milliamps:
+    prompt: Uma lâmpada pequena usa 500 mA. Quantos amperes são?
+    hint: Há 1000 mA em 1 A.
+    explanation: 500 é metade de 1000, por isso 500 mA são meio ampere.
+    options:
+      five:
+        text: 5 A
+        feedback: Confirma quantos miliamperes há em 1 A.
+      half:
+        text: 0,5 A
+      twentieth:
+        text: 0,05 A
+        feedback: Isso seriam 50 mA.
+
+  not-used-up:
+    title: A corrente não se gasta
+    body: |-
+      Uma lâmpada precisa de corrente. Então há menos corrente depois da lâmpada do que antes? Não. Num único percurso, a corrente é igual em todo o lado.
+
+      Pensa na corrente de uma bicicleta. Leva o teu esforço até à roda de trás, mas nenhum elo desaparece lá. Em cada segundo, passa o mesmo número de elos em todos os pontos.
+
+      A carga funciona como essa corrente. A lâmpada tira **energia** à carga e transforma-a em luz e calor, enquanto a própria carga volta para a pilha.
+
+      Se o percurso se dividir em ramos, a corrente também se divide. A soma dos ramos é sempre igual ao total: 3 A podem dividir-se em 2 A e 1 A.
+    image:
+      alt: Um fio com 3 A divide-se num ramo com 2 A e noutro com 1 A. Voltam a juntar-se num fio com 3 A.
+      caption: A soma dos ramos é igual ao total.
+      labels:
+        3 A: 3 A
+        2 A: 2 A
+        1 A: 1 A
+    variants:
+      experienced:
+        title: A corrente conserva-se
+        body: |-
+          Num circuito estável, a carga não se acumula, por isso a corrente que entra em qualquer ponto é igual à que sai dele. É a **lei dos nós**, de Kirchhoff. Num único percurso, a corrente é igual em todo o lado. Num nó, a soma dos ramos é igual ao total.
+
+          Um componente tira energia à carga, e não a própria carga.
+
+  after-the-bulb:
+    prompt: Uma pilha e uma lâmpada formam um único percurso. Mesmo antes da lâmpada, a corrente é de 0,3 A. Quanto é logo depois da lâmpada?
+    hint: Há carga que saia do percurso?
+    explanation: Toda a carga que entra na lâmpada volta a sair. A lâmpada tira-lhe energia, e não carga.
+    options:
+      zero:
+        text: 0 A, porque a lâmpada a gastou
+        feedback: Se nenhuma carga saísse da lâmpada, para onde iria toda ela?
+      less:
+        text: Um pouco menos de 0,3 A
+        feedback: Pensa nos elos da corrente de uma bicicleta antes e depois da roda.
+      same:
+        text: 0,3 A
+
+  battery-empty:
+    prompt: Uma pilha está gasta quando todos os seus eletrões já saíram.
+    hint: O que tira uma lâmpada à carga que passa?
+    explanation: Voltam à pilha tantos eletrões como os que saem. O que se esgota é a energia química armazenada que os empurra.
+    feedback: Num percurso fechado, para onde vão os eletrões depois da lâmpada?
+
+  three-branches:
+    prompt: Um fio com 5 A divide-se em três ramos. Um leva 2 A e outro leva 0,5 A. Quanto leva o terceiro?
+    hint: Quanto deve dar a soma dos três ramos?
+    explanation: A soma dos ramos é igual ao total, e 5 − 2 − 0,5 = 2,5 A. Não aparece nem desaparece carga onde o fio se divide.
+    text: O terceiro ramo leva [[amps]] A.
+    blanks:
+      amps:
+        label: Corrente em amperes
+    feedback: Juntos, os três ramos têm de levar tanto como o fio que os alimenta.

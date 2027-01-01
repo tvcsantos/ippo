@@ -1,0 +1,125 @@
+source: 5938286e-663b8b10
+review: unreviewed
+title: Ler a etiqueta de um adaptador
+summary: Confirma se um adaptador serve para um aparelho, e se funciona no estrangeiro.
+
+steps:
+  input-and-output:
+    title: O que entra e o que sai
+    body: |-
+      Vira ao contrário qualquer adaptador de corrente e encontras duas linhas importantes. **Input**, ou entrada, diz o que ele aceita da tomada. **Output**, ou saída, diz o que dá ao aparelho.
+
+      Uma pequena onda representa a corrente alternada, AC. Uma linha reta por cima de uma linha tracejada representa a corrente contínua, DC.
+
+      Para substituir um adaptador perdido, compara a saída com o que o aparelho precisa:
+
+      **A tensão tem de ser a mesma,** e o tipo de corrente também.
+
+      **Os amperes têm de ser pelo menos os mesmos.** Dizem quanto o adaptador consegue dar, e o aparelho só usa o que precisa.
+
+      **A ficha tem de encaixar, com o positivo e o negativo nos mesmos sítios.** Um pequeno desenho na etiqueta costuma mostrá-los.
+    image:
+      alt: A etiqueta de um adaptador. A entrada, Input, é de 100 a 240 V AC, 50 ou 60 Hz, 0,5 A. A saída, Output, é de 9 V DC, 2 A. Por baixo, explica-se que uma onda é AC e que uma linha reta por cima de uma tracejada é DC.
+      caption: Os dois símbolos distinguem AC de DC.
+      labels:
+        Input: Input
+        100–240 V: 100–240 V
+        50/60 Hz: 50/60 Hz
+        0.5 A: 0,5 A
+        Output: Output
+        9 V: 9 V
+        2 A: 2 A
+        Alternating current, AC: Corrente alternada, AC
+        Direct current, DC: Corrente contínua, DC
+    variants:
+      experienced:
+        title: Escolher um adaptador para um aparelho
+        body: |-
+          Confirma a **tensão** de saída, o tipo de corrente e a **polaridade** da ficha. A **corrente** indicada tem de ser pelo menos a que o aparelho usa, porque é um máximo, e não algo que o adaptador imponha.
+
+          O USB-C é diferente. O aparelho e o carregador combinam primeiro uma tensão, a partir de 5 V, por isso um só carregador pode servir para um telemóvel e um portátil. Nesse caso, um carregador com pouca potência costuma carregar devagar, ou não carregar.
+
+  read-the-output:
+    prompt: A linha de saída de um adaptador diz 12 V DC, 3 A. O que significam os 3 A?
+    hint: A tensão é o que empurra. Quem decide quanta corrente passa?
+    explanation: O aparelho usa a corrente de que precisa, e 3 A é o máximo que este adaptador consegue fornecer em segurança.
+    options:
+      always:
+        text: Empurra sempre 3 A para qualquer aparelho
+        feedback: O adaptador oferece uma tensão. O que determina então quanta corrente passa?
+      at-most:
+        text: Consegue dar até 3 A
+      from-socket:
+        text: Usa 3 A da tomada
+        feedback: Isso estaria na outra linha da etiqueta.
+
+  replacement-adapter:
+    prompt: Um router precisa de 12 V DC e 1 A. Quatro adaptadores têm uma ficha que encaixa, com o positivo e o negativo nos sítios certos. Qual podes usar?
+    hint: Um dos números tem de ser exatamente igual, e o outro tem de ser suficiente.
+    explanation: A tensão e o tipo de corrente coincidem, e 2 A são mais do que suficientes. O router continua a usar apenas cerca de 1 A.
+    options:
+      too-weak:
+        text: 12 V DC, 0,5 A
+        feedback: A tensão está certa. Consegue dar tanta corrente como o router precisa?
+      too-high:
+        text: 19 V DC, 1 A
+        feedback: Compara a tensão com aquela para que o router foi feito.
+      good:
+        text: 12 V DC, 2 A
+      wrong-kind:
+        text: 12 V AC, 1 A
+        feedback: Os dois números estão certos. Repara no tipo de corrente.
+
+  more-amps-danger:
+    prompt: Um telemóvel que normalmente carrega a 5 V e 1 A fica danificado com um bom carregador que consegue dar 5 V e 3 A.
+    hint: O que te dizem os amperes na etiqueta de um adaptador?
+    explanation: A tensão é a mesma, por isso o telemóvel só usa a corrente de que precisa. Os amperes a mais simplesmente não são usados.
+    feedback: Quem decide quanta corrente passa, o carregador ou o telemóvel?
+
+  going-abroad:
+    title: Levar aparelhos para o estrangeiro
+    body: |-
+      As tomadas não dão a mesma tensão em todo o lado. A linha de entrada diz-te se um aparelho aguenta.
+
+      «100–240 V, 50/60 Hz» significa que funciona quase em qualquer sítio. A maioria dos carregadores de telemóveis e portáteis diz isto. Só precisas de um **adaptador de tomada**, que muda o formato da ficha.
+
+      Só «230 V» significa que é feito para sítios com cerca de 230 V. Num país com 120 V, um secador de cabelo ficaria fraco. Ao contrário é perigoso: um secador de 120 V ligado a 230 V tentaria usar quase quatro vezes a sua potência normal, e podia incendiar-se.
+
+      Um adaptador de tomada não muda a tensão. Para isso é preciso um **conversor de tensão**, e um aparelho potente precisa de um grande.
+    variants:
+      experienced:
+        title: Tensões de entrada e viagens
+        body: |-
+          As fontes de alimentação comutadas costumam aceitar 100–240 V a 50 ou 60 Hz, por isso basta um **adaptador de tomada**. Este só muda o formato dos contactos.
+
+          Os aparelhos de aquecimento têm muitas vezes uma única tensão. A potência numa resistência fixa é `P = V² ÷ R`, por isso um aparelho de 120 V ligado a 230 V usaria cerca de 3,7 vezes a sua potência nominal. Com metade da tensão, um de 230 V dá cerca de um quarto. Um **conversor de tensão** tem de suportar a potência total do aparelho.
+
+  travel-list:
+    prompt: Viajas da Europa para um país com 120 V e 60 Hz. Quais destes funcionam normalmente só com um adaptador de tomada?
+    hint: A tensão do país está dentro dos valores de cada etiqueta?
+    explanation: Os dois carregadores aceitam qualquer tensão de 100 a 240 V. O jarro e o secador receberiam apenas cerca de metade da tensão de que precisam, por isso mal aqueceriam.
+    options:
+      laptop:
+        text: Um adaptador de portátil com entrada 100–240 V, 50/60 Hz
+      kettle:
+        text: Um jarro elétrico de viagem com entrada 220–240 V
+        feedback: 120 V está dentro dos valores da etiqueta?
+      phone-charger:
+        text: Um carregador de telemóvel com entrada 100–240 V, 50/60 Hz
+      hairdryer:
+        text: Um secador de cabelo com entrada 230 V, 50 Hz
+        feedback: Compara a etiqueta com a tensão do país.
+
+  imported-heater:
+    prompt: Alguém traz para a Europa um modelador de cabelo de 120 V e usa-o numa tomada de 230 V com um adaptador de tomada. O que deve acontecer?
+    hint: A resistência mantém-se mais ou menos igual. O que faz quase o dobro da tensão?
+    explanation: Quase o dobro da tensão cria quase o dobro da corrente. Os dois números aumentam, por isso a potência é quase quatro vezes aquela para que o modelador foi feito.
+    options:
+      converts:
+        text: Funciona normalmente, porque o adaptador de tomada reduz a tensão
+        feedback: O que muda um adaptador de tomada?
+      weak:
+        text: Fica quase frio
+        feedback: A tensão é mais alta ou mais baixa do que aquela para que foi feito?
+      overheats:
+        text: Aquece demasiado, e pode queimar-se ou provocar um incêndio

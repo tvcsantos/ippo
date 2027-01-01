@@ -1,0 +1,105 @@
+source: 352412df-4d50e211
+review: unreviewed
+title: De corrente alternada para contínua
+summary: Fica a saber o que faz mesmo um carregador, e em que sentido trabalha cada conversor.
+
+steps:
+  inside-a-charger:
+    title: O que faz um carregador
+    body: |-
+      O teu telemóvel tem uma bateria e muitos chips, e todos precisam de corrente contínua a uma tensão baixa. A tomada dá corrente alternada a 230 V. O pequeno bloco entre os dois tem duas tarefas.
+
+      **Reduz a tensão**, por exemplo de 230 V para 5 V. E **converte a corrente alternada em contínua**, com componentes que só deixam passar a corrente num sentido.
+
+      Os portáteis, as televisões, os routers e as lâmpadas LED também precisam de corrente contínua lá dentro. Alguns trazem um bloco no cabo, enquanto outros têm o conversor incorporado.
+
+      Nunca abras um destes blocos. Alguns componentes podem guardar uma carga perigosa mesmo depois de o desligares da tomada.
+    variants:
+      experienced:
+        title: Retificadores e fontes de alimentação
+        body: |-
+          Os **díodos** só deixam passar a corrente num sentido. Dispostos como **retificador**, transformam a corrente alternada numa corrente contínua pulsante, e um **condensador** suaviza-a.
+
+          Os carregadores modernos primeiro retificam a corrente da rede e depois ligam-na e desligam-na muitos milhares de vezes por segundo. A uma frequência tão alta basta um transformador minúsculo, e é por isso que são tão pequenos e leves. O condensador do lado da rede pode guardar mais de 300 V depois de desligado da tomada, por isso nunca abras um.
+
+  what-a-charger-does:
+    prompt: O que faz um carregador de telemóvel à eletricidade de uma tomada?
+    hint: Compara o que dá uma tomada com o que um telemóvel precisa.
+    explanation: Uma tomada dá corrente alternada a 230 V, e um telemóvel precisa de corrente contínua a uma tensão baixa. A bateria que guarda a energia está no telemóvel.
+    options:
+      lowers:
+        text: Reduz a tensão
+      converts:
+        text: Converte corrente alternada em contínua
+      stores:
+        text: Guarda energia suficiente para uma carga completa
+        feedback: Onde fica a energia depois de desligares o telemóvel do carregador?
+      raises-frequency:
+        text: Dá ao telemóvel corrente alternada com uma frequência mais alta
+        feedback: De que tipo de corrente precisa uma bateria?
+
+  needs-dc-inside:
+    prompt: Quais destes precisam de corrente contínua lá dentro, apesar de estarem ligados a uma tomada de corrente alternada?
+    hint: Quais deles contêm chips ou LED?
+    explanation: Os chips e os LED precisam de corrente num só sentido. Um fio incandescente aquece com qualquer um dos tipos.
+    options:
+      router:
+        text: Um router de Internet
+      television:
+        text: Uma televisão
+      simple-toaster:
+        text: Os fios incandescentes de uma torradeira
+        feedback: Estes só têm de aquecer. O sentido importa para isso?
+      led-lamp:
+        text: Uma lâmpada LED
+
+  the-other-way:
+    title: E de contínua para alternada
+    body: |-
+      Às vezes é preciso fazer o contrário. Os painéis solares num telhado dão corrente contínua, mas a casa e a rede usam corrente alternada. Um aparelho chamado **inversor** converte corrente contínua em alternada, ao ritmo da rede.
+
+      Um carro elétrico usa os dois sentidos. A sua bateria guarda corrente contínua. Em casa, carrega-se com corrente alternada, e um conversor dentro do carro transforma-a em contínua. A maioria dos postos de carregamento rápido faz essa conversão, com equipamento muito maior, e envia corrente contínua diretamente para a bateria.
+
+      Cada conversão perde um pouco de energia em calor. É por isso que um carregador fica morno enquanto trabalha.
+    variants:
+      experienced:
+        title: Inversores
+        body: |-
+          Um **inversor** cria corrente alternada a partir de contínua, ligando-a e desligando-a rapidamente e suavizando o resultado numa sinusoide. Os inversores solares seguem a tensão e a frequência da rede. Os normais desligam-se quando falta a luz, o que protege quem repara as linhas.
+
+          Num carro elétrico, o carregador de bordo converte corrente alternada em contínua e limita a potência de carregamento, normalmente entre 7 e 22 kW. Os carregadores rápidos de corrente contínua não passam por ele. Depois, um inversor alimenta o motor, que geralmente funciona com corrente alternada.
+
+  which-converter:
+    prompt: Liga cada aparelho ao que ele faz.
+    hint: Para cada um, pergunta o que entra e o que é preciso do outro lado.
+    explanation: O adaptador passa de AC para DC, e o inversor de DC para AC. Um transformador só muda a tensão.
+    pairs:
+      laptop:
+        left: O adaptador de um portátil
+        right: Transforma 230 V AC em cerca de 20 V DC
+      solar:
+        left: Um inversor solar
+        right: Transforma DC em AC para a casa
+      transformer:
+        left: Um transformador na rua
+        right: Reduz a tensão de AC, que continua a ser AC
+
+  transformer-is-enough:
+    prompt: Um transformador que reduz 230 V para 5 V é tudo o que precisas para carregar a bateria de um telemóvel.
+    hint: O carregador tem duas tarefas. Qual delas faz um transformador?
+    explanation: Um transformador dá corrente alternada, e uma bateria precisa de corrente contínua. Também é preciso fazer com que a corrente circule num só sentido.
+    feedback: A tensão estaria certa. O que sai de um transformador, AC ou DC?
+
+  solar-to-phone:
+    prompt: Os painéis solares num telhado alimentam uma casa, e um telemóvel carrega numa tomada dessa casa. Quantas vezes é a eletricidade convertida entre AC e DC, dos painéis até à bateria do telemóvel?
+    hint: Escreve AC ou DC para os painéis, a tomada e a bateria.
+    explanation: O inversor transforma a corrente contínua dos painéis em alternada para a casa. O carregador volta a transformá-la em contínua. Cada passo perde um pouco de energia em calor.
+    options:
+      never:
+        text: Nenhuma, porque os painéis e as baterias usam ambos DC
+        feedback: Nas duas pontas é DC, mas o que dão as tomadas da casa?
+      once:
+        text: Uma vez
+        feedback: O que dão os painéis, e o que dá a tomada? E depois o telemóvel?
+      twice:
+        text: Duas vezes

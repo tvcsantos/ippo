@@ -38,6 +38,9 @@ export function textOf(value: unknown, typed = false): TextTree {
   for (const [key, child] of entries) {
     if (typeof child === 'string') {
       if (textFields.has(key)) text[key] = child;
+    } else if (key === 'labels' && isObject(child)) {
+      // The words in a drawing, by the English ones.
+      text[key] = child as Record<string, string>;
     } else if (key === 'accept' && Array.isArray(child)) {
       const accept = child as string[];
       if (words && !accept.every(isNumber)) text[key] = accept;
