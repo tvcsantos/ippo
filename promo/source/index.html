@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ippo introduction</title>
+    <style>
+      @font-face {
+        font-family: Zen;
+        font-weight: 700;
+        src: url(fonts/zen-maru-gothic-latin-700-normal.woff2);
+      }
+      @font-face {
+        font-family: ZenJ;
+        font-weight: 700;
+        src: url(fonts/zen-maru-gothic-japanese-700-normal-3.woff2);
+        unicode-range: U+4E00;
+      }
+      @font-face {
+        font-family: ZenJ;
+        font-weight: 700;
+        src: url(fonts/zen-maru-gothic-japanese-700-normal-11.woff2);
+        unicode-range: U+6B69;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #2d4b96;
+        font-family: Zen, ZenJ;
+        font-weight: 700;
+        color: #1b2230;
+      }
+      .scene,
+      .fill {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .abs {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+      }
+      .indigo {
+        background: #2d4b96;
+        color: #fff;
+      }
+      .light {
+        background: #f2f4f5;
+      }
+      .night {
+        background: #12161c;
+        color: #e8ebf0;
+      }
+      .text {
+        position: absolute;
+        white-space: nowrap;
+        line-height: 1.22;
+      }
+      .h {
+        font-size: 92px;
+      }
+      .s {
+        font-size: 44px;
+      }
+      .soft {
+        color: #515b69;
+      }
+      .indigo .soft {
+        color: #e3e9f6;
+      }
+      .night .soft {
+        color: #a7b1be;
+      }
+      .blob {
+        border-radius: 55% 45% 50% 50%/60% 55% 45% 40%;
+      }
+      .blob.even {
+        border-radius: 45% 55% 48% 52%/50% 62% 38% 50%;
+      }
+      .phone {
+        position: absolute;
+        border-radius: 62px;
+        border: 12px solid #1b2230;
+        overflow: hidden;
+        background: #f2f4f5;
+      }
+      .phone img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .tap {
+        position: absolute;
+        width: 64px;
+        height: 64px;
+        margin: -32px 0 0 -32px;
+        border-radius: 50%;
+        background: #2d4b96;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" class="fill"></div>
+    <script type="module" src="scene.js"></script>
+  </body>
+</html>
