@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.5.0](https://github.com/tvcsantos/ippo/compare/v0.4.1...v0.5.0) - 2027-01-01
+
+### ✨ Features
+
+- Add translations, with European Portuguese as the first ([84b3157](https://github.com/tvcsantos/ippo/commit/84b3157a0b4c4cb5b0782412c9018ea0d434cea7))
+- Download only the courses that a learner has started ([99e0c49](https://github.com/tvcsantos/ippo/commit/99e0c496b661a41bebd71d4c2dacebbaaa361b25))
+- Translate Electricity basics to European Portuguese ([e85f9fe](https://github.com/tvcsantos/ippo/commit/e85f9fea3e8a51939ce4eac721c266980475bf40))
+- Translate Electronics basics to European Portuguese ([9a78a54](https://github.com/tvcsantos/ippo/commit/9a78a549746b354051e95e0313f3357d19c83cfc))
+- Translate Rust to European Portuguese ([998a9b8](https://github.com/tvcsantos/ippo/commit/998a9b8f3a1292040905d8078c8087d3cc736a97))
+
 ## [0.4.1](https://github.com/tvcsantos/ippo/compare/v0.4.0...v0.4.1) - 2026-12-31
 
 ### 📝 Documentation
