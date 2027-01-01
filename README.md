@@ -11,7 +11,7 @@
 
 Ippo is a free web app for learning something new in short daily lessons. You can start with the Rust programming language, how AI works, or the basics of electricity and electronics.
 
-**[Open Ippo](https://tvcsantos.github.io/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tvcsantos.github.io/ippo/docs/)
+**[Open Ippo](https://tiago.santos.com.pt/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tiago.santos.com.pt/ippo/docs/)
 
 <p align="center">
   <picture>
@@ -46,7 +46,7 @@ Ippo turns that mountain into steps you can take over a coffee. You learn one id
 
 Finish your first lesson in about five minutes. You only need a web browser, on a phone or a computer. You don't need to know how to program.
 
-1. **[Open Ippo](https://tvcsantos.github.io/ippo/).** There's nothing to install.
+1. **[Open Ippo](https://tiago.santos.com.pt/ippo/).** There's nothing to install.
 2. **Choose what and how you want to learn.** Pick a course, such as **Rust** or **Electricity basics**, then **From scratch** if you're new to the subject. The other choices suit people who already know some of it, and you can switch later in **Settings**.
 3. **Set a daily goal.** Leave it at **1 session**, which means one lesson or one review a day. Then choose **Start learning**.
 4. **Choose Start lesson.** In Rust it's **Variables**, for example, and in Electricity basics it's **Circuits**. Read the short explanation and choose **Continue**.

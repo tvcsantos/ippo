@@ -845,7 +845,7 @@ const scene = (className) => el(stage, `scene ${className}`);
   const link = el(
     root,
     'text',
-    'tvcsantos.github.io/ippo',
+    'tiago.santos.com.pt/ippo',
     px({
       left: 176,
       top: 612,

@@ -32,7 +32,7 @@ You only need a browser and a free GitHub account.
 
 ### 1. Choose a lesson
 
-[Play the lesson in Ippo](https://tvcsantos.github.io/ippo/). On the path, you can open any lesson, even if it builds on others. To see how it changes for other learners, choose another mode in Settings.
+[Play the lesson in Ippo](https://tiago.santos.com.pt/ippo/). On the path, you can open any lesson, even if it builds on others. To see how it changes for other learners, choose another mode in Settings.
 
 You can also read everything at once in the lesson's file:
 
