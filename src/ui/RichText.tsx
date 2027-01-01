@@ -9,7 +9,7 @@ interface RichTextProps {
   inline?: boolean;
 }
 
-/** Course text with paragraphs, lists, `code` and **bold**. */
+/** Course text with paragraphs, lists, `code` and **bold**, also together. */
 export function RichText({ text, inline = false }: RichTextProps) {
   const lang = useContentLang();
   if (inline) return <ContentText>{formatInline(text)}</ContentText>;
@@ -40,7 +40,7 @@ function formatInline(text: string): ReactNode[] {
       );
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={index}>{part.slice(2, -2)}</strong>;
+      return <strong key={index}>{formatInline(part.slice(2, -2))}</strong>;
     }
     return part;
   });
