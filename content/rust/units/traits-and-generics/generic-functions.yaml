@@ -1,0 +1,214 @@
+id: generic-functions
+title: Generic functions
+summary: Write a function once, and call it with different types.
+minutes: 7
+concepts: [generic-functions]
+review: unreviewed
+
+steps:
+  - id: a-type-to-fill-in
+    type: explanation
+    title: A type to fill in later
+    body: |
+      Imagine a function that picks one of two numbers. Now you need the same for two texts. The code inside would be identical, and only the types would differ.
+
+      Instead of writing it twice, leave the type open. Write `<T>` after the function's name, and use `T` where the type would be. `T` stands for a type that each call fills in.
+
+      A function like this is called **generic**. The name `T` is a habit, short for "type".
+
+      With `pick(3, 5, true)`, `T` is `i32`. With two texts, `T` is `&str`. Rust works that out from the values that you pass.
+    snippet:
+      code: |
+        fn pick<T>(first: T, second: T, take_first: bool) -> T {
+            if take_first { first } else { second }
+        }
+
+        fn main() {
+            println!("{}", pick(3, 5, true));
+            println!("{}", pick("tea", "coffee", false));
+        }
+      expect: { output: "3\ncoffee" }
+    variants:
+      experienced:
+        title: Type parameters
+        body: |
+          `fn pick<T>(...)` declares a **type parameter**. The compiler infers it at each call, and generates a separate copy of the function for each type that's used. This is called monomorphisation: there is no cost when the program runs, but more code to compile.
+
+          If nothing in the call reveals the type, name it with the turbofish, as in `"12".parse::<i32>()`.
+    comparisons:
+      kotlin:
+        body: Kotlin writes `<T>` before the name. It also erases the type when the program runs, while Rust compiles a version for each type, without boxing numbers.
+        code: |
+          fun <T> pick(first: T, second: T, takeFirst: Boolean): T =
+              if (takeFirst) first else second
+
+  - id: follow-the-call
+    type: predict-output
+    concepts: [generic-functions]
+    difficulty: 1
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn second<T>(_a: T, b: T) -> T {
+            b
+        }
+
+        fn main() {
+            println!("{}", second(10, 20));
+            println!("{}", second("left", "right"));
+        }
+      expect: { output: "20\nright" }
+    hint: The function does the same in both calls. Only the type of the values is different.
+    explanation: The function always returns its second value. First that's a number, and then a text.
+    explainedBy: a-type-to-fill-in
+
+  - id: declare-the-type
+    type: fill-code
+    concepts: [generic-functions]
+    difficulty: 1
+    prompt: Complete the function so that it accepts and returns a value of any type.
+    snippet:
+      code: |
+        fn give_back[[parameter]](value: T) -> [[result]] {
+            value
+        }
+
+        fn main() {
+            println!("{}", give_back(7));
+            println!("{}", give_back("tea"));
+        }
+      expect: { output: "7\ntea" }
+    blanks:
+      parameter:
+        label: What follows the function's name
+        accept: ['<T>']
+      result:
+        label: The type that is returned
+        accept: [T]
+    hint: The open type must be announced before you can use it. And what goes in comes out again.
+    explanation: '`<T>` announces the open type. The function returns the same value that it received, so the result also has the type `T`.'
+    explainedBy: a-type-to-fill-in
+
+  - id: which-type-is-it
+    type: match-pairs
+    concepts: [generic-functions]
+    difficulty: 2
+    prompt: 'The function is `fn pick<T>(first: T, second: T, take_first: bool) -> T`. Match each call with the type that `T` stands for.'
+    pairs:
+      - id: whole
+        left: '`pick(1, 2, true)`'
+        right: '`i32`'
+      - id: decimal
+        left: '`pick(1.5, 2.0, true)`'
+        right: '`f64`'
+      - id: text
+        left: '`pick("1", "2", true)`'
+        right: '`&str`'
+      - id: yes-no
+        left: '`pick(true, false, true)`'
+        right: '`bool`'
+    start: [text, yes-no, whole, decimal]
+    hint: Look only at the first two values. The third one always has the type `bool`.
+    explanation: The first two values decide what `T` is. `"1"` is in quotes, so it's a text, and not a number.
+    explainedBy: a-type-to-fill-in
+
+  - id: same-letter-same-type
+    type: explanation
+    title: Same letter, same type
+    body: |
+      Within one call, `T` is always **one** type. In `pick(first: T, second: T, ...)`, both values must therefore have the same type. The next call may use another.
+
+      If two values may differ, use two letters, such as `<A, B>`.
+
+      Inside the function, you know almost nothing about a `T`. It could be a number, a text or a list. So you can store it, pass it on or return it. But you can't add 1 to it, because that wouldn't work for every type.
+
+      `T` can also be part of a larger type, such as `Option<T>` or `Vec<T>`.
+    snippet:
+      code: |
+        fn or_else<T>(maybe: Option<T>, other: T) -> T {
+            match maybe {
+                Some(value) => value,
+                None => other,
+            }
+        }
+
+        fn main() {
+            println!("{}", or_else(None, 4));
+            println!("{}", or_else(Some("Porto"), "nowhere"));
+        }
+      expect: { output: "4\nPorto" }
+    variants:
+      experienced:
+        title: What you may do with a T
+        body: |
+          The body must be valid for **every** `T`, and the compiler checks that once, at the definition. C++ templates are checked for each use instead. Without further conditions, you can only move, borrow or drop a `T`.
+
+          To do more, you state what the type must be able to do, for example `T: Display`. That's a trait bound, and it comes later in this unit.
+    comparisons:
+      kotlin:
+        body: In Kotlin, `pick(1, "a", true)` compiles, because `T` becomes a common supertype such as `Any`. Rust has no such type, so both values must match exactly.
+
+  - id: two-types-one-letter
+    type: multiple-choice
+    concepts: [generic-functions]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn pick<T>(first: T, second: T, take_first: bool) -> T {
+            if take_first { first } else { second }
+        }
+
+        fn main() {
+            println!("{}", pick(3, "tea", true));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints-number
+        text: It prints `3`
+        feedback: '`T` can be any type. But how many at once?'
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: prints-text
+        text: It prints `tea`
+        feedback: '`take_first` is true. And do the first two values fit together?'
+    answer: does-not-compile
+    hint: Which type would `T` be in this call?
+    explanation: The `3` makes `T` a whole number, so the second value must be one too. A text there is error **E0308**.
+    explainedBy: same-letter-same-type
+
+  - id: add-one-to-anything
+    type: true-false
+    concepts: [generic-functions]
+    difficulty: 2
+    prompt: 'In a function `fn next<T>(value: T) -> T`, you can return `value + 1`, as long as you only call it with numbers.'
+    answer: false
+    feedback: Does the compiler check the function for the calls that you make, or for every possible `T`?
+    hint: What if someone calls it with a text next week?
+    explanation: The function must make sense for every type, whoever calls it. Adding 1 doesn't work for a text or a list, so this doesn't compile.
+    explainedBy: same-letter-same-type
+
+  - id: two-letters
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [generic-functions]
+    difficulty: 3
+    prompt: Complete the function so that it swaps two values that may have different types.
+    snippet:
+      code: |
+        fn swap<A, B>(pair: (A, B)) -> [[result]] {
+            (pair.1, pair.0)
+        }
+
+        fn main() {
+            let (drink, cups) = swap((2, "tea"));
+            println!("{cups} x {drink}");
+        }
+      expect: { output: 2 x tea }
+    blanks:
+      result:
+        label: The type that is returned
+        accept: ['(B, A)']
+    hint: The result is a tuple too. In which order do its values come?
+    explanation: '`pair.1` has the type `B` and now comes first, so the result is a `(B, A)`.'
+    explainedBy: same-letter-same-type

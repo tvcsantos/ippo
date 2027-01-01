@@ -1,0 +1,107 @@
+source: 3f65e43d-3ffc5468
+review: unreviewed
+title: Funções generic
+summary: Escreve uma função uma vez, e chama-a com tipos diferentes.
+steps:
+  a-type-to-fill-in:
+    comparisons:
+      kotlin:
+        body: Kotlin escreve `<T>` antes do nome. Além disso, apaga o tipo quando o programa corre, enquanto o Rust compila uma versão para cada tipo, sem fazer boxing dos números.
+    title: Um tipo para preencher depois
+    body: |-
+      Imagina uma função que escolhe um de dois números. Agora precisas do mesmo para dois textos. O código lá dentro seria igual, e só os tipos seriam diferentes.
+
+      Em vez de o escreveres duas vezes, deixa o tipo em aberto. Escreve `<T>` depois do nome da função, e usa `T` onde estaria o tipo. `T` representa um tipo que cada chamada preenche.
+
+      A uma função assim chama-se **generic**, ou genérica. O nome `T` é um hábito, abreviatura de «tipo».
+
+      Com `pick(3, 5, true)`, `T` é `i32`. Com dois textos, `T` é `&str`. O Rust descobre-o a partir dos valores que passas.
+    variants:
+      experienced:
+        title: Type parameters
+        body: |-
+          `fn pick<T>(...)` declara um **type parameter**. O compilador infere-o em cada chamada, e gera uma cópia separada da função para cada tipo usado. Chama-se a isto monomorphisation: não há custo quando o programa corre, mas há mais código para compilar.
+
+          Se nada na chamada revelar o tipo, indica-o com o turbofish, como em `"12".parse::<i32>()`.
+
+  follow-the-call:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: A função faz o mesmo nas duas chamadas. Só o tipo dos valores é diferente.
+    explanation: A função devolve sempre o seu segundo valor. Primeiro é um número, e depois um texto.
+
+  declare-the-type:
+    prompt: Completa a função para que aceite e devolva um valor de qualquer tipo.
+    hint: O tipo em aberto tem de ser anunciado antes de o poderes usar. E o que entra volta a sair.
+    explanation: '`<T>` anuncia o tipo em aberto. A função devolve o mesmo valor que recebeu, por isso o resultado também é do tipo `T`.'
+    blanks:
+      parameter:
+        label: O que vem depois do nome da função
+      result:
+        label: O tipo devolvido
+
+  which-type-is-it:
+    prompt: 'A função é `fn pick<T>(first: T, second: T, take_first: bool) -> T`. Liga cada chamada ao tipo que `T` representa.'
+    hint: Olha só para os dois primeiros valores. O terceiro é sempre do tipo `bool`.
+    explanation: Os dois primeiros valores decidem o que é `T`. `"1"` está entre aspas, por isso é um texto, e não um número.
+    pairs:
+      whole:
+        left: '`pick(1, 2, true)`'
+        right: '`i32`'
+      decimal:
+        left: '`pick(1.5, 2.0, true)`'
+        right: '`f64`'
+      text:
+        left: '`pick("1", "2", true)`'
+        right: '`&str`'
+      yes-no:
+        left: '`pick(true, false, true)`'
+        right: '`bool`'
+
+  same-letter-same-type:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `pick(1, "a", true)` compila, porque `T` passa a ser um supertipo comum, como `Any`. O Rust não tem um tipo assim, por isso os dois valores têm de corresponder exatamente.
+    title: A mesma letra, o mesmo tipo
+    body: |-
+      Dentro de uma chamada, `T` é sempre **um** só tipo. Em `pick(first: T, second: T, ...)`, os dois valores têm, por isso, de ser do mesmo tipo. A chamada seguinte pode usar outro.
+
+      Se dois valores puderem ser diferentes, usa duas letras, como `<A, B>`.
+
+      Dentro da função, não sabes quase nada sobre um `T`. Pode ser um número, um texto ou uma lista. Por isso, podes guardá-lo, passá-lo ou devolvê-lo. Mas não lhe podes somar 1, porque isso não funcionaria com todos os tipos.
+
+      `T` também pode fazer parte de um tipo maior, como `Option<T>` ou `Vec<T>`.
+    variants:
+      experienced:
+        title: O que podes fazer com um T
+        body: |-
+          O corpo tem de ser válido para **todos** os `T`, e o compilador verifica-o uma só vez, na definição. Já os templates de C++ são verificados em cada uso. Sem mais condições, só podes fazer move, borrow ou drop de um `T`.
+
+          Para fazeres mais, dizes o que o tipo tem de saber fazer, por exemplo `T: Display`. É um trait bound, e aparece mais à frente nesta unidade.
+
+  two-types-one-letter:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Que tipo seria `T` nesta chamada?
+    explanation: O `3` faz de `T` um número inteiro, por isso o segundo valor também tem de o ser. Um texto aí é o erro **E0308**.
+    options:
+      prints-number:
+        text: Mostra `3`
+        feedback: '`T` pode ser qualquer tipo. Mas quantos de cada vez?'
+      does-not-compile:
+        text: Não compila
+      prints-text:
+        text: Mostra `tea`
+        feedback: '`take_first` é verdadeiro. E os dois primeiros valores combinam?'
+
+  add-one-to-anything:
+    prompt: 'Numa função `fn next<T>(value: T) -> T`, podes devolver `value + 1`, desde que só a chames com números.'
+    hint: E se alguém a chamar com um texto na próxima semana?
+    explanation: A função tem de fazer sentido para todos os tipos, seja quem for que a chame. Somar 1 não funciona com um texto nem com uma lista, por isso não compila.
+    feedback: O compilador verifica a função para as chamadas que fazes, ou para todos os `T` possíveis?
+
+  two-letters:
+    prompt: Completa a função para que troque dois valores que podem ser de tipos diferentes.
+    hint: O resultado também é um tuple. Por que ordem vêm os seus valores?
+    explanation: '`pair.1` é do tipo `B` e agora vem primeiro, por isso o resultado é um `(B, A)`.'
+    blanks:
+      result:
+        label: O tipo devolvido

@@ -1,0 +1,116 @@
+source: 31b50d57-d1f195e4
+review: unreviewed
+title: Trait objects
+summary: Guarda tipos diferentes numa só lista, desde que partilhem uma trait.
+steps:
+  different-sizes:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `List<Priced>` chega, porque os objetos estão sempre atrás de uma reference e todas as chamadas a uma interface são dinâmicas. O Rust obriga-te a escrever as duas coisas, `Box` e `dyn`.
+    title: Coisas diferentes numa só lista
+    body: |-
+      Um pedido tem um chá e um bolo. Gostavas de ter os dois numa só lista. Mas todos os elementos de um `Vec` têm de ser do mesmo tipo, também porque cada um ocupa lá o mesmo espaço. Um `Tea` e um `Cake` podem ter tamanhos diferentes.
+
+      A solução tem duas partes:
+
+      - Uma **`Box`** põe um valor na heap e guarda apenas o seu endereço. Os endereços têm todos o mesmo tamanho, apontem para o que apontarem. Crias uma com `Box::new(...)`.
+      - **`dyn Priced`** significa «um tipo qualquer que tem a trait `Priced`». Só se sabe qual quando o programa corre.
+
+      Em conjunto, `Box<dyn Priced>` é uma caixa com alguma coisa lá dentro que tem um preço. Chama-se a isto um **trait object**. Podes chamar nele os methods da trait, como sempre.
+    variants:
+      experienced:
+        title: dyn Trait e dynamic dispatch
+        body: |-
+          `dyn Priced` não tem um tamanho conhecido em tempo de compilação, por isso está sempre atrás de um pointer: `Box<dyn Priced>`, `&dyn Priced` ou `Rc<dyn Priced>`. Um pointer destes tem o dobro da largura normal. Guarda o endereço do valor e o de uma **vtable**, a lista dos methods do tipo.
+
+          Uma chamada procura lá o method, o que se chama dynamic dispatch. A box é owner do seu valor e faz o drop dele.
+
+  each-greets:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: O loop percorre a lista por ordem. Cada valor usa o seu próprio `greet`.
+    explanation: Na lista, o convidado vem primeiro, e depois o gato. O programa encontra o `greet` certo para cada um enquanto corre.
+
+  plain-list:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: O que aprendeste sobre os elementos de um `Vec`?
+    explanation: O primeiro elemento faz dela uma lista de `Tea`, por isso um `Cake` não serve. É o erro **E0308**. Partilhar uma trait não faz com que dois tipos sejam o mesmo.
+    options:
+      prints-two:
+        text: Mostra `2`
+        feedback: Ambos têm a mesma trait. Mas são do mesmo tipo?
+      prints-seven:
+        text: Mostra `7`
+        feedback: '`len()` contaria os elementos. Mas esta lista pode sequer existir?'
+      does-not-compile:
+        text: Não compila
+
+  put-it-in-a-box:
+    prompt: Completa o código para que a lista possa guardar qualquer tipo com a trait `Shape`.
+    hint: A palavra é a abreviatura da palavra inglesa «dynamic». E o círculo tem de ser embalado como o quadrado.
+    explanation: '`dyn Shape` representa qualquer tipo com a trait. Cada valor vai para uma `Box`, para que todos os elementos tenham o mesmo tamanho.'
+    blanks:
+      keyword:
+        label: Palavra antes da trait
+      value:
+        label: O círculo como elemento da lista
+
+  which-one-to-use:
+    comparisons:
+      kotlin:
+        body: Um enum com dados é como uma hierarquia `sealed`, e um trait object é como uma interface aberta. Kotlin não tem equivalente ao bound que fica decidido em tempo de compilação, exceto as funções `inline` com tipos `reified`.
+    title: Bound ou trait object?
+    body: |-
+      Já conheces duas formas de trabalhar com «qualquer coisa que tenha esta trait»:
+
+      - Com um **bound**, `fn show<T: Priced>(item: &T)`, o tipo fica decidido quando o programa é compilado. Cada chamada tem um só tipo.
+      - Com um **trait object**, `Box<dyn Priced>`, fica decidido enquanto o programa corre. Tipos diferentes podem estar lado a lado.
+
+      Começa por um bound. É mais rápido, e o compilador sabe mais. Escolhe um trait object se precisares de uma lista misturada.
+
+      E lembra-te dos enums. Se conheces todos os tipos à partida, um enum com uma variant para cada um é muitas vezes mais claro. Um trait object serve-te se outras pessoas puderem acrescentar tipos mais tarde.
+
+      Com um trait object, só podes usar o que a trait oferece. Não chegas aos fields do tipo que está por trás.
+    variants:
+      experienced:
+        title: Estático ou dinâmico
+        body: |-
+          Os generics passam por monomorphisation: chamadas rápidas que podem ser inlined, mas mais código. `dyn` tem uma só versão do código, à custa de uma chamada indireta e, normalmente, de uma alocação.
+
+          Nem todas as traits podem ser usadas com `dyn`. Os seus methods não podem, por exemplo, ser generic nem devolver `Self`, por isso `dyn Clone` não é possível. Usa `&dyn Trait` num parâmetro que só faz borrow: não precisas de uma `Box`.
+
+  pick-the-tool:
+    prompt: Liga cada situação à ferramenta que lhe serve.
+    hint: Pergunta se todas as opções são conhecidas, e se tipos diferentes têm de estar lado a lado.
+    explanation: Um valor por chamada fica bem com um bound. Uma lista misturada que outros aumentam precisa de um trait object. Um conjunto fixo de opções é um enum.
+    pairs:
+      bound:
+        left: Uma função mostra um valor de qualquer tipo que possa ser mostrado
+        right: Um trait bound
+      object:
+        left: Uma lista mistura formas, e outros programadores vão acrescentar as suas
+        right: Um trait object
+      enum:
+        left: Um semáforo está sempre vermelho, amarelo ou verde
+        right: Um enum
+
+  only-the-trait:
+    prompt: Este programa não compila. Porquê?
+    hint: O que sabe o Rust sobre um valor cujo tipo é «alguma coisa com um preço»?
+    explanation: Por trás de `dyn Priced` podia estar um bolo, que não tem chávenas. Por isso, só `price` é permitido, e `item.cups` é o erro **E0609**.
+    options:
+      box-empty:
+        text: A primeira chamada de `price` consumiu o chá
+        feedback: '`price` recebe `&self`. O que faz isso ao valor?'
+      trait-only:
+        text: Através de `dyn Priced`, só podes usar o que a trait oferece
+      needs-list:
+        text: Uma `Box<dyn Priced>` tem de estar num `Vec`
+        feedback: Muitas vezes está, mas uma sozinha também serve. Olha para a última linha de `main`.
+
+  borrow-any-type:
+    prompt: A função só lê o elemento, por isso não precisa de uma `Box`. Completa o parâmetro com um trait object emprestado.
+    hint: Repara no que `main` passa. Depois, diz «um tipo qualquer com esta trait» a seguir.
+    explanation: '`&dyn Priced` faz borrow de qualquer valor com a trait. `&impl Priced` também funciona, mas é um trait bound em forma curta.'
+    blanks:
+      type:
+        label: Tipo do parâmetro

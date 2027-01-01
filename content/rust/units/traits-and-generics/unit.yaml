@@ -1,0 +1,13 @@
+id: traits-and-generics
+title: Traits and generics
+summary: Write code once, and use it with many types.
+lessons:
+  - generic-functions
+  - generic-types
+  - traits
+  - default-methods
+  - trait-bounds
+  - display
+  - from
+  - trait-objects
+  - traits-and-generics-checkpoint

@@ -1,0 +1,106 @@
+source: dd2307ab-9445ba39
+review: unreviewed
+title: Tipos generic
+summary: Escreve uma struct ou um enum que pode guardar qualquer tipo.
+steps:
+  you-know-two-already:
+    comparisons:
+      kotlin:
+        body: 'É `class Pair<T>(val left: T, val right: T)`. O Rust não tem `in` nem `out`, nem `List<*>`. Um `Vec<i32>` nunca é outro género de `Vec`.'
+    title: Já conheces dois
+    body: |-
+      Já usaste `Vec<i32>` e `Vec<String>`, `Option<i32>` e `Option<String>`. Alguém escreveu `Vec` e `Option` uma só vez, com o tipo do conteúdo em aberto.
+
+      Podes fazer o mesmo com uma struct. Escreve `<T>` depois do nome, e usa `T` nos fields.
+
+      Quando crias um valor, o Rust vê o que lá puseste e preenche o tipo. No exemplo, `scores` é um `Pair<i32>` e `cities` é um `Pair<&str>`.
+    variants:
+      experienced:
+        title: Structs e enums generic
+        body: |-
+          `Pair<T>` não é, por si só, um tipo. `Pair<i32>` e `Pair<&str>` são, e não têm nada que ver um com o outro: não podes atribuir um ao outro.
+
+          Os enums funcionam da mesma forma: `enum Option<T> { None, Some(T) }` e `enum Result<T, E> { Ok(T), Err(E) }`. Cada type argument tem a sua própria disposição na memória, por isso um `Pair<u8>` ocupa dois bytes.
+
+  name-the-type:
+    prompt: 'A struct é `struct Parcel<T> { content: T }`. Liga cada valor ao seu tipo.'
+    hint: Descobre primeiro o tipo do conteúdo. Depois, põe-no entre `<` e `>`.
+    explanation: '`T` pode ser qualquer tipo, até um que também seja generic. Uma encomenda com uma lista de números inteiros é um `Parcel<Vec<i32>>`.'
+    pairs:
+      number:
+        left: '`Parcel { content: 5 }`'
+        right: '`Parcel<i32>`'
+      text:
+        left: '`Parcel { content: "5" }`'
+        right: '`Parcel<&str>`'
+      list:
+        left: '`Parcel { content: vec![5] }`'
+        right: '`Parcel<Vec<i32>>`'
+      maybe:
+        left: '`Parcel { content: Some(5) }`'
+        right: '`Parcel<Option<i32>>`'
+
+  announce-the-letter:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Compara a primeira linha com a struct `Pair` da explicação.
+    explanation: Sem `<T>` depois do nome, o Rust procura um tipo que se chame mesmo `T`, e não encontra nenhum. É o erro **E0412**.
+    options:
+      declare:
+        text: Escrever `struct Parcel<T>`
+      angle-field:
+        text: 'Escrever `content: <T>`'
+        feedback: É aí que `T` é usado. Onde é anunciado?
+      text-value:
+        text: 'Escrever `content: "T"` em `main`'
+        feedback: Aqui, `T` representa um tipo. O Rust sabe disso?
+
+  both-the-same:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Os dois fields usam a mesma letra.
+    explanation: '`left` faz de `T` um texto, por isso `right` também tem de ser um texto. O número é o erro **E0308**. Uma struct com duas letras, como `Pair<A, B>`, podia guardar os dois.'
+    options:
+      prints-order:
+        text: Mostra `2 x tea`
+        feedback: Que tipo seria `T` neste par?
+      does-not-compile:
+        text: Não compila
+      prints-left:
+        text: Mostra `tea x 2`
+        feedback: Repara na ordem em `println!`. E os dois fields servem na struct?
+
+  methods-for-every-t:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `T` é conhecido em todo o corpo da classe. Em Rust, o bloco `impl` está separado, por isso tem de voltar a anunciar `T`. `impl Pair<f64>` é como uma extension function em `Pair<Double>`.
+    title: Methods para todos os T
+    body: |-
+      Para dares methods a um tipo generic, escreve `impl<T> Pair<T>`. Parece uma repetição, mas cada parte tem a sua função:
+
+      - `impl<T>` anuncia o tipo em aberto
+      - `Pair<T>` diz a que tipo pertencem os methods
+
+      Por isso, lê-se assim: «para qualquer tipo `T`, aqui estão os methods de `Pair<T>`».
+
+      Dentro do bloco, `T` é o tipo deste par em particular. Tal como nas funções generic, podes fazer move de um `T` ou devolvê-lo, mas não podes fazer contas com ele.
+    variants:
+      experienced:
+        title: Blocos impl e type arguments
+        body: |-
+          `impl<T> Pair<T>` abrange todos os pares. `impl Pair<f64>` acrescenta methods só a este tipo, e aí podes fazer contas com os fields. Um tipo pode ter vários blocos `impl`.
+
+          Um method pode ter os seus próprios type parameters, além dos do tipo: `fn with<U>(self, other: U) -> (Pair<T>, U)`.
+
+  write-the-impl:
+    prompt: Completa a linha para que as encomendas com qualquer conteúdo tenham o method `open`.
+    hint: Um dos espaços anuncia a letra, e o outro usa-a.
+    explanation: '`impl<T>` anuncia o tipo em aberto, e `Parcel<T>` usa-o. Assim, o method existe para todos os géneros de encomenda.'
+    blanks:
+      announce:
+        label: O que vem depois de impl
+      use:
+        label: O que vem depois de Parcel
+
+  a-stack-of-things:
+    prompt: O que mostra este programa?
+    hint: '`usize` é o tipo de `len()`. Conta os elementos de cada pilha, e não os seus valores.'
+    explanation: '`books` começa com um texto e recebe mais dois. `plates` começa vazia e recebe um número. Os mesmos methods funcionam nas duas.'

@@ -1,4 +1,4 @@
-source: 9c7c3447-107e3190
+source: 47e28743-bc1abccf
 name: Rust
 summary: Uma linguagem rápida que apanha erros de memória antes de o teu programa correr.
 
@@ -90,6 +90,30 @@ concepts:
   question-mark:
     name: O operador ?
     summary: '`?` retira o valor de um `Result`, ou devolve o erro a quem chamou.'
+  generic-functions:
+    name: Funções generic
+    summary: Uma função generic funciona com muitos tipos, e cada chamada decide qual.
+  generic-types:
+    name: Tipos generic
+    summary: Uma struct ou um enum generic deixa em aberto o tipo do seu conteúdo, como fazem Vec e Option.
+  traits:
+    name: Traits
+    summary: Uma trait indica o que um tipo sabe fazer, e cada tipo diz como o faz.
+  default-methods:
+    name: Default methods
+    summary: Uma trait pode trazer um method já feito, que cada tipo recebe se não escrever o seu.
+  trait-bounds:
+    name: Trait bounds
+    summary: Um bound diz o que um tipo generic tem de saber fazer, para que a função o possa usar.
+  display:
+    name: Display
+    summary: Com a trait `Display`, decides como `{}` mostra o teu próprio tipo.
+  from:
+    name: From
+    summary: '`From` transforma um tipo noutro, e `?` usa-a para converter erros.'
+  trait-objects:
+    name: Trait objects
+    summary: Com `Box<dyn Trait>`, uma só lista pode guardar tipos diferentes que partilham uma trait.
 
 units:
   foundations:
@@ -104,3 +128,6 @@ units:
   lists-and-errors:
     title: Listas e erros
     summary: Guarda tantos valores quantos quiseres, e decide o que acontece quando alguma coisa corre mal.
+  traits-and-generics:
+    title: Traits e generics
+    summary: Escreve o código uma vez, e usa-o com muitos tipos.

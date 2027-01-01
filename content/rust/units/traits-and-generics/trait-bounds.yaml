@@ -1,0 +1,266 @@
+id: trait-bounds
+title: Trait bounds
+summary: Accept any type, as long as it can do what you need.
+minutes: 7
+concepts: [trait-bounds]
+review: unreviewed
+
+steps:
+  - id: any-type-that-can
+    type: explanation
+    title: Any type that can do this
+    body: |
+      In a generic function, you couldn't do much with a `T`, because it could be anything. Now you can ask for more.
+
+      `<T: Priced>` means: `T` can be any type, **as long as** it has the trait `Priced`. That's a **trait bound**.
+
+      It works in both directions. Inside the function, you may call the methods of `Priced`. And whoever calls the function must pass a type that has the trait.
+
+      The `&` in `item: &T` only borrows the value, as you know it.
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+        }
+
+        struct Tea;
+        struct Cake;
+
+        impl Priced for Tea {
+            fn price(&self) -> i32 {
+                2
+            }
+        }
+
+        impl Priced for Cake {
+            fn price(&self) -> i32 {
+                5
+            }
+        }
+
+        fn for_three<T: Priced>(item: &T) -> i32 {
+            item.price() * 3
+        }
+
+        fn main() {
+            println!("{} {}", for_three(&Tea), for_three(&Cake));
+        }
+      expect: { output: 6 15 }
+    variants:
+      experienced:
+        title: Bounded type parameters
+        body: |
+          A bound is a contract between the two sides. The body may use what the bound promises and nothing else, and the call is checked against the bound. So errors show up where the mistake is, and not deep inside the function.
+
+          `fn for_three(item: &impl Priced)` is a shorter form for simple cases. The call is resolved at compile time, so it's as fast as a direct one.
+    comparisons:
+      kotlin:
+        body: "`<T : Priced>` is an upper bound in Kotlin too. But there you would often just write `item: Priced`. In Rust, a trait isn't a type that a parameter can have directly."
+
+  - id: bound-in-action
+    type: predict-output
+    concepts: [trait-bounds]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        trait Weight {
+            fn grams(&self) -> i32;
+        }
+
+        struct Apple;
+        struct Basket {
+            apples: i32,
+        }
+
+        impl Weight for Apple {
+            fn grams(&self) -> i32 {
+                100
+            }
+        }
+
+        impl Weight for Basket {
+            fn grams(&self) -> i32 {
+                self.apples * 100 + 50
+            }
+        }
+
+        fn total<A: Weight, B: Weight>(a: &A, b: &B) -> i32 {
+            a.grams() + b.grams()
+        }
+
+        fn main() {
+            println!("{}", total(&Apple, &Basket { apples: 2 }));
+        }
+      expect: { output: '350' }
+    hint: Work out the weight of each thing with its own `impl` block.
+    explanation: The apple weighs 100, and the basket 2 × 100 + 50 = 250. Two letters allow two different types, and each has the trait.
+    explainedBy: any-type-that-can
+
+  - id: write-the-bound
+    type: fill-code
+    concepts: [trait-bounds]
+    difficulty: 2
+    prompt: Complete the function so that it accepts any type with the trait `Greet`.
+    snippet:
+      code: |
+        trait Greet {
+            fn greet(&self);
+        }
+
+        struct Cat;
+
+        impl Greet for Cat {
+            fn greet(&self) {
+                println!("meow");
+            }
+        }
+
+        fn twice<[[parameter]]>(guest: &T) {
+            guest.greet();
+            guest.greet();
+        }
+
+        fn main() {
+            twice(&Cat);
+        }
+      expect: { output: "meow\nmeow" }
+    blanks:
+      parameter:
+        label: The open type with its bound
+        accept: ['T: Greet', 'T:Greet', 'T : Greet']
+    hint: First the letter that the parameter uses, and then what it must be able to do.
+    explanation: "`T: Greet` announces the type and its bound. Without the bound, Rust wouldn't know that a `T` has a method `greet`."
+    explainedBy: any-type-that-can
+
+  - id: does-not-have-it
+    type: multiple-choice
+    concepts: [trait-bounds]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+        }
+
+        struct Tea;
+        struct Rain;
+
+        impl Priced for Tea {
+            fn price(&self) -> i32 {
+                2
+            }
+        }
+
+        fn show<T: Priced>(item: &T) {
+            println!("{}", item.price());
+        }
+
+        fn main() {
+            show(&Tea);
+            show(&Rain);
+        }
+      expect: { error: E0277 }
+    options:
+      - id: different-types
+        text: "`show` can't be called with two different types"
+        feedback: Each call chooses its own `T`. What must every one of them have?
+      - id: missing-trait
+        text: "`Rain` doesn't have the trait that `show` asks for"
+      - id: no-fields
+        text: '`Rain` has no field `price`'
+        feedback: '`Tea` has no such field either. Where does its price come from?'
+    answer: missing-trait
+    hint: Check the bound of `show` against each of the two types.
+    explanation: "`show` accepts only types with `Priced`, and there is no `impl Priced for Rain`. That's error **E0277**."
+    explainedBy: any-type-that-can
+
+  - id: bounds-from-rust
+    type: explanation
+    title: Traits that Rust brings along
+    body: |
+      Many abilities that you use every day are traits too, and you can use them as bounds:
+
+      - `PartialEq` for `==`
+      - `PartialOrd` for `<` and `>`
+      - `Clone` for `.clone()`
+      - `std::fmt::Debug` for printing with `:?`
+
+      So a function that finds the larger of two values needs `T: PartialOrd`. Numbers have it, and so do texts, which are compared letter by letter.
+
+      If you need more than one, join them with `+`, as in `T: PartialOrd + Clone`.
+    snippet:
+      code: |
+        fn larger<T: PartialOrd>(a: T, b: T) -> T {
+            if a > b { a } else { b }
+        }
+
+        fn main() {
+            println!("{}", larger(4, 9));
+            println!("{}", larger(2.5, 1.5));
+            println!("{}", larger("apple", "pear"));
+        }
+      expect: { output: "9\n2.5\npear" }
+    variants:
+      experienced:
+        title: Standard traits and where clauses
+        body: |
+          Operators are traits: `PartialOrd` for comparisons, `std::ops::Add` for `+`. `PartialOrd` is partial because `f64` has a "not a number" value that can't be ordered. Sorting a list with `sort` needs the stricter `Ord`.
+
+          With several bounds, a `where` clause is easier to read: `fn report<T>(items: &[T]) where T: Debug + PartialOrd`. Ask only for what the body needs, so that more types fit.
+    comparisons:
+      kotlin:
+        body: '`T: PartialOrd` is like `T : Comparable<T>`, and `+` is like several conditions in a `where`. You can derive `PartialOrd` for your own types.'
+
+  - id: compare-anything
+    type: multiple-choice
+    concepts: [trait-bounds]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn smaller<T>(a: T, b: T) -> T {
+            if a < b { a } else { b }
+        }
+
+        fn main() {
+            println!("{}", smaller(7, 3));
+        }
+      expect: { error: E0369 }
+    options:
+      - id: add-clone
+        text: 'Write `fn smaller<T: Clone>`'
+        feedback: That lets you duplicate a `T`. What does the body do with the two values?
+      - id: add-order
+        text: 'Write `fn smaller<T: PartialOrd>`'
+      - id: two-letters
+        text: 'Write `fn smaller<A, B>(a: A, b: B)`'
+        feedback: Then the two could even have different types. What does `<` need?
+    answer: add-order
+    hint: Which ability stands behind the sign `<`?
+    explanation: Not every type can be ordered, so `<` doesn't work for just any `T`. That's error **E0369**. With `PartialOrd`, the function accepts only types that can be compared.
+    explainedBy: bounds-from-rust
+
+  - id: need-and-bound
+    type: match-pairs
+    concepts: [trait-bounds]
+    difficulty: 2
+    prompt: Match what a function does with its values to the bound that it needs.
+    pairs:
+      - id: order
+        left: '`a > b`'
+        right: '`T: PartialOrd`'
+      - id: same
+        left: '`a == b`'
+        right: '`T: PartialEq`'
+      - id: duplicate
+        left: '`a.clone()`'
+        right: '`T: Clone`'
+      - id: nothing
+        left: Only returns `a`
+        right: '`T`'
+    start: [same, nothing, order, duplicate]
+    hint: One of them needs nothing from the type. Start there.
+    explanation: Ask only for what the function really uses. Returning a value works for every type, so that one needs no bound.
+    explainedBy: bounds-from-rust

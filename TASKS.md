@@ -173,7 +173,8 @@ Each lesson includes explanations, examples, exercises, hints, feedback, mode va
 
 - [x] Rust unit 3, about structs, methods and enums
 - [x] Rust unit 4, about lists and errors
-- [ ] Rust units 5 to 8
+- [x] Rust unit 5, about traits and generics
+- [ ] Rust units 6 to 8
 - [ ] Achievements, daily challenges and personal bests
 - [ ] More exercise types
 - [x] Let a course be about any subject

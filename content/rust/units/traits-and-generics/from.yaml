@@ -1,0 +1,270 @@
+id: from
+title: From
+summary: Turn one type into another, and let the ? operator do it for errors.
+minutes: 8
+concepts: [from, question-mark]
+review: unreviewed
+
+steps:
+  - id: one-type-into-another
+    type: explanation
+    title: One type into another
+    body: |
+      You've written `String::from("tea")` many times. That's the trait **`From`**: `String` knows how to make itself **from** a text in quotes.
+
+      You can teach your own types the same. `impl From<Hours> for Minutes` says how to turn hours into minutes. The trait has one function, `from`, which takes the old value and returns the new one.
+
+      `From<Hours>` has its source type between `<` and `>`, because `From` is generic. A type can have several, one for each type that it can be made from.
+
+      There is no `self` here, so you call it on the type: `Minutes::from(trip)`.
+    snippet:
+      code: |
+        struct Hours {
+            count: i32,
+        }
+
+        struct Minutes {
+            count: i32,
+        }
+
+        impl From<Hours> for Minutes {
+            fn from(hours: Hours) -> Self {
+                Minutes { count: hours.count * 60 }
+            }
+        }
+
+        fn main() {
+            let trip = Hours { count: 2 };
+            let trip = Minutes::from(trip);
+            println!("{} minutes", trip.count);
+        }
+      expect: { output: 120 minutes }
+    variants:
+      experienced:
+        title: From and Into
+        body: |
+          `From<A> for B` is for conversions that always work and lose nothing. If one can fail, implement `TryFrom`, which returns a `Result`. `i64::from(5_i32)` exists, but `i32::from(5_i64)` doesn't.
+
+          Implementing `From` gives you the reverse, `Into`, for free: `let m: Minutes = hours.into();`. Implement `From`, and use `impl Into<String>` as a parameter type when you want to accept several types.
+    comparisons:
+      kotlin:
+        body: This does the work of functions such as `toMinutes()`. Since it's a trait, generic code and the `?` operator can use it too. Neither language converts numbers without being asked.
+
+  - id: convert-and-count
+    type: predict-output
+    concepts: [from]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Dozen {
+            count: i32,
+        }
+
+        struct Eggs {
+            count: i32,
+        }
+
+        impl From<Dozen> for Eggs {
+            fn from(dozen: Dozen) -> Self {
+                Eggs { count: dozen.count * 12 }
+            }
+        }
+
+        fn main() {
+            let eggs = Eggs::from(Dozen { count: 3 });
+            println!("{}", eggs.count + 1);
+        }
+      expect: { output: '37' }
+    hint: Work out what `from` returns first. Then look at the last line.
+    explanation: '`from` turns 3 dozen into 3 × 12 = 36 eggs. The last line adds 1.'
+    explainedBy: one-type-into-another
+
+  - id: which-way-round
+    type: fill-code
+    concepts: [from]
+    difficulty: 2
+    prompt: Complete the line that says how to make a `Label` from an `i32`.
+    snippet:
+      code: |
+        struct Label {
+            text: String,
+        }
+
+        impl From<[[source]]> for [[target]] {
+            fn from(number: i32) -> Self {
+                Label { text: number.to_string() }
+            }
+        }
+
+        fn main() {
+            println!("{}", Label::from(12).text);
+        }
+      expect: { output: '12' }
+    blanks:
+      source:
+        label: Type to convert from
+        accept: [i32]
+      target:
+        label: Type to convert to
+        accept: [Label]
+    hint: The parameter of `from` shows what goes in. The last line shows on which type it's called.
+    explanation: Read it as "implement From-i32 for Label". The source is between `<` and `>`, and the type that learns something new comes last.
+    explainedBy: one-type-into-another
+
+  - id: errors-that-convert
+    type: explanation
+    title: Errors that convert themselves
+    body: |
+      With `?`, you pass an error on. But often the types don't match. `parse` gives you an error of its own type, `ParseIntError`, and your function returns an `OrderError`.
+
+      `?` has a trick for that. Before it returns the error, it calls `from`. So if your error type knows how to make itself from a `ParseIntError`, the `?` just works.
+
+      You write the conversion once, and every `?` in your program uses it.
+
+      If there is no conversion, the program doesn't compile.
+    snippet:
+      code: |
+        use std::num::ParseIntError;
+
+        #[derive(Debug)]
+        enum OrderError {
+            NotANumber,
+            SoldOut,
+        }
+
+        impl From<ParseIntError> for OrderError {
+            fn from(_: ParseIntError) -> Self {
+                OrderError::NotANumber
+            }
+        }
+
+        fn order(text: &str) -> Result<i32, OrderError> {
+            let cups = text.parse::<i32>()?;
+            if cups > 10 {
+                return Err(OrderError::SoldOut);
+            }
+            Ok(cups)
+        }
+
+        fn main() {
+            println!("{:?}", order("3"));
+            println!("{:?}", order("three"));
+            println!("{:?}", order("30"));
+        }
+      expect: { output: "Ok(3)\nErr(NotANumber)\nErr(SoldOut)" }
+    variants:
+      experienced:
+        title: How ? uses From
+        body: |
+          On an error, `expr?` does `return Err(From::from(error))`. Every type has a `From` for itself, so matching types need nothing extra.
+
+          Keep the original error if it helps to find the cause: `NotANumber(ParseIntError)`. For a single place, `map_err(...)` before the `?` is often clearer than a `From`, especially if the same source error can mean different things.
+    comparisons:
+      kotlin:
+        body: 'This replaces `catch (e: NumberFormatException) { throw OrderException(e) }`. The conversion is written once, and not around every call.'
+
+  - id: no-conversion
+    type: multiple-choice
+    concepts: [from, question-mark]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum AgeError {
+            NotANumber,
+        }
+
+        fn read_age(text: &str) -> Result<i32, AgeError> {
+            let age = text.parse::<i32>()?;
+            Ok(age)
+        }
+
+        fn main() {
+            println!("{:?}", read_age("30"));
+        }
+      expect: { error: E0277 }
+    options:
+      - id: no-from
+        text: Nobody has said how to make an `AgeError` from the error of `parse`
+      - id: valid-number
+        text: '`"30"` is a valid number, so there is no error to return'
+        feedback: The compiler checks the types, whatever the text is.
+      - id: question-not-allowed
+        text: "`?` isn't allowed in a function that returns a `Result`"
+        feedback: That's exactly where it belongs. Compare the two types of error.
+    answer: no-from
+    hint: Which type of error does `parse` give you, and which one does the function return?
+    explanation: "`?` looks for a conversion from `ParseIntError` to `AgeError` and finds none. That's error **E0277**. An `impl From<ParseIntError> for AgeError` fixes it."
+    explainedBy: errors-that-convert
+
+  - id: which-error-comes-out
+    type: predict-output
+    concepts: [from, question-mark]
+    difficulty: 3
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        use std::num::ParseIntError;
+
+        #[derive(Debug)]
+        enum SeatError {
+            Unreadable,
+            Taken,
+        }
+
+        impl From<ParseIntError> for SeatError {
+            fn from(_: ParseIntError) -> Self {
+                SeatError::Unreadable
+            }
+        }
+
+        fn book(text: &str) -> Result<i32, SeatError> {
+            let seat = text.parse::<i32>()?;
+            if seat == 7 {
+                Err(SeatError::Taken)
+            } else {
+                Ok(seat)
+            }
+        }
+
+        fn main() {
+            println!("{:?}", book("7"));
+            println!("{:?}", book("7b"));
+        }
+      expect: { output: "Err(Taken)\nErr(Unreadable)" }
+    hint: For each text, ask first whether `parse` works.
+    explanation: '`"7"` is a number, but that seat is taken. `"7b"` isn''t a number, so `?` converts the error of `parse` with `from` and returns `Unreadable`.'
+    explainedBy: errors-that-convert
+
+  - id: into-the-other-way
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [from]
+    difficulty: 3
+    prompt: Whoever implements `From` also gets a method that converts the other way round, from the value before the dot. Complete the call.
+    snippet:
+      code: |
+        struct Celsius {
+            degrees: i32,
+        }
+
+        impl From<i32> for Celsius {
+            fn from(degrees: i32) -> Self {
+                Celsius { degrees }
+            }
+        }
+
+        fn main() {
+            let today: Celsius = 21.[[call]];
+            println!("{}", today.degrees);
+        }
+      expect: { output: '21' }
+    blanks:
+      call:
+        label: Method call that converts the number
+        accept: ['into()']
+    hint: '"From" says where something comes from. Which word says what it turns into?'
+    explanation: "`into()` calls the `from` of the target type. Rust has to know that type, so it's written on the variable."
+    explainedBy: one-type-into-another

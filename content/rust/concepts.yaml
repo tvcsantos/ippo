@@ -120,3 +120,37 @@
   name: The ? operator
   summary: '`?` takes the value out of a `Result`, or returns the error to the caller.'
   prerequisites: [custom-errors]
+
+# Unit 5: Traits and generics
+- id: generic-functions
+  name: Generic functions
+  summary: A generic function works with many types, and each call decides which one.
+  prerequisites: [option, vectors]
+- id: generic-types
+  name: Generic types
+  summary: A generic struct or enum leaves the type of its contents open, as Vec and Option do.
+  prerequisites: [generic-functions, methods]
+- id: traits
+  name: Traits
+  summary: A trait lists what a type can do, and each type says how it does it.
+  prerequisites: [methods, derive]
+- id: default-methods
+  name: Default methods
+  summary: A trait can bring a finished method, which every type gets unless it writes its own.
+  prerequisites: [traits]
+- id: trait-bounds
+  name: Trait bounds
+  summary: A bound says what a generic type must be able to do, so that the function can use it.
+  prerequisites: [generic-functions, default-methods]
+- id: display
+  name: Display
+  summary: With the trait `Display`, you decide how `{}` shows your own type.
+  prerequisites: [trait-bounds]
+- id: from
+  name: From
+  summary: '`From` turns one type into another, and `?` uses it to convert errors.'
+  prerequisites: [traits, question-mark]
+- id: trait-objects
+  name: Trait objects
+  summary: With `Box<dyn Trait>`, one list can hold different types that share a trait.
+  prerequisites: [trait-bounds, vec-loops]

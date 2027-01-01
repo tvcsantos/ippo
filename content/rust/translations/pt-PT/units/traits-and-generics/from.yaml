@@ -1,0 +1,88 @@
+source: fc081198-0f155731
+review: unreviewed
+title: From
+summary: Transforma um tipo noutro, e deixa o operador ? fazê-lo com os erros.
+steps:
+  one-type-into-another:
+    comparisons:
+      kotlin:
+        body: Faz o trabalho de funções como `toMinutes()`. Como é uma trait, o código generic e o operador `?` também a podem usar. Nenhuma das duas linguagens converte números sem lho pedires.
+    title: De um tipo para outro
+    body: |-
+      Já escreveste `String::from("tea")` muitas vezes. É a trait **`From`**, que em inglês significa «a partir de»: `String` sabe criar-se **a partir de** um texto entre aspas.
+
+      Podes ensinar o mesmo aos teus próprios tipos. `impl From<Hours> for Minutes` diz como transformar horas em minutos. A trait tem uma função, `from`, que recebe o valor antigo e devolve o novo.
+
+      `From<Hours>` tem o tipo de origem entre `<` e `>`, porque `From` é generic. Um tipo pode ter várias, uma para cada tipo a partir do qual pode ser criado.
+
+      Aqui não há `self`, por isso chamas a função no tipo: `Minutes::from(trip)`.
+    variants:
+      experienced:
+        title: From e Into
+        body: |-
+          `From<A> for B` é para conversões que funcionam sempre e não perdem nada. Se uma puder falhar, implementa `TryFrom`, que devolve um `Result`. `i64::from(5_i32)` existe, mas `i32::from(5_i64)` não.
+
+          Implementar `From` dá-te de graça o inverso, `Into`: `let m: Minutes = hours.into();`. Implementa `From`, e usa `impl Into<String>` como tipo de um parâmetro quando quiseres aceitar vários tipos.
+
+  convert-and-count:
+    prompt: O que mostra este programa?
+    hint: Descobre primeiro o que `from` devolve. Depois, olha para a última linha.
+    explanation: '`from` transforma 3 dúzias em 3 × 12 = 36 ovos. A última linha soma 1.'
+
+  which-way-round:
+    prompt: Completa a linha que diz como criar uma `Label` a partir de um `i32`.
+    hint: O parâmetro de `from` mostra o que entra. A última linha mostra em que tipo é chamada.
+    explanation: Lê-se «implementa From-i32 para Label». A origem está entre `<` e `>`, e o tipo que aprende algo novo vem no fim.
+    blanks:
+      source:
+        label: Tipo de origem
+      target:
+        label: Tipo de destino
+
+  errors-that-convert:
+    comparisons:
+      kotlin:
+        body: 'Substitui `catch (e: NumberFormatException) { throw OrderException(e) }`. A conversão escreve-se uma vez, e não à volta de cada chamada.'
+    title: Erros que se convertem sozinhos
+    body: |-
+      Com `?`, passas um erro a quem chamou. Mas muitas vezes os tipos não correspondem. `parse` dá-te um erro do seu próprio tipo, `ParseIntError`, e a tua função devolve um `OrderError`.
+
+      `?` tem um truque para isso. Antes de devolver o erro, chama `from`. Por isso, se o teu tipo de erro souber criar-se a partir de um `ParseIntError`, o `?` funciona sem mais nada.
+
+      Escreves a conversão uma vez, e todos os `?` do teu programa a usam.
+
+      Se não houver conversão, o programa não compila.
+    variants:
+      experienced:
+        title: Como ? usa From
+        body: |-
+          Em caso de erro, `expr?` faz `return Err(From::from(error))`. Todos os tipos têm um `From` para si próprios, por isso tipos iguais não precisam de mais nada.
+
+          Guarda o erro original se ajudar a encontrar a causa: `NotANumber(ParseIntError)`. Para um só sítio, `map_err(...)` antes do `?` é muitas vezes mais claro do que um `From`, sobretudo se o mesmo erro de origem puder significar coisas diferentes.
+
+  no-conversion:
+    prompt: Este programa não compila. Porquê?
+    hint: Que tipo de erro te dá `parse`, e que tipo devolve a função?
+    explanation: '`?` procura uma conversão de `ParseIntError` para `AgeError` e não encontra nenhuma. É o erro **E0277**. Um `impl From<ParseIntError> for AgeError` resolve-o.'
+    options:
+      no-from:
+        text: Ninguém disse como criar um `AgeError` a partir do erro de `parse`
+      valid-number:
+        text: '`"30"` é um número válido, por isso não há um erro para devolver'
+        feedback: O compilador verifica os tipos, seja qual for o texto.
+      question-not-allowed:
+        text: '`?` não é permitido numa função que devolve um `Result`'
+        feedback: É precisamente aí que deve estar. Compara os dois tipos de erro.
+
+  which-error-comes-out:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Para cada texto, pergunta primeiro se `parse` funciona.
+    explanation: '`"7"` é um número, mas esse lugar está ocupado. `"7b"` não é um número, por isso `?` converte o erro de `parse` com `from` e devolve `Unreadable`.'
+
+  into-the-other-way:
+    prompt: Quem implementa `From` também recebe um method que converte no sentido inverso, a partir do valor antes do ponto. Completa a chamada.
+    hint: «From» diz de onde vem uma coisa. Que palavra inglesa diz em que se transforma?
+    explanation: '`into()` chama o `from` do tipo de destino. O Rust tem de saber que tipo é esse, por isso está escrito na variável.'
+    blanks:
+      call:
+        label: Chamada do method que converte o número

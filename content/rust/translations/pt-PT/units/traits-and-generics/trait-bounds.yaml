@@ -1,0 +1,108 @@
+source: 551f6428-7a9be1f4
+review: unreviewed
+title: Trait bounds
+summary: Aceita qualquer tipo, desde que saiba fazer aquilo de que precisas.
+steps:
+  any-type-that-can:
+    comparisons:
+      kotlin:
+        body: 'Em Kotlin, `<T : Priced>` também é um upper bound. Mas aí escreverias muitas vezes apenas `item: Priced`. Em Rust, uma trait não é um tipo que um parâmetro possa ter diretamente.'
+    title: Qualquer tipo que saiba fazer isto
+    body: |-
+      Numa função generic, não podias fazer muito com um `T`, porque podia ser qualquer coisa. Agora podes pedir mais.
+
+      `<T: Priced>` significa: `T` pode ser qualquer tipo, **desde que** tenha a trait `Priced`. É um **trait bound**, ou seja, uma condição.
+
+      Funciona nos dois sentidos. Dentro da função, podes chamar os methods de `Priced`. E quem chama a função tem de passar um tipo que tenha a trait.
+
+      O `&` em `item: &T` apenas faz borrow do valor, como já conheces.
+    variants:
+      experienced:
+        title: Type parameters com bounds
+        body: |-
+          Um bound é um contrato entre os dois lados. O corpo pode usar o que o bound promete e mais nada, e a chamada é verificada em relação ao bound. Assim, os erros aparecem onde está o engano, e não no fundo da função.
+
+          `fn for_three(item: &impl Priced)` é uma forma mais curta para casos simples. A chamada é resolvida em tempo de compilação, por isso é tão rápida como uma chamada direta.
+
+  bound-in-action:
+    prompt: O que mostra este programa?
+    hint: Calcula o peso de cada coisa com o seu próprio bloco `impl`.
+    explanation: A maçã pesa 100, e o cesto 2 × 100 + 50 = 250. Duas letras permitem dois tipos diferentes, e cada um tem a trait.
+
+  write-the-bound:
+    prompt: Completa a função para que aceite qualquer tipo com a trait `Greet`.
+    hint: Primeiro a letra que o parâmetro usa, e depois o que ela tem de saber fazer.
+    explanation: '`T: Greet` anuncia o tipo e o seu bound. Sem o bound, o Rust não saberia que um `T` tem um method `greet`.'
+    blanks:
+      parameter:
+        label: O tipo em aberto com o seu bound
+
+  does-not-have-it:
+    prompt: Este programa não compila. Porquê?
+    hint: Compara o bound de `show` com cada um dos dois tipos.
+    explanation: '`show` só aceita tipos com `Priced`, e não há um `impl Priced for Rain`. É o erro **E0277**.'
+    options:
+      different-types:
+        text: '`show` não pode ser chamada com dois tipos diferentes'
+        feedback: Cada chamada escolhe o seu próprio `T`. O que tem de ter cada um deles?
+      missing-trait:
+        text: '`Rain` não tem a trait que `show` pede'
+      no-fields:
+        text: '`Rain` não tem um field `price`'
+        feedback: '`Tea` também não tem esse field. De onde vem o seu preço?'
+
+  bounds-from-rust:
+    comparisons:
+      kotlin:
+        body: '`T: PartialOrd` é como `T : Comparable<T>`, e `+` é como várias condições num `where`. Podes pedir `PartialOrd` com derive nos teus próprios tipos.'
+    title: Traits que o Rust já traz
+    body: |-
+      Muitas capacidades que usas todos os dias também são traits, e podes usá-las como bounds:
+
+      - `PartialEq` para `==`
+      - `PartialOrd` para `<` e `>`
+      - `Clone` para `.clone()`
+      - `std::fmt::Debug` para mostrar com `:?`
+
+      Por isso, uma função que encontra o maior de dois valores precisa de `T: PartialOrd`. Os números têm-na, e os textos também, que são comparados letra a letra.
+
+      Se precisares de mais do que uma, junta-as com `+`, como em `T: PartialOrd + Clone`.
+    variants:
+      experienced:
+        title: Traits padrão e where clauses
+        body: |-
+          Os operadores são traits: `PartialOrd` para comparações, `std::ops::Add` para `+`. `PartialOrd` é parcial porque `f64` tem um valor «not a number» que não pode ser ordenado. Ordenar uma lista com `sort` precisa de `Ord`, que é mais exigente.
+
+          Com vários bounds, uma `where` clause lê-se melhor: `fn report<T>(items: &[T]) where T: Debug + PartialOrd`. Pede só aquilo de que o corpo precisa, para que sirvam mais tipos.
+
+  compare-anything:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Que capacidade está por trás do sinal `<`?
+    explanation: Nem todos os tipos podem ser ordenados, por isso `<` não funciona com um `T` qualquer. É o erro **E0369**. Com `PartialOrd`, a função só aceita tipos que podem ser comparados.
+    options:
+      add-clone:
+        text: 'Escrever `fn smaller<T: Clone>`'
+        feedback: Isso permite duplicar um `T`. O que faz o corpo com os dois valores?
+      add-order:
+        text: 'Escrever `fn smaller<T: PartialOrd>`'
+      two-letters:
+        text: 'Escrever `fn smaller<A, B>(a: A, b: B)`'
+        feedback: Nesse caso, os dois até podiam ser de tipos diferentes. De que precisa `<`?
+
+  need-and-bound:
+    prompt: Liga o que uma função faz com os seus valores ao bound de que precisa.
+    hint: Uma delas não precisa de nada do tipo. Começa por aí.
+    explanation: Pede só aquilo que a função usa mesmo. Devolver um valor funciona com todos os tipos, por isso essa não precisa de nenhum bound.
+    pairs:
+      order:
+        left: '`a > b`'
+        right: '`T: PartialOrd`'
+      same:
+        left: '`a == b`'
+        right: '`T: PartialEq`'
+      duplicate:
+        left: '`a.clone()`'
+        right: '`T: Clone`'
+      nothing:
+        left: Só devolve `a`
+        right: '`T`'

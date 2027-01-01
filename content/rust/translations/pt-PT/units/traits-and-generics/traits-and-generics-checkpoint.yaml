@@ -1,0 +1,78 @@
+source: baddf49c-4974412a
+review: unreviewed
+title: Teste da unidade 5
+summary: Escreve código que funciona com muitos tipos, e diz o que eles sabem fazer.
+steps:
+  which-trait-helps:
+    prompt: Liga cada desejo àquilo que o torna possível.
+    hint: Dois deles ensinam algo novo a um tipo. Os outros dois dizem o que uma função ou uma lista aceita.
+    explanation: '`Display` mostra um valor e `From` converte um. Um bound pede uma capacidade, e um trait object permite ter tipos diferentes lado a lado.'
+    pairs:
+      show:
+        left: Mostrar o teu próprio tipo com `{}`
+        right: '`impl fmt::Display for Trip`'
+      convert:
+        left: Deixar que `?` transforme outro erro no teu
+        right: '`impl From<ParseIntError> for TripError`'
+      compare:
+        left: Usar `<` numa função generic
+        right: '`T: PartialOrd`'
+      mix:
+        left: Guardar um chá e um bolo na mesma lista
+        right: '`Vec<Box<dyn Priced>>`'
+
+  one-t-per-call:
+    prompt: Este programa não compila. Que linha causa o erro?
+    hint: Para cada par, pergunta o que seria `T`.
+    explanation: Cada par escolhe o seu próprio `T`, mas só um. Em `c`, o 3 faz de `T` um número, por isso o texto é o erro **E0308**.
+    options:
+      numbers:
+        text: '`let a = Pair { left: 1, right: 2 };`'
+        feedback: Os dois valores são números inteiros, por isso é um `Pair<i32>`.
+      texts:
+        text: '`let b = Pair { left: "x", right: "y" };`'
+        feedback: Outro par pode ter outro tipo. Os seus dois valores combinam?
+      mixed:
+        text: '`let c = Pair { left: 3, right: "z" };`'
+
+  complete-the-trait:
+    prompt: Completa o código para que `Bus` tenha a trait `Travel`, e o programa mostre `30`.
+    hint: O default method não conhece o tipo, mas sabe o que todos os tipos com esta trait sabem fazer.
+    explanation: '`self.minutes()` chama a versão que o tipo fornece, aqui 15. `impl Travel for Bus` dá a trait a `Bus`, com `both_ways` incluído.'
+    blanks:
+      call:
+        label: Os minutos desta forma de viajar
+      word:
+        label: Palavra entre a trait e o tipo
+
+  ask-for-the-ability:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: '`Song` pode ser mostrada. `announce` só aceita tipos que o possam ser?'
+    explanation: 'A função tem de funcionar com todos os `T`, e nem todos os tipos podem ser mostrados. Sem o bound, é o erro **E0277**. Com `T: fmt::Display`, só aceita tipos que o possam ser.'
+    options:
+      derive-debug:
+        text: Escrever `#[derive(Debug)]` por cima de `Song`
+        feedback: Isso serve para `{:?}`. E o que sabe `announce` sobre o seu `T`?
+      bound:
+        text: 'Escrever `fn announce<T: fmt::Display>(item: T)`'
+      only-song:
+        text: Escrever `announce::<Song>(...)` em `main`
+        feedback: O Rust já sabe o tipo desta chamada. A função tem de fazer sentido para todos os `T`.
+
+  error-on-the-way:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Para cada texto, descobre que erro `plan` devolve. Depois, procura o seu texto em `fmt`.
+    explanation: 12 é um número, mas são 2 a mais do que o permitido. «ten» não é um número, por isso `?` converte o erro de `parse` em `BadNumber`. `Display` transforma ambos em palavras.
+
+  into-the-list:
+    prompt: Completa o código para que os dois animais caibam na lista.
+    hint: Os valores mostram em que está embalado cada elemento. O que têm em comum os seus conteúdos?
+    explanation: Cada elemento é uma `Box` com um tipo qualquer que tem a trait `Sound`. A palavra `dyn` diz que só se conhece o tipo quando o programa corre.
+    blanks:
+      type:
+        label: Tipo dos elementos
+
+  predict-the-whole:
+    prompt: O que mostra este programa?
+    hint: Calcula primeiro `with_tip` para o chá e para o bolo. Só um deles usa a versão por omissão.
+    explanation: O chá usa a versão por omissão, 2 + 1 = 3. O bolo tem a sua própria versão, 5 + 3 = 8. Por isso, dois chás custam 6, e um chá e um bolo custam 11.

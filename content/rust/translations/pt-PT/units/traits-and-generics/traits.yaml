@@ -1,0 +1,119 @@
+source: 62131a32-4814e207
+review: unreviewed
+title: Traits
+summary: Diz o que um tipo sabe fazer, e deixa cada tipo fazê-lo à sua maneira.
+steps:
+  a-shared-ability:
+    comparisons:
+      kotlin:
+        body: Uma trait é parecida com uma `interface`. Mas a implementação não faz parte da declaração do tipo, por isso também podes dar uma trait a um tipo que já existe, até a `i32`.
+    title: Uma capacidade que os tipos partilham
+    body: |-
+      Um chá tem um preço, e um bolo também. Mas calculam-no de formas diferentes. Queres dizer: «ambos sabem dizer-te o seu preço».
+
+      Já encontraste capacidades assim com `derive`: `Debug`, `Clone` e `PartialEq` são **traits**. Agora escreves uma tua, em dois passos:
+
+      - `trait Priced { ... }` indica os methods, cada um com um ponto e vírgula em vez do seu código
+      - `impl Priced for Tea { ... }` diz como `Tea` o faz
+
+      Depois disso, chamas o method como sempre: `tea.price()`. No exemplo, `struct Cake;` é uma struct sem fields.
+    variants:
+      experienced:
+        title: Definir e implementar traits
+        body: |-
+          Uma trait declara assinaturas de methods. `impl Trait for Type` fornece-os, num bloco próprio, separado do tipo e dos seus outros methods. A implementação é sempre explícita: não basta ter um method com o nome certo.
+
+          Uma trait tem de estar no scope para chamares os seus methods, por isso, entre módulos, usas `use`. `struct Cake;` é uma unit struct, um tipo sem fields.
+
+  each-its-own-way:
+    prompt: O que mostra este programa?
+    hint: Encontra o bloco `impl` de cada um dos dois valores.
+    explanation: O gato tem 4 patas. A mesa usa a sua própria versão, que dá 4 − 1 = 3. Ao todo, dá 7.
+
+  implement-it:
+    prompt: Completa a linha que dá a `Dog` a trait `Greet`.
+    hint: A capacidade vem primeiro, e o tipo vem no fim. A palavra entre os dois também começa um loop.
+    explanation: '`impl Greet for Dog` lê-se como uma frase: implementa `Greet` para `Dog`.'
+    blanks:
+      trait:
+        label: Nome da trait
+      word:
+        label: Palavra entre a trait e o tipo
+
+  who-does-what:
+    prompt: Liga cada linha ao que ela faz.
+    hint: Duas delas começam com `impl`. Só uma dessas refere a trait.
+    explanation: A struct guarda os dados, e a trait dá nome a uma capacidade. Um bloco `impl` dá código a um tipo, com uma trait ou sem ela.
+    pairs:
+      define:
+        left: '`trait Priced { ... }`'
+        right: Indica o que um tipo tem de saber fazer
+      implement:
+        left: '`impl Priced for Tea { ... }`'
+        right: Diz como `Tea` faz o que a trait pede
+      own:
+        left: '`impl Tea { ... }`'
+        right: Dá a `Tea` methods que não pertencem a nenhuma trait
+      type:
+        left: '`struct Tea { ... }`'
+        right: Diz que valores pertencem a um chá
+
+  a-promise:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, esquecer um método também é um erro. Uma extension function também pode acrescentar algo a um tipo que já existe, mas não faz com que o tipo implemente uma interface.
+    title: Uma promessa para cumprir
+    body: |-
+      `impl Priced for Tea` é uma promessa: `Tea` sabe fazer **tudo** o que a trait indica. O compilador verifica-o.
+
+      - Se deixares um method de fora, o programa não compila.
+      - Os parâmetros e o tipo devolvido têm de ser iguais aos da trait.
+
+      Assim, quem vê que um tipo tem a trait pode contar com todos os seus methods.
+
+      Mas isto não acontece sozinho. Se um tipo não tiver um `impl` para a trait, não tem a capacidade, mesmo que pudesse tê-la.
+    variants:
+      experienced:
+        title: Completa e coerente
+        body: |-
+          Todos os methods sem uma versão por omissão têm de lá estar, com uma assinatura que corresponda. Cada tipo pode implementar uma trait, no máximo, uma vez.
+
+          Só podes escrever `impl Trait for Type` se a trait ou o tipo for **teu**. Esta orphan rule (erro E0117) impede que duas bibliotecas deem ao mesmo tipo duas versões da mesma trait. Para a contornares, envolve o tipo numa struct tua.
+
+  half-a-promise:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara os methods da trait com os do bloco `impl`.
+    explanation: '`Desk` promete ser um `Lamp`, mas falta `off`. É o erro **E0046**, quer chames o method quer não.'
+    options:
+      prints-light:
+        text: Mostra `light`, porque `off` nunca é chamado
+        feedback: O compilador não pergunta o que chamas. O que indica a trait?
+      does-not-compile:
+        text: Não compila
+      off-does-nothing:
+        text: Mostra `light`, e `off` não faria nada
+        feedback: O Rust não inventa um method por ti.
+
+  no-impl-no-method:
+    prompt: Este programa não compila. Porquê?
+    hint: Procura o bloco `impl` de cada tipo.
+    explanation: Há um `impl Priced for Tea`, mas nenhum para `Water`. Por isso, `Water` não tem nenhum method `price`, o que é o erro **E0599**.
+    options:
+      no-fields:
+        text: '`Water` não tem fields'
+        feedback: '`Tea` também não tem, e a sua chamada está bem.'
+      one-type-only:
+        text: Só um tipo pode ter a trait
+        feedback: Muitos tipos podem partilhar uma trait. De que precisa cada um deles?
+      no-impl:
+        text: Ninguém disse como `Water` o faz
+
+  trait-for-a-number:
+    prompt: A trait é tua, por isso podes dá-la a um tipo que já existe. Completa o código para que os números inteiros tenham o method `double`.
+    hint: Olha para o tipo de `cups`. Dentro do method, o que representa o valor antes do ponto?
+    explanation: '`impl Double for i32` dá a trait a `i32`. `self` é uma reference para o número, e a multiplicação funciona com ou sem `*`.'
+    blanks:
+      type:
+        label: O tipo que recebe a trait
+      value:
+        label: O próprio número

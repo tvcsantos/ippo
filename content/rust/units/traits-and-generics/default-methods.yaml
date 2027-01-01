@@ -1,0 +1,264 @@
+id: default-methods
+title: Default methods
+summary: Let a trait bring finished methods, and replace them where needed.
+minutes: 6
+concepts: [default-methods, traits]
+review: unreviewed
+
+steps:
+  - id: finished-in-the-trait
+    type: explanation
+    title: Finished in the trait
+    body: |
+      Some methods would look the same for every type. If everything with a price can have a discount, why write the discount again for each one?
+
+      A trait can contain a method **with** its code. That's a **default method**. Every type that implements the trait gets it for free.
+
+      The default method may use the other methods of the trait. Here `half_price` calls `self.price()`. It doesn't know which type it's working with, but it knows that the type has a price.
+
+      So a type writes only what is special about it, and gets the rest.
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+
+            fn half_price(&self) -> i32 {
+                self.price() / 2
+            }
+        }
+
+        struct Cake;
+
+        impl Priced for Cake {
+            fn price(&self) -> i32 {
+                6
+            }
+        }
+
+        fn main() {
+            println!("{} {}", Cake.price(), Cake.half_price());
+        }
+      expect: { output: 6 3 }
+    variants:
+      experienced:
+        title: Provided and required methods
+        body: |
+          A trait has **required** methods, without a body, and **provided** ones, with a default body. A default body can call anything that the trait guarantees, but it can't reach the fields of the type.
+
+          A good trait asks for little and provides a lot. `Iterator` requires only `next` and provides more than 70 methods built on it. New provided methods can usually be added later without breaking the types that implement the trait.
+    comparisons:
+      kotlin:
+        body: Kotlin interfaces have default methods too. To replace one in Rust, you write the method in the `impl` block, without a word like `override`.
+
+  - id: follow-the-default
+    type: predict-output
+    concepts: [default-methods]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        trait Walk {
+            fn steps(&self) -> i32;
+
+            fn there_and_back(&self) -> i32 {
+                self.steps() * 2
+            }
+        }
+
+        struct ToSchool;
+
+        impl Walk for ToSchool {
+            fn steps(&self) -> i32 {
+                400
+            }
+        }
+
+        fn main() {
+            println!("{}", ToSchool.there_and_back());
+        }
+      expect: { output: '800' }
+    hint: The method comes from the trait, but which `steps` does it call?
+    explanation: "`ToSchool` gets `there_and_back` from the trait. That method calls the `steps` of `ToSchool`, so it's 400 × 2 = 800."
+    explainedBy: finished-in-the-trait
+
+  - id: what-must-you-write
+    type: multiple-answer
+    concepts: [default-methods, traits]
+    difficulty: 2
+    prompt: A type implements this trait. Which methods must its `impl` block contain? Choose all that apply.
+    snippet:
+      code: |
+        trait Player {
+            fn play(&self);
+            fn stop(&self);
+
+            fn restart(&self) {
+                self.stop();
+                self.play();
+            }
+        }
+
+        fn main() {}
+      expect: { compiles: true }
+    options:
+      - id: play
+        text: '`play`'
+      - id: stop
+        text: '`stop`'
+      - id: restart
+        text: '`restart`'
+        feedback: What follows its name in the trait, a semicolon or a block?
+    answers: [play, stop]
+    hint: Look for the methods that the trait leaves open.
+    explanation: '`play` and `stop` end with a semicolon, so each type has to say how it does them. `restart` has its code already.'
+    explainedBy: finished-in-the-trait
+
+  - id: write-your-own
+    type: explanation
+    title: Replace it where needed
+    body: |
+      The default suits most types, but not always all of them. A type can write the method itself in its `impl` block. Then its own version counts, and the default is ignored for this type.
+
+      Only methods that the trait lists may be in that block. If a type needs another one, put it in a block of its own, `impl Cake { ... }`, without the trait.
+
+      That also protects you from typing mistakes. If you write `half_prise`, the compiler tells you that the trait has no such method.
+    snippet:
+      code: |
+        trait Greet {
+            fn greet(&self) {
+                println!("hello");
+            }
+        }
+
+        struct Guest;
+        struct Cat;
+
+        impl Greet for Guest {}
+
+        impl Greet for Cat {
+            fn greet(&self) {
+                println!("meow");
+            }
+        }
+
+        fn main() {
+            Guest.greet();
+            Cat.greet();
+        }
+      expect: { output: "hello\nmeow" }
+    variants:
+      experienced:
+        title: Overriding a default
+        body: |
+          An empty block, `impl Greet for Guest {}`, is enough if every method has a default. An override must keep the signature, and it can't call the default that it replaces. If both need shared code, move it into a separate function.
+
+          Override a default when you can do the same thing faster, and keep its meaning. Callers rely on it.
+    comparisons:
+      kotlin:
+        body: In Kotlin you can call the replaced version with `super.greet()`. Rust has nothing like that.
+
+  - id: own-or-default
+    type: predict-output
+    concepts: [default-methods]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        trait Drink {
+            fn minutes(&self) -> i32 {
+                3
+            }
+
+            fn two_cups(&self) -> i32 {
+                self.minutes() * 2
+            }
+        }
+
+        struct Green;
+        struct Black;
+
+        impl Drink for Green {}
+
+        impl Drink for Black {
+            fn minutes(&self) -> i32 {
+                5
+            }
+        }
+
+        fn main() {
+            println!("{} {}", Green.two_cups(), Black.two_cups());
+        }
+      expect: { output: 6 10 }
+    hint: Both use the same `two_cups`. Which `minutes` does it call for each?
+    explanation: "`Green` uses the default of 3 minutes, so it's 6. `Black` has its own `minutes`, and the default method `two_cups` uses that one, so it's 10."
+    explainedBy: write-your-own
+
+  - id: not-on-the-list
+    type: multiple-choice
+    concepts: [default-methods, traits]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        trait Lamp {
+            fn on(&self);
+        }
+
+        struct Desk;
+
+        impl Lamp for Desk {
+            fn on(&self) {
+                println!("light");
+            }
+
+            fn blink(&self) {
+                println!("blink");
+            }
+        }
+
+        fn main() {
+            Desk.on();
+        }
+      expect: { error: E0407 }
+    options:
+      - id: own-block
+        text: Move `blink` to a separate block, `impl Desk { ... }`
+      - id: call-it
+        text: Call `Desk.blink()` in `main` too
+        feedback: The compiler checks the block, whether you call the method or not.
+      - id: on-last
+        text: Write `blink` before `on`
+        feedback: The order doesn't matter. Is each method part of the trait?
+    answer: own-block
+    hint: Compare the block with the list in the trait.
+    explanation: "`Lamp` doesn't list `blink`, so it can't be in `impl Lamp for Desk`. That's error **E0407**. In a block of its own, it belongs to `Desk` alone. You could also add it to the trait."
+    explainedBy: write-your-own
+
+  - id: nothing-to-add
+    type: fill-code
+    concepts: [default-methods]
+    difficulty: 2
+    prompt: Complete the line so that `Robot` gets the trait with its default method.
+    snippet:
+      code: |
+        trait Greet {
+            fn greet(&self) {
+                println!("good day");
+            }
+        }
+
+        struct Robot;
+
+        [[line]]
+
+        fn main() {
+            Robot.greet();
+        }
+      expect: { output: good day }
+    blanks:
+      line:
+        label: The whole line
+        accept: ['impl Greet for Robot {}', 'impl Greet for Robot { }']
+    hint: Even if there's nothing to write inside, the type must still say that it has the trait.
+    explanation: The braces stay empty, because the trait brings everything. Without this line, `Robot` wouldn't have the method.
+    explainedBy: write-your-own

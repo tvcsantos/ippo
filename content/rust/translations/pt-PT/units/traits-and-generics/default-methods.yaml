@@ -1,0 +1,89 @@
+source: 1a6301f9-04050723
+review: unreviewed
+title: Default methods
+summary: Deixa uma trait trazer methods já feitos, e substitui-os onde for preciso.
+steps:
+  finished-in-the-trait:
+    comparisons:
+      kotlin:
+        body: As interfaces de Kotlin também têm métodos com uma versão por omissão. Para substituíres um em Rust, escreves o method no bloco `impl`, sem uma palavra como `override`.
+    title: Já feito na trait
+    body: |-
+      Alguns methods seriam iguais em todos os tipos. Se tudo o que tem um preço pode ter um desconto, porquê escrever o desconto outra vez para cada um?
+
+      Uma trait pode conter um method **com** o seu código. É um **default method**, ou método por omissão. Todos os tipos que implementam a trait recebem-no de graça.
+
+      O default method pode usar os outros methods da trait. Aqui, `half_price` chama `self.price()`. Não sabe com que tipo está a trabalhar, mas sabe que o tipo tem um preço.
+
+      Assim, um tipo escreve só o que tem de especial, e recebe o resto.
+    variants:
+      experienced:
+        title: Provided e required methods
+        body: |-
+          Uma trait tem **required** methods, sem corpo, e **provided** methods, com um corpo por omissão. Esse corpo pode chamar tudo o que a trait garante, mas não chega aos fields do tipo.
+
+          Uma boa trait pede pouco e oferece muito. `Iterator` só exige `next` e oferece mais de 70 methods feitos a partir dele. Normalmente, podes acrescentar mais tarde novos provided methods sem estragar os tipos que implementam a trait.
+
+  follow-the-default:
+    prompt: O que mostra este programa?
+    hint: O method vem da trait, mas que `steps` chama?
+    explanation: '`ToSchool` recebe `there_and_back` da trait. Esse method chama o `steps` de `ToSchool`, por isso dá 400 × 2 = 800.'
+
+  what-must-you-write:
+    prompt: Um tipo implementa esta trait. Que methods tem de conter o seu bloco `impl`? Escolhe todos os que se aplicam.
+    hint: Procura os methods que a trait deixa em aberto.
+    explanation: '`play` e `stop` acabam com um ponto e vírgula, por isso cada tipo tem de dizer como os faz. `restart` já tem o seu código.'
+    options:
+      play:
+        text: '`play`'
+      stop:
+        text: '`stop`'
+      restart:
+        text: '`restart`'
+        feedback: O que vem depois do nome na trait, um ponto e vírgula ou um bloco?
+
+  write-your-own:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, podes chamar a versão substituída com `super.greet()`. O Rust não tem nada assim.
+    title: Substituir onde for preciso
+    body: |-
+      A versão por omissão serve para a maioria dos tipos, mas nem sempre para todos. Um tipo pode escrever o method ele próprio, no seu bloco `impl`. Nesse caso, conta a sua versão, e a da trait é ignorada para este tipo.
+
+      Nesse bloco só podem estar methods que a trait indica. Se um tipo precisar de outro, põe-no num bloco próprio, `impl Cake { ... }`, sem a trait.
+
+      Isso também te protege de gralhas. Se escreveres `half_prise`, o compilador diz-te que a trait não tem esse method.
+    variants:
+      experienced:
+        title: Substituir um default method
+        body: |-
+          Um bloco vazio, `impl Greet for Guest {}`, chega se todos os methods tiverem uma versão por omissão. A nova versão tem de manter a assinatura, e não pode chamar aquela que substitui. Se ambas precisarem de código comum, passa-o para uma função à parte.
+
+          Substitui um default method quando conseguires fazer o mesmo mais depressa, e mantém o seu significado. Quem o chama conta com isso.
+
+  own-or-default:
+    prompt: O que mostra este programa?
+    hint: Ambos usam o mesmo `two_cups`. Que `minutes` chama ele em cada caso?
+    explanation: '`Green` usa os 3 minutos por omissão, por isso dá 6. `Black` tem o seu próprio `minutes`, e o default method `two_cups` usa esse, por isso dá 10.'
+
+  not-on-the-list:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Compara o bloco com a lista da trait.
+    explanation: '`Lamp` não indica `blink`, por isso este não pode estar em `impl Lamp for Desk`. É o erro **E0407**. Num bloco próprio, pertence só a `Desk`. Também podias acrescentá-lo à trait.'
+    options:
+      own-block:
+        text: Passar `blink` para um bloco à parte, `impl Desk { ... }`
+      call-it:
+        text: Chamar também `Desk.blink()` em `main`
+        feedback: O compilador verifica o bloco, quer chames o method quer não.
+      on-last:
+        text: Escrever `blink` antes de `on`
+        feedback: A ordem não importa. Cada method faz parte da trait?
+
+  nothing-to-add:
+    prompt: Completa a linha para que `Robot` receba a trait com o seu default method.
+    hint: Mesmo que não haja nada para escrever lá dentro, o tipo tem de dizer que tem a trait.
+    explanation: As chavetas ficam vazias, porque a trait traz tudo. Sem esta linha, `Robot` não teria o method.
+    blanks:
+      line:
+        label: A linha inteira

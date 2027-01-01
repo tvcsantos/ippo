@@ -1,0 +1,234 @@
+id: generic-types
+title: Generic types
+summary: Write a struct or enum that can hold any type.
+minutes: 7
+concepts: [generic-types]
+review: unreviewed
+
+steps:
+  - id: you-know-two-already
+    type: explanation
+    title: You know two of them already
+    body: |
+      You've used `Vec<i32>` and `Vec<String>`, `Option<i32>` and `Option<String>`. Somebody wrote `Vec` and `Option` only once, with the type of the contents left open.
+
+      You can do the same with a struct. Write `<T>` after its name, and use `T` for the fields.
+
+      When you create a value, Rust sees what you put in and fills in the type. In the example, `scores` is a `Pair<i32>` and `cities` is a `Pair<&str>`.
+    snippet:
+      code: |
+        struct Pair<T> {
+            left: T,
+            right: T,
+        }
+
+        fn main() {
+            let scores = Pair { left: 3, right: 1 };
+            let cities = Pair { left: "Porto", right: "Nara" };
+            println!("{} : {}", scores.left, scores.right);
+            println!("{} - {}", cities.left, cities.right);
+        }
+      expect: { output: "3 : 1\nPorto - Nara" }
+    variants:
+      experienced:
+        title: Generic structs and enums
+        body: |
+          `Pair<T>` isn't a type by itself. `Pair<i32>` and `Pair<&str>` are, and they have nothing to do with each other: you can't assign one to the other.
+
+          Enums work the same way: `enum Option<T> { None, Some(T) }` and `enum Result<T, E> { Ok(T), Err(E) }`. Each type argument gets its own layout, so a `Pair<u8>` takes two bytes.
+    comparisons:
+      kotlin:
+        body: 'This is `class Pair<T>(val left: T, val right: T)`. Rust has no `in` and `out`, and no `List<*>`. A `Vec<i32>` is never another kind of `Vec`.'
+
+  - id: name-the-type
+    type: match-pairs
+    concepts: [generic-types]
+    difficulty: 1
+    prompt: 'The struct is `struct Parcel<T> { content: T }`. Match each value with its type.'
+    pairs:
+      - id: number
+        left: '`Parcel { content: 5 }`'
+        right: '`Parcel<i32>`'
+      - id: text
+        left: '`Parcel { content: "5" }`'
+        right: '`Parcel<&str>`'
+      - id: list
+        left: '`Parcel { content: vec![5] }`'
+        right: '`Parcel<Vec<i32>>`'
+      - id: maybe
+        left: '`Parcel { content: Some(5) }`'
+        right: '`Parcel<Option<i32>>`'
+    start: [list, maybe, text, number]
+    hint: Work out the type of the content first. Then put it between `<` and `>`.
+    explanation: '`T` can be any type, even one that is generic itself. A parcel with a list of whole numbers is a `Parcel<Vec<i32>>`.'
+    explainedBy: you-know-two-already
+
+  - id: announce-the-letter
+    type: multiple-choice
+    concepts: [generic-types]
+    difficulty: 1
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        struct Parcel {
+            content: T,
+        }
+
+        fn main() {
+            let parcel = Parcel { content: 5 };
+            println!("{}", parcel.content);
+        }
+      expect: { error: E0412 }
+    options:
+      - id: declare
+        text: Write `struct Parcel<T>`
+      - id: angle-field
+        text: 'Write `content: <T>`'
+        feedback: That's where `T` is used. Where is it announced?
+      - id: text-value
+        text: 'Write `content: "T"` in `main`'
+        feedback: '`T` stands for a type here. Does Rust know that?'
+    answer: declare
+    hint: Compare the first line with the struct `Pair` from the explanation.
+    explanation: Without `<T>` after the name, Rust looks for a type that is really called `T`, and finds none. That's error **E0412**.
+    explainedBy: you-know-two-already
+
+  - id: both-the-same
+    type: multiple-choice
+    concepts: [generic-types]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        struct Pair<T> {
+            left: T,
+            right: T,
+        }
+
+        fn main() {
+            let order = Pair { left: "tea", right: 2 };
+            println!("{} x {}", order.right, order.left);
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints-order
+        text: It prints `2 x tea`
+        feedback: Which type would `T` be for this pair?
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: prints-left
+        text: It prints `tea x 2`
+        feedback: Look at the order in `println!`. And do both fields fit the struct?
+    answer: does-not-compile
+    hint: Both fields use the same letter.
+    explanation: '`left` makes `T` a text, so `right` must be a text too. The number is error **E0308**. A struct with two letters, such as `Pair<A, B>`, could hold both.'
+    explainedBy: you-know-two-already
+
+  - id: methods-for-every-t
+    type: explanation
+    title: Methods for every T
+    body: |
+      To give a generic type methods, write `impl<T> Pair<T>`. That looks like a repetition, but each part has a job:
+
+      - `impl<T>` announces the open type
+      - `Pair<T>` says which type the methods belong to
+
+      So read it as: "for any type `T`, here are the methods of `Pair<T>`".
+
+      Inside the block, `T` is the type of this particular pair. As in generic functions, you can move a `T` or return it, but you can't calculate with it.
+    snippet:
+      code: |
+        struct Pair<T> {
+            left: T,
+            right: T,
+        }
+
+        impl<T> Pair<T> {
+            fn swap(self) -> Pair<T> {
+                Pair { left: self.right, right: self.left }
+            }
+        }
+
+        fn main() {
+            let seats = Pair { left: "Aiko", right: "Rui" }.swap();
+            println!("{}, {}", seats.left, seats.right);
+        }
+      expect: { output: 'Rui, Aiko' }
+    variants:
+      experienced:
+        title: impl blocks and type arguments
+        body: |
+          `impl<T> Pair<T>` covers every pair. `impl Pair<f64>` adds methods to this one type only, and there you may calculate with the fields. A type can have several `impl` blocks.
+
+          A method can have type parameters of its own, in addition to those of the type: `fn with<U>(self, other: U) -> (Pair<T>, U)`.
+    comparisons:
+      kotlin:
+        body: In Kotlin, `T` is known in the whole class body. In Rust, the `impl` block is separate, so it has to announce `T` again. `impl Pair<f64>` is like an extension function on `Pair<Double>`.
+
+  - id: write-the-impl
+    type: fill-code
+    concepts: [generic-types]
+    difficulty: 2
+    prompt: Complete the line so that parcels with any content get the method `open`.
+    snippet:
+      code: |
+        struct Parcel<T> {
+            content: T,
+        }
+
+        impl[[announce]] Parcel[[use]] {
+            fn open(self) -> T {
+                self.content
+            }
+        }
+
+        fn main() {
+            println!("{}", Parcel { content: 8 }.open());
+            println!("{}", Parcel { content: "book" }.open());
+        }
+      expect: { output: "8\nbook" }
+    blanks:
+      announce:
+        label: What follows impl
+        accept: ['<T>']
+      use:
+        label: What follows Parcel
+        accept: ['<T>']
+    hint: One blank announces the letter, and the other uses it.
+    explanation: '`impl<T>` announces the open type, and `Parcel<T>` uses it. So the method exists for every kind of parcel.'
+    explainedBy: methods-for-every-t
+
+  - id: a-stack-of-things
+    type: predict-output
+    concepts: [generic-types]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Pile<T> {
+            items: Vec<T>,
+        }
+
+        impl<T> Pile<T> {
+            fn add(&mut self, item: T) {
+                self.items.push(item);
+            }
+
+            fn height(&self) -> usize {
+                self.items.len()
+            }
+        }
+
+        fn main() {
+            let mut books = Pile { items: vec!["Stones"] };
+            books.add("Rivers");
+            books.add("Clouds");
+
+            let mut plates = Pile { items: Vec::new() };
+            plates.add(20);
+            println!("{} {}", books.height(), plates.height());
+        }
+      expect: { output: 3 1 }
+    hint: '`usize` is the type of `len()`. Count the items in each pile, and not their values.'
+    explanation: '`books` starts with one text and gets two more. `plates` starts empty and gets one number. The same methods work for both.'
+    explainedBy: methods-for-every-t

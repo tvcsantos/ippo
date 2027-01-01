@@ -1,0 +1,321 @@
+id: traits
+title: Traits
+summary: Say what a type can do, and let each type do it in its own way.
+minutes: 7
+concepts: [traits]
+review: unreviewed
+
+steps:
+  - id: a-shared-ability
+    type: explanation
+    title: An ability that types share
+    body: |
+      A tea has a price, and so does a cake. But they work it out differently. You want to say: "both can tell you their price".
+
+      You've met abilities like this with `derive`: `Debug`, `Clone` and `PartialEq` are **traits**. Now you write your own, in two steps:
+
+      - `trait Priced { ... }` lists the methods, each with a semicolon in place of its code
+      - `impl Priced for Tea { ... }` says how `Tea` does it
+
+      After that, you call the method as usual: `tea.price()`. In the example, `struct Cake;` is a struct without any fields.
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+        }
+
+        struct Tea {
+            cups: i32,
+        }
+
+        struct Cake;
+
+        impl Priced for Tea {
+            fn price(&self) -> i32 {
+                self.cups * 2
+            }
+        }
+
+        impl Priced for Cake {
+            fn price(&self) -> i32 {
+                5
+            }
+        }
+
+        fn main() {
+            let tea = Tea { cups: 3 };
+            println!("{} {}", tea.price(), Cake.price());
+        }
+      expect: { output: 6 5 }
+    variants:
+      experienced:
+        title: Defining and implementing traits
+        body: |
+          A trait declares method signatures. `impl Trait for Type` provides them, in a block of its own that is separate from the type and its other methods. Implementing is always explicit: having a method with the right name isn't enough.
+
+          A trait must be in scope to call its methods, so across modules you `use` it. `struct Cake;` is a unit struct, a type without fields.
+    comparisons:
+      kotlin:
+        body: A trait is close to an `interface`. But the implementation isn't part of the type's declaration, so you can also add a trait to a type that already exists, even to `i32`.
+        code: |
+          interface Priced {
+              fun price(): Int
+          }
+
+          class Tea(val cups: Int) : Priced {
+              override fun price() = cups * 2
+          }
+
+  - id: each-its-own-way
+    type: predict-output
+    concepts: [traits]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        trait Legs {
+            fn legs(&self) -> i32;
+        }
+
+        struct Cat;
+        struct Table {
+            broken: i32,
+        }
+
+        impl Legs for Cat {
+            fn legs(&self) -> i32 {
+                4
+            }
+        }
+
+        impl Legs for Table {
+            fn legs(&self) -> i32 {
+                4 - self.broken
+            }
+        }
+
+        fn main() {
+            let table = Table { broken: 1 };
+            println!("{}", Cat.legs() + table.legs());
+        }
+      expect: { output: '7' }
+    hint: Find the `impl` block for each of the two values.
+    explanation: The cat has 4 legs. The table uses its own version, which gives 4 − 1 = 3. Together that's 7.
+    explainedBy: a-shared-ability
+
+  - id: implement-it
+    type: fill-code
+    concepts: [traits]
+    difficulty: 1
+    prompt: Complete the line that gives `Dog` the trait `Greet`.
+    snippet:
+      code: |
+        trait Greet {
+            fn greet(&self);
+        }
+
+        struct Dog;
+
+        impl [[trait]] [[word]] Dog {
+            fn greet(&self) {
+                println!("woof");
+            }
+        }
+
+        fn main() {
+            Dog.greet();
+        }
+      expect: { output: woof }
+    blanks:
+      trait:
+        label: Name of the trait
+        accept: [Greet]
+      word:
+        label: Word between the trait and the type
+        accept: [for]
+    hint: The ability comes first, and the type comes last. The word between them also starts a loop.
+    explanation: '`impl Greet for Dog` reads like a sentence: implement `Greet` for `Dog`.'
+    explainedBy: a-shared-ability
+
+  - id: who-does-what
+    type: match-pairs
+    concepts: [traits]
+    difficulty: 2
+    prompt: Match each line with what it does.
+    pairs:
+      - id: define
+        left: '`trait Priced { ... }`'
+        right: Lists what a type must be able to do
+      - id: implement
+        left: '`impl Priced for Tea { ... }`'
+        right: Says how `Tea` does what the trait asks for
+      - id: own
+        left: '`impl Tea { ... }`'
+        right: Gives `Tea` methods that belong to no trait
+      - id: type
+        left: '`struct Tea { ... }`'
+        right: Says which values belong to a tea
+    start: [own, type, define, implement]
+    hint: Two of them start with `impl`. Only one of those mentions the trait.
+    explanation: The struct holds the data, and the trait names an ability. An `impl` block brings code to a type, with a trait or without one.
+    explainedBy: a-shared-ability
+
+  - id: a-promise
+    type: explanation
+    title: A promise to keep
+    body: |
+      `impl Priced for Tea` is a promise: `Tea` can do **everything** that the trait lists. The compiler checks it.
+
+      - If you leave out a method, the program doesn't compile.
+      - The parameters and the return type must be the same as in the trait.
+
+      So whoever sees that a type has the trait can rely on all of its methods.
+
+      It doesn't happen by itself, though. If a type has no `impl` for the trait, it doesn't have the ability, even if it could.
+    snippet:
+      code: |
+        trait Shape {
+            fn area(&self) -> i32;
+            fn corners(&self) -> i32;
+        }
+
+        struct Square {
+            side: i32,
+        }
+
+        impl Shape for Square {
+            fn area(&self) -> i32 {
+                self.side * self.side
+            }
+
+            fn corners(&self) -> i32 {
+                4
+            }
+        }
+
+        fn main() {
+            let square = Square { side: 3 };
+            println!("{} {}", square.area(), square.corners());
+        }
+      expect: { output: 9 4 }
+    variants:
+      experienced:
+        title: Complete and coherent
+        body: |
+          Every method without a default must be there, with a matching signature. Each type can implement a trait at most once.
+
+          You may write `impl Trait for Type` only if the trait or the type is **yours**. This orphan rule (error E0117) keeps two libraries from giving the same type two versions of the same trait. To get around it, wrap the type in a struct of your own.
+    comparisons:
+      kotlin:
+        body: Forgetting a method is an error in Kotlin too. An extension function can also add to an existing type, but it doesn't make the type implement an interface.
+
+  - id: half-a-promise
+    type: multiple-choice
+    concepts: [traits]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        trait Lamp {
+            fn on(&self);
+            fn off(&self);
+        }
+
+        struct Desk;
+
+        impl Lamp for Desk {
+            fn on(&self) {
+                println!("light");
+            }
+        }
+
+        fn main() {
+            Desk.on();
+        }
+      expect: { error: E0046 }
+    options:
+      - id: prints-light
+        text: It prints `light`, because `off` is never called
+        feedback: The compiler doesn't ask what you call. What does the trait list?
+      - id: does-not-compile
+        text: It doesn't compile
+      - id: off-does-nothing
+        text: It prints `light`, and `off` would do nothing
+        feedback: Rust doesn't make up a method for you.
+    answer: does-not-compile
+    hint: Compare the methods in the trait with those in the `impl` block.
+    explanation: "`Desk` promises to be a `Lamp`, but `off` is missing. That's error **E0046**, whether you call the method or not."
+    explainedBy: a-promise
+
+  - id: no-impl-no-method
+    type: multiple-choice
+    concepts: [traits]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+        }
+
+        struct Tea;
+        struct Water;
+
+        impl Priced for Tea {
+            fn price(&self) -> i32 {
+                2
+            }
+        }
+
+        fn main() {
+            println!("{}", Tea.price());
+            println!("{}", Water.price());
+        }
+      expect: { error: E0599 }
+    options:
+      - id: no-fields
+        text: '`Water` has no fields'
+        feedback: '`Tea` has none either, and its call is fine.'
+      - id: one-type-only
+        text: Only one type can have the trait
+        feedback: Many types can share a trait. What does each of them need?
+      - id: no-impl
+        text: Nobody has said how `Water` does it
+    answer: no-impl
+    hint: Look for the `impl` block of each type.
+    explanation: There is an `impl Priced for Tea`, but none for `Water`. So `Water` has no method `price`, which is error **E0599**.
+    explainedBy: a-promise
+
+  - id: trait-for-a-number
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [traits]
+    difficulty: 3
+    prompt: The trait is yours, so you can add it to a type that already exists. Complete the code so that whole numbers get the method `double`.
+    snippet:
+      code: |
+        trait Double {
+            fn double(&self) -> i32;
+        }
+
+        impl Double for [[type]] {
+            fn double(&self) -> i32 {
+                [[value]] * 2
+            }
+        }
+
+        fn main() {
+            let cups: i32 = 4;
+            println!("{}", cups.double());
+        }
+      expect: { output: '8' }
+    blanks:
+      type:
+        label: The type that gets the trait
+        accept: [i32]
+      value:
+        label: The number itself
+        accept: ['self', '*self', '(*self)']
+    hint: Look at the type of `cups`. Inside the method, what stands for the value before the dot?
+    explanation: '`impl Double for i32` adds the trait to `i32`. `self` is a reference to the number, and multiplying works with or without `*`.'
+    explainedBy: a-promise

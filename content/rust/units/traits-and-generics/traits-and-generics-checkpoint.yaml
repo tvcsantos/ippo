@@ -1,0 +1,285 @@
+id: traits-and-generics-checkpoint
+title: Unit 5 checkpoint
+summary: Write code that works with many types, and say what they can do.
+minutes: 9
+concepts:
+  - generic-functions
+  - generic-types
+  - traits
+  - default-methods
+  - trait-bounds
+  - display
+  - from
+  - trait-objects
+review: unreviewed
+
+steps:
+  - id: which-trait-helps
+    type: match-pairs
+    concepts: [display, from, trait-bounds, trait-objects]
+    difficulty: 1
+    prompt: Match each wish with what makes it possible.
+    pairs:
+      - id: show
+        left: Print your own type with `{}`
+        right: '`impl fmt::Display for Trip`'
+      - id: convert
+        left: Let `?` turn another error into yours
+        right: '`impl From<ParseIntError> for TripError`'
+      - id: compare
+        left: Use `<` in a generic function
+        right: '`T: PartialOrd`'
+      - id: mix
+        left: Keep a tea and a cake in the same list
+        right: '`Vec<Box<dyn Priced>>`'
+    start: [mix, show, compare, convert]
+    hint: Two of them teach a type something new. The other two say what a function or a list accepts.
+    explanation: '`Display` shows a value and `From` converts one. A bound asks for an ability, and a trait object lets different types sit side by side.'
+
+  - id: one-t-per-call
+    type: multiple-choice
+    concepts: [generic-functions, generic-types]
+    difficulty: 2
+    prompt: This program doesn't compile. Which line causes the error?
+    snippet:
+      code: |
+        struct Pair<T> {
+            left: T,
+            right: T,
+        }
+
+        fn first<T>(pair: Pair<T>) -> T {
+            pair.left
+        }
+
+        fn main() {
+            let a = Pair { left: 1, right: 2 };
+            let b = Pair { left: "x", right: "y" };
+            let c = Pair { left: 3, right: "z" };
+            println!("{} {} {}", first(a), first(b), first(c));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: numbers
+        text: '`let a = Pair { left: 1, right: 2 };`'
+        feedback: Both values are whole numbers, so this is a `Pair<i32>`.
+      - id: texts
+        text: '`let b = Pair { left: "x", right: "y" };`'
+        feedback: Another pair may have another type. Do its two values fit together?
+      - id: mixed
+        text: '`let c = Pair { left: 3, right: "z" };`'
+    answer: mixed
+    hint: For each pair, ask what `T` would be.
+    explanation: Each pair chooses its own `T`, but only one. In `c`, the 3 makes `T` a number, so the text is error **E0308**.
+
+  - id: complete-the-trait
+    type: fill-code
+    concepts: [traits, default-methods]
+    difficulty: 2
+    prompt: Complete the code so that `Bus` has the trait `Travel`, and the program prints `30`.
+    snippet:
+      code: |
+        trait Travel {
+            fn minutes(&self) -> i32;
+
+            fn both_ways(&self) -> i32 {
+                [[call]] * 2
+            }
+        }
+
+        struct Bus;
+
+        impl Travel [[word]] Bus {
+            fn minutes(&self) -> i32 {
+                15
+            }
+        }
+
+        fn main() {
+            println!("{}", Bus.both_ways());
+        }
+      expect: { output: '30' }
+    blanks:
+      call:
+        label: The minutes of this way to travel
+        accept: ['self.minutes()']
+      word:
+        label: Word between the trait and the type
+        accept: [for]
+    hint: The default method doesn't know the type, but it knows what every type with this trait can do.
+    explanation: '`self.minutes()` calls the version that the type provides, here 15. `impl Travel for Bus` gives `Bus` the trait, with `both_ways` included.'
+
+  - id: ask-for-the-ability
+    type: multiple-choice
+    concepts: [trait-bounds, display]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        use std::fmt;
+
+        fn announce<T>(item: T) {
+            println!("Now: {item}");
+        }
+
+        struct Song {
+            title: String,
+        }
+
+        impl fmt::Display for Song {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                write!(f, "{}", self.title)
+            }
+        }
+
+        fn main() {
+            announce(Song { title: String::from("Rain") });
+        }
+      expect: { error: E0277 }
+    options:
+      - id: derive-debug
+        text: Write `#[derive(Debug)]` above `Song`
+        feedback: That's for `{:?}`. And what does `announce` know about its `T`?
+      - id: bound
+        text: 'Write `fn announce<T: fmt::Display>(item: T)`'
+      - id: only-song
+        text: Write `announce::<Song>(...)` in `main`
+        feedback: Rust knows the type of this call already. The function must make sense for every `T`.
+    answer: bound
+    hint: '`Song` can be printed. Does `announce` accept only types that can?'
+    explanation: "The function must work for every `T`, and not every type can be shown. Without the bound, that's error **E0277**. With `T: fmt::Display`, it accepts only types that can be."
+
+  - id: error-on-the-way
+    type: predict-output
+    concepts: [from, display]
+    difficulty: 3
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        use std::fmt;
+        use std::num::ParseIntError;
+
+        enum TripError {
+            BadNumber,
+            TooLong(i32),
+        }
+
+        impl From<ParseIntError> for TripError {
+            fn from(_: ParseIntError) -> Self {
+                TripError::BadNumber
+            }
+        }
+
+        impl fmt::Display for TripError {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                match self {
+                    TripError::BadNumber => write!(f, "not a number"),
+                    TripError::TooLong(days) => write!(f, "{days} days too many"),
+                }
+            }
+        }
+
+        fn plan(text: &str) -> Result<i32, TripError> {
+            let days = text.parse::<i32>()?;
+            if days > 10 {
+                return Err(TripError::TooLong(days - 10));
+            }
+            Ok(days)
+        }
+
+        fn main() {
+            for text in ["12", "ten"] {
+                match plan(text) {
+                    Ok(days) => println!("{days} days"),
+                    Err(error) => println!("{error}"),
+                }
+            }
+        }
+      expect: { output: "2 days too many\nnot a number" }
+    hint: For each text, find out which error `plan` returns. Then look up its text in `fmt`.
+    explanation: 12 is a number, but 2 more than allowed. "ten" isn't a number, so `?` converts the error of `parse` into `BadNumber`. `Display` turns both into words.
+
+  - id: into-the-list
+    type: fill-code
+    concepts: [trait-objects]
+    difficulty: 2
+    prompt: Complete the code so that both animals fit into the list.
+    snippet:
+      code: |
+        trait Sound {
+            fn sound(&self);
+        }
+
+        struct Cat;
+        struct Cow;
+
+        impl Sound for Cat {
+            fn sound(&self) {
+                println!("meow");
+            }
+        }
+
+        impl Sound for Cow {
+            fn sound(&self) {
+                println!("moo");
+            }
+        }
+
+        fn main() {
+            let farm: Vec<[[type]]> = vec![Box::new(Cat), Box::new(Cow)];
+            for animal in &farm {
+                animal.sound();
+            }
+        }
+      expect: { output: "meow\nmoo" }
+    blanks:
+      type:
+        label: Type of the items
+        accept: ['Box<dyn Sound>', 'Box<(dyn Sound)>']
+    hint: The values show what each item is packed in. What do their contents have in common?
+    explanation: Each item is a `Box` with some type that has the trait `Sound`. The word `dyn` says that the type is known only when the program runs.
+
+  - id: predict-the-whole
+    type: predict-output
+    concepts: [traits, default-methods, trait-bounds, generic-functions]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        trait Priced {
+            fn price(&self) -> i32;
+
+            fn with_tip(&self) -> i32 {
+                self.price() + 1
+            }
+        }
+
+        struct Tea;
+        struct Cake;
+
+        impl Priced for Tea {
+            fn price(&self) -> i32 {
+                2
+            }
+        }
+
+        impl Priced for Cake {
+            fn price(&self) -> i32 {
+                5
+            }
+
+            fn with_tip(&self) -> i32 {
+                self.price() + 3
+            }
+        }
+
+        fn pay<A: Priced, B: Priced>(a: &A, b: &B) -> i32 {
+            a.with_tip() + b.with_tip()
+        }
+
+        fn main() {
+            println!("{} {}", pay(&Tea, &Tea), pay(&Tea, &Cake));
+        }
+      expect: { output: 6 11 }
+    hint: Work out `with_tip` for the tea and for the cake first. Only one of them uses the default.
+    explanation: The tea uses the default, 2 + 1 = 3. The cake has its own version, 5 + 3 = 8. So two teas cost 6, and a tea and a cake cost 11.

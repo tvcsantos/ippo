@@ -1,0 +1,265 @@
+id: display
+title: Display
+summary: Decide how your own type looks when it's printed.
+minutes: 7
+concepts: [display, traits]
+review: unreviewed
+
+steps:
+  - id: shown-to-people
+    type: explanation
+    title: Shown to people
+    body: |
+      With `Debug` and `{:?}`, you get all the fields, which helps you look for mistakes. But someone who buys a ticket doesn't want to read `Time { hour: 9, minute: 5 }`.
+
+      For plain `{}`, Rust uses the trait **`Display`**. You can't derive it, because only you know what the text should look like. So you implement it yourself.
+
+      The trait has one method, `fmt`. Most of it is always the same, and you can copy it:
+
+      - `use std::fmt;` lets you write `fmt::Display` in place of the full name
+      - `f` is the place where the text goes
+      - `write!(f, "...")` works like `println!`, but writes to `f`
+    snippet:
+      code: |
+        use std::fmt;
+
+        struct Time {
+            hour: i32,
+            minute: i32,
+        }
+
+        impl fmt::Display for Time {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                write!(f, "{}h{}", self.hour, self.minute)
+            }
+        }
+
+        fn main() {
+            let train = Time { hour: 9, minute: 45 };
+            println!("The train leaves at {train}.");
+        }
+      expect: { output: The train leaves at 9h45. }
+    variants:
+      experienced:
+        title: Implementing Display
+        body: |
+          `fmt` writes into a `Formatter` and returns `fmt::Result`, a `Result<(), fmt::Error>`. The error only means that writing failed, so pass it on and don't invent your own. With several steps, use `write!(f, ...)?;` and end with `Ok(())`.
+
+          `{:02}` pads with zeros, so a real time would use `"{}h{:02}"`. To respect a width that the caller asks for, use `f.pad(...)` for texts.
+    comparisons:
+      kotlin:
+        body: "`Display` takes the place of `toString()`, but not every type has it. A type without it can't be used in `{}`, so you never print something like `Time@1b6d3586` by accident."
+        code: |
+          class Time(val hour: Int, val minute: Int) {
+              override fun toString() = "${hour}h$minute"
+          }
+
+  - id: follow-the-format
+    type: predict-output
+    concepts: [display]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        use std::fmt;
+
+        struct Score {
+            home: i32,
+            away: i32,
+        }
+
+        impl fmt::Display for Score {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                write!(f, "{}:{}", self.home, self.away)
+            }
+        }
+
+        fn main() {
+            let score = Score { away: 2, home: 3 };
+            println!("It's {score}");
+        }
+      expect: { output: "It's 3:2" }
+    hint: The `write!` line decides the order.
+    explanation: '`{score}` uses the `fmt` method, which writes `home` first, then a colon, then `away`.'
+    explainedBy: shown-to-people
+
+  - id: no-display-yet
+    type: multiple-choice
+    concepts: [display, traits]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        #[derive(Debug)]
+        struct Seat {
+            row: i32,
+        }
+
+        fn main() {
+            let seat = Seat { row: 12 };
+            println!("{seat}");
+        }
+      expect: { error: E0277 }
+    options:
+      - id: prints-debug
+        text: 'It prints `Seat { row: 12 }`'
+        feedback: That's the form for `{:?}`. Which one is used here?
+      - id: prints-number
+        text: It prints `12`
+        feedback: Who would have decided to show only the number?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Look closely at the braces, and at what is derived.
+    explanation: "`{seat}` needs `Display`, and the type only has `Debug`. That's error **E0277**. Either write `{seat:?}`, or implement `Display`."
+    explainedBy: shown-to-people
+
+  - id: write-the-text
+    type: fill-code
+    concepts: [display]
+    difficulty: 2
+    prompt: Complete the `impl` block so that the price is shown as `4 euros`.
+    snippet:
+      code: |
+        use std::fmt;
+
+        struct Price {
+            euros: i32,
+        }
+
+        impl fmt::[[trait]] for Price {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                [[macro]](f, "{} euros", self.euros)
+            }
+        }
+
+        fn main() {
+            println!("{}", Price { euros: 4 });
+        }
+      expect: { output: 4 euros }
+    blanks:
+      trait:
+        label: Name of the trait
+        accept: [Display]
+      macro:
+        label: What writes the text to f
+        accept: ['write!']
+    hint: The trait is the one for plain braces. The other blank is like `println!`, but it doesn't print a line.
+    explanation: '`Display` stands behind `{}`. `write!` puts the text into `f`, and whoever asked for it decides where it ends up.'
+    explainedBy: shown-to-people
+
+  - id: more-than-printing
+    type: explanation
+    title: More than printing
+    body: |
+      Once your type has `Display`, you get more for free:
+
+      - `to_string()` turns the value into a `String`
+      - your type fits wherever something asks for `Display`, for example in a function with the bound `T: fmt::Display`
+
+      `fmt` is an ordinary method, so you can use `match` in it. That suits enums, where each variant gets its own text. This is also the usual way to give your own errors a readable message.
+
+      Each arm then ends with a `write!`, without a semicolon, because its result is what `fmt` returns.
+    snippet:
+      code: |
+        use std::fmt;
+
+        enum OrderError {
+            SoldOut,
+            TooMany(i32),
+        }
+
+        impl fmt::Display for OrderError {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                match self {
+                    OrderError::SoldOut => write!(f, "sold out"),
+                    OrderError::TooMany(limit) => write!(f, "at most {limit}"),
+                }
+            }
+        }
+
+        fn main() {
+            let message = OrderError::TooMany(6).to_string();
+            println!("{} letters: {message}", message.len());
+            println!("{}", OrderError::SoldOut);
+        }
+      expect: { output: "9 letters: at most 6\nsold out" }
+    variants:
+      experienced:
+        title: ToString and errors
+        body: |
+          `to_string()` comes from the trait `ToString`, which every type with `Display` gets automatically. So implement `Display`, and never `ToString`.
+
+          An error type needs `Debug` and `Display` before it can implement `std::error::Error`, often with an empty block: `impl std::error::Error for OrderError {}`. By convention, messages are lowercase and have no full stop, so that they fit into a longer sentence.
+    comparisons:
+      kotlin:
+        body: In Kotlin, `message` of an exception does this job. In Rust, it's the `Display` of the error type.
+
+  - id: semicolon-in-fmt
+    type: multiple-choice
+    concepts: [display]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        use std::fmt;
+
+        struct Room {
+            number: i32,
+        }
+
+        impl fmt::Display for Room {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                write!(f, "room {}", self.number);
+            }
+        }
+
+        fn main() {
+            println!("{}", Room { number: 7 });
+        }
+      expect: { error: E0308 }
+    options:
+      - id: use-println
+        text: Write `println!` in place of `write!`
+        feedback: That would print right away, and `f` would stay empty. What must `fmt` return?
+      - id: no-semicolon
+        text: Remove the semicolon after `write!(...)`
+      - id: drop-return
+        text: Remove `-> fmt::Result`
+        feedback: The trait says what `fmt` returns, and you have to follow it.
+    answer: no-semicolon
+    hint: What does a semicolon do to the last line of a function?
+    explanation: '`write!` gives back the `fmt::Result` that the method must return. With the semicolon, the function returns nothing, which is error **E0308**.'
+    explainedBy: more-than-printing
+
+  - id: text-for-each-variant
+    type: predict-output
+    concepts: [display]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        use std::fmt;
+
+        enum Stop {
+            City(String),
+            Break(i32),
+        }
+
+        impl fmt::Display for Stop {
+            fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                match self {
+                    Stop::City(name) => write!(f, "[{name}]"),
+                    Stop::Break(minutes) => write!(f, "({minutes})"),
+                }
+            }
+        }
+
+        fn main() {
+            let route = vec![Stop::City(String::from("Nara")), Stop::Break(20)];
+            println!("{}{}", route[1], route[0]);
+        }
+      expect: { output: '(20)[Nara]' }
+    hint: Look at the order in `println!`, and remember where counting starts.
+    explanation: '`route[1]` is the break, so `(20)` comes first. `route[0]` is the city, which is shown in square brackets.'
+    explainedBy: more-than-printing

@@ -1,0 +1,97 @@
+source: 938fcfa8-606e5c8c
+review: unreviewed
+title: Display
+summary: Decide que aspeto tem o teu próprio tipo quando é mostrado.
+steps:
+  shown-to-people:
+    comparisons:
+      kotlin:
+        body: '`Display` ocupa o lugar de `toString()`, mas nem todos os tipos a têm. Um tipo sem ela não pode ser usado em `{}`, por isso nunca mostras por engano algo como `Time@1b6d3586`.'
+    title: Mostrado às pessoas
+    body: |-
+      Com `Debug` e `{:?}`, vês todos os fields, o que te ajuda a procurar erros. Mas quem compra um bilhete não quer ler `Time { hour: 9, minute: 5 }`.
+
+      Para um simples `{}`, o Rust usa a trait **`Display`**. Não a podes obter com derive, porque só tu sabes como deve ser o texto. Por isso, és tu que a implementas.
+
+      A trait tem um method, `fmt`. A maior parte é sempre igual, e podes copiá-la:
+
+      - `use std::fmt;` permite-te escrever `fmt::Display` em vez do nome completo
+      - `f` é o sítio para onde vai o texto
+      - `write!(f, "...")` funciona como `println!`, mas escreve em `f`
+    variants:
+      experienced:
+        title: Implementar Display
+        body: |-
+          `fmt` escreve num `Formatter` e devolve `fmt::Result`, um `Result<(), fmt::Error>`. O erro significa apenas que a escrita falhou, por isso passa-o e não inventes um teu. Com vários passos, usa `write!(f, ...)?;` e acaba com `Ok(())`.
+
+          `{:02}` preenche com zeros, por isso uma hora a sério usaria `"{}h{:02}"`. Para respeitares uma largura pedida por quem chama, usa `f.pad(...)` nos textos.
+
+  follow-the-format:
+    prompt: O que mostra este programa?
+    hint: É a linha com `write!` que decide a ordem.
+    explanation: '`{score}` usa o method `fmt`, que escreve primeiro `home`, depois dois pontos, e depois `away`.'
+
+  no-display-yet:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Olha com atenção para as chavetas, e para o que está no derive.
+    explanation: '`{seat}` precisa de `Display`, e o tipo só tem `Debug`. É o erro **E0277**. Ou escreves `{seat:?}`, ou implementas `Display`.'
+    options:
+      prints-debug:
+        text: 'Mostra `Seat { row: 12 }`'
+        feedback: Esse é o formato de `{:?}`. Qual é usado aqui?
+      prints-number:
+        text: Mostra `12`
+        feedback: Quem teria decidido mostrar só o número?
+      does-not-compile:
+        text: Não compila
+
+  write-the-text:
+    prompt: Completa o bloco `impl` para que o preço seja mostrado como `4 euros`.
+    hint: A trait é a das chavetas simples. O outro espaço é como `println!`, mas não mostra uma linha.
+    explanation: '`Display` está por trás de `{}`. `write!` põe o texto em `f`, e quem o pediu decide onde vai parar.'
+    blanks:
+      trait:
+        label: Nome da trait
+      macro:
+        label: O que escreve o texto em f
+
+  more-than-printing:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, é a `message` de uma exceção que faz este trabalho. Em Rust, é a `Display` do tipo de erro.
+    title: Mais do que mostrar
+    body: |-
+      Quando o teu tipo tem `Display`, recebes mais coisas de graça:
+
+      - `to_string()` transforma o valor numa `String`
+      - o teu tipo serve em todos os sítios que pedem `Display`, por exemplo numa função com o bound `T: fmt::Display`
+
+      `fmt` é um method normal, por isso podes usar `match` lá dentro. Fica bem com enums, em que cada variant recebe o seu próprio texto. É também a forma habitual de dar uma mensagem legível aos teus próprios erros.
+
+      Cada arm acaba então com um `write!`, sem ponto e vírgula, porque o seu resultado é o que `fmt` devolve.
+    variants:
+      experienced:
+        title: ToString e erros
+        body: |-
+          `to_string()` vem da trait `ToString`, que todos os tipos com `Display` recebem automaticamente. Por isso, implementa `Display`, e nunca `ToString`.
+
+          Um tipo de erro precisa de `Debug` e `Display` antes de poder implementar `std::error::Error`, muitas vezes com um bloco vazio: `impl std::error::Error for OrderError {}`. Por convenção, as mensagens têm só minúsculas e não têm ponto final, para caberem numa frase maior.
+
+  semicolon-in-fmt:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que faz um ponto e vírgula à última linha de uma função?
+    explanation: '`write!` dá o `fmt::Result` que o method tem de devolver. Com o ponto e vírgula, a função não devolve nada, o que é o erro **E0308**.'
+    options:
+      use-println:
+        text: Escrever `println!` em vez de `write!`
+        feedback: Isso mostraria logo o texto, e `f` ficaria vazio. O que tem `fmt` de devolver?
+      no-semicolon:
+        text: Retirar o ponto e vírgula depois de `write!(...)`
+      drop-return:
+        text: Retirar `-> fmt::Result`
+        feedback: A trait diz o que `fmt` devolve, e tens de a seguir.
+
+  text-for-each-variant:
+    prompt: O que mostra este programa?
+    hint: Repara na ordem em `println!`, e lembra-te de onde começa a contagem.
+    explanation: '`route[1]` é a pausa, por isso `(20)` vem primeiro. `route[0]` é a cidade, que é mostrada entre parênteses retos.'
