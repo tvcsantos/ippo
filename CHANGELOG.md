@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.6.0](https://github.com/tvcsantos/ippo/compare/v0.5.0...v0.6.0) - 2027-01-01
+
+### ✨ Features
+
+- Add Rust unit 3 about structs, enums and matching ([ee28766](https://github.com/tvcsantos/ippo/commit/ee287667745958529c940218ae51d3ba8686f4e7))
+- Add Rust unit 4 about lists and errors ([333e6ae](https://github.com/tvcsantos/ippo/commit/333e6aeb33f22d5d0713a7bce1c301720edd592a))
+- Add Rust unit 5 about traits and generics ([2b90569](https://github.com/tvcsantos/ippo/commit/2b90569afd0e104e84e23a2446e6d498c5777e81))
+- Reject content text that is quoted twice ([ce8a29e](https://github.com/tvcsantos/ippo/commit/ce8a29e0155cce66ec190ba76b9c4f6fc40daa76))
+- Shorten the placement quiz for beginners ([5de832d](https://github.com/tvcsantos/ippo/commit/5de832db94466a21cb9bd77a4e84cb76102f0417))
+
+### 🐛 Bug Fixes
+
+- Remove stray quote marks from Rust unit 3 ([e9f9a01](https://github.com/tvcsantos/ippo/commit/e9f9a0138980e902fe6635f86c062bf7a954b456))
+- Translate "generic" in the Portuguese Rust lessons ([902969a](https://github.com/tvcsantos/ippo/commit/902969abfe6328a72e568460a706041ba29528be))
+
 ## [0.5.0](https://github.com/tvcsantos/ippo/compare/v0.4.1...v0.5.0) - 2027-01-01
 
 ### ✨ Features
