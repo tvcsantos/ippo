@@ -1,0 +1,206 @@
+id: map-and-filter
+title: Map and filter
+summary: Change or pick items on their way through, without writing a loop for it.
+minutes: 8
+concepts: [map-and-filter]
+review: unreviewed
+
+steps:
+  - id: change-each-item
+    type: explanation
+    title: Change each item
+    body: |
+      Think of an iterator as a conveyor belt. With **`map`**, you put a station on it that changes each item. Your closure says how: it gets one item and gives back the new one.
+
+      The belt doesn't move by itself. `map` only sets up the station. An item passes through when something at the end asks for it, for example a `for` loop.
+
+      If nothing asks, nothing happens. The program still compiles, and the compiler only gives you a **warning**: "iterators are lazy and do nothing unless consumed". So do read the warnings.
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![3, 5, 8];
+
+            prices.iter().map(|price| println!("{price}"));
+
+            for price in prices.iter().map(|price| price + 2) {
+                println!("{price} with delivery");
+            }
+        }
+      expect: { output: "5 with delivery\n7 with delivery\n10 with delivery" }
+    variants:
+      experienced:
+        title: Lazy adaptors
+        body: |
+          `map` is an adaptor: it takes an iterator and returns another one. No intermediate list is created, and a chain usually compiles to the same machine code as the loop you'd write by hand.
+
+          Don't use `map` only for a side effect. Use a `for` loop, or `for_each` at the end of a long chain.
+    comparisons:
+      kotlin:
+        body: On a Kotlin `List`, `map` runs at once and creates a new list. Rust's `map` is like the one on a `Sequence`, which waits until something asks.
+
+  - id: double-in-the-loop
+    type: predict-output
+    concepts: [map-and-filter]
+    difficulty: 1
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn main() {
+            let sides = vec![2, 5];
+            for area in sides.iter().map(|side| side * side) {
+                println!("{area}");
+            }
+        }
+      expect: { output: "4\n25" }
+    hint: The closure changes each item before the loop sees it.
+    explanation: '`map` turns 2 into 4 and 5 into 25. The loop gets only the results.'
+    explainedBy: change-each-item
+
+  - id: nobody-asks
+    type: multiple-choice
+    concepts: [map-and-filter]
+    difficulty: 2
+    prompt: What happens when you build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let names = vec!["Ana", "Rui"];
+            names.iter().map(|name| println!("Hello, {name}"));
+            println!("done");
+        }
+      expect: { output: done }
+    options:
+      - id: greets-all
+        text: It greets Ana and Rui, and then prints `done`
+        feedback: Who asks for the items here?
+      - id: only-done
+        text: It prints only `done`
+      - id: does-not-compile
+        text: It doesn't compile
+        feedback: The compiler does say something, but it lets the program through.
+    answer: only-done
+    hint: The belt moves only when something at its end takes an item.
+    explanation: '`map` only prepares the work, and nothing asks for the results. The compiler warns you about it. To greet everybody, use a `for` loop.'
+    explainedBy: change-each-item
+
+  - id: pick-some-items
+    type: explanation
+    title: Pick some items
+    body: |
+      With **`filter`**, you put a guard on the belt. Your closure gives back a `bool`: `true` lets the item through, and `false` leaves it out.
+
+      The guard may only look, and not keep the item. So `filter` always lends the item to your closure. Now count the references:
+
+      - `into_iter()` hands out numbers, so the closure gets **one** reference: `*n > 10`
+      - `iter()` already hands out references, so the closure gets **a reference to a reference**: `**n > 10`
+
+      Each `*` follows one reference to what it points to. If you've written too few, the compiler tells you.
+
+      You can put several stations in a row. Each item goes through them from left to right.
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![4, 15, 9, 20];
+
+            let reduced = prices
+                .iter()
+                .filter(|p| **p > 10)
+                .map(|p| p - 1);
+            for price in reduced {
+                println!("{price}");
+            }
+            for price in prices.into_iter().filter(|p| *p < 10) {
+                println!("{price}");
+            }
+        }
+      expect: { output: "14\n19\n4\n9" }
+    variants:
+      experienced:
+        title: References in filter
+        body: |
+          `filter` takes `FnMut(&Self::Item) -> bool`, so with `iter()` the closure gets `&&T`. You can also take it apart in the parameter, with `|&&p| p > 10` or `|&p| *p > 10`, or call `.copied()` before it to work with values.
+
+          Method calls and `==` between equal types need no `*`: `filter(|name| name.len() > 3)` just works. Use `filter_map` to pick and change in one step.
+    comparisons:
+      kotlin:
+        body: '`filter { it > 10 }` looks the same, but Kotlin never shows you the references. The stars are the price for knowing exactly who owns the item.'
+
+  - id: one-star-or-two
+    type: fill-code
+    concepts: [map-and-filter]
+    difficulty: 2
+    prompt: Complete the closure, so that only people aged 18 or over come through.
+    snippet:
+      code: |
+        fn main() {
+            let ages = vec![12, 30, 18];
+            for age in ages.iter().filter(|age| [[test]]) {
+                println!("{age}");
+            }
+        }
+      expect: { output: "30\n18" }
+    blanks:
+      test:
+        label: The test for each age
+        accept:
+          [
+            '**age >= 18',
+            '**age > 17',
+            '18 <= **age',
+            '17 < **age',
+            '*age >= &18',
+            '*age > &17',
+          ]
+    hint: Count the references. One comes from `iter`, and another from `filter`.
+    explanation: '`iter` hands out references, and `filter` lends each of those once more. So it takes two `*` to get to the number.'
+    explainedBy: pick-some-items
+
+  - id: in-which-order
+    type: predict-output
+    concepts: [map-and-filter]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn main() {
+            let numbers = vec![1, 2, 3, 4];
+            let results = numbers
+                .into_iter()
+                .map(|n| n * 10)
+                .filter(|n| *n > 20);
+            for n in results {
+                println!("{n}");
+            }
+        }
+      expect: { output: "30\n40" }
+    hint: Which comes first here, changing or picking?
+    explanation: '`map` first makes 10, 20, 30 and 40. `filter` then sees those new values, and lets only 30 and 40 through.'
+    explainedBy: pick-some-items
+
+  - id: star-missing
+    type: multiple-choice
+    concepts: [map-and-filter]
+    difficulty: 3
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let sizes = vec![38, 42, 40];
+            for size in sizes.into_iter().filter(|s| s > 39) {
+                println!("{size}");
+            }
+        }
+      expect: { error: E0308 }
+    options:
+      - id: use-map
+        text: Write `map` in place of `filter`
+        feedback: Then you'd get `true` and `false` in place of sizes. The comparison would be wrong in the same way.
+      - id: add-star
+        text: Write `*s > 39`
+      - id: add-mut
+        text: Write `let mut sizes`
+        feedback: Nothing changes the list. Look at the two sides of `>`.
+    answer: add-star
+    hint: What does `filter` give its closure, the number or a reference to it?
+    explanation: '`s` is a reference to a number, and 39 is a number. Comparing the two is error **E0308**. `*s` is the number itself. One star is enough, because `into_iter` hands out the values.'
+    explainedBy: pick-some-items

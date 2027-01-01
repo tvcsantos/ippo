@@ -1,0 +1,111 @@
+source: e6acb5ae-f0ff48d3
+review: unreviewed
+title: Sum, count, any e find
+summary: Obtém uma só resposta a partir de muitos elementos, sem escreveres o loop.
+steps:
+  add-and-count:
+    comparisons:
+      kotlin:
+        body: '`sum()` e `count { ... }` também existem em Kotlin. Em Rust, `count` não recebe uma closure, por isso pões um `filter` antes dele.'
+    title: Somar e contar
+    body: |-
+      Muitas vezes não queres uma lista no fim, mas uma resposta. Quanto custa tudo junto? Quantos elementos há?
+
+      `sum` soma todos os elementos, e `count` conta-os. Tal como `collect`, ficam no fim do tapete e pedem todos os elementos. Por isso, não é preciso mais nada para o pôr a andar.
+
+      `sum` tem de saber o tipo do resultado. Por isso, escreve-o na variável: `let total: i32 = ...`. `count` dá sempre um `usize`, o tipo para tamanhos e posições.
+    variants:
+      experienced:
+        title: Consumidores
+        body: |-
+          `sum`, `product`, `count`, `min` e `max` gastam o iterador. `min` e `max` devolvem uma `Option`, porque pode não haver elementos. Precisam de `Ord`, por isso para um iterador de valores `f64` usa `max_by(f64::total_cmp)`.
+
+          `sum` pode devolver um tipo diferente do dos elementos, por isso precisa de uma anotação ou de `.sum::<i32>()`. Para tudo o resto, há `fold(start, |so_far, item| ...)`.
+
+  total-of-some:
+    prompt: O que mostra este programa?
+    hint: Cada elemento é transformado antes de ser somado.
+    explanation: '`map` dá 20, 50 e 10. `sum` soma-os.'
+
+  sum-of-what:
+    prompt: Completa a linha, para que o programa some os pontos.
+    hint: O resultado é um número inteiro, e o Rust quer que o digas.
+    explanation: '`sum()` soma todos os elementos. Sem um tipo em `total`, o Rust não saberia em que tipo os somar, e o programa não compilaria.'
+    blanks:
+      type:
+        label: Tipo do resultado
+      end:
+        label: O que soma os elementos
+
+  type-of-the-sum:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara a linha que começa com `let total` com a da lição.
+    explanation: '`sum` pode dar resultados de tipos diferentes, e nada aqui diz qual. É o erro **E0283**. Escreve `let total: i32`.'
+    options:
+      prints-five:
+        text: Mostra `5`
+        feedback: A soma está certa. Mas o Rust sabe que tipo deve ter `total`?
+      prints-nothing:
+        text: Não mostra nada, porque os iteradores são preguiçosos
+        feedback: '`sum` pede todos os elementos, por isso o tapete anda.'
+      does-not-compile:
+        text: Não compila
+
+  ask-and-search:
+    comparisons:
+      kotlin:
+        body: '`any` é igual em Kotlin. `find` dá-te `null` se não houver nada, enquanto o Rust te dá `None`.'
+    title: Perguntar e procurar
+    body: |-
+      Há mais dois methods que recebem uma closure que devolve um `bool`:
+
+      - `any` responde a uma pergunta: há pelo menos um elemento assim? Recebes `true` ou `false`.
+      - `find` procura o primeiro elemento assim. Recebes uma `Option`, porque pode não haver nenhum.
+
+      Ambos param assim que sabem a resposta, e não olham para o resto.
+
+      Se os elementos forem structs, não precisas de nenhum `*`. O ponto encontra sozinho o caminho através das references, como em `cake.price`.
+    variants:
+      experienced:
+        title: any, all, find e position
+        body: |-
+          `any` recebe o próprio elemento, e `find` só uma reference para ele. Por isso, com `iter()` sobre números, é `any(|n| *n > 5)`, mas `find(|n| **n > 5)`. Precisam de `&mut` do iterador, por isso podes continuar depois com o resto.
+
+          `all` é o oposto de `any`, e é verdadeiro para uma lista vazia. `position` dá a posição, e `find_map` procura e transforma num só passo.
+
+  search-the-list:
+    prompt: O que mostra este programa?
+    hint: Há vários elementos que servem. Quantos te dá `find`?
+    explanation: 9, 12 e 15 são todos divisíveis por 3. `find` para no primeiro, e põe-no dentro de `Some`.
+
+  pick-the-method:
+    prompt: Liga cada pergunta ao method que lhe responde.
+    hint: Pensa no tipo de resposta. É um número, sim ou não, ou um dos elementos?
+    explanation: '`sum` e `count` dão números. `any` diz sim ou não. `find` dá-te o próprio elemento, numa `Option`.'
+    pairs:
+      total:
+        left: Quanto custa tudo junto?
+        right: '`sum`'
+      amount:
+        left: Quantos convidados vêm?
+        right: '`count`'
+      exists:
+        left: Há alguém alérgico a nozes?
+        right: '`any`'
+      which:
+        left: Qual é a primeira mesa livre?
+        right: '`find`'
+
+  found-or-not:
+    prompt: Este programa não compila. Porquê?
+    hint: O que te deve dar `find` se nenhum tamanho for maior do que 40?
+    explanation: Pode não haver nada para encontrar, por isso recebes uma `Option<i32>`. Pô-la num `i32` é o erro **E0308**. Usa `match` ou `unwrap_or` para chegares ao número.
+    options:
+      two-results:
+        text: Há dois tamanhos maiores do que 40, e `size` só tem lugar para um
+        feedback: '`find` para no primeiro. Mas dentro de que vem o resultado?'
+      option-not-number:
+        text: '`find` devolve uma `Option`, e não um número'
+      type-missing:
+        text: '`find` precisa de saber o tipo do resultado'
+        feedback: Isso é verdade para `sum` e `collect`. `find` dá sempre o mesmo tipo de resultado.

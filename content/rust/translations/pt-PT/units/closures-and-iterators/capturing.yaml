@@ -1,0 +1,90 @@
+source: d906bba3-a3e9b365
+review: unreviewed
+title: Captura
+summary: Usa as variáveis à volta de uma closure, e fica a saber que borrow isso faz.
+steps:
+  look-around:
+    comparisons:
+      kotlin:
+        body: As lambdas de Kotlin também capturam, e nada as impede de partilhar uma variável que muda. Em Rust, as regras de borrowing aplicam-se ao que uma closure captura.
+    title: As closures olham à volta
+    body: |-
+      Uma função só conhece os seus parâmetros. Uma closure conhece mais: também pode usar as variáveis à sua volta. Chama-se a isto **capturar**.
+
+      No exemplo, `fits` usa `limit`, que não é um parâmetro. A closure faz **borrow** dela, tal como `&limit` faria. Por isso, tu podes continuar a ler `limit`.
+
+      Se tentares o mesmo com uma função dentro de `main`, não compila. Uma `fn` não vê as variáveis da função à sua volta.
+    variants:
+      experienced:
+        title: O que uma closure captura
+        body: |-
+          Uma closure é uma struct que o compilador escreve por ti, com um field para cada variável capturada. Captura cada uma da forma mais suave que o seu corpo permite: por shared reference, depois por mutable reference, e depois por valor.
+
+          Desde a edição de 2021, captura só os fields que usa. Por isso, `|| order.total` não faz borrow do resto de `order`.
+
+  price-from-outside:
+    prompt: O que mostra este programa?
+    hint: A closure recebe um valor da chamada, e vai buscar o outro à sua volta.
+    explanation: '`cost(2)` multiplica 2 pelo `price` capturado, o que dá 8. De `price` só foi feito um borrow, por isso `main` ainda o pode somar.'
+
+  function-cannot-see:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Qual dos dois tipos de função pode usar variáveis à sua volta?
+    explanation: Uma `fn` só conhece os seus parâmetros, por isso `extra` é o erro **E0434**. Uma closure captura-a. Outra solução é passar `extra` como segundo parâmetro.
+    options:
+      make-mutable:
+        text: Escrever `let mut extra = 5;`
+        feedback: Ninguém altera `extra`. O problema é quem a consegue ver.
+      move-below:
+        text: Pôr `let extra = 5;` abaixo da função
+        feedback: A ordem não faz diferença aqui. O que sabe uma `fn` sobre `main`?
+      use-closure:
+        text: Escrever `let with_extra = |n| n + extra;` em vez da função
+
+  closures-that-change:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, uma lambda pode alterar uma `var` capturada enquanto outros a leem. O Rust só permite uma das duas coisas de cada vez, por isso nunca lês um valor que está prestes a mudar.
+    title: Closures que alteram alguma coisa
+    body: |-
+      Uma closure também pode alterar uma variável capturada. Faz então um borrow **mutável**, e daí resultam duas coisas.
+
+      Primeiro, a própria closure precisa de `mut`: `let mut add = ...`. Cada chamada altera algo que lhe pertence.
+
+      Segundo, mais ninguém pode usar a variável entretanto. É a regra que já conheces de `&mut`. O borrow dura até à última chamada da closure. Depois disso, a variável fica outra vez livre.
+    variants:
+      experienced:
+        title: Capturas mutáveis
+        body: |-
+          A variável e a closure precisam ambas de `mut`. Sem ele na closure, a chamada é o erro E0596, porque chamá-la usa um `&mut` da closure.
+
+          Se precisares de ler o valor entre chamadas, passa-o como parâmetro, ou acaba o borrow mais cedo criando a closure num scope mais pequeno. Muitas vezes, um simples loop é a opção mais clara.
+
+  read-too-early:
+    prompt: Este programa não compila. Porquê?
+    hint: Até que linha dura o borrow mutável?
+    explanation: '`enter` faz um borrow mutável de `visitors` até à sua última chamada. Lê-la antes disso é o erro **E0502**. Se puseres o `println!` abaixo da segunda chamada, funciona.'
+    options:
+      still-borrowed:
+        text: '`visitors` é lida enquanto a closure ainda precisa dela'
+      no-result:
+        text: A closure não devolve um valor
+        feedback: Não tem de o fazer. Alterar uma variável chega.
+      called-twice:
+        text: Uma closure que altera alguma coisa só pode ser chamada uma vez
+        feedback: Podes chamá-la quantas vezes quiseres. Repara no que acontece entre as duas chamadas.
+
+  complete-the-counter:
+    prompt: Completa o programa para que a closure possa contar os carimbos.
+    hint: Aqui mudam duas coisas. O Rust quer ver isso em ambas.
+    explanation: '`stamps` muda, por isso precisa de `mut`. A closure `press` altera o que capturou, por isso também precisa de `mut`.'
+    blanks:
+      variable:
+        label: A variável que vai sendo contada
+      closure:
+        label: A closure que conta
+
+  list-from-a-closure:
+    prompt: O que mostra este programa?
+    hint: Escreve a lista depois de cada chamada.
+    explanation: A lista começa com 1. A primeira chamada acrescenta 4 + 3, e a segunda acrescenta 3 + 3. `step` só é lida, por isso a chamada também a pode usar.

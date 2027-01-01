@@ -1,0 +1,88 @@
+source: e27a8ceb-be707b07
+review: unreviewed
+title: Closures como parâmetros
+summary: Entrega um comportamento a uma função, e deixa-a decidir quando o executa.
+steps:
+  functions-that-take-closures:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, os tipos de função já existem prontos. Em Rust, pedes uma trait, e o compilador cria uma versão separada da função para cada closure, que depois pode integrar no sítio da chamada.
+    title: Funções que recebem closures
+    body: |-
+      Podes passar uma closure a uma função, como qualquer outro valor. É então a função que decide quando a chama, e quantas vezes.
+
+      Cada closure tem o seu próprio tipo, que não tem nome. Por isso, escreves uma função genérica, e dizes com um bound o que a closure tem de saber fazer.
+
+      `F: Fn(i32) -> i32` lê-se «F pode ser chamada com um `i32` e devolve um `i32`». As traits `Fn` escrevem-se com parênteses e uma seta, tal como uma função.
+    variants:
+      experienced:
+        title: Fn, FnMut e FnOnce
+        body: |-
+          Três traits dizem como uma closure usa o que capturou:
+
+          - `Fn` só lê, por isso pode ser chamada vezes sem conta
+          - `FnMut` pode alterar, e o parâmetro precisa de `mut`
+          - `FnOnce` pode entregar o que capturou, por isso pode ser chamada uma vez
+
+          Toda a `Fn` é também `FnMut`, e toda a `FnMut` é também `FnOnce`. Por isso, pede o mínimo de que precisas: `FnOnce` se a chamas uma vez, `FnMut` se a chamas mais vezes. Para guardares closures diferentes em conjunto, usa `Box<dyn Fn(i32) -> i32>`.
+
+  welcome-or-sorry:
+    prompt: O que mostra este programa?
+    hint: Põe o segundo argumento na closure.
+    explanation: '`describe` chama a closure com 30. Como 30 não é menor do que 12, a closure devolve `false`, e corre o bloco `else`.'
+
+  one-too-many:
+    prompt: Este programa não compila. Porquê?
+    hint: O que diz o bound sobre os parâmetros?
+    explanation: O bound `Fn(i32) -> i32` pede exatamente um parâmetro. Uma closure com dois é o erro **E0593**.
+    options:
+      two-parameters:
+        text: A closure recebe dois valores, mas `apply` só passa um
+      no-name:
+        text: Uma closure precisa de um nome antes de a poderes passar
+        feedback: Podes escrevê-la mesmo dentro da chamada. Compara-a com o bound.
+      wrong-result:
+        text: '`a + b` não é um `i32`'
+        feedback: Dois números inteiros dariam um. De onde viria o segundo?
+
+  write-the-fn-bound:
+    prompt: Completa o bound, para que a função aceite uma closure que recebe um número inteiro e devolve um `bool`.
+    hint: Parece o cabeçalho de uma função, mas sem o nome do parâmetro.
+    explanation: O tipo do parâmetro fica entre parênteses, e o resultado vem depois da seta. Por isso, `rule` pode ser chamada com um `i32` e devolve um `bool`.
+    blanks:
+      bound:
+        label: O que F tem de saber fazer
+
+  ready-made-methods:
+    comparisons:
+      kotlin:
+        body: '`sort_by_key` é `sortBy`, e `unwrap_or_else` faz o trabalho de `?: run { ... }`. Em Rust, não precisas de `::` para passar uma função.'
+    title: Methods que te perguntam alguma coisa
+    body: |-
+      Muitos methods já prontos recebem uma closure. Fazem o trabalho, e só te perguntam a parte que não podem saber.
+
+      `sort_by_key` ordena uma lista. A tua closure diz, para cada elemento, por que valor ordenar, por exemplo o comprimento ou o preço.
+
+      `unwrap_or_else` pertence a `Option`. Só chama a tua closure se não houver nada lá dentro, para obter um valor que o substitua.
+
+      Se uma função fizer exatamente o que precisas, passa o nome dela e omite as barras.
+    variants:
+      experienced:
+        title: Closures na standard library
+        body: |-
+          `unwrap_or(f())` calcula sempre o seu argumento, e `unwrap_or_else(f)` só quando é preciso. O mesmo par existe como `ok_or` e `ok_or_else`.
+
+          A ordenação é estável. Para uma ordem inversa, usa `sort_by_key(|p| std::cmp::Reverse(p.price))`, ou `sort_by(|a, b| b.price.cmp(&a.price))`. Uma chave não pode fazer borrow do elemento, por isso ordenar por um field `String` precisa de `sort_by` ou de um clone.
+
+  sort-the-cakes:
+    prompt: O que mostra este programa?
+    hint: Ordena os bolos por preço num papel, com o mais baixo primeiro.
+    explanation: A closure devolve o preço, por isso a ordem é carrot, lemon, apple. As posições 0 e 2 são a primeira e a última.
+
+  closure-that-changes:
+    prompt: A closure altera o que capturou. Completa o bound para que a função a aceite e a possa chamar duas vezes.
+    hint: Há três traits para closures. Uma é para ler, outra para alterar, e outra para uma única chamada.
+    explanation: '`Fn()` só permitiria ler, e `FnOnce()` só uma chamada. `FnMut()` permite alterações, e é por isso que `action` está marcada com `mut`.'
+    blanks:
+      bound:
+        label: O que F tem de saber fazer

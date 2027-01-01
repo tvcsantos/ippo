@@ -1,0 +1,250 @@
+id: collect
+title: Collect
+summary: Turn what comes out of an iterator into a list that you can keep.
+minutes: 6
+concepts: [collect, map-and-filter]
+review: unreviewed
+
+steps:
+  - id: into-a-list
+    type: explanation
+    title: Into a list
+    body: |
+      `map` and `filter` give you only an iterator. Often you want to keep the results. **`collect`** stands at the end of the belt, asks for every item, and puts them all into a new list.
+
+      But `collect` can fill many kinds of collection, not only a `Vec`. So you have to say which one you want. Usually, you write the type on the variable: `let doubled: Vec<i32> = ...`.
+
+      If you don't feel like writing the type of the items, put `_` in its place. With `Vec<_>`, Rust fills in that part itself.
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![3, 12, 20];
+
+            let doubled: Vec<i32> = prices
+                .iter()
+                .map(|p| p * 2)
+                .collect();
+            let labels: Vec<_> = prices
+                .iter()
+                .map(|p| p.to_string())
+                .collect();
+
+            println!("{doubled:?}");
+            println!("{labels:?}");
+        }
+      expect: { output: "[6, 24, 40]\n[\"3\", \"12\", \"20\"]" }
+    variants:
+      experienced:
+        title: collect and FromIterator
+        body: |
+          `collect` works for every type with `FromIterator`, such as `Vec`, `String`, `HashMap` and `HashSet`. In the middle of an expression, name the type with the turbofish: `.collect::<Vec<_>>()`.
+
+          An iterator of `Result`s can be collected into `Result<Vec<_>, _>`. It stops at the first error and returns it, so a `?` can follow right away.
+    comparisons:
+      kotlin:
+        body: This is `toList()` on a `Sequence`. In Kotlin, the name of the function says what you get. In Rust, the type does.
+
+  - id: even-numbers
+    type: predict-output
+    concepts: [collect, map-and-filter]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let numbers = vec![1, 2, 3, 4];
+            let result: Vec<i32> = numbers
+                .into_iter()
+                .filter(|n| n % 2 == 0)
+                .collect();
+            println!("{result:?}");
+        }
+      expect: { output: '[2, 4]' }
+    hint: "`n % 2` is what's left over when you divide by 2."
+    explanation: Only even numbers leave nothing over. `filter` lets 2 and 4 through, and `collect` puts them into a new list.
+    explainedBy: into-a-list
+
+  - id: which-collection
+    type: multiple-choice
+    concepts: [collect]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let widths = vec![2, 4];
+            let wider = widths.iter().map(|w| w + 1).collect();
+            println!("{:?}", wider);
+        }
+      expect: { error: E0283 }
+    options:
+      - id: name-the-type
+        text: 'Write `let wider: Vec<i32> = ...`'
+      - id: drop-collect
+        text: Write `println!("{}", wider)` with plain braces
+        feedback: Before Rust can print `wider`, it has to know what it is.
+      - id: add-mut
+        text: Write `let mut wider`
+        feedback: Nothing changes `wider` later. What does `collect` not know?
+    answer: name-the-type
+    hint: '`collect` can build many things. Who tells it what to build here?'
+    explanation: Nothing says which collection `wider` should be, which is error **E0283**. With a type on the variable, `collect` knows what to do.
+    explainedBy: into-a-list
+
+  - id: complete-the-list-type
+    type: fill-code
+    concepts: [collect]
+    difficulty: 2
+    prompt: Complete the line, so that `lengths` is a list of whole numbers.
+    snippet:
+      code: |
+        fn measure(word: &str) -> i32 {
+            if word == "tea" { 3 } else { 0 }
+        }
+
+        fn main() {
+            let words = vec!["tea", "cake"];
+            let lengths: [[type]] = words
+                .into_iter()
+                .map(measure)
+                .[[end]];
+            println!("{lengths:?}");
+        }
+      expect: { output: '[3, 0]' }
+    blanks:
+      type:
+        label: Type of the list
+        accept: [Vec<i32>, Vec<_>]
+      end:
+        label: What builds the list
+        accept: [collect()]
+    hint: One blank says what you want. The other asks for all the items.
+    explanation: '`collect()` takes every item from the iterator. The type on the variable tells it to build a `Vec`. `map` accepts the name of a function too, as here.'
+    explainedBy: into-a-list
+
+  - id: what-is-in-the-list
+    type: explanation
+    title: References or values?
+    body: |
+      `collect` keeps the items just as they arrive. So think about what comes along the belt:
+
+      - After `map(|p| p * 2)`, these are **new values**. You get a `Vec<i32>`.
+      - After `iter()` and `filter`, they're still **references** into the old list. You get a `Vec<&i32>`.
+
+      A list of references is fine for a quick look, and nothing is copied. If you want a list that owns its items, start with `into_iter()`. Or, if you still need the old list, clone the items on the way with `.cloned()`.
+    snippet:
+      code: |
+        fn main() {
+            let ages = vec![12, 30, 45];
+
+            let seen: Vec<&i32> = ages
+                .iter()
+                .filter(|a| **a > 18)
+                .collect();
+            println!("{seen:?}");
+
+            let kept: Vec<i32> = ages
+                .iter()
+                .filter(|a| **a > 18)
+                .cloned()
+                .collect();
+            println!("{kept:?} of {}", ages.len());
+        }
+      expect: { output: "[30, 45]\n[30, 45] of 3" }
+    variants:
+      experienced:
+        title: cloned, copied and into_iter
+        body: |
+          `.copied()` is `.cloned()` for `Copy` types, and makes clear that it costs next to nothing. Put it after `filter`, so that you clone only what gets through.
+
+          A `Vec<&T>` borrows from the original list, which you can't change as long as the new one is in use. If you don't need the original any more, `into_iter()` moves the items without cloning.
+    comparisons:
+      kotlin:
+        body: In Kotlin, a filtered list always holds references to the same objects, and you don't see it. In Rust, the type tells you, `Vec<&Cake>` or `Vec<Cake>`.
+
+  - id: references-collected
+    type: multiple-choice
+    concepts: [collect]
+    difficulty: 3
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let scores = vec![7, 3, 9];
+            let high: Vec<i32> = scores
+                .iter()
+                .filter(|s| **s > 5)
+                .collect();
+            println!("{high:?}");
+        }
+      expect: { error: E0277 }
+    options:
+      - id: too-many-stars
+        text: The closure has one `*` too many
+        feedback: '`iter` and `filter` each add a reference, so two are right.'
+      - id: references-arrive
+        text: References arrive at `collect`, but the list should hold numbers
+      - id: cannot-filter
+        text: You can't use `collect` after `filter`
+        feedback: You can, and it's done all the time. Compare the type on the left with what comes along.
+    answer: references-arrive
+    hint: "`filter` doesn't change the items. So what are they after `iter`?"
+    explanation: The items are `&i32`, and a `Vec<i32>` can't be built from them. That's error **E0277**. Add `.cloned()`, start with `into_iter()`, or ask for a `Vec<&i32>`.
+    explainedBy: what-is-in-the-list
+
+  - id: build-the-chain
+    type: reorder-code
+    concepts: [collect, map-and-filter]
+    difficulty: 3
+    prompt: 'Put these lines in order so that the program prints `[11, 21]`.'
+    snippet:
+      code: |
+        fn main() {
+            let numbers = vec![1, 2, 5];
+            [[blocks]]
+            println!("{result:?}");
+        }
+      expect: { output: '[11, 21]' }
+    blocks:
+      - id: start
+        code: 'let result: Vec<i32> = numbers'
+      - id: iter
+        code: '    .into_iter()'
+      - id: filter
+        code: '    .filter(|n| *n < 3)'
+      - id: map
+        code: '    .map(|n| n * 10 + 1)'
+      - id: collect
+        code: '    .collect();'
+    start: [map, collect, start, filter, iter]
+    hint: The numbers from the list are small, and the results are larger. When does the guard have to look?
+    explanation: First you need the iterator. `filter` has to see the original numbers 1, 2 and 5, because after `map` none is below 3. `collect` comes last.
+    explainedBy: into-a-list
+
+  - id: collect-the-errors
+    type: predict-output
+    modes: [experienced, transition, refresher]
+    concepts: [collect]
+    difficulty: 3
+    prompt: An iterator of results can be collected into a single `Result`. What does this program print?
+    snippet:
+      code: |
+        fn read(text: &str) -> Result<i32, String> {
+            match text.parse::<i32>() {
+                Ok(number) => Ok(number),
+                Err(_) => Err(format!("{text}?")),
+            }
+        }
+
+        fn main() {
+            let texts = vec!["4", "x", "7", "y"];
+            let all: Result<Vec<i32>, String> = texts
+                .into_iter()
+                .map(read)
+                .collect();
+            println!("{all:?}");
+        }
+      expect: { output: Err("x?") }
+    hint: Either every item worked, or you get an error. How many errors fit into one `Result`?
+    explanation: "`collect` stops at the first error and returns it. If all the texts were numbers, you'd get `Ok` with the whole list."
+    explainedBy: into-a-list

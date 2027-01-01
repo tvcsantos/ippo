@@ -1,0 +1,170 @@
+id: closures
+title: Closures
+summary: Write a small function without a name, right where you need it.
+minutes: 6
+concepts: [closures]
+review: unreviewed
+
+steps:
+  - id: no-name-needed
+    type: explanation
+    title: A function without a name
+    body: |
+      Sometimes you need a very small function, and only in one place. For that, Rust has **closures**.
+
+      The parameters stand between two bars, and the result follows right after them. `|price| price + 2` reads as "take a price, give back the price plus 2".
+
+      A closure is a value, like a number or a text. So you can keep it in a variable, and call it with parentheses like any function.
+
+      You don't have to write the types. Rust works them out from how you use the closure.
+    snippet:
+      code: |
+        fn main() {
+            let with_delivery = |price| price + 2;
+
+            println!("Tea: {}", with_delivery(3));
+            println!("Cake: {}", with_delivery(5));
+        }
+      expect: { output: "Tea: 5\nCake: 7" }
+    variants:
+      experienced:
+        title: Closure syntax
+        body: |
+          `|a, b| a + b`, with types if you like: `|a: i32, b: i32| -> i32 { a + b }`. Once you write the return type, the braces are required.
+
+          Each closure has its own anonymous type, which you can't write down. The parameter types are inferred once, from the first use. A closure is never generic, so for that you need a `fn`.
+    comparisons:
+      kotlin:
+        body: This is a lambda. The parameters stand between bars and not inside the braces, and there is no `it`, so you always name them.
+        code: |
+          val withDelivery = { price: Int -> price + 2 }
+
+  - id: call-it-twice
+    type: predict-output
+    concepts: [closures]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let halve = |n| n / 2;
+            println!("{}", halve(halve(20)));
+        }
+      expect: { output: '5' }
+    hint: Work from the inside out.
+    explanation: The inner call gives 20 / 2 = 10. The outer call then halves that 10.
+    explainedBy: no-name-needed
+
+  - id: write-the-closure
+    type: fill-code
+    concepts: [closures]
+    difficulty: 1
+    prompt: Complete the closure, so that it gives the area of a room.
+    snippet:
+      code: |
+        fn main() {
+            let area = [[parameters]] width * length;
+            println!("{}", area(3, 4));
+        }
+      expect: { output: '12' }
+    blanks:
+      parameters:
+        label: Parameters of the closure
+        accept:
+          [
+            '|width, length|',
+            '|length, width|',
+            '|width: i32, length: i32|',
+            '|length: i32, width: i32|',
+          ]
+    hint: The names after the blank have to come from somewhere. What do they stand between?
+    explanation: The parameters stand between two bars, separated by a comma. After the second bar comes the result.
+    explainedBy: no-name-needed
+
+  - id: blocks-and-empty-bars
+    type: explanation
+    title: Longer, or without parameters
+    body: |
+      If one expression isn't enough, use braces, as in a function. The last line without a semicolon is the result.
+
+      A closure without parameters starts with two bars and nothing between them: `||`.
+
+      You can leave out the types, but each one is settled only once. If you first call a closure with a whole number, its parameter is a whole number from then on. Calling it with a text later doesn't compile.
+    snippet:
+      code: |
+        fn main() {
+            let ticket = |age: i32| {
+                let full = 10;
+                if age < 12 { full / 2 } else { full }
+            };
+            let line = || println!("-----");
+
+            line();
+            println!("{} euros", ticket(8));
+            line();
+        }
+      expect: { output: "-----\n5 euros\n-----" }
+    variants:
+      experienced:
+        title: Blocks and annotations
+        body: |
+          `return` inside a closure leaves the closure, not the function around it. The same goes for `?`.
+
+          Annotate a parameter if the body calls a method on it before its type is known. `|text| text.len()` alone fails with E0282, and `|text: &str| text.len()` works.
+    comparisons:
+      kotlin:
+        body: In a Kotlin lambda, a plain `return` can leave the function around it. In Rust, `return` only ever leaves the closure.
+
+  - id: another-type-later
+    type: multiple-choice
+    concepts: [closures]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let same = |value| value;
+            println!("{}", same(5));
+            println!("{}", same("five"));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints-both
+        text: It prints `5` and then `five`
+        feedback: That's what a generic function would do. Can a closure have two types for one parameter?
+      - id: prints-fives
+        text: It prints `5` twice
+        feedback: Rust never turns a text into a number by itself.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: What does the first call settle?
+    explanation: The first call makes `value` a whole number. The second passes a text, which is error **E0308**. To accept several types, write a generic function.
+    explainedBy: blocks-and-empty-bars
+
+  - id: order-the-closure
+    type: reorder-code
+    concepts: [closures]
+    difficulty: 2
+    prompt: Put these lines in order, so that the program prints `12`.
+    snippet:
+      code: |
+        fn main() {
+            [[blocks]]
+        }
+      expect: { output: '12' }
+    blocks:
+      - id: open
+        code: 'let parcel = |weight| {'
+      - id: base
+        code: '    let postage = weight * 5;'
+      - id: result
+        code: '    postage + 2'
+      - id: close
+        code: '};'
+      - id: print
+        code: 'println!("{}", parcel(2));'
+    start: [print, base, close, result, open]
+    hint: The `let` that keeps the closure ends with a semicolon, after the brace.
+    explanation: The closure needs `postage` before it can use it, and its last line is the result. `};` ends the block and then the `let`. Only then can `parcel` be called.
+    explainedBy: blocks-and-empty-bars

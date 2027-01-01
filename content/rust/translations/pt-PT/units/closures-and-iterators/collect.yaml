@@ -1,0 +1,96 @@
+source: 37a8216c-498e275a
+review: unreviewed
+title: Collect
+summary: Transforma o que sai de um iterador numa lista com que podes ficar.
+steps:
+  into-a-list:
+    comparisons:
+      kotlin:
+        body: É o `toList()` de uma `Sequence`. Em Kotlin, é o nome da função que diz o que recebes. Em Rust, é o tipo.
+    title: Para uma lista
+    body: |-
+      `map` e `filter` só te dão um iterador. Muitas vezes queres guardar os resultados. **`collect`** fica no fim do tapete, pede todos os elementos, e põe-nos numa lista nova.
+
+      Mas `collect` consegue encher muitos tipos de coleção, e não só um `Vec`. Por isso, tens de dizer qual queres. Normalmente, escreves o tipo na variável: `let doubled: Vec<i32> = ...`.
+
+      Se não te apetecer escrever o tipo dos elementos, põe `_` no lugar dele. Com `Vec<_>`, o Rust preenche sozinho essa parte.
+    variants:
+      experienced:
+        title: collect e FromIterator
+        body: |-
+          `collect` funciona com todos os tipos que têm `FromIterator`, como `Vec`, `String`, `HashMap` e `HashSet`. No meio de uma expression, indica o tipo com o turbofish: `.collect::<Vec<_>>()`.
+
+          Um iterador de valores `Result` pode ser reunido num `Result<Vec<_>, _>`. Para no primeiro erro e devolve-o, por isso pode vir logo um `?` a seguir.
+
+  even-numbers:
+    prompt: O que mostra este programa?
+    hint: '`n % 2` é o que sobra quando divides por 2.'
+    explanation: Só os números pares não deixam resto. `filter` deixa passar 2 e 4, e `collect` põe-nos numa lista nova.
+
+  which-collection:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: '`collect` consegue construir muitas coisas. Quem lhe diz o que construir aqui?'
+    explanation: Nada diz que coleção deve ser `wider`, o que é o erro **E0283**. Com um tipo na variável, `collect` sabe o que fazer.
+    options:
+      name-the-type:
+        text: 'Escrever `let wider: Vec<i32> = ...`'
+      drop-collect:
+        text: Escrever `println!("{}", wider)` com chavetas simples
+        feedback: Antes de poder mostrar `wider`, o Rust tem de saber o que é.
+      add-mut:
+        text: Escrever `let mut wider`
+        feedback: Nada altera `wider` mais tarde. O que é que `collect` não sabe?
+
+  complete-the-list-type:
+    prompt: Completa a linha, para que `lengths` seja uma lista de números inteiros.
+    hint: Um espaço diz o que queres. O outro pede todos os elementos.
+    explanation: '`collect()` tira todos os elementos do iterador. O tipo na variável diz-lhe para construir um `Vec`. `map` também aceita o nome de uma função, como aqui.'
+    blanks:
+      type:
+        label: Tipo da lista
+      end:
+        label: O que constrói a lista
+
+  what-is-in-the-list:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, uma lista filtrada guarda sempre references para os mesmos objetos, e tu não o vês. Em Rust, é o tipo que to diz, `Vec<&Cake>` ou `Vec<Cake>`.
+    title: References ou valores?
+    body: |-
+      `collect` guarda os elementos tal como chegam. Por isso, pensa no que vem no tapete:
+
+      - Depois de `map(|p| p * 2)`, são **valores novos**. Recebes um `Vec<i32>`.
+      - Depois de `iter()` e `filter`, ainda são **references** para a lista antiga. Recebes um `Vec<&i32>`.
+
+      Uma lista de references serve bem para uma vista de olhos, e nada é copiado. Se quiseres uma lista que seja owner dos seus elementos, começa com `into_iter()`. Ou, se ainda precisares da lista antiga, clona os elementos pelo caminho com `.cloned()`.
+    variants:
+      experienced:
+        title: cloned, copied e into_iter
+        body: |-
+          `.copied()` é `.cloned()` para tipos `Copy`, e deixa claro que não custa quase nada. Põe-no depois de `filter`, para só clonares o que passa.
+
+          Um `Vec<&T>` faz borrow da lista original, que não podes alterar enquanto a nova estiver a ser usada. Se já não precisares da original, `into_iter()` faz move dos elementos sem os clonar.
+
+  references-collected:
+    prompt: Este programa não compila. Porquê?
+    hint: '`filter` não altera os elementos. Então o que são eles depois de `iter`?'
+    explanation: Os elementos são `&i32`, e não é possível construir um `Vec<i32>` com eles. É o erro **E0277**. Acrescenta `.cloned()`, começa com `into_iter()`, ou pede um `Vec<&i32>`.
+    options:
+      too-many-stars:
+        text: A closure tem um `*` a mais
+        feedback: '`iter` e `filter` acrescentam uma reference cada um, por isso dois está certo.'
+      references-arrive:
+        text: A `collect` chegam references, mas a lista devia ter números
+      cannot-filter:
+        text: Não podes usar `collect` depois de `filter`
+        feedback: Podes, e faz-se a toda a hora. Compara o tipo à esquerda com o que vem no tapete.
+
+  build-the-chain:
+    prompt: Ordena estas linhas para que o programa mostre `[11, 21]`.
+    hint: Os números da lista são pequenos, e os resultados são maiores. Quando é que o guarda tem de olhar?
+    explanation: Primeiro precisas do iterador. `filter` tem de ver os números originais 1, 2 e 5, porque depois de `map` nenhum é menor do que 3. `collect` vem no fim.
+
+  collect-the-errors:
+    prompt: Um iterador de resultados pode ser reunido num único `Result`. O que mostra este programa?
+    hint: Ou todos os elementos funcionaram, ou recebes um erro. Quantos erros cabem num `Result`?
+    explanation: '`collect` para no primeiro erro e devolve-o. Se todos os textos fossem números, receberias `Ok` com a lista inteira.'

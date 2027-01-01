@@ -1,0 +1,205 @@
+id: closures-and-iterators-checkpoint
+title: Unit 6 checkpoint
+summary: Put closures and iterators together, and read a whole chain.
+minutes: 9
+concepts:
+  - closures
+  - capturing
+  - move-closures
+  - closure-parameters
+  - iterators
+  - map-and-filter
+  - collect
+  - one-answer
+review: unreviewed
+
+steps:
+  - id: what-each-part-does
+    type: match-pairs
+    concepts: [iterators, map-and-filter, collect, one-answer]
+    difficulty: 1
+    prompt: Match each part of a chain with what it does.
+    pairs:
+      - id: iter
+        left: '`.iter()`'
+        right: Lends the items of a list, one by one
+      - id: filter
+        left: '`.filter(...)`'
+        right: Lets only some items through
+      - id: collect
+        left: '`.collect()`'
+        right: Puts all the items into a new list
+      - id: count
+        left: '`.count()`'
+        right: Says how many items came through
+    start: [count, filter, iter, collect]
+    hint: One sets up the belt, one stands in the middle, and two stand at the end.
+    explanation: '`iter` starts a chain, and `filter` stands in the middle. `collect` and `count` end it, and only they make the items move.'
+
+  - id: closure-in-between
+    type: multiple-choice
+    concepts: [capturing, closures]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let mut bill = 0;
+            let mut order = |price: i32| bill += price;
+
+            order(4);
+            println!("so far: {bill}");
+            order(6);
+            println!("total: {bill}");
+        }
+      expect: { error: E0502 }
+    options:
+      - id: add-move
+        text: 'Write `move |price: i32|`'
+        feedback: It would compile, but the closure would then add to its own copy. What would the last line print?
+      - id: remove-first-print
+        text: Remove the first `println!`
+      - id: remove-mut
+        text: Write `let order` without `mut`
+        feedback: The closure does change something. Who else uses `bill` in the meantime?
+    answer: remove-first-print
+    hint: Until when does `order` need `bill` for itself?
+    explanation: '`order` borrows `bill` mutably until its last call, so reading it in between is error **E0502**. After the last call, the second `println!` is fine.'
+
+  - id: takes-its-own-copy
+    type: predict-output
+    concepts: [move-closures]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn main() {
+            let mut floor = 1;
+            let sign = move || println!("floor {floor}");
+
+            floor += 2;
+            sign();
+            println!("floor {floor}");
+        }
+      expect: { output: "floor 1\nfloor 3" }
+    hint: Which value did the closure take with it, and when?
+    explanation: The closure copied the 1 when it was created. Only the variable in `main` went up to 3.
+
+  - id: accept-a-test
+    type: fill-code
+    concepts: [closure-parameters, one-answer]
+    difficulty: 2
+    prompt: Complete the function, so that it counts the numbers that pass a test.
+    snippet:
+      code: |
+        fn how_many<F: [[bound]]>(numbers: Vec<i32>, test: F) -> usize {
+            numbers.into_iter().filter(|n| test(*n)).[[end]]
+        }
+
+        fn main() {
+            println!("{}", how_many(vec![3, 8, 11], |n| n > 5));
+        }
+      expect: { output: '2' }
+    blanks:
+      bound:
+        label: What the test must be able to do
+        accept: [Fn(i32) -> bool]
+      end:
+        label: What gives the number of items
+        accept: [count()]
+    hint: The test gets a number and says yes or no. At the end, you don't want the items, only how many.
+    explanation: '`Fn(i32) -> bool` describes the closure `|n| n > 5`. `filter` asks it about each number, and `count()` counts those that get through.'
+
+  - id: missing-something
+    type: multiple-choice
+    concepts: [map-and-filter, collect]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let words = vec!["tea", "cake"];
+            let lengths: Vec<usize> = words
+                .iter()
+                .map(|word| word.len());
+            println!("{lengths:?}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints-lengths
+        text: It prints `[3, 4]`
+        feedback: Who puts the items into a list here?
+      - id: prints-empty
+        text: It prints `[]`, because `map` is lazy
+        feedback: It's true that `map` only prepares the work. But what type does it give back?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the type on the left with what `map` gives back.
+    explanation: '`map` gives back an iterator and not a `Vec`, which is error **E0308**. With `.collect()` at the end, the program prints `[3, 4]`.'
+
+  - id: from-loop-to-chain
+    type: fill-code
+    concepts: [map-and-filter, one-answer]
+    difficulty: 3
+    prompt: Complete the chain, so that it adds up twice the value of every number above 10.
+    snippet:
+      code: |
+        fn main() {
+            let numbers = vec![5, 12, 20];
+            let total: i32 = numbers
+                .into_iter()
+                .filter([[pick]])
+                .map([[change]])
+                .sum();
+            println!("{total}");
+        }
+      expect: { output: '64' }
+    blanks:
+      pick:
+        label: Closure that picks the numbers
+        accept:
+          [
+            '|n| *n > 10',
+            '|n| n > &10',
+            '|&n| n > 10',
+            '|n| *n >= 11',
+            '|n| 10 < *n',
+          ]
+      change:
+        label: Closure that doubles a number
+        accept: ['|n| n * 2', '|n| 2 * n', '|n| n + n']
+    hint: '`into_iter` hands out numbers. `filter` lends each one to its closure, and `map` hands it over.'
+    explanation: '`filter` needs one `*`, because it lends the number. `map` gets the number itself. So 12 and 20 become 24 and 40, which makes 64.'
+
+  - id: read-the-whole-chain
+    type: predict-output
+    concepts: [iterators, map-and-filter, collect, one-answer]
+    difficulty: 3
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        struct Trip {
+            city: String,
+            days: i32,
+        }
+
+        fn main() {
+            let trips = vec![
+                Trip { city: String::from("Porto"), days: 2 },
+                Trip { city: String::from("Nara"), days: 9 },
+                Trip { city: String::from("Oslo"), days: 5 },
+            ];
+
+            let long: Vec<String> = trips
+                .iter()
+                .filter(|trip| trip.days > 4)
+                .map(|trip| trip.city.to_uppercase())
+                .collect();
+            println!("{}", long.join(" + "));
+
+            println!("{}", trips.iter().any(|trip| trip.days > 9));
+        }
+      expect: { output: "NARA + OSLO\nfalse" }
+    hint: '`join` puts the texts together, with the given text in between. Look closely at the two comparisons.'
+    explanation: Two trips take more than 4 days, and `map` turns their cities into capital letters. No trip takes more than 9 days, since Nara takes exactly 9.

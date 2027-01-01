@@ -1,0 +1,194 @@
+id: move-closures
+title: Moving into closures
+summary: Give a closure its own values, so that it can live longer than they would.
+minutes: 6
+concepts: [move-closures, copy-and-clone]
+review: unreviewed
+
+steps:
+  - id: take-it-along
+    type: explanation
+    title: Take it along
+    body: |
+      So far, closures have only borrowed. That goes wrong if the closure lives longer than what it has borrowed.
+
+      In the example, `name` is created inside a block and dropped at its end. But the closure leaves the block and is called later. A borrowed `name` would be gone by then, so Rust doesn't allow it.
+
+      The word **`move`** in front of the bars solves this. The closure then takes what it captures with it, and becomes the owner. So `name` lives for as long as the closure does.
+    snippet:
+      code: |
+        fn main() {
+            let greet = {
+                let name = String::from("Inês");
+                move || println!("Hello, {name}!")
+            };
+
+            greet();
+            greet();
+        }
+      expect: { output: "Hello, Inês!\nHello, Inês!" }
+    variants:
+      experienced:
+        title: When you need move
+        body: |
+          `move` captures everything by value, whatever the body does with it. You need it when the closure outlives the current scope: if you return it, store it in a struct, or hand it to `thread::spawn`. Without it, you get E0373, and the compiler suggests `move`.
+
+          To move only some values, make references first: `let list = &list; move || ...` copies the reference and moves the rest.
+    comparisons:
+      kotlin:
+        body: Kotlin keeps captured variables alive for as long as the lambda exists, and the garbage collector clears up later. In Rust, `move` makes the closure their owner.
+
+  - id: leave-the-block
+    type: fill-code
+    concepts: [move-closures]
+    difficulty: 1
+    prompt: The closure leaves the block in which `city` was created. Complete the program so that it compiles.
+    snippet:
+      code: |
+        fn main() {
+            let announce = {
+                let city = String::from("Faro");
+                [[word]] || println!("Next stop: {city}")
+            };
+            announce();
+        }
+      expect: { output: 'Next stop: Faro' }
+    blanks:
+      word:
+        label: Word before the bars
+        accept: [move]
+    hint: The closure has to become the owner of `city`. Which word do you know for handing over ownership?
+    explanation: With `move`, the closure owns `city` and takes it out of the block. Without it, the closure would borrow something that's dropped at the end of the block.
+    explainedBy: take-it-along
+
+  - id: borrowed-and-gone
+    type: multiple-choice
+    concepts: [move-closures]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let show = {
+                let code = String::from("B12");
+                || println!("{code}")
+            };
+            show();
+        }
+      expect: { error: E0373 }
+    options:
+      - id: no-parameters
+        text: A closure needs at least one parameter
+        feedback: Two bars with nothing between them are fine.
+      - id: block-gives-nothing
+        text: A block can't have a closure as its result
+        feedback: A closure is a value like any other. Think about the value inside it.
+      - id: dropped-too-early
+        text: The closure only borrows `code`, which is dropped at the end of the block
+    answer: dropped-too-early
+    hint: Who owns `code`, and until when?
+    explanation: The closure would live longer than the `code` it borrows, which is error **E0373**. With `move ||`, it owns `code`.
+    explainedBy: take-it-along
+
+  - id: what-stays-behind
+    type: explanation
+    title: What stays behind
+    body: |
+      After `move`, the same rules apply as for any other move:
+
+      - A `String` or a `Vec` now belongs to the closure. You can't use the old variable any more.
+      - A number is **copied**. The closure has its copy, and you keep yours. If you change yours later, the closure doesn't notice.
+
+      If you still need a text yourself, clone it first, and let the closure take the clone.
+    snippet:
+      code: |
+        fn main() {
+            let name = String::from("Rui");
+            let mut seat = 4;
+
+            let copy = name.clone();
+            let ticket = move || println!("{copy}, seat {seat}");
+
+            seat += 1;
+            ticket();
+            println!("{name}, seat {seat}");
+        }
+      expect: { output: "Rui, seat 4\nRui, seat 5" }
+    variants:
+      experienced:
+        title: move isn't FnOnce
+        body: |
+          `move` decides how values get into the closure, not how often you can call it. A `move` closure that only reads its values can be called again and again.
+
+          Only a body that gives a captured value away, as `|| drop(list)` does, makes the closure callable once. A second call is then error E0382.
+    comparisons:
+      kotlin:
+        body: 'A Kotlin lambda always sees the latest value of a captured `var`. A `move` closure in Rust has its own copy of a number, taken when the closure was created.'
+
+  - id: two-counters
+    type: predict-output
+    concepts: [move-closures, copy-and-clone]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn main() {
+            let mut price = 10;
+            let old_price = move || println!("{price}");
+
+            price += 5;
+            println!("{price}");
+            old_price();
+        }
+      expect: { output: "15\n10" }
+    hint: A number is copied when it moves. When does that happen here?
+    explanation: The closure takes its copy when it's created, and the price is 10 at that point. Later, only the variable in `main` changes to 15.
+    explainedBy: what-stays-behind
+
+  - id: used-after-moving-in
+    type: multiple-choice
+    concepts: [move-closures, copy-and-clone]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let song = String::from("Fado");
+            let play = move || println!("Playing {song}");
+            play();
+            println!("That was {song}");
+        }
+      expect: { error: E0382 }
+    options:
+      - id: remove-move
+        text: Remove `move`
+      - id: call-later
+        text: Call `play()` after the last `println!`
+        feedback: "`song` is moved when the closure is created, not when it's called."
+      - id: make-mutable
+        text: Write `let mut song`
+        feedback: Nothing changes the text here. Who owns it after the second line?
+    answer: remove-move
+    hint: Does this closure leave the place where `song` lives?
+    explanation: The closure became the owner of `song`, so using it later is error **E0382**. Here the closure stays inside `main`, so a borrow is enough, and that's what it does without `move`.
+    explainedBy: what-stays-behind
+
+  - id: where-is-the-value
+    type: match-pairs
+    concepts: [move-closures]
+    difficulty: 3
+    prompt: A `move` closure captures a value. Match each situation with what you can do afterwards.
+    pairs:
+      - id: number
+        left: You captured an `i32`
+        right: Use the old variable, which has its own value
+      - id: text
+        left: You captured a `String`
+        right: No longer use the old variable
+      - id: cloned
+        left: You captured a clone of a `String`
+        right: Use the original, because only the copy has moved
+    start: [cloned, number, text]
+    hint: Ask in each case what's moved, and whether it's copied on the way.
+    explanation: Numbers are copied, so both sides have one. A `String` has only one owner, which is now the closure. With a clone, there are two texts, and you keep the first.
+    explainedBy: what-stays-behind

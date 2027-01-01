@@ -1,0 +1,196 @@
+id: iterators
+title: Iterators
+summary: See what a for loop really does, and take items one at a time.
+minutes: 6
+concepts: [iterators, vec-loops]
+review: unreviewed
+
+steps:
+  - id: one-at-a-time
+    type: explanation
+    title: One at a time
+    body: |
+      Imagine a ticket machine: you press a button and get the next number. An **iterator** works like that. It hands out one item at a time, and remembers how far it has got.
+
+      `iter()` makes an iterator for a list. Its button is the method `next`, which gives you an `Option`:
+
+      - `Some(item)`, as long as there are items
+      - `None`, when there are none left
+
+      Each call moves the iterator on, so it has to be `mut`.
+
+      A `for` loop does exactly this for you. It calls `next` until it gets `None`.
+    snippet:
+      code: |
+        fn main() {
+            let stops = vec!["Porto", "Coimbra"];
+            let mut route = stops.iter();
+
+            println!("{:?}", route.next());
+            println!("{:?}", route.next());
+            println!("{:?}", route.next());
+        }
+      expect: { output: "Some(\"Porto\")\nSome(\"Coimbra\")\nNone" }
+    variants:
+      experienced:
+        title: The Iterator trait
+        body: |
+          `Iterator` is a trait with one required method, `fn next(&mut self) -> Option<Self::Item>`. Everything else, such as `map` or `sum`, is a default method built on it.
+
+          `for x in y` calls `y.into_iter()` and then `next` in a loop. That works for anything with `IntoIterator`. You only need `mut` if you call `next` yourself, because `for` owns its iterator.
+    comparisons:
+      kotlin:
+        body: Kotlin's `Iterator` has two methods, `hasNext()` and `next()`. Rust needs only one, because the `Option` says both whether there's an item and which.
+
+  - id: press-twice
+    type: predict-output
+    concepts: [iterators]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![5, 8, 2];
+            let mut queue = prices.iter();
+            queue.next();
+            println!("{:?}", queue.next());
+        }
+      expect: { output: Some(8) }
+    hint: The first call hands out an item too, even if nobody looks at it.
+    explanation: The first `next` takes the 5, which isn't used. The second gives the following item, wrapped in `Some`.
+    explainedBy: one-at-a-time
+
+  - id: not-mutable
+    type: multiple-choice
+    concepts: [iterators]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let names = vec!["Ana", "Rui"];
+            let line = names.iter();
+            println!("{:?}", line.next());
+        }
+      expect: { error: E0596 }
+    options:
+      - id: mut-list
+        text: Write `let mut names`
+        feedback: The list stays as it is. What changes when you ask for the next item?
+      - id: mut-iterator
+        text: Write `let mut line`
+      - id: remove-iter
+        text: Remove `.iter()`
+        feedback: A list has no `next`, because it doesn't remember a position.
+    answer: mut-iterator
+    hint: Something has to remember how far you've got.
+    explanation: "`next` moves the iterator on, so it changes `line`. Without `mut`, that's error **E0596**. The list itself is only read."
+    explainedBy: one-at-a-time
+
+  - id: lend-or-hand-over
+    type: explanation
+    title: Lend the items, or hand them over
+    body: |
+      There are two usual ways to get an iterator from a list:
+
+      - `iter()` **lends** you the items. You get references, and the list is still there afterwards.
+      - `into_iter()` **hands over** the items. You get the values themselves, and the list is used up.
+
+      You've already used both without knowing it. `for x in &list` works like `iter()`, and `for x in list` works like `into_iter()`.
+
+      A range such as `1..4` is already an iterator, so you can call `next` on it directly.
+    snippet:
+      code: |
+        fn main() {
+            let guests = vec![String::from("Ana"), String::from("Rui")];
+
+            for guest in guests.iter() {
+                println!("Hello, {guest}");
+            }
+            for guest in guests.into_iter() {
+                let badge: String = guest;
+                println!("Badge for {badge}");
+            }
+        }
+      expect: { output: "Hello, Ana\nHello, Rui\nBadge for Ana\nBadge for Rui" }
+    variants:
+      experienced:
+        title: iter, iter_mut and into_iter
+        body: |
+          `iter()` yields `&T`, `iter_mut()` yields `&mut T`, and `into_iter()` yields `T`. But on a reference to a list, `into_iter()` yields references too, because `&Vec<T>` has its own `IntoIterator`.
+
+          Use `into_iter()` if you want to keep the items without cloning them, for example to put them into another collection.
+    comparisons:
+      kotlin:
+        body: Kotlin has only one kind, which hands out references to shared objects. In Rust, you choose whether the list survives.
+
+  - id: list-used-up
+    type: multiple-choice
+    concepts: [iterators, vec-loops]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let words = vec![String::from("sea"), String::from("sun")];
+            for word in words.into_iter() {
+                println!("{word}");
+            }
+            println!("{}", words.len());
+        }
+      expect: { error: E0382 }
+    options:
+      - id: prints-two
+        text: It prints both words and then `2`
+        feedback: For that, the list would still have to exist after the loop.
+      - id: prints-zero
+        text: It prints both words and then `0`
+        feedback: The list isn't emptied. Who owns it after the loop starts?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Does `into_iter` lend the items, or hand them over?
+    explanation: "`into_iter` takes the whole list, so `words` can't be used afterwards. That's error **E0382**. With `words.iter()`, it would print `2` at the end."
+    explainedBy: lend-or-hand-over
+
+  - id: which-way-to-loop
+    type: match-pairs
+    concepts: [iterators]
+    difficulty: 2
+    prompt: Match each piece of code with what you get.
+    pairs:
+      - id: iter
+        left: '`list.iter()`'
+        right: A reference to each item, one by one
+      - id: into
+        left: '`list.into_iter()`'
+        right: The items themselves, and no list afterwards
+      - id: next
+        left: '`route.next()`'
+        right: An `Option` with one item or nothing
+    start: [next, iter, into]
+    hint: The word "into" says that something turns into something else.
+    explanation: '`iter` lends and `into_iter` hands over. Both only give you the iterator. Each `next` then takes one item from it.'
+    explainedBy: lend-or-hand-over
+
+  - id: loop-over-the-rest
+    type: predict-output
+    concepts: [iterators]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut numbers = 1..5;
+            numbers.next();
+
+            let mut total = 0;
+            for n in numbers {
+                total += n;
+            }
+            println!("{total}");
+        }
+      expect: { output: '9' }
+    hint: Does the loop start from the beginning again? And is the 5 included?
+    explanation: The range holds 1, 2, 3 and 4. `next` has already taken the 1, and the loop goes on from there. So it adds 2 + 3 + 4.
+    explainedBy: lend-or-hand-over

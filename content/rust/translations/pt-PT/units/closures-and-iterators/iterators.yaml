@@ -1,0 +1,103 @@
+source: c8911dfe-51419542
+review: unreviewed
+title: Iteradores
+summary: Vê o que um loop for faz na verdade, e tira elementos um a um.
+steps:
+  one-at-a-time:
+    comparisons:
+      kotlin:
+        body: O `Iterator` de Kotlin tem dois methods, `hasNext()` e `next()`. O Rust só precisa de um, porque a `Option` diz ao mesmo tempo se há um elemento e qual é.
+    title: Um de cada vez
+    body: |-
+      Imagina uma máquina de senhas: carregas num botão e recebes o número seguinte. Um **iterador** funciona assim. Entrega um elemento de cada vez, e lembra-se de onde vai.
+
+      `iter()` cria um iterador para uma lista. O seu botão é o method `next`, que te dá uma `Option`:
+
+      - `Some(item)`, enquanto houver elementos
+      - `None`, quando já não houver nenhum
+
+      Cada chamada faz avançar o iterador, por isso ele tem de ser `mut`.
+
+      Um loop `for` faz exatamente isto por ti. Chama `next` até receber `None`.
+    variants:
+      experienced:
+        title: A trait Iterator
+        body: |-
+          `Iterator` é uma trait com um só method obrigatório, `fn next(&mut self) -> Option<Self::Item>`. Tudo o resto, como `map` ou `sum`, são default methods construídos sobre ele.
+
+          `for x in y` chama `y.into_iter()` e depois `next` num loop. Funciona com tudo o que tenha `IntoIterator`. Só precisas de `mut` se chamares `next` tu mesmo, porque `for` é owner do seu iterador.
+
+  press-twice:
+    prompt: O que mostra este programa?
+    hint: A primeira chamada também entrega um elemento, mesmo que ninguém olhe para ele.
+    explanation: O primeiro `next` leva o 5, que não é usado. O segundo dá o elemento seguinte, dentro de `Some`.
+
+  not-mutable:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Alguma coisa tem de se lembrar de onde já vais.
+    explanation: '`next` faz avançar o iterador, por isso altera `line`. Sem `mut`, é o erro **E0596**. A lista em si só é lida.'
+    options:
+      mut-list:
+        text: Escrever `let mut names`
+        feedback: A lista fica como está. O que muda quando pedes o elemento seguinte?
+      mut-iterator:
+        text: Escrever `let mut line`
+      remove-iter:
+        text: Retirar `.iter()`
+        feedback: Uma lista não tem `next`, porque não se lembra de uma posição.
+
+  lend-or-hand-over:
+    comparisons:
+      kotlin:
+        body: Kotlin só tem um tipo, que entrega references para objetos partilhados. Em Rust, és tu que escolhes se a lista sobrevive.
+    title: Emprestar os elementos, ou entregá-los
+    body: |-
+      Há duas formas habituais de obter um iterador a partir de uma lista:
+
+      - `iter()` **empresta-te** os elementos. Recebes references, e a lista continua lá depois.
+      - `into_iter()` **entrega-te** os elementos. Recebes os próprios valores, e a lista fica gasta.
+
+      Já usaste ambas sem saber. `for x in &list` funciona como `iter()`, e `for x in list` funciona como `into_iter()`.
+
+      Um intervalo como `1..4` já é um iterador, por isso podes chamar `next` diretamente nele.
+    variants:
+      experienced:
+        title: iter, iter_mut e into_iter
+        body: |-
+          `iter()` dá `&T`, `iter_mut()` dá `&mut T`, e `into_iter()` dá `T`. Mas numa reference para uma lista, `into_iter()` também dá references, porque `&Vec<T>` tem a sua própria `IntoIterator`.
+
+          Usa `into_iter()` se quiseres ficar com os elementos sem os clonar, por exemplo para os pores noutra coleção.
+
+  list-used-up:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: '`into_iter` empresta os elementos, ou entrega-os?'
+    explanation: '`into_iter` leva a lista toda, por isso `words` não pode ser usada depois. É o erro **E0382**. Com `words.iter()`, mostraria `2` no fim.'
+    options:
+      prints-two:
+        text: Mostra as duas palavras e depois `2`
+        feedback: Para isso, a lista ainda teria de existir depois do loop.
+      prints-zero:
+        text: Mostra as duas palavras e depois `0`
+        feedback: A lista não é esvaziada. Quem é o owner dela depois de o loop começar?
+      does-not-compile:
+        text: Não compila
+
+  which-way-to-loop:
+    prompt: Liga cada pedaço de código àquilo que recebes.
+    hint: A palavra inglesa «into» diz que uma coisa se transforma noutra.
+    explanation: '`iter` empresta e `into_iter` entrega. Ambos só te dão o iterador. Cada `next` tira depois um elemento dele.'
+    pairs:
+      iter:
+        left: '`list.iter()`'
+        right: Uma reference para cada elemento, um a um
+      into:
+        left: '`list.into_iter()`'
+        right: Os próprios elementos, e nenhuma lista depois
+      next:
+        left: '`route.next()`'
+        right: Uma `Option` com um elemento ou nada
+
+  loop-over-the-rest:
+    prompt: O que mostra este programa?
+    hint: O loop volta ao princípio? E o 5 está incluído?
+    explanation: O intervalo tem 1, 2, 3 e 4. `next` já levou o 1, e o loop continua a partir daí. Por isso, soma 2 + 3 + 4.

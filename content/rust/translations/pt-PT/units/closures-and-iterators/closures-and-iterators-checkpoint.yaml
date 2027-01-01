@@ -1,0 +1,80 @@
+source: 4eb48ec0-96f7e384
+review: unreviewed
+title: Teste da unidade 6
+summary: Junta closures e iteradores, e lê uma cadeia inteira.
+steps:
+  what-each-part-does:
+    prompt: Liga cada parte de uma cadeia ao que ela faz.
+    hint: Uma põe o tapete a postos, outra fica no meio, e duas ficam no fim.
+    explanation: '`iter` começa uma cadeia, e `filter` fica no meio. `collect` e `count` acabam-na, e só eles fazem andar os elementos.'
+    pairs:
+      iter:
+        left: '`.iter()`'
+        right: Empresta os elementos de uma lista, um a um
+      filter:
+        left: '`.filter(...)`'
+        right: Só deixa passar alguns elementos
+      collect:
+        left: '`.collect()`'
+        right: Põe todos os elementos numa lista nova
+      count:
+        left: '`.count()`'
+        right: Diz quantos elementos passaram
+
+  closure-in-between:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Até quando é que `order` precisa de `bill` só para si?
+    explanation: '`order` faz um borrow mutável de `bill` até à sua última chamada, por isso lê-la pelo meio é o erro **E0502**. Depois da última chamada, o segundo `println!` está bem.'
+    options:
+      add-move:
+        text: 'Escrever `move |price: i32|`'
+        feedback: Compilaria, mas a closure somaria então à sua própria cópia. O que mostraria a última linha?
+      remove-first-print:
+        text: Retirar o primeiro `println!`
+      remove-mut:
+        text: Escrever `let order` sem `mut`
+        feedback: A closure altera mesmo alguma coisa. Quem mais usa `bill` entretanto?
+
+  takes-its-own-copy:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Que valor levou a closure consigo, e quando?
+    explanation: A closure copiou o 1 quando foi criada. Só a variável em `main` subiu para 3.
+
+  accept-a-test:
+    prompt: Completa a função, para que conte os números que passam num teste.
+    hint: O teste recebe um número e diz sim ou não. No fim, não queres os elementos, só quantos são.
+    explanation: '`Fn(i32) -> bool` descreve a closure `|n| n > 5`. `filter` pergunta-lhe por cada número, e `count()` conta os que passam.'
+    blanks:
+      bound:
+        label: O que o teste tem de saber fazer
+      end:
+        label: O que dá o número de elementos
+
+  missing-something:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Compara o tipo à esquerda com o que `map` devolve.
+    explanation: '`map` devolve um iterador e não um `Vec`, o que é o erro **E0308**. Com `.collect()` no fim, o programa mostra `[3, 4]`.'
+    options:
+      prints-lengths:
+        text: Mostra `[3, 4]`
+        feedback: Quem é que põe aqui os elementos numa lista?
+      prints-empty:
+        text: Mostra `[]`, porque `map` é preguiçoso
+        feedback: É verdade que `map` só prepara o trabalho. Mas que tipo devolve?
+      does-not-compile:
+        text: Não compila
+
+  from-loop-to-chain:
+    prompt: Completa a cadeia, para que some o dobro de cada número maior do que 10.
+    hint: '`into_iter` entrega números. `filter` empresta cada um à sua closure, e `map` entrega-o.'
+    explanation: '`filter` precisa de um `*`, porque empresta o número. `map` recebe o próprio número. Por isso, 12 e 20 passam a 24 e 40, o que dá 64.'
+    blanks:
+      pick:
+        label: Closure que escolhe os números
+      change:
+        label: Closure que duplica um número
+
+  read-the-whole-chain:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: '`join` junta os textos, com o texto indicado pelo meio. Olha com atenção para as duas comparações.'
+    explanation: Duas viagens duram mais de 4 dias, e `map` põe as suas cidades em maiúsculas. Nenhuma viagem dura mais de 9 dias, porque Nara dura exatamente 9.

@@ -1,0 +1,76 @@
+source: b52d3a1c-8a688c88
+review: unreviewed
+title: Closures
+summary: Escreve uma pequena função sem nome, mesmo onde precisas dela.
+steps:
+  no-name-needed:
+    comparisons:
+      kotlin:
+        body: É uma lambda. Os parâmetros ficam entre barras e não dentro das chavetas, e não há `it`, por isso dás-lhes sempre um nome.
+    title: Uma função sem nome
+    body: |-
+      Às vezes precisas de uma função muito pequena, e só num sítio. Para isso, o Rust tem **closures**.
+
+      Os parâmetros ficam entre duas barras, e o resultado vem logo a seguir. `|price| price + 2` lê-se «recebe um preço, devolve o preço mais 2».
+
+      Uma closure é um valor, como um número ou um texto. Por isso, podes guardá-la numa variável, e chamá-la com parênteses como qualquer função.
+
+      Não tens de escrever os tipos. O Rust descobre-os pela forma como usas a closure.
+    variants:
+      experienced:
+        title: Sintaxe das closures
+        body: |-
+          `|a, b| a + b`, com tipos se quiseres: `|a: i32, b: i32| -> i32 { a + b }`. Se escreveres o tipo de retorno, as chavetas são obrigatórias.
+
+          Cada closure tem o seu próprio tipo anónimo, que não consegues escrever. Os tipos dos parâmetros são inferidos uma só vez, a partir da primeira utilização. Uma closure nunca é genérica, por isso para esse caso precisas de uma `fn`.
+
+  call-it-twice:
+    prompt: O que mostra este programa?
+    hint: Começa por dentro e vai para fora.
+    explanation: A chamada de dentro dá 20 / 2 = 10. A de fora divide depois esse 10 ao meio.
+
+  write-the-closure:
+    prompt: Completa a closure, para que dê a área de uma sala.
+    hint: Os nomes depois do espaço têm de vir de algum lado. Entre que sinais ficam?
+    explanation: Os parâmetros ficam entre duas barras, separados por uma vírgula. Depois da segunda barra vem o resultado.
+    blanks:
+      parameters:
+        label: Parâmetros da closure
+
+  blocks-and-empty-bars:
+    comparisons:
+      kotlin:
+        body: Numa lambda de Kotlin, um simples `return` pode sair da função à volta. Em Rust, `return` só sai da closure.
+    title: Mais longas, ou sem parâmetros
+    body: |-
+      Se uma expression não chegar, usa chavetas, como numa função. A última linha sem ponto e vírgula é o resultado.
+
+      Uma closure sem parâmetros começa com duas barras e nada entre elas: `||`.
+
+      Podes omitir os tipos, mas cada um só é decidido uma vez. Se primeiro chamares uma closure com um número inteiro, o seu parâmetro passa a ser um número inteiro. Chamá-la mais tarde com um texto não compila.
+    variants:
+      experienced:
+        title: Blocos e anotações
+        body: |-
+          `return` dentro de uma closure sai da closure, e não da função à volta. O mesmo acontece com `?`.
+
+          Anota um parâmetro se o corpo chamar um method nele antes de se saber o seu tipo. `|text| text.len()` sozinho falha com E0282, e `|text: &str| text.len()` funciona.
+
+  another-type-later:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: O que fica decidido com a primeira chamada?
+    explanation: A primeira chamada faz de `value` um número inteiro. A segunda passa um texto, o que é o erro **E0308**. Para aceitares vários tipos, escreve uma função genérica.
+    options:
+      prints-both:
+        text: Mostra `5` e depois `five`
+        feedback: Isso é o que faria uma função genérica. Uma closure pode ter dois tipos para um só parâmetro?
+      prints-fives:
+        text: Mostra `5` duas vezes
+        feedback: O Rust nunca transforma sozinho um texto num número.
+      does-not-compile:
+        text: Não compila
+
+  order-the-closure:
+    prompt: Ordena estas linhas para que o programa mostre `12`.
+    hint: O `let` que guarda a closure acaba com um ponto e vírgula, depois da chaveta.
+    explanation: A closure precisa de `postage` antes de a poder usar, e a sua última linha é o resultado. `};` fecha o bloco e depois o `let`. Só então se pode chamar `parcel`.

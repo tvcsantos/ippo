@@ -1,0 +1,99 @@
+source: 19704ab2-27c57d16
+review: unreviewed
+title: Move para closures
+summary: Dá a uma closure os seus próprios valores, para que possa viver mais tempo do que eles viveriam.
+steps:
+  take-it-along:
+    comparisons:
+      kotlin:
+        body: Kotlin mantém vivas as variáveis capturadas enquanto a lambda existir, e o garbage collector limpa mais tarde. Em Rust, `move` faz da closure o seu owner.
+    title: Levar consigo
+    body: |-
+      Até agora, as closures só fizeram borrow. Isso corre mal se a closure viver mais tempo do que aquilo de que fez borrow.
+
+      No exemplo, `name` é criado dentro de um bloco e sofre drop no fim dele. Mas a closure sai do bloco e é chamada mais tarde. Nessa altura, um `name` emprestado já não existiria, por isso o Rust não o permite.
+
+      A palavra **`move`** antes das barras resolve isto. A closure leva então consigo o que captura, e passa a ser o owner. Por isso, `name` vive tanto tempo como a closure.
+    variants:
+      experienced:
+        title: Quando precisas de move
+        body: |-
+          `move` captura tudo por valor, faça o corpo o que fizer com isso. Precisas dele quando a closure vive mais do que o scope atual: se a devolveres, se a guardares numa struct, ou se a passares a `thread::spawn`. Sem ele, recebes o E0373, e o compilador sugere `move`.
+
+          Para fazeres move só de alguns valores, cria primeiro references: `let list = &list; move || ...` copia a reference e faz move do resto.
+
+  leave-the-block:
+    prompt: A closure sai do bloco em que `city` foi criada. Completa o programa para que compile.
+    hint: A closure tem de passar a ser o owner de `city`. Que palavra conheces para entregar o ownership?
+    explanation: Com `move`, a closure é owner de `city` e leva-a para fora do bloco. Sem ele, a closure faria borrow de algo que sofre drop no fim do bloco.
+    blanks:
+      word:
+        label: Palavra antes das barras
+
+  borrowed-and-gone:
+    prompt: Este programa não compila. Porquê?
+    hint: Quem é o owner de `code`, e até quando?
+    explanation: A closure viveria mais tempo do que o `code` de que faz borrow, o que é o erro **E0373**. Com `move ||`, é owner de `code`.
+    options:
+      no-parameters:
+        text: Uma closure precisa de pelo menos um parâmetro
+        feedback: Duas barras sem nada entre elas estão bem.
+      block-gives-nothing:
+        text: Um bloco não pode ter uma closure como resultado
+        feedback: Uma closure é um valor como qualquer outro. Pensa no valor que está dentro dela.
+      dropped-too-early:
+        text: A closure só faz borrow de `code`, que sofre drop no fim do bloco
+
+  what-stays-behind:
+    comparisons:
+      kotlin:
+        body: Uma lambda de Kotlin vê sempre o valor mais recente de uma `var` capturada. Uma closure com `move` em Rust tem a sua própria cópia de um número, feita quando a closure foi criada.
+    title: O que fica para trás
+    body: |-
+      Depois de `move`, aplicam-se as mesmas regras de qualquer outro move:
+
+      - Uma `String` ou um `Vec` pertence agora à closure. Já não podes usar a variável antiga.
+      - Um número é **copiado**. A closure tem a sua cópia, e tu ficas com a tua. Se mudares a tua mais tarde, a closure não dá por isso.
+
+      Se ainda precisares de um texto, faz primeiro um clone, e deixa a closure levar o clone.
+    variants:
+      experienced:
+        title: move não é FnOnce
+        body: |-
+          `move` decide como é que os valores entram na closure, e não quantas vezes a podes chamar. Uma closure com `move` que só lê os seus valores pode ser chamada vezes sem conta.
+
+          Só um corpo que entrega um valor capturado, como faz `|| drop(list)`, torna a closure utilizável uma única vez. Uma segunda chamada é então o erro E0382.
+
+  two-counters:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Um número é copiado quando se faz move dele. Quando é que isso acontece aqui?
+    explanation: A closure faz a sua cópia quando é criada, e nesse momento o preço é 10. Mais tarde, só a variável em `main` muda para 15.
+
+  used-after-moving-in:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Esta closure sai do sítio onde `song` vive?
+    explanation: A closure passou a ser o owner de `song`, por isso usá-la mais tarde é o erro **E0382**. Aqui a closure fica dentro de `main`, por isso basta um borrow, e é isso que ela faz sem `move`.
+    options:
+      remove-move:
+        text: Retirar `move`
+      call-later:
+        text: Chamar `play()` depois do último `println!`
+        feedback: O move de `song` acontece quando a closure é criada, e não quando é chamada.
+      make-mutable:
+        text: Escrever `let mut song`
+        feedback: Aqui nada altera o texto. Quem é o owner dele depois da segunda linha?
+
+  where-is-the-value:
+    prompt: Uma closure com `move` captura um valor. Liga cada situação ao que podes fazer depois.
+    hint: Pergunta em cada caso de que se faz move, e se é copiado pelo caminho.
+    explanation: Os números são copiados, por isso ambos os lados têm um. Uma `String` só tem um owner, que é agora a closure. Com um clone, há dois textos, e tu ficas com o primeiro.
+    pairs:
+      number:
+        left: Capturaste um `i32`
+        right: Usar a variável antiga, que tem o seu próprio valor
+      text:
+        left: Capturaste uma `String`
+        right: Deixar de usar a variável antiga
+      cloned:
+        left: Capturaste um clone de uma `String`
+        right: Usar o original, porque só se fez move da cópia

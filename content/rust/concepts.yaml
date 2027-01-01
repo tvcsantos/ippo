@@ -154,3 +154,37 @@
   name: Trait objects
   summary: With `Box<dyn Trait>`, one list can hold different types that share a trait.
   prerequisites: [trait-bounds, vec-loops]
+
+# Unit 6: Closures and iterators
+- id: closures
+  name: Closures
+  summary: A closure is a small function without a name, which you can keep in a variable.
+  prerequisites: [functions, expressions, methods]
+- id: capturing
+  name: Capturing
+  summary: A closure can use the variables around it, by borrowing them.
+  prerequisites: [closures, mutable-references]
+- id: move-closures
+  name: Moving into closures
+  summary: With `move`, a closure gets its own values and no longer depends on where it was made.
+  prerequisites: [capturing, copy-and-clone]
+- id: closure-parameters
+  name: Closures as parameters
+  summary: A bound such as `Fn(i32) -> i32` lets a function accept a closure.
+  prerequisites: [capturing, trait-bounds]
+- id: iterators
+  name: Iterators
+  summary: An iterator hands out one item at a time with `next`, until there are none left.
+  prerequisites: [vec-loops, traits]
+- id: map-and-filter
+  name: Map and filter
+  summary: '`map` changes each item and `filter` picks some, but only once something asks for them.'
+  prerequisites: [iterators, closure-parameters]
+- id: collect
+  name: Collect
+  summary: '`collect` puts the items of an iterator into a list, and has to know which type.'
+  prerequisites: [map-and-filter, generic-types]
+- id: one-answer
+  name: Sum, count, any and find
+  summary: '`sum`, `count`, `any` and `find` go through an iterator and give you one answer.'
+  prerequisites: [map-and-filter]

@@ -1,0 +1,213 @@
+id: closure-parameters
+title: Closures as parameters
+summary: Hand a piece of behaviour to a function, and let it decide when to run it.
+minutes: 7
+concepts: [closure-parameters, closures]
+review: unreviewed
+
+steps:
+  - id: functions-that-take-closures
+    type: explanation
+    title: Functions that take closures
+    body: |
+      You can pass a closure to a function, like any other value. The function then decides when to call it, and how often.
+
+      Every closure has its own type, which has no name. So you write a generic function, and say with a bound what the closure must be able to do.
+
+      `F: Fn(i32) -> i32` reads as "F can be called with an `i32` and gives back an `i32`". The `Fn` traits are written with parentheses and an arrow, just like a function.
+    snippet:
+      code: |
+        fn twice<F: Fn(i32) -> i32>(change: F, start: i32) -> i32 {
+            change(change(start))
+        }
+
+        fn main() {
+            let bonus = 10;
+            println!("{}", twice(|n| n * 3, 2));
+            println!("{}", twice(|n| n + bonus, 2));
+        }
+      expect: { output: "18\n22" }
+    variants:
+      experienced:
+        title: Fn, FnMut and FnOnce
+        body: |
+          Three traits say how a closure uses its captures:
+
+          - `Fn` only reads them, so it can be called again and again
+          - `FnMut` may change them, and the parameter needs `mut`
+          - `FnOnce` may give them away, so it can be called once
+
+          Every `Fn` is also `FnMut`, and every `FnMut` is also `FnOnce`. So ask for the least you need: `FnOnce` if you call it once, `FnMut` if more often. To store different closures together, use `Box<dyn Fn(i32) -> i32>`.
+    comparisons:
+      kotlin:
+        body: In Kotlin, function types exist ready-made. In Rust, you ask for a trait, and the compiler makes a separate version of the function for each closure, which it can then inline.
+        code: |
+          fun twice(start: Int, change: (Int) -> Int) =
+              change(change(start))
+
+  - id: welcome-or-sorry
+    type: predict-output
+    concepts: [closure-parameters]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn describe<F: Fn(i32) -> bool>(test: F, age: i32) {
+            if test(age) {
+                println!("welcome");
+            } else {
+                println!("sorry");
+            }
+        }
+
+        fn main() {
+            describe(|age| age < 12, 30);
+        }
+      expect: { output: sorry }
+    hint: Put the second argument into the closure.
+    explanation: "`describe` calls the closure with 30. Since 30 isn't below 12, the closure gives back `false`, and the `else` block runs."
+    explainedBy: functions-that-take-closures
+
+  - id: one-too-many
+    type: multiple-choice
+    concepts: [closure-parameters]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn apply<F: Fn(i32) -> i32>(change: F) -> i32 {
+            change(5)
+        }
+
+        fn main() {
+            println!("{}", apply(|a, b| a + b));
+        }
+      expect: { error: E0593 }
+    options:
+      - id: two-parameters
+        text: The closure takes two values, but `apply` passes only one
+      - id: no-name
+        text: A closure needs a name before you can pass it on
+        feedback: You can write it right inside the call. Compare it with the bound.
+      - id: wrong-result
+        text: "`a + b` isn't an `i32`"
+        feedback: Two whole numbers would give one. Where would the second come from?
+    answer: two-parameters
+    hint: What does the bound say about the parameters?
+    explanation: The bound `Fn(i32) -> i32` asks for exactly one parameter. A closure with two is error **E0593**.
+    explainedBy: functions-that-take-closures
+
+  - id: write-the-fn-bound
+    type: fill-code
+    concepts: [closure-parameters]
+    difficulty: 2
+    prompt: Complete the bound, so that the function accepts a closure from a whole number to a `bool`.
+    snippet:
+      code: |
+        fn check<F: [[bound]]>(rule: F) {
+            println!("{}", rule(7));
+        }
+
+        fn main() {
+            check(|n: i32| n > 5);
+        }
+      expect: { output: 'true' }
+    blanks:
+      bound:
+        label: What F must be able to do
+        accept: [Fn(i32) -> bool, FnOnce(i32) -> bool]
+    hint: It looks like the head of a function, but without the name of the parameter.
+    explanation: The type of the parameter stands in parentheses, and the result follows the arrow. So `rule` can be called with an `i32` and gives back a `bool`.
+    explainedBy: functions-that-take-closures
+
+  - id: ready-made-methods
+    type: explanation
+    title: Methods that ask you something
+    body: |
+      Many ready-made methods take a closure. They do the work, and ask you only for the part they can't know.
+
+      `sort_by_key` sorts a list. Your closure says for each item what to sort by, for example its length or its price.
+
+      `unwrap_or_else` belongs to `Option`. It calls your closure only if there's nothing inside, to get a value to use in its place.
+
+      If a function does exactly what you need, pass its name and leave out the bars.
+    snippet:
+      code: |
+        fn no_seat() -> i32 {
+            println!("No seat chosen.");
+            1
+        }
+
+        fn main() {
+            let mut fruit = vec!["cherry", "fig", "pear"];
+            fruit.sort_by_key(|name| name.len());
+            println!("{fruit:?}");
+
+            let seat: Option<i32> = None;
+            println!("Seat {}", seat.unwrap_or_else(no_seat));
+        }
+      expect:
+        { output: "[\"fig\", \"pear\", \"cherry\"]\nNo seat chosen.\nSeat 1" }
+    variants:
+      experienced:
+        title: Closures in the standard library
+        body: |
+          `unwrap_or(f())` always evaluates its argument, and `unwrap_or_else(f)` only when it's needed. The same pair exists as `ok_or` and `ok_or_else`.
+
+          The sort is stable. For a reversed order, use `sort_by_key(|p| std::cmp::Reverse(p.price))`, or `sort_by(|a, b| b.price.cmp(&a.price))`. A key can't borrow from the item, so sorting by a `String` field needs `sort_by` or a clone.
+    comparisons:
+      kotlin:
+        body: '`sort_by_key` is `sortBy`, and `unwrap_or_else` does the work of `?: run { ... }`. Passing a function needs no `::` in Rust.'
+
+  - id: sort-the-cakes
+    type: predict-output
+    concepts: [closure-parameters]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        struct Cake {
+            name: String,
+            price: i32,
+        }
+
+        fn main() {
+            let mut cakes = vec![
+                Cake { name: String::from("apple"), price: 7 },
+                Cake { name: String::from("carrot"), price: 4 },
+                Cake { name: String::from("lemon"), price: 5 },
+            ];
+            cakes.sort_by_key(|cake| cake.price);
+            println!("{} {}", cakes[0].name, cakes[2].name);
+        }
+      expect: { output: carrot apple }
+    hint: Sort the cakes by price on paper, with the lowest first.
+    explanation: 'The closure gives back the price, so the order is carrot, lemon, apple. Positions 0 and 2 are the first and the last.'
+    explainedBy: ready-made-methods
+
+  - id: closure-that-changes
+    type: fill-code
+    modes: [experienced, transition, refresher]
+    concepts: [closure-parameters]
+    difficulty: 3
+    prompt: The closure changes what it has captured. Complete the bound so that the function accepts it and can call it twice.
+    snippet:
+      code: |
+        fn repeat<F: [[bound]]>(mut action: F) {
+            action();
+            action();
+        }
+
+        fn main() {
+            let mut stamps = 0;
+            repeat(|| stamps += 1);
+            println!("{stamps}");
+        }
+      expect: { output: '2' }
+    blanks:
+      bound:
+        label: What F must be able to do
+        accept: [FnMut()]
+    hint: There are three traits for closures. One is for reading, one for changing, and one for a single call.
+    explanation: '`Fn()` would only allow reading, and `FnOnce()` only one call. `FnMut()` allows changes, which is why `action` is marked `mut`.'
+    explainedBy: functions-that-take-closures

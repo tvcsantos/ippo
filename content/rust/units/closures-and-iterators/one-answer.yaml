@@ -1,0 +1,219 @@
+id: one-answer
+title: Sum, count, any and find
+summary: Get a single answer from many items, without writing the loop.
+minutes: 7
+concepts: [one-answer, map-and-filter]
+review: unreviewed
+
+steps:
+  - id: add-and-count
+    type: explanation
+    title: Add and count
+    body: |
+      Often you don't want a list at the end, but one answer. What do all the items cost together? How many are there?
+
+      `sum` adds up all the items, and `count` counts them. Like `collect`, they stand at the end of the belt and ask for every item. So nothing more is needed to make it move.
+
+      `sum` has to know the type of the result. So write it on the variable: `let total: i32 = ...`. `count` always gives a `usize`, the type for sizes and positions.
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![3, 12, 20];
+
+            let total: i32 = prices.iter().sum();
+            let expensive = prices
+                .iter()
+                .filter(|p| **p > 10)
+                .count();
+
+            println!("{total} euros, {expensive} expensive");
+        }
+      expect: { output: '35 euros, 2 expensive' }
+    variants:
+      experienced:
+        title: Consumers
+        body: |
+          `sum`, `product`, `count`, `min` and `max` use up the iterator. `min` and `max` return an `Option`, since there may be no items. They need `Ord`, so for an iterator of `f64` values use `max_by(f64::total_cmp)`.
+
+          `sum` can return another type than that of the items, so it needs an annotation or `.sum::<i32>()`. For anything else, there's `fold(start, |so_far, item| ...)`.
+    comparisons:
+      kotlin:
+        body: '`sum()` and `count { ... }` exist in Kotlin too. In Rust, `count` takes no closure, so you put a `filter` in front of it.'
+
+  - id: total-of-some
+    type: predict-output
+    concepts: [one-answer, map-and-filter]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let minutes = vec![10, 25, 5];
+            let total: i32 = minutes.iter().map(|m| m * 2).sum();
+            println!("{total}");
+        }
+      expect: { output: '80' }
+    hint: Each item is changed before it's added.
+    explanation: '`map` gives 20, 50 and 10. `sum` adds those up.'
+    explainedBy: add-and-count
+
+  - id: sum-of-what
+    type: fill-code
+    concepts: [one-answer]
+    difficulty: 2
+    prompt: Complete the line, so that the program adds up the points.
+    snippet:
+      code: |
+        fn main() {
+            let points = vec![4, 6, 1];
+            let total: [[type]] = points.iter().[[end]];
+            println!("{total}");
+        }
+      expect: { output: '11' }
+    blanks:
+      type:
+        label: Type of the result
+        accept: [i32, i64, u32, u64, usize]
+      end:
+        label: What adds up the items
+        accept: [sum()]
+    hint: The result is a whole number, and Rust wants you to say so.
+    explanation: "`sum()` adds up all the items. Without a type on `total`, Rust wouldn't know what to add them up into, and the program wouldn't compile."
+    explainedBy: add-and-count
+
+  - id: type-of-the-sum
+    type: multiple-choice
+    concepts: [one-answer]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let weights = vec![2, 3];
+            let total = weights.iter().sum();
+            println!("{total}");
+        }
+      expect: { error: E0283 }
+    options:
+      - id: prints-five
+        text: It prints `5`
+        feedback: That's the right sum. But does Rust know what type `total` should have?
+      - id: prints-nothing
+        text: It prints nothing, because iterators are lazy
+        feedback: '`sum` asks for all the items, so the belt does move.'
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: Compare the line that starts with `let total` with the one in the lesson.
+    explanation: "`sum` can give results of different types, and nothing here says which one. That's error **E0283**. Write `let total: i32`."
+    explainedBy: add-and-count
+
+  - id: ask-and-search
+    type: explanation
+    title: Ask and search
+    body: |
+      Two more methods take a closure that gives back a `bool`:
+
+      - `any` answers a question: is there at least one item like this? You get `true` or `false`.
+      - `find` looks for the first item like this. You get an `Option`, because there may be none.
+
+      Both stop as soon as they know the answer, and don't look at the rest.
+
+      If the items are structs, you don't need any `*`. The dot finds its way through references by itself, as in `cake.price`.
+    snippet:
+      code: |
+        struct Cake {
+            name: String,
+            price: i32,
+        }
+
+        fn main() {
+            let cakes = vec![
+                Cake { name: String::from("carrot"), price: 4 },
+                Cake { name: String::from("apple"), price: 3 },
+            ];
+
+            println!("{}", cakes.iter().any(|cake| cake.price > 5));
+
+            match cakes.iter().find(|cake| cake.price < 4) {
+                Some(cake) => println!("Take the {} cake.", cake.name),
+                None => println!("Nothing that cheap."),
+            }
+        }
+      expect: { output: "false\nTake the apple cake." }
+    variants:
+      experienced:
+        title: any, all, find and position
+        body: |
+          `any` gets each item itself, and `find` only a reference to it. So with `iter()` over numbers, it's `any(|n| *n > 5)`, but `find(|n| **n > 5)`. They need `&mut` of the iterator, so you can go on with the rest afterwards.
+
+          `all` is the counterpart of `any`, and true for an empty list. `position` gives the index, and `find_map` searches and changes in one step.
+    comparisons:
+      kotlin:
+        body: "`any` is the same in Kotlin. `find` gives you `null` if there's nothing, where Rust gives you `None`."
+
+  - id: search-the-list
+    type: predict-output
+    concepts: [one-answer]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let numbers = vec![4, 9, 12, 15];
+            println!("{:?}", numbers.into_iter().find(|n| n % 3 == 0));
+        }
+      expect: { output: Some(9) }
+    hint: Several items fit. How many does `find` give you?
+    explanation: 9, 12 and 15 can all be divided by 3. `find` stops at the first one, and wraps it in `Some`.
+    explainedBy: ask-and-search
+
+  - id: pick-the-method
+    type: match-pairs
+    concepts: [one-answer]
+    difficulty: 2
+    prompt: Match each question with the method that answers it.
+    pairs:
+      - id: total
+        left: What does everything cost together?
+        right: '`sum`'
+      - id: amount
+        left: How many guests are coming?
+        right: '`count`'
+      - id: exists
+        left: Is anybody allergic to nuts?
+        right: '`any`'
+      - id: which
+        left: Which is the first free table?
+        right: '`find`'
+    start: [which, exists, total, amount]
+    hint: Think about the kind of answer. Is it a number, yes or no, or one of the items?
+    explanation: '`sum` and `count` give numbers. `any` says yes or no. `find` gives you the item itself, in an `Option`.'
+    explainedBy: ask-and-search
+
+  - id: found-or-not
+    type: multiple-choice
+    concepts: [one-answer]
+    difficulty: 3
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let sizes = vec![36, 41, 44];
+            let size: i32 = sizes.into_iter().find(|s| *s > 40);
+            println!("{size}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: two-results
+        text: Two sizes are above 40, and `size` has room for only one
+        feedback: '`find` stops at the first. But what does it wrap the result in?'
+      - id: option-not-number
+        text: '`find` gives back an `Option`, not a number'
+      - id: type-missing
+        text: '`find` needs to know the type of the result'
+        feedback: That's true of `sum` and `collect`. `find` always gives the same kind of result.
+    answer: option-not-number
+    hint: What should `find` give you if no size is above 40?
+    explanation: There may be nothing to find, so you get an `Option<i32>`. Putting that into an `i32` is error **E0308**. Use `match` or `unwrap_or` to get to the number.
+    explainedBy: ask-and-search

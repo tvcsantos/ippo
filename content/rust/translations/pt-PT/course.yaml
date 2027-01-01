@@ -1,4 +1,4 @@
-source: 47e28743-bc1abccf
+source: 8bc20331-199a7406
 name: Rust
 summary: Uma linguagem rápida que apanha erros de memória antes de o teu programa correr.
 
@@ -114,6 +114,30 @@ concepts:
   trait-objects:
     name: Trait objects
     summary: Com `Box<dyn Trait>`, uma só lista pode guardar tipos diferentes que partilham uma trait.
+  closures:
+    name: Closures
+    summary: Uma closure é uma pequena função sem nome, que podes guardar numa variável.
+  capturing:
+    name: Captura
+    summary: Uma closure pode usar as variáveis à sua volta, fazendo borrow delas.
+  move-closures:
+    name: Move para closures
+    summary: Com `move`, uma closure fica com os seus próprios valores e deixa de depender do sítio onde foi criada.
+  closure-parameters:
+    name: Closures como parâmetros
+    summary: Um bound como `Fn(i32) -> i32` permite a uma função aceitar uma closure.
+  iterators:
+    name: Iteradores
+    summary: Um iterador entrega um elemento de cada vez com `next`, até não haver mais nenhum.
+  map-and-filter:
+    name: Map e filter
+    summary: '`map` transforma cada elemento e `filter` escolhe alguns, mas só quando alguma coisa os pede.'
+  collect:
+    name: Collect
+    summary: '`collect` põe os elementos de um iterador numa lista, e tem de saber de que tipo.'
+  one-answer:
+    name: Sum, count, any e find
+    summary: '`sum`, `count`, `any` e `find` percorrem um iterador e dão-te uma só resposta.'
 
 units:
   foundations:
@@ -131,3 +155,6 @@ units:
   traits-and-generics:
     title: Traits e código genérico
     summary: Escreve o código uma vez, e usa-o com muitos tipos.
+  closures-and-iterators:
+    title: Closures e iteradores
+    summary: Diz o que fazer a cada elemento, e deixa o Rust tratar do loop.

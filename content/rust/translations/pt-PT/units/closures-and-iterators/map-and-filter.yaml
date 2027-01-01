@@ -1,0 +1,93 @@
+source: 8240609a-ee7a306b
+review: unreviewed
+title: Map e filter
+summary: Transforma ou escolhe elementos pelo caminho, sem escreveres um loop para isso.
+steps:
+  change-each-item:
+    comparisons:
+      kotlin:
+        body: Numa `List` de Kotlin, `map` corre logo e cria uma lista nova. O `map` do Rust é como o de uma `Sequence`, que espera até alguma coisa pedir.
+    title: Transformar cada elemento
+    body: |-
+      Pensa num iterador como um tapete rolante. Com **`map`**, pões-lhe um posto que transforma cada elemento. A tua closure diz como: recebe um elemento e devolve o novo.
+
+      O tapete não anda sozinho. `map` só monta o posto. Um elemento passa por lá quando alguma coisa no fim o pede, por exemplo um loop `for`.
+
+      Se nada pedir, nada acontece. O programa compila na mesma, e o compilador dá-te apenas um **aviso**, em inglês: «iterators are lazy and do nothing unless consumed». Diz que os iteradores são preguiçosos e não fazem nada enquanto ninguém os usar. Por isso, lê os avisos.
+    variants:
+      experienced:
+        title: Adaptadores lazy
+        body: |-
+          `map` é um adaptador: recebe um iterador e devolve outro. Não é criada nenhuma lista intermédia, e uma cadeia costuma compilar para o mesmo código máquina que o loop que escreverias à mão.
+
+          Não uses `map` só por um efeito secundário. Usa um loop `for`, ou `for_each` no fim de uma cadeia longa.
+
+  double-in-the-loop:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: A closure transforma cada elemento antes de o loop o ver.
+    explanation: '`map` transforma 2 em 4 e 5 em 25. O loop só recebe os resultados.'
+
+  nobody-asks:
+    prompt: O que acontece quando compilas e corres este programa?
+    hint: O tapete só anda quando alguma coisa no fim tira um elemento.
+    explanation: '`map` só prepara o trabalho, e nada pede os resultados. O compilador avisa-te disso. Para cumprimentares toda a gente, usa um loop `for`.'
+    options:
+      greets-all:
+        text: Cumprimenta a Ana e o Rui, e depois mostra `done`
+        feedback: Quem é que pede aqui os elementos?
+      only-done:
+        text: Mostra apenas `done`
+      does-not-compile:
+        text: Não compila
+        feedback: O compilador diz alguma coisa, sim, mas deixa passar o programa.
+
+  pick-some-items:
+    comparisons:
+      kotlin:
+        body: '`filter { it > 10 }` tem o mesmo aspeto, mas Kotlin nunca te mostra as references. Os asteriscos são o preço de saber exatamente quem é o owner do elemento.'
+    title: Escolher alguns elementos
+    body: |-
+      Com **`filter`**, pões um guarda no tapete. A tua closure devolve um `bool`: `true` deixa passar o elemento, e `false` deixa-o de fora.
+
+      O guarda só pode olhar, e não ficar com o elemento. Por isso, `filter` empresta sempre o elemento à tua closure. Agora conta as references:
+
+      - `into_iter()` entrega números, por isso a closure recebe **uma** reference: `*n > 10`
+      - `iter()` já entrega references, por isso a closure recebe **uma reference para uma reference**: `**n > 10`
+
+      Cada `*` segue uma reference até àquilo para que ela aponta. Se escreveres asteriscos a menos, o compilador diz-te.
+
+      Podes pôr vários postos seguidos. Cada elemento passa por eles da esquerda para a direita.
+    variants:
+      experienced:
+        title: References em filter
+        body: |-
+          `filter` recebe `FnMut(&Self::Item) -> bool`, por isso com `iter()` a closure recebe `&&T`. Também a podes desmontar no parâmetro, com `|&&p| p > 10` ou `|&p| *p > 10`, ou chamar antes `.copied()` para trabalhares com valores.
+
+          As chamadas de methods e `==` entre tipos iguais não precisam de `*`: `filter(|name| name.len() > 3)` funciona sem mais nada. Usa `filter_map` para escolher e transformar num só passo.
+
+  one-star-or-two:
+    prompt: Completa a closure, para que só passem pessoas com 18 anos ou mais.
+    hint: Conta as references. Uma vem de `iter`, e outra de `filter`.
+    explanation: '`iter` entrega references, e `filter` empresta cada uma delas mais uma vez. Por isso, são precisos dois `*` para chegar ao número.'
+    blanks:
+      test:
+        label: O teste para cada idade
+
+  in-which-order:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: O que vem primeiro aqui, transformar ou escolher?
+    explanation: '`map` faz primeiro 10, 20, 30 e 40. `filter` vê depois esses novos valores, e só deixa passar 30 e 40.'
+
+  star-missing:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que dá `filter` à sua closure, o número ou uma reference para ele?
+    explanation: '`s` é uma reference para um número, e 39 é um número. Comparar os dois é o erro **E0308**. `*s` é o próprio número. Basta um asterisco, porque `into_iter` entrega os valores.'
+    options:
+      use-map:
+        text: Escrever `map` em vez de `filter`
+        feedback: Receberias então `true` e `false` em vez de tamanhos. A comparação estaria errada da mesma maneira.
+      add-star:
+        text: Escrever `*s > 39`
+      add-mut:
+        text: Escrever `let mut sizes`
+        feedback: Nada altera a lista. Repara nos dois lados de `>`.

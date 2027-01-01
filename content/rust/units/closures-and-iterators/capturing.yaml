@@ -1,0 +1,194 @@
+id: capturing
+title: Capturing
+summary: Use the variables around a closure, and know what that borrows.
+minutes: 7
+concepts: [capturing, closures, mutable-references]
+review: unreviewed
+
+steps:
+  - id: look-around
+    type: explanation
+    title: Closures look around
+    body: |
+      A function knows only its parameters. A closure knows more: it can also use the variables around it. This is called **capturing**.
+
+      In the example, `fits` uses `limit`, which isn't a parameter. The closure **borrows** it, just as `&limit` would. So you can go on reading `limit` yourself.
+
+      If you try the same with a function inside `main`, it doesn't compile. A `fn` can't see the variables of the function around it.
+    snippet:
+      code: |
+        fn main() {
+            let limit = 20;
+            let fits = |weight| weight <= limit;
+
+            println!("{}", fits(18));
+            println!("{}", fits(23));
+            println!("The limit is {limit}.");
+        }
+      expect: { output: "true\nfalse\nThe limit is 20." }
+    variants:
+      experienced:
+        title: What a closure captures
+        body: |
+          A closure is a struct that the compiler writes for you, with one field for each captured variable. It captures each in the mildest way that its body allows: by shared reference, then by mutable reference, then by value.
+
+          Since the 2021 edition, it captures only the fields it uses. So `|| order.total` doesn't borrow the rest of `order`.
+    comparisons:
+      kotlin:
+        body: Kotlin lambdas capture too, and nothing stops them from sharing a changing variable. In Rust, the rules for borrowing apply to what a closure captures.
+
+  - id: price-from-outside
+    type: predict-output
+    concepts: [capturing]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let price = 4;
+            let cost = |cups| cups * price;
+            println!("{}", cost(2) + price);
+        }
+      expect: { output: '12' }
+    hint: The closure takes one value from its call, and the other from around it.
+    explanation: '`cost(2)` multiplies 2 by the captured `price`, which gives 8. `price` is only borrowed, so `main` can still add it.'
+    explainedBy: look-around
+
+  - id: function-cannot-see
+    type: multiple-choice
+    concepts: [capturing, closures]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let extra = 5;
+            fn with_extra(n: i32) -> i32 {
+                n + extra
+            }
+            println!("{}", with_extra(1));
+        }
+      expect: { error: E0434 }
+    options:
+      - id: make-mutable
+        text: Write `let mut extra = 5;`
+        feedback: Nobody changes `extra`. The trouble is who can see it.
+      - id: move-below
+        text: Put `let extra = 5;` below the function
+        feedback: The order makes no difference here. What does a `fn` know about `main`?
+      - id: use-closure
+        text: Write `let with_extra = |n| n + extra;` in place of the function
+    answer: use-closure
+    hint: Which of the two kinds can use variables from around it?
+    explanation: A `fn` knows only its parameters, so `extra` is error **E0434**. A closure captures it. Another fix is to pass `extra` as a second parameter.
+    explainedBy: look-around
+
+  - id: closures-that-change
+    type: explanation
+    title: Closures that change something
+    body: |
+      A closure can also change a captured variable. It then borrows it **mutably**, and two things follow.
+
+      First, the closure itself needs `mut`: `let mut add = ...`. Each call changes something that belongs to it.
+
+      Second, nobody else may use the variable in the meantime. This is the rule you know from `&mut`. The borrow lasts until the last call of the closure. After that, the variable is free again.
+    snippet:
+      code: |
+        fn main() {
+            let mut total = 0;
+            let mut add = |price: i32| total += price;
+
+            add(3);
+            add(5);
+            println!("{total} euros");
+        }
+      expect: { output: 8 euros }
+    variants:
+      experienced:
+        title: Mutable captures
+        body: |
+          The variable and the closure both need `mut`. Without it on the closure, the call is error E0596, because calling it takes `&mut` of the closure.
+
+          If you need to read the value between calls, pass it in as a parameter, or end the borrow early by creating the closure in a smaller scope. Often, a plain loop is the clearer choice.
+    comparisons:
+      kotlin:
+        body: In Kotlin, a lambda can change a captured `var` while others read it. Rust allows only one of them at a time, so you never read a value that's about to change.
+
+  - id: read-too-early
+    type: multiple-choice
+    concepts: [capturing, mutable-references]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let mut visitors = 0;
+            let mut enter = |group: i32| visitors += group;
+
+            enter(2);
+            println!("{visitors}");
+            enter(4);
+        }
+      expect: { error: E0502 }
+    options:
+      - id: still-borrowed
+        text: '`visitors` is read while the closure still needs it'
+      - id: no-result
+        text: The closure doesn't give back a value
+        feedback: It doesn't have to. Changing a variable is enough.
+      - id: called-twice
+        text: A closure that changes something can be called only once
+        feedback: It can be called as often as you like. Look at what happens between the two calls.
+    answer: still-borrowed
+    hint: Until which line does the mutable borrow last?
+    explanation: '`enter` borrows `visitors` mutably until its last call. Reading it before that is error **E0502**. If you move the `println!` below the second call, it works.'
+    explainedBy: closures-that-change
+
+  - id: complete-the-counter
+    type: fill-code
+    concepts: [capturing]
+    difficulty: 2
+    prompt: Complete the program, so that the closure can count the stamps.
+    snippet:
+      code: |
+        fn main() {
+            let [[variable]] = 0;
+            let [[closure]] = || stamps += 1;
+
+            press();
+            press();
+            press();
+            println!("{stamps}");
+        }
+      expect: { output: '3' }
+    blanks:
+      variable:
+        label: The variable that is counted up
+        accept: [mut stamps, 'mut stamps: i32']
+      closure:
+        label: The closure that counts
+        accept: [mut press]
+    hint: Two things change here. Rust wants to see that on both.
+    explanation: '`stamps` changes, so it needs `mut`. The closure `press` changes what it has captured, so it needs `mut` too.'
+    explainedBy: closures-that-change
+
+  - id: list-from-a-closure
+    type: predict-output
+    concepts: [capturing]
+    difficulty: 3
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let step = 3;
+            let mut stops = vec![1];
+            let mut add = |from: i32| stops.push(from + step);
+
+            add(4);
+            add(step);
+            println!("{stops:?}");
+        }
+      expect: { output: '[1, 7, 6]' }
+    hint: Write down the list after each call.
+    explanation: The list starts with 1. The first call adds 4 + 3, and the second adds 3 + 3. `step` is only read, so the call can use it as well.
+    explainedBy: closures-that-change

@@ -1,0 +1,13 @@
+id: closures-and-iterators
+title: Closures and iterators
+summary: Say what to do with each item, and let Rust run the loop.
+lessons:
+  - closures
+  - capturing
+  - move-closures
+  - closure-parameters
+  - iterators
+  - map-and-filter
+  - collect
+  - one-answer
+  - closures-and-iterators-checkpoint
