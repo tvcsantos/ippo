@@ -94,3 +94,29 @@
   name: Option
   summary: An `Option` holds a value or nothing, and the compiler makes you check which.
   prerequisites: [enums-with-data]
+
+# Unit 4: Lists and errors
+- id: vectors
+  name: Vectors
+  summary: A `Vec` is a list that can grow, and reading a position that may not exist gives you an `Option`.
+  prerequisites: [option, methods, slices]
+- id: vec-loops
+  name: Loops over vectors
+  summary: A loop can read, change or use up the items of a list, depending on how you lend it.
+  prerequisites: [vectors, control-flow]
+- id: panics
+  name: Panic
+  summary: A panic stops the program when it has reached a state that should never happen.
+  prerequisites: [vectors]
+- id: result
+  name: Result
+  summary: A `Result` is either a value or an error that says what went wrong.
+  prerequisites: [panics]
+- id: custom-errors
+  name: Your own errors
+  summary: An enum of errors lists everything that can go wrong, so that the caller can react to each case.
+  prerequisites: [result]
+- id: question-mark
+  name: The ? operator
+  summary: '`?` takes the value out of a `Result`, or returns the error to the caller.'
+  prerequisites: [custom-errors]

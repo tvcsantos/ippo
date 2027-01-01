@@ -1,0 +1,11 @@
+id: lists-and-errors
+title: Lists and errors
+summary: Keep as many values as you like, and decide what happens when something goes wrong.
+lessons:
+  - vectors
+  - vec-loops
+  - panics
+  - result
+  - custom-errors
+  - question-mark
+  - lists-and-errors-checkpoint

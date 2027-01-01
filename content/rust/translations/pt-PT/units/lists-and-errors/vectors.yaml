@@ -1,0 +1,114 @@
+source: 057acb74-745cfd74
+review: unreviewed
+title: Vectors
+summary: Mantém uma lista que cresce, e lê dela em segurança.
+steps:
+  a-list-that-grows:
+    comparisons:
+      kotlin:
+        body: '`Vec` é como uma `MutableList`. Não há um segundo tipo para uma lista que não pode mudar, porque `let` sem `mut` já faz isso.'
+    title: Uma lista que cresce
+    body: |-
+      Um array tem sempre o mesmo comprimento. Para uma lista de compras, isso não chega, porque vais acrescentando coisas à medida que te lembras delas.
+
+      Um **vector** é uma lista que pode crescer. O seu tipo é `Vec<i32>` para números inteiros, `Vec<String>` para textos, e assim por diante. Todos os elementos têm o mesmo tipo.
+
+      - `vec![4, 7]` cria uma lista com dois elementos, e `Vec::new()` uma lista vazia
+      - `push` acrescenta um elemento no fim
+      - `len()` diz-te quantos há
+
+      `push` altera a lista, por isso a variável precisa de `mut`.
+    variants:
+      experienced:
+        title: Vec<T>
+        body: |-
+          `Vec<T>` é owner de um buffer na heap que pode crescer. É feito de um pointer, um comprimento e uma capacidade. Quando `push` encontra o buffer cheio, passa os elementos para um maior, por isso `push` é rápido em média. `Vec::with_capacity` evita isto se souberes o tamanho.
+
+          `pop()` retira o último elemento e devolve uma `Option`. O tipo de um `Vec::new()` vazio vem daquilo que fizeres com ele mais tarde.
+
+  count-the-items:
+    prompt: O que mostra este programa?
+    hint: '`len()` conta os elementos. Não olha para os seus valores.'
+    explanation: A lista começa vazia e recebe três elementos. Numa lista, não faz mal ter o mesmo número duas vezes.
+
+  add-an-item:
+    prompt: Completa o código para que a lista possa mudar, e receba `3` no fim.
+    hint: A primeira palavra permite alterações. O method tem o nome inglês daquilo que fazes a uma porta que diz «empurre».
+    explanation: '`push` acrescenta um elemento no fim. Faz borrow da lista para a alterar, por isso `days` tem de ser `mut`.'
+    blanks:
+      keyword:
+        label: Palavra antes de days
+      method:
+        label: Method que acrescenta um elemento
+
+  one-type-only:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: De que tipo são os dois primeiros elementos?
+    explanation: A lista guarda números inteiros, e `"twelve"` é um texto. Todos os elementos de uma lista têm o mesmo tipo, por isso é o erro **E0308**.
+    options:
+      prints-three:
+        text: Mostra `3`
+        feedback: Repara no género de valor de cada elemento.
+      prints-two:
+        text: Mostra `2`, porque o texto fica de fora
+        feedback: O Rust não ignora um valor sem avisar.
+      does-not-compile:
+        text: Não compila
+
+  read-an-item:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, `get(5)` lança uma exceção, como `cities[5]`. O `get` de Rust é mais parecido com `getOrNull`.
+    title: Está mesmo lá?
+    body: |-
+      Podes ler um elemento pela sua posição, como num array: `cities[0]` é o primeiro. Mas e se a lista for mais curta do que pensas? Nesse caso, o programa para com um erro enquanto corre.
+
+      `cities.get(0)` é a forma cuidadosa. Dá-te uma `Option`: `Some` com uma reference para o elemento, ou `None` se essa posição não existir. Já sabes tratar dos dois casos.
+
+      Usa `[ ]` só se tiveres a certeza de que a posição existe.
+    variants:
+      experienced:
+        title: Índice ou get
+        body: |-
+          O índice é verificado quando o programa corre, e causa um **panic** se estiver fora dos limites. `get` devolve `Option<&T>`, e `first()` e `last()` fazem o mesmo para as pontas. As posições são do tipo `usize`.
+
+          `list[0]` representa o próprio elemento. Atribuí-lo a uma variável faria move dele para fora do vector, o que é o erro E0507 num tipo como `String`. Faz borrow com `&list[0]`, um clone, ou retira-o com `remove`.
+
+  past-the-end:
+    prompt: '`cups` é um vector com 3 elementos. O que faz `cups[3]` quando o programa corre?'
+    hint: Que posição tem o terceiro elemento?
+    explanation: As posições são 0, 1 e 2, por isso 3 fica depois do fim. `cups[3]` para o programa, enquanto `cups.get(3)` te daria `None`.
+    options:
+      last-item:
+        text: Dá-te o último elemento
+        feedback: Conta as posições, a começar pela primeira.
+      stops:
+        text: Para o programa com um erro
+      gives-zero:
+        text: Dá-te 0
+        feedback: O Rust não inventa um valor.
+      gives-none:
+        text: Dá-te `None`
+        feedback: É o que faz a forma cuidadosa. Esta é a forma cuidadosa?
+
+  careful-reading:
+    prompt: Completa a linha para que leia a posição 2 sem nunca parar o programa.
+    hint: Precisas do method que te dá uma `Option`.
+    explanation: Aqui, `stops.get(2)` dá-te `None`, porque a lista só tem as posições 0 e 1. Por isso, corre o bloco `else`.
+    blanks:
+      call:
+        label: Lê a posição 2 de stops
+
+  out-of-the-list:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: Quem seria o owner do texto depois da atribuição, e o que ficaria na lista?
+    explanation: A atribuição faria move de uma `String` para fora e deixaria uma falha na lista, o que é o erro **E0507**. Uma reference deixa o texto onde está.
+    options:
+      borrow-item:
+        text: Escrever `let first = &names[0];`
+      mutable-list:
+        text: Escrever `let mut names`
+        feedback: Aqui, a lista não é alterada. O que aconteceria ao texto?
+      other-position:
+        text: Escrever `let first = names[1];`
+        feedback: As duas posições existem. O que faz a atribuição a uma `String`?

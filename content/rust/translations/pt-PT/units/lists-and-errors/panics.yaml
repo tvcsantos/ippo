@@ -1,0 +1,106 @@
+source: 798fc29b-68e48054
+review: unreviewed
+title: Panic
+summary: Vê o que acontece quando um programa para, e quando deve parar.
+steps:
+  when-it-stops:
+    comparisons:
+      kotlin:
+        body: Um panic parece uma exceção que ninguém apanhou, mas não se apanha para continuar. Para os erros que já esperas, o Rust usa valores de retorno normais.
+    title: Quando o programa para
+    body: |-
+      Já viste que `cities[5]` para o programa se a lista for demasiado curta. O Rust chama a isso um **panic**.
+
+      Depois de um panic, o programa não pode continuar. Mostra uma mensagem com a linha onde aconteceu, e nada do que vem depois dessa linha corre.
+
+      Parece duro, mas a alternativa é pior: um programa que continua com um valor errado e causa estragos mais tarde.
+
+      Podes provocar um panic com `panic!` e uma mensagem. Dividir um número inteiro por 0 também causa um.
+    variants:
+      experienced:
+        title: Unwinding
+        body: |-
+          Um panic faz o unwinding da thread atual: corre os destructors à saída, por isso os ficheiros e os locks são libertados. Define `RUST_BACKTRACE=1` para veres a cadeia de chamadas.
+
+          Não serve para tratar exceções. `catch_unwind` existe, mas um build pode ser configurado para abortar logo. Um overflow aritmético causa um panic em builds de debug e dá a volta em builds de release, a não ser que configures outra coisa. `checked_add` e os seus parentes devolvem uma `Option` em ambos.
+
+  before-and-after:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Percorre as linhas uma a uma. Que posições tem a lista?
+    explanation: O programa compila e mostra `start`. A lista só tem as posições 0 e 1, por isso `cups[2]` causa um panic, e a última linha nunca corre.
+    options:
+      start-then-stop:
+        text: Mostra `start`, e depois para com um erro
+      both-lines:
+        text: Mostra `start` e `end`
+        feedback: O que acontece às linhas depois de um panic?
+      does-not-compile:
+        text: Não compila
+        feedback: A lista podia ter qualquer comprimento, por isso o compilador não verifica a posição.
+
+  write-a-panic:
+    prompt: Completa o código para que o programa pare com esta mensagem se a idade for negativa.
+    hint: Tal como `println!`, o nome acaba com um ponto de exclamação.
+    explanation: '`panic!` para o programa e mostra a mensagem. Aqui, a idade está bem, por isso essa linha não corre.'
+    blanks:
+      macro:
+        label: O que para o programa
+
+  insist-on-a-value:
+    comparisons:
+      kotlin:
+        body: '`unwrap()` é como `!!`, e `expect("...")` é como `requireNotNull(x) { "..." }`.'
+    title: Insistir num valor
+    body: |-
+      Com uma `Option`, também podes insistir: «Tenho a certeza de que há um valor, por isso dá-mo». É o `unwrap()`. Se não houver e for `None`, há um panic.
+
+      `expect("...")` faz o mesmo, mas com a tua própria mensagem. Usa-a para dizeres porque tem de haver um valor. Isso ajuda quem ler o erro.
+
+      Então, quando é que um panic está certo?
+
+      - **Sim**, se só puder acontecer por causa de um erro no programa
+      - **Não**, se puder acontecer no uso normal, como uma gralha ou um ficheiro em falta
+
+      Para o segundo caso, a próxima lição mostra uma forma melhor.
+    variants:
+      experienced:
+        title: unwrap, expect e quando os usar
+        body: |-
+          `unwrap()` e `expect()` transformam `None` ou um erro num panic. Servem bem em testes, em pequenas experiências, e onde consegues provar que há um valor. Deixa que a mensagem de `expect` indique essa prova.
+
+          Numa biblioteca, devolve uma `Option` ou um `Result`, e deixa quem chama decidir. Usa um panic só se quem chama tiver quebrado uma regra documentada, como faz o acesso por índice.
+
+  which-can-panic:
+    prompt: '`list` é um `Vec<i32>`. Quais destes podem parar o programa? Escolhe todos os que se aplicam.'
+    hint: Para cada um, imagina que a lista está vazia.
+    explanation: Com uma lista vazia, `list[5]` e `unwrap()` causam ambos um panic. `get` dá-te `None`, e `unwrap_or` usa o substituto.
+    options:
+      index:
+        text: '`list[5]`'
+      get:
+        text: '`list.get(5)`'
+        feedback: O que te dá `get` se a posição não existir?
+      unwrap:
+        text: '`list.first().unwrap()`'
+      unwrap-or:
+        text: '`list.first().unwrap_or(&0)`'
+        feedback: Este indica um substituto. Quando seria usado?
+
+  right-place-for-panic:
+    prompt: Em que situação é que um panic é a escolha certa?
+    hint: Qual delas só pode acontecer se o programador tiver cometido um erro?
+    explanation: Se é o teu próprio código que enche sempre a lista, uma lista vazia significa que o código está errado. É melhor parar e descobrir porquê. As outras duas fazem parte do uso normal.
+    options:
+      typing-mistake:
+        text: Alguém escreve `2o` onde devia estar um número
+        feedback: Toda a gente faz gralhas. Isso deve acabar com o programa?
+      no-network:
+        text: O telemóvel está sem ligação neste momento
+        feedback: Faz parte do uso normal, por exemplo num túnel.
+      broken-rule:
+        text: Uma lista que o teu próprio código enche sempre aparece vazia
+
+  checked-subtraction:
+    prompt: Um `u8` não pode ser negativo, e `checked_sub` subtrai sem causar um panic. O que mostra este programa?
+    hint: O resultado pode faltar. Que tipo representa isso, e como o mostra `:?`?
+    explanation: '`checked_sub` devolve uma `Option<u8>`. 3 − 1 cabe, por isso é `Some(2)`. 3 − 5 seria negativo, por isso é `None`.'

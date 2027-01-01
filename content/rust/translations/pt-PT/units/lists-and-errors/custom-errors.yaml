@@ -1,0 +1,93 @@
+source: 52558faa-4171d7d9
+review: unreviewed
+title: Os teus próprios erros
+summary: Indica o que pode correr mal, para que quem chama possa reagir a cada caso.
+steps:
+  an-enum-of-errors:
+    comparisons:
+      kotlin:
+        body: Ocupa o lugar de uma família de classes de exceções. A diferença é que o compilador conhece a lista completa, e verifica que tratas de tudo.
+    title: Um enum de erros
+    body: |-
+      Um erro que é um texto lê-se bem, mas é difícil reagir a ele. Quem chama deve comparar a frase inteira? Basta mudar uma palavra para a comparação falhar.
+
+      Já conheces um tipo para «uma de algumas opções»: um enum. Escreve um que indique o que pode correr mal, e usa-o como tipo do erro.
+
+      Quem chama pode então tratar de cada erro no seu próprio arm. Um pattern pode ter dois níveis: `Err(OrderError::SoldOut)` só serve se for um erro **e** exatamente este.
+    variants:
+      experienced:
+        title: Enums de erros
+        body: |-
+          Um enum de erros faz com que as formas de falhar sejam parte da tua interface. Aqui, o `match` também é exaustivo, por isso um novo género de erro aparece em todos os sítios onde é preciso tratar dele.
+
+          Um tipo de erro público costuma implementar as traits `Debug`, `Display` e `std::error::Error`. Crates como `thiserror` escrevem isso por ti, e `anyhow` oferece um só tipo de erro geral para aplicações.
+
+  which-error:
+    prompt: O que mostra este programa?
+    hint: Percorre `open` com `locked` a `false` e `boxes` a 3.
+    explanation: A porta não está trancada, por isso o primeiro `if` é saltado. Há 3 caixas, por isso a função devolve `Err(DoorError::Blocked)`.
+
+  name-the-error-type:
+    prompt: Completa o tipo devolvido e o erro.
+    hint: Um dos espaços precisa do tipo, e o outro de um valor desse tipo.
+    explanation: O tipo é o enum, `AgeError`. O valor é uma das suas variants, `AgeError::Negative`.
+    blanks:
+      type:
+        label: Tipo do erro
+      error:
+        label: O erro a devolver
+
+  errors-with-data:
+    comparisons:
+      kotlin:
+        body: É como as propriedades de uma classe de exceção. Um erro de Rust não regista, por si só, um stack trace, por isso inclui aquilo de que precisas para encontrar a causa.
+    title: Erros que dizem mais
+    body: |-
+      «São demasiados» já é alguma coisa, mas «no máximo 6» ajuda mais. As variants podem guardar valores, por isso um erro pode trazer aquilo que quem chama precisa de saber.
+
+      Quem chama retira o valor no pattern, como em qualquer enum: `Err(BookingError::TooMany(limit))`.
+
+      Muitas vezes, é útil dar ao erro um method que o mostre às pessoas. Assim, as palavras ficam num só sítio, e o resto do programa trabalha com as variants.
+    variants:
+      experienced:
+        title: Payloads e mensagens
+        body: |-
+          Guarda aquilo a que quem chama pode reagir, como um limite, uma posição ou o erro de um nível mais baixo. Deixa a frase fora dos dados.
+
+          O lugar habitual da mensagem é a trait `Display`, que faz funcionar `println!("{error}")` e `to_string()`. As traits têm a sua própria unidade mais à frente, por isso o exemplo usa um simples method.
+
+  take-out-the-limit:
+    prompt: Completa o pattern para que o arm possa mostrar o valor em falta.
+    hint: Vai de fora para dentro. É um erro, depois qual deles, e depois o nome para o seu valor.
+    explanation: '`Err(PayError::Short(missing))` serve para o erro e dá ao valor que está lá dentro o nome `missing`, que é 10 − 7 = 3.'
+    blanks:
+      pattern:
+        label: O caso em que falta dinheiro
+
+  unhandled-error:
+    prompt: O que acontece quando tentas compilar e correr este programa?
+    hint: Faz uma lista das variants de `SendError`, e procura cada uma no `match`.
+    explanation: Nada trata de `SendError::Offline`, o que é o erro **E0004**. Hoje, a função nunca o devolve, mas o seu tipo diz que podia.
+    options:
+      prints-sent:
+        text: Mostra `sent 20`
+        feedback: '`send` devolveria `Ok(20)`. Mas o `match` está completo?'
+      prints-limit:
+        text: Mostra `limit 100`
+        feedback: 20 letras estão dentro do limite. E o `match` está completo?
+      does-not-compile:
+        text: Não compila
+
+  why-not-text:
+    prompt: Uma função pode falhar de três formas, e o programa deve reagir de forma diferente a cada uma. Porque é que um enum é melhor do que uma `String` como tipo do erro?
+    hint: Pensa no que `match` verifica num enum, e no que não pode saber sobre um texto.
+    explanation: Com um enum, um erro esquecido ou mal escrito não compila. Um texto pode dizer qualquer coisa, por isso o compilador não consegue ajudar.
+    options:
+      shorter-program:
+        text: O programa fica mais curto
+        feedback: Também tens de escrever o enum. O que pode o compilador fazer com ele?
+      no-failures:
+        text: A função deixa de poder falhar
+        feedback: Falha tantas vezes como antes. O que muda para quem chama?
+      complete-list:
+        text: O compilador conhece as três, e verifica que se trata de cada uma

@@ -1,0 +1,89 @@
+source: 9111b652-7289035f
+review: unreviewed
+title: O operador ?
+summary: Passa um erro a quem chamou com um só carácter.
+steps:
+  pass-it-on:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, uma exceção sobe sozinha, e não vês por onde. Em Rust, um `?` marca cada sítio onde um erro pode sair da função.
+    title: Passar o erro
+    body: |-
+      Uma função chama muitas vezes outras que podem falhar. Se uma falhar, normalmente não há nada que ela própria possa fazer. Passa o erro a quem a chamou.
+
+      Com `match`, escreverias isso todas as vezes: retirar o valor de `Ok`, ou devolver o `Err`. O **operador `?`** faz exatamente isto. Põe-no depois da chamada:
+
+      - com `Ok(value)`, recebes o valor, e a função continua
+      - com `Err(error)`, a função devolve logo este erro
+
+      Assim, podes ler as linhas como se tudo corresse bem.
+
+      No exemplo, o `_` em `Err(_)` significa que o valor lá dentro não é preciso.
+    variants:
+      experienced:
+        title: Retorno antecipado em caso de erro
+        body: |-
+          `expr?` dá o valor que está em `Ok`, ou devolve `Err(From::from(error))` a partir da função. Por causa desse `From`, o erro é convertido se o tipo de erro da função souber como. Se não houver conversão, é o erro E0277, e `map_err` ajuda.
+
+          Pode ser encadeado: `text.trim().parse::<i32>()?`. Cada sítio onde a função pode sair mais cedo fica marcado com um `?`.
+  stops-at-the-error:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: O que faz `walk` assim que um dos seus passos devolve um erro?
+    explanation: O primeiro passo funciona. O segundo devolve um erro, por isso `?` termina `walk` aí e o terceiro passo nunca corre. Depois, `main` mostra a razão.
+  write-the-operator:
+    prompt: Completa a linha para que `price` seja o número, e um erro vá para quem chamou.
+    hint: É um só carácter, e costumas encontrá-lo no fim de uma pergunta.
+    explanation: '`?` retira o 3 de `Ok(3)`. No caso da sopa, devolve logo o erro a partir de `with_cake`.'
+    blanks:
+      operator:
+        label: O que vem depois da chamada
+  function-must-allow-it:
+    comparisons:
+      kotlin:
+        body: 'Com uma `Option`, `list.first()?` é como `list.firstOrNull() ?: return null`.'
+    title: A função tem de poder falhar
+    body: |-
+      `?` pode devolver um erro a partir da tua função. Por isso, o tipo devolvido pela função tem de ter lugar para um. Numa função que devolve um `i32`, ou nada, `?` não compila.
+
+      Tens então duas opções. Ou a tua função também devolve um `Result`, ou trata ela própria do erro com `match` ou `unwrap_or`.
+
+      Se tudo correu bem, a função ainda tem de envolver o seu valor no fim: `Ok(total)`, e não apenas `total`.
+
+      `?` também funciona com `Option`, numa função que devolve uma `Option`. Aí, devolve `None` mais cedo.
+    variants:
+      experienced:
+        title: Onde se pode usar ?
+        body: |-
+          O tipo devolvido tem de corresponder ao que `?` pode devolver: `Result` para um `Result`, `Option` para uma `Option`. Para passares de um para o outro, usa `ok_or(error)` ou `ok()`.
+
+          `main` pode devolver `Result<(), E>` se `E` implementar `Debug`. Em caso de erro, o programa mostra-o e termina com o código de saída 1. Para vários géneros de erro, `Box<dyn std::error::Error>` aceita quase todos.
+  nowhere-to-go:
+    prompt: Este programa não compila. Porquê?
+    hint: Se `read` falhasse, o que teria `double` de devolver?
+    explanation: '`?` teria de devolver um erro, mas `double` promete um `i32`. É o erro **E0277**. Faz com que `double` devolva um `Result<i32, String>`, ou trata aí do erro.'
+    options:
+      no-room:
+        text: '`double` não tem forma de devolver um erro'
+      text-number:
+        text: '`"21"` é um texto, por isso não pode ser duplicado'
+        feedback: '`read` transforma-o primeiro num número. Olha para o que `double` devolve.'
+      only-in-main:
+        text: '`?` só é permitido em `main`'
+        feedback: Funciona em muitas funções. O que têm elas em comum?
+  wrap-the-end:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: De que tipo é `twice`, e que tipo promete `quarter`?
+    explanation: '`twice` é um `i32`, mas a função devolve um `Result`. Usar o tipo errado é o erro **E0308**, e `Ok(twice)` envolve o número.'
+    options:
+      question-end:
+        text: Escrever `twice?` na última linha de `quarter`
+        feedback: '`twice` já é um número. `?` consegue retirar alguma coisa dele?'
+      wrap-ok:
+        text: Escrever `Ok(twice)` na última linha de `quarter`
+      no-question:
+        text: Retirar os dois `?`
+        feedback: Nesse caso, `once` seria um `Result`. `half` conseguiria trabalhar com isso?
+  order-the-steps:
+    prompt: Ordena estas linhas para que o programa mostre `Ok(9)`.
+    hint: A última linha não tem ponto e vírgula. O que tem de existir antes dela?
+    explanation: Primeiro, `?` retira o número, depois podes fazer contas com ele, e no fim `Ok` envolve o resultado.

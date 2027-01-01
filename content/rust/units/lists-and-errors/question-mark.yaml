@@ -1,0 +1,261 @@
+id: question-mark
+title: The ? operator
+summary: Pass an error on to the caller with a single character.
+minutes: 7
+concepts: [question-mark, result]
+review: unreviewed
+
+steps:
+  - id: pass-it-on
+    type: explanation
+    title: Pass the error on
+    body: |
+      A function often calls others that can fail. If one does, there's usually nothing it can do itself. It passes the error on to its own caller.
+
+      With `match`, you'd write that out every time: take the value from `Ok`, or return the `Err`. The **`?` operator** does exactly this. Put it after the call:
+
+      - with `Ok(value)`, you get the value, and the function carries on
+      - with `Err(error)`, the function returns this error at once
+
+      So you can read the lines as if everything went well.
+
+      In the example, the `_` in `Err(_)` means that the value inside isn't needed.
+    snippet:
+      code: |
+        fn read_cups(text: &str) -> Result<i32, String> {
+            match text.parse::<i32>() {
+                Ok(cups) => Ok(cups),
+                Err(_) => Err(String::from("not a number")),
+            }
+        }
+
+        fn total(first: &str, second: &str) -> Result<i32, String> {
+            let a = read_cups(first)?;
+            let b = read_cups(second)?;
+            Ok(a + b)
+        }
+
+        fn main() {
+            println!("{:?}", total("2", "3"));
+            println!("{:?}", total("2", "tea"));
+        }
+      expect: { output: "Ok(5)\nErr(\"not a number\")" }
+    variants:
+      experienced:
+        title: Early return on error
+        body: |
+          `expr?` evaluates to the value in `Ok`, or returns `Err(From::from(error))` from the function. Because of that `From`, the error is converted if the function's error type knows how. If there's no conversion, it's error E0277, and `map_err` helps.
+
+          It can be chained: `text.trim().parse::<i32>()?`. Every place where the function may return early is marked with a `?`.
+    comparisons:
+      kotlin:
+        body: An exception in Kotlin travels up by itself, and you can't see where. In Rust, a `?` marks each place where an error may leave the function.
+
+  - id: stops-at-the-error
+    type: predict-output
+    concepts: [question-mark]
+    difficulty: 2
+    prompt: What does this program print? Write each line of output on its own line.
+    snippet:
+      code: |
+        fn step(number: i32) -> Result<i32, String> {
+            if number == 2 {
+                return Err(String::from("tired"));
+            }
+            println!("step {number}");
+            Ok(number)
+        }
+
+        fn walk() -> Result<i32, String> {
+            step(1)?;
+            step(2)?;
+            step(3)?;
+            Ok(3)
+        }
+
+        fn main() {
+            match walk() {
+                Ok(_) => println!("done"),
+                Err(reason) => println!("{reason}"),
+            }
+        }
+      expect: { output: "step 1\ntired" }
+    hint: What does `walk` do as soon as one of its steps returns an error?
+    explanation: The first step works. The second returns an error, so `?` ends `walk` there and the third step never runs. `main` then prints the reason.
+    explainedBy: pass-it-on
+
+  - id: write-the-operator
+    type: fill-code
+    concepts: [question-mark]
+    difficulty: 1
+    prompt: Complete the line so that `price` is the number, and an error goes to the caller.
+    snippet:
+      code: |
+        fn price_of(drink: &str) -> Result<i32, String> {
+            match drink {
+                "tea" => Ok(3),
+                _ => Err(String::from("unknown drink")),
+            }
+        }
+
+        fn with_cake(drink: &str) -> Result<i32, String> {
+            let price = price_of(drink)[[operator]];
+            Ok(price + 4)
+        }
+
+        fn main() {
+            println!("{:?}", with_cake("tea"));
+            println!("{:?}", with_cake("soup"));
+        }
+      expect: { output: "Ok(7)\nErr(\"unknown drink\")" }
+    blanks:
+      operator:
+        label: What follows the call
+        accept: ['?']
+    hint: It's a single character, and you'd normally find it at the end of a question.
+    explanation: '`?` takes the 3 out of `Ok(3)`. For the soup, it returns the error from `with_cake` straight away.'
+    explainedBy: pass-it-on
+
+  - id: function-must-allow-it
+    type: explanation
+    title: The function must be able to fail
+    body: |
+      `?` may return an error from your function. So the function's return type must have room for one. In a function that returns an `i32`, or nothing, `?` doesn't compile.
+
+      You then have two choices. Either your function returns a `Result` too, or it handles the error itself with `match` or `unwrap_or`.
+
+      If everything went well, the function must still wrap its value at the end: `Ok(total)`, and not only `total`.
+
+      `?` also works with `Option`, in a function that returns an `Option`. There it returns `None` early.
+    snippet:
+      code: |
+        fn first_plus_last(list: &Vec<i32>) -> Option<i32> {
+            let first = list.first()?;
+            let last = list.last()?;
+            Some(first + last)
+        }
+
+        fn main() {
+            println!("{:?}", first_plus_last(&vec![4, 9, 6]));
+            println!("{:?}", first_plus_last(&vec![]));
+        }
+      expect: { output: "Some(10)\nNone" }
+    variants:
+      experienced:
+        title: Where ? is allowed
+        body: |
+          The return type must match what `?` may return: `Result` for a `Result`, `Option` for an `Option`. To go from one to the other, use `ok_or(error)` or `ok()`.
+
+          `main` can return `Result<(), E>` if `E` implements `Debug`. On an error, the program prints it and ends with exit code 1. For several kinds of error, `Box<dyn std::error::Error>` accepts almost all of them.
+    comparisons:
+      kotlin:
+        body: 'With an `Option`, `list.first()?` is like `list.firstOrNull() ?: return null`.'
+
+  - id: nowhere-to-go
+    type: multiple-choice
+    concepts: [question-mark]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn read(text: &str) -> Result<i32, String> {
+            match text.parse::<i32>() {
+                Ok(number) => Ok(number),
+                Err(_) => Err(String::from("not a number")),
+            }
+        }
+
+        fn double(text: &str) -> i32 {
+            let number = read(text)?;
+            number * 2
+        }
+
+        fn main() {
+            println!("{}", double("21"));
+        }
+      expect: { error: E0277 }
+    options:
+      - id: no-room
+        text: '`double` has no way to return an error'
+      - id: text-number
+        text: '`"21"` is a text, so it can''t be doubled'
+        feedback: '`read` turns it into a number first. Look at what `double` returns.'
+      - id: only-in-main
+        text: '`?` is allowed only in `main`'
+        feedback: It works in many functions. What do they have in common?
+    answer: no-room
+    hint: If `read` failed, what would `double` have to return?
+    explanation: "`?` would have to return an error, but `double` promises an `i32`. That's error **E0277**. Let `double` return a `Result<i32, String>`, or handle the error there."
+    explainedBy: function-must-allow-it
+
+  - id: wrap-the-end
+    type: multiple-choice
+    concepts: [question-mark, result]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn half(number: i32) -> Result<i32, String> {
+            if number % 2 == 1 {
+                return Err(String::from("odd"));
+            }
+            Ok(number / 2)
+        }
+
+        fn quarter(number: i32) -> Result<i32, String> {
+            let once = half(number)?;
+            let twice = half(once)?;
+            twice
+        }
+
+        fn main() {
+            println!("{:?}", quarter(12));
+        }
+      expect: { error: E0308 }
+    options:
+      - id: question-end
+        text: Write `twice?` in the last line of `quarter`
+        feedback: '`twice` is a number already. Can `?` take anything out of it?'
+      - id: wrap-ok
+        text: Write `Ok(twice)` in the last line of `quarter`
+      - id: no-question
+        text: Remove both `?`
+        feedback: Then `once` would be a `Result`. Could `half` work with that?
+    answer: wrap-ok
+    hint: Which type does `twice` have, and which one does `quarter` promise?
+    explanation: '`twice` is an `i32`, but the function returns a `Result`. Using the wrong one is error **E0308**, and `Ok(twice)` wraps the number.'
+    explainedBy: function-must-allow-it
+
+  - id: order-the-steps
+    type: reorder-code
+    concepts: [question-mark]
+    difficulty: 3
+    prompt: Put these lines in order so that the program prints `Ok(9)`.
+    snippet:
+      code: |
+        fn read(text: &str) -> Result<i32, String> {
+            match text.parse::<i32>() {
+                Ok(number) => Ok(number),
+                Err(_) => Err(String::from("not a number")),
+            }
+        }
+
+        fn area(text: &str) -> Result<i32, String> {
+            [[blocks]]
+        }
+
+        fn main() {
+            println!("{:?}", area("3"));
+        }
+      expect: { output: Ok(9) }
+    blocks:
+      - id: read
+        code: let side = read(text)?;
+      - id: square
+        code: let result = side * side;
+      - id: wrap
+        code: Ok(result)
+    start: [wrap, square, read]
+    hint: The last line has no semicolon. What must exist before it?
+    explanation: First `?` takes the number out, then you can calculate with it, and at the end `Ok` wraps the result.
+    explainedBy: pass-it-on

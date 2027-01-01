@@ -1,0 +1,202 @@
+id: vec-loops
+title: Loops over vectors
+summary: Go through a list to read it, change it or use it up.
+minutes: 7
+concepts: [vec-loops, mutable-references]
+review: unreviewed
+
+steps:
+  - id: borrow-to-read
+    type: explanation
+    title: Go through the items
+    body: |
+      With `for`, you can go through a list, one item at a time. No counting, so no position can be wrong.
+
+      Put `&` in front of the list to lend it to the loop. Each item is then a reference, and you still have the list afterwards.
+
+      To add things up, start with a variable at 0 before the loop, and change it at each item.
+    snippet:
+      code: |
+        fn main() {
+            let steps = vec![4, 7, 9];
+            let mut total = 0;
+            for step in &steps {
+                total += step;
+            }
+            println!("{total} in {} walks", steps.len());
+        }
+      expect: { output: 20 in 3 walks }
+    variants:
+      experienced:
+        title: for and iterators
+        body: |
+          `for step in &steps` yields `&i32` and is the same as looping over `steps.iter()`. Comparing items often needs a dereference, as in `*step > 5`, because a reference isn't a number.
+
+          Need the position as well? Use `for (index, step) in steps.iter().enumerate()`. Avoid `for i in 0..steps.len()` with `steps[i]`: it's longer and can go out of range.
+    comparisons:
+      kotlin:
+        body: This is `for (step in steps)`. The `&` is new, because a Rust loop over the plain list would use it up.
+
+  - id: start-above-zero
+    type: predict-output
+    concepts: [vec-loops]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let prices = vec![2, 5, 3];
+            let mut total = 1;
+            for price in &prices {
+                total += price;
+            }
+            println!("{total}");
+        }
+      expect: { output: '11' }
+    hint: Look at the value that `total` starts with.
+    explanation: '`total` starts at 1, and the loop adds 2, 5 and 3. That makes 11.'
+    explainedBy: borrow-to-read
+
+  - id: build-a-list
+    type: reorder-code
+    concepts: [vec-loops]
+    difficulty: 2
+    prompt: Put these lines in order so that the program prints `[2, 4, 6]`.
+    snippet:
+      code: |
+        fn main() {
+            let small = vec![1, 2, 3];
+            [[blocks]]
+        }
+      expect: { output: '[2, 4, 6]' }
+    blocks:
+      - id: create
+        code: let mut doubled = Vec::new();
+      - id: loop
+        code: 'for n in &small {'
+      - id: push
+        code: '    doubled.push(n * 2);'
+      - id: close
+        code: '}'
+      - id: print
+        code: 'println!("{doubled:?}");'
+    start: [loop, print, push, create, close]
+    hint: Where must the new list be created, so that it still exists after the loop?
+    explanation: The new list is created before the loop, grows by one item each time, and is printed once at the end.
+    explainedBy: borrow-to-read
+
+  - id: change-or-use-up
+    type: explanation
+    title: Change them, or use them up
+    body: |
+      What you write after `in` decides what the loop may do. You know these three from methods:
+
+      - `&list` lends the items, and you can only **read** them
+      - `&mut list` lets you **change** them
+      - `list` **uses up** the list, and each item is yours
+
+      With `&mut`, each item is a mutable reference. To get to the number behind it, write `*` in front, as in `*price += 1`. Without the `*`, you would be changing the reference and not the number.
+    snippet:
+      code: |
+        fn main() {
+            let mut prices = vec![3, 5];
+            for price in &mut prices {
+                *price += 1;
+            }
+            println!("{prices:?}");
+        }
+      expect: { output: '[4, 6]' }
+    variants:
+      experienced:
+        title: iter, iter_mut, into_iter
+        body: |
+          `&list`, `&mut list` and `list` stand for `iter()`, `iter_mut()` and `into_iter()`. They yield `&T`, `&mut T` and `T`.
+
+          The list stays borrowed for the whole loop, so you can't `push` to it or remove from it inside. Use `retain` to drop items by a condition, or collect the changes and apply them afterwards.
+    comparisons:
+      kotlin:
+        body: A Kotlin loop can't change the numbers in a list through its loop variable. You would write `prices.replaceAll { it + 1 }` or use positions.
+
+  - id: reach-the-number
+    type: fill-code
+    concepts: [vec-loops, mutable-references]
+    difficulty: 2
+    prompt: Complete the loop so that it doubles every number in the list.
+    snippet:
+      code: |
+        fn main() {
+            let mut points = vec![1, 4];
+            for point in [[items]] {
+                [[target]] *= 2;
+            }
+            println!("{points:?}");
+        }
+      expect: { output: '[2, 8]' }
+    blanks:
+      items:
+        label: What to loop over
+        accept: ['&mut points', 'points.iter_mut()']
+      target:
+        label: The number to change
+        accept: ['*point', '(*point)']
+    hint: The loop must be allowed to change the items. And `point` is a reference, so you still have to get to its number.
+    explanation: '`&mut points` lends the items for changing, and `*point` is the number behind the reference.'
+    explainedBy: change-or-use-up
+
+  - id: after-the-loop
+    type: multiple-choice
+    concepts: [vec-loops]
+    difficulty: 2
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let cities = vec![String::from("Porto"), String::from("Nara")];
+            for city in cities {
+                println!("{city}");
+            }
+            println!("{} cities", cities.len());
+        }
+      expect: { error: E0382 }
+    options:
+      - id: lend-list
+        text: Write `for city in &cities`
+      - id: mut-list
+        text: Write `let mut cities`
+        feedback: Nothing in the list changes. Who has the list after the loop?
+      - id: print-inside
+        text: Move the last line into the loop
+        feedback: Is the list still available once the loop has started?
+    answer: lend-list
+    hint: What happens to the list if nothing stands in front of it?
+    explanation: "`for city in cities` moves the list into the loop, so it's gone afterwards. That's error **E0382**. With `&cities`, the loop only borrows it."
+    explainedBy: change-or-use-up
+
+  - id: push-while-looping
+    type: multiple-choice
+    concepts: [vec-loops, mutable-references]
+    difficulty: 3
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn main() {
+            let mut queue = vec![1, 2];
+            for number in &queue {
+                queue.push(number + 10);
+            }
+            println!("{queue:?}");
+        }
+      expect: { error: E0502 }
+    options:
+      - id: still-borrowed
+        text: The list is changed while the loop is still reading it
+      - id: wrong-type
+        text: '`number + 10` has the wrong type for the list'
+        feedback: A whole number plus 10 is still a whole number.
+      - id: endless
+        text: The loop would never end
+        feedback: It might not, but the compiler doesn't check that. Who is using the list during the loop?
+    answer: still-borrowed
+    hint: How long does the loop need `&queue`?
+    explanation: The loop borrows `queue` until its last round, and `push` needs to change it in the meantime. That's error **E0502**. Put the new items in a second list, and add them after the loop.
+    explainedBy: change-or-use-up

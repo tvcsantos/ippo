@@ -1,0 +1,89 @@
+source: 44770d3e-1cce4270
+review: unreviewed
+title: Teste da unidade 4
+summary: Enche listas, percorre-as e trata do que corre mal.
+steps:
+  what-you-get:
+    prompt: '`list` é um `Vec<i32>` vazio. Liga cada expression àquilo que te dá.'
+    hint: Duas delas leem uma posição que não existe. Só uma dessas é cuidadosa.
+    explanation: Uma lista vazia tem comprimento 0. `get` responde com `None`, enquanto `[0]` insiste e causa um panic. E a palavra «list» não é um número, por isso `parse` dá-te um erro.
+    pairs:
+      length:
+        left: '`list.len()`'
+        right: O número 0
+      get:
+        left: '`list.get(0)`'
+        right: '`None`'
+      index:
+        left: '`list[0]`'
+        right: Um panic
+      parse:
+        left: '`"list".parse::<i32>()`'
+        right: Um `Err`
+
+  loop-and-change:
+    prompt: Completa o loop para que todos os preços subam 2.
+    hint: O loop precisa de mais do que ler, e `price` é uma reference.
+    explanation: '`&mut prices` empresta os elementos para os alterar. `*price` leva-te da reference ao número.'
+    blanks:
+      items:
+        label: Sobre o que fazer o loop
+      target:
+        label: O número a alterar
+
+  list-is-gone:
+    prompt: Este programa não compila. Que linha causa o erro?
+    hint: Quem é o owner da lista depois de o loop começar?
+    explanation: O loop fica com a lista, porque não há um `&` antes dela. Por isso, a última linha usa um valor de que já foi feito o move, o que é o erro **E0382**.
+    options:
+      push-line:
+        text: '`guests.push(String::from("Rui"));`'
+        feedback: A lista é `mut`, e o novo elemento tem o tipo certo.
+      print-guest:
+        text: '`println!("{guest}");`'
+        feedback: Dentro do loop, cada `guest` está lá para ser usado.
+      print-length:
+        text: '`println!("{}", guests.len());`'
+
+  panic-or-result:
+    prompt: Uma aplicação pede uma data, e alguém escreve «amnhã». O que deve fazer a função que lê a data?
+    hint: É um erro no programa, ou faz parte do uso normal?
+    explanation: As gralhas fazem parte do uso normal. Com um `Err`, a aplicação pode mostrar o que está mal e voltar a perguntar.
+    options:
+      panic:
+        text: Causar um panic, porque a data está errada
+        feedback: A aplicação fechava por causa de uma gralha. Isso serve a quem a usa?
+      return-error:
+        text: Devolver um `Err` que diz o que está mal
+      pick-date:
+        text: Devolver a data de hoje
+        feedback: A aplicação continuava com uma data errada, e ninguém dava por isso.
+
+  handle-each-error:
+    prompt: Completa o erro e o pattern que retira o seu valor.
+    hint: O texto que é mostrado diz-te de que nome o pattern precisa.
+    explanation: '`Err` envolve o erro quando este é devolvido. No `match`, `LiftError::TooHeavy(extra)` volta a retirar o 40.'
+    blanks:
+      error:
+        label: Variant de Result para um erro
+      pattern:
+        label: O erro com o seu valor
+
+  question-in-the-wrong-place:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: '`show` não devolve nada. Para onde poderia ir um erro?'
+    explanation: '`show` não pode devolver um erro, por isso `?` não é permitido aí, o que é o erro **E0277**. Tem de tratar ela própria do erro, por exemplo com um substituto.'
+    options:
+      handle-here:
+        text: Escrever `half(number).unwrap_or(0)` em `show`
+      question-main:
+        text: Escrever `show(8)?;` em `main`
+        feedback: O problema está dentro de `show`. O que pode ela devolver?
+      bigger-number:
+        text: Escrever `show(80);` em `main`
+        feedback: O compilador verifica os tipos, e não que número passas.
+
+  predict-the-whole:
+    prompt: O que mostra este programa? Escreve cada linha do resultado na sua própria linha.
+    hint: Percorre a lista elemento a elemento. O que faz `?` no terceiro?
+    explanation: Os dois primeiros textos são números, por isso o total passa para 4 e depois para 7. `"x"` não é, por isso `?` sai de `sum` com o erro. O 5 nunca é lido.

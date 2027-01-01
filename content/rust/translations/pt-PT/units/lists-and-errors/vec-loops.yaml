@@ -1,0 +1,92 @@
+source: 0207eb1f-f69523c7
+review: unreviewed
+title: Loops sobre vectors
+summary: Percorre uma lista para a ler, alterar ou consumir.
+steps:
+  borrow-to-read:
+    comparisons:
+      kotlin:
+        body: É `for (step in steps)`. O `&` é novidade, porque em Rust um loop sobre a lista simples consumia-a.
+    title: Percorrer os elementos
+    body: |-
+      Com `for`, podes percorrer uma lista, um elemento de cada vez. Não contas posições, por isso nenhuma pode estar errada.
+
+      Põe `&` antes da lista para a emprestares ao loop. Cada elemento é então uma reference, e continuas a ter a lista depois.
+
+      Para somares tudo, começa com uma variável a 0 antes do loop, e altera-a em cada elemento.
+    variants:
+      experienced:
+        title: for e iterators
+        body: |-
+          `for step in &steps` dá-te `&i32` e é o mesmo que um loop sobre `steps.iter()`. Comparar elementos precisa muitas vezes de um dereference, como em `*step > 5`, porque uma reference não é um número.
+
+          Também precisas da posição? Usa `for (index, step) in steps.iter().enumerate()`. Evita `for i in 0..steps.len()` com `steps[i]`: é mais longo e pode sair dos limites.
+
+  start-above-zero:
+    prompt: O que mostra este programa?
+    hint: Repara no valor com que `total` começa.
+    explanation: '`total` começa em 1, e o loop soma 2, 5 e 3. Dá 11.'
+
+  build-a-list:
+    prompt: Ordena estas linhas para que o programa mostre `[2, 4, 6]`.
+    hint: Onde tem de ser criada a nova lista, para ainda existir depois do loop?
+    explanation: A nova lista é criada antes do loop, cresce um elemento de cada vez, e é mostrada uma só vez no fim.
+
+  change-or-use-up:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, um loop não pode alterar os números de uma lista através da sua variável. Escreverias `prices.replaceAll { it + 1 }` ou usarias posições.
+    title: Alterá-los ou consumi-los
+    body: |-
+      O que escreves depois de `in` decide o que o loop pode fazer. Já conheces estas três formas dos methods:
+
+      - `&list` empresta os elementos, e só os podes **ler**
+      - `&mut list` permite-te **alterá-los**
+      - `list` **consome** a lista, e ficas com cada elemento
+
+      Com `&mut`, cada elemento é uma mutable reference. Para chegares ao número que está por trás, escreve `*` antes, como em `*price += 1`. Sem o `*`, estarias a alterar a reference e não o número.
+    variants:
+      experienced:
+        title: iter, iter_mut, into_iter
+        body: |-
+          `&list`, `&mut list` e `list` correspondem a `iter()`, `iter_mut()` e `into_iter()`. Dão-te `&T`, `&mut T` e `T`.
+
+          A lista fica emprestada durante todo o loop, por isso lá dentro não podes fazer `push` nem retirar elementos. Usa `retain` para eliminar elementos segundo uma condição, ou guarda as alterações e aplica-as depois.
+
+  reach-the-number:
+    prompt: Completa o loop para que duplique todos os números da lista.
+    hint: O loop tem de poder alterar os elementos. E `point` é uma reference, por isso ainda tens de chegar ao seu número.
+    explanation: '`&mut points` empresta os elementos para os alterar, e `*point` é o número por trás da reference.'
+    blanks:
+      items:
+        label: Sobre o que fazer o loop
+      target:
+        label: O número a alterar
+
+  after-the-loop:
+    prompt: Este programa não compila. Que alteração o corrige?
+    hint: O que acontece à lista se não houver nada antes dela?
+    explanation: '`for city in cities` faz move da lista para o loop, por isso já não existe depois. É o erro **E0382**. Com `&cities`, o loop apenas faz borrow dela.'
+    options:
+      lend-list:
+        text: Escrever `for city in &cities`
+      mut-list:
+        text: Escrever `let mut cities`
+        feedback: Nada muda na lista. Quem tem a lista depois do loop?
+      print-inside:
+        text: Passar a última linha para dentro do loop
+        feedback: A lista ainda está disponível depois de o loop começar?
+
+  push-while-looping:
+    prompt: Este programa não compila. Porquê?
+    hint: Durante quanto tempo precisa o loop de `&queue`?
+    explanation: O loop faz borrow de `queue` até à última volta, e entretanto `push` precisa de a alterar. É o erro **E0502**. Põe os novos elementos numa segunda lista, e acrescenta-os depois do loop.
+    options:
+      still-borrowed:
+        text: A lista é alterada enquanto o loop ainda a está a ler
+      wrong-type:
+        text: '`number + 10` tem o tipo errado para a lista'
+        feedback: Um número inteiro mais 10 continua a ser um número inteiro.
+      endless:
+        text: O loop nunca acabaria
+        feedback: Talvez não, mas o compilador não verifica isso. Quem está a usar a lista durante o loop?

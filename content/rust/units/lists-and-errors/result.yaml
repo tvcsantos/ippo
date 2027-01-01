@@ -1,0 +1,212 @@
+id: result
+title: Result
+summary: Return either a value or an error, and handle both.
+minutes: 7
+concepts: [result, match]
+review: unreviewed
+
+steps:
+  - id: value-or-error
+    type: explanation
+    title: A value or an error
+    body: |
+      `None` says that there is no value, but it doesn't say why. If something can go wrong, the caller usually wants to know the reason.
+
+      For that, Rust has the enum **`Result`**, with two variants:
+
+      - `Ok(value)` holds the value, if all went well
+      - `Err(error)` holds the error, if it didn't
+
+      The type names both: `Result<i32, String>` is either an `i32`, or an error that is a `String`.
+
+      The caller sees in the type that the function can fail, and uses `match` to handle both cases. In the example, `return` leaves the function at once with the error.
+    snippet:
+      code: |
+        fn share(cakes: i32, people: i32) -> Result<i32, String> {
+            if people == 0 {
+                return Err(String::from("nobody is here"));
+            }
+            Ok(cakes / people)
+        }
+
+        fn main() {
+            match share(12, 0) {
+                Ok(each) => println!("{each} each"),
+                Err(reason) => println!("no cake: {reason}"),
+            }
+        }
+      expect: { output: 'no cake: nobody is here' }
+    variants:
+      experienced:
+        title: Errors are values
+        body: |
+          `Result<T, E>` is an ordinary enum, `Ok(T)` or `Err(E)`. Failure is part of the signature, and `E` can be any type. A `String` is enough to begin with. The next lesson uses a type of its own.
+
+          `Result` is marked `#[must_use]`, so the compiler warns you if you ignore one. Use `Option` if "nothing" needs no reason, and `Result` if it does.
+    comparisons:
+      kotlin:
+        body: In Kotlin, the function would throw an exception, and nothing in its signature tells the caller. In Rust, the possible error is part of the return type.
+        code: |
+          fun share(cakes: Int, people: Int): Int {
+              require(people != 0) { "nobody is here" }
+              return cakes / people
+          }
+
+  - id: follow-the-result
+    type: predict-output
+    concepts: [result, match]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn book(seats: i32) -> Result<i32, String> {
+            if seats > 4 {
+                Err(String::from("too many"))
+            } else {
+                Ok(seats * 10)
+            }
+        }
+
+        fn main() {
+            match book(3) {
+                Ok(price) => println!("{price} euros"),
+                Err(reason) => println!("{reason}"),
+            }
+        }
+      expect: { output: 30 euros }
+    hint: Work out first which variant the function returns for 3.
+    explanation: 3 isn't more than 4, so the function returns `Ok(30)`. The first arm runs, with `price` as 30.
+    explainedBy: value-or-error
+
+  - id: wrap-both
+    type: fill-code
+    concepts: [result]
+    difficulty: 2
+    prompt: Complete the function so that it returns the temperature if it's possible, and an error otherwise.
+    snippet:
+      code: |
+        fn check(degrees: i32) -> Result<i32, String> {
+            if degrees < -273 {
+                [[failure]](String::from("too cold"))
+            } else {
+                [[success]](degrees)
+            }
+        }
+
+        fn main() {
+            println!("{:?}", check(20));
+            println!("{:?}", check(-300));
+        }
+      expect: { output: "Ok(20)\nErr(\"too cold\")" }
+    blanks:
+      failure:
+        label: Variant for the error
+        accept: [Err, 'Result::Err']
+      success:
+        label: Variant for the value
+        accept: [Ok, 'Result::Ok']
+    hint: Both are short forms. One comes from "error", the other means "all right".
+    explanation: '`Err` holds the reason, and `Ok` holds the value. You can write both without `Result::` in front.'
+    explainedBy: value-or-error
+
+  - id: not-the-value-yet
+    type: multiple-choice
+    concepts: [result]
+    difficulty: 2
+    prompt: This program doesn't compile. Why?
+    snippet:
+      code: |
+        fn share(cakes: i32, people: i32) -> Result<i32, String> {
+            if people == 0 {
+                return Err(String::from("nobody is here"));
+            }
+            Ok(cakes / people)
+        }
+
+        fn main() {
+            let each: i32 = share(12, 4);
+            println!("{each}");
+        }
+      expect: { error: E0308 }
+    options:
+      - id: still-a-result
+        text: '`share` gives you a `Result`, and not an `i32`'
+      - id: division
+        text: 12 can't be divided by 4 as whole numbers
+        feedback: It can, and the result is 3. Look at the types.
+      - id: missing-ok
+        text: The last line of `share` needs `return`
+        feedback: The last expression is returned without it. Look at `main`.
+    answer: still-a-result
+    hint: Compare the type after the arrow with the type of `each`.
+    explanation: The function can fail, so you get a `Result`, even if all goes well this time. Using it as a number is error **E0308**. Handle the error first.
+    explainedBy: value-or-error
+
+  - id: text-to-number
+    type: explanation
+    title: From text to number
+    body: |
+      Many functions in Rust return a `Result`. One that you'll use often is `parse`, which turns a text into a number. It can fail, because not every text is a number.
+
+      `"12".parse::<i32>()` means: try to read this text as an `i32`. The part between `<` and `>` says which type you want.
+
+      A `Result` has the same helpers as an `Option`. `unwrap_or(0)` gives you the value, or 0 if there was an error. And `if let Ok(number) = ...` runs the block only if it worked.
+    snippet:
+      code: |
+        fn main() {
+            let good = "12".parse::<i32>();
+            let bad = "twelve".parse::<i32>();
+
+            if let Ok(number) = good {
+                println!("{}", number + 1);
+            }
+            println!("{}", bad.unwrap_or(0));
+        }
+      expect: { output: "13\n0" }
+    variants:
+      experienced:
+        title: parse and the helpers
+        body: |
+          `parse` works for every type that implements `FromStr`. Name the type with `parse::<i32>()`, called the turbofish, or on the variable: `let n: Result<i32, _> = text.parse();`. It doesn't ignore spaces, so call `trim()` first on text that someone has typed.
+
+          `map` changes the value inside `Ok`, `map_err` the one inside `Err`. `ok()` throws the reason away and gives you an `Option`.
+    comparisons:
+      kotlin:
+        body: "`parse::<i32>()` is between `toInt()`, which throws, and `toIntOrNull()`, which doesn't say why it failed."
+
+  - id: parse-or-replace
+    type: predict-output
+    concepts: [result]
+    difficulty: 2
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let a = "7".parse::<i32>().unwrap_or(0);
+            let b = "7 cups".parse::<i32>().unwrap_or(1);
+            println!("{}", a + b);
+        }
+      expect: { output: '8' }
+    hint: Is the whole second text a number?
+    explanation: '`"7"` is a number, so `a` is 7. `"7 cups"` isn''t one, so `b` is the replacement 1. Together that''s 8.'
+    explainedBy: text-to-number
+
+  - id: option-or-result
+    type: match-pairs
+    concepts: [result]
+    difficulty: 2
+    prompt: What should each function return? Match it with the type that suits it.
+    pairs:
+      - id: always
+        left: Count the letters of a word
+        right: '`i32`'
+      - id: maybe
+        left: Find the first even number in a list
+        right: '`Option<i32>`'
+      - id: fails
+        left: Read a number that someone typed, and say what's wrong with it
+        right: '`Result<i32, String>`'
+    start: [fails, always, maybe]
+    hint: Ask whether there is always an answer, and whether a missing one needs a reason.
+    explanation: Counting always works. A list without even numbers isn't an error, only "nothing found". And if someone's typing is wrong, they want to know why.
+    explainedBy: value-or-error

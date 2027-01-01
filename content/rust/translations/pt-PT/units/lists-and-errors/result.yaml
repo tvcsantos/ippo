@@ -1,0 +1,90 @@
+source: f5a78372-bceb8e4d
+review: unreviewed
+title: Result
+summary: Devolve um valor ou um erro, e trata de ambos.
+steps:
+  value-or-error:
+    comparisons:
+      kotlin:
+        body: Em Kotlin, a função lançaria uma exceção, e nada na sua assinatura o diz a quem chama. Em Rust, o possível erro faz parte do tipo devolvido.
+    title: Um valor ou um erro
+    body: |-
+      `None` diz que não há um valor, mas não diz porquê. Se alguma coisa pode correr mal, quem chama a função costuma querer saber a razão.
+
+      Para isso, o Rust tem o enum **`Result`**, com duas variants:
+
+      - `Ok(value)` tem o valor, se tudo correu bem
+      - `Err(error)` tem o erro, se não correu
+
+      O tipo indica os dois: `Result<i32, String>` é um `i32`, ou um erro que é uma `String`.
+
+      Quem chama vê no tipo que a função pode falhar, e usa `match` para tratar dos dois casos. No exemplo, `return` sai logo da função com o erro.
+    variants:
+      experienced:
+        title: Os erros são valores
+        body: |-
+          `Result<T, E>` é um enum normal, `Ok(T)` ou `Err(E)`. A falha faz parte da assinatura, e `E` pode ser qualquer tipo. Para começar, uma `String` chega. A próxima lição usa um tipo próprio.
+
+          `Result` está marcado com `#[must_use]`, por isso o compilador avisa-te se ignorares um. Usa `Option` se «nada» não precisa de uma razão, e `Result` se precisa.
+  follow-the-result:
+    prompt: O que mostra este programa?
+    hint: Descobre primeiro que variant a função devolve para 3.
+    explanation: 3 não é maior do que 4, por isso a função devolve `Ok(30)`. Corre o primeiro arm, com `price` igual a 30.
+  wrap-both:
+    prompt: Completa a função para que devolva a temperatura se for possível, e um erro caso contrário.
+    hint: São ambas formas curtas. Uma vem da palavra inglesa «error», e a outra significa «tudo bem».
+    explanation: '`Err` tem a razão, e `Ok` tem o valor. Podes escrever ambos sem `Result::` antes.'
+    blanks:
+      failure:
+        label: Variant para o erro
+      success:
+        label: Variant para o valor
+  not-the-value-yet:
+    prompt: Este programa não compila. Porquê?
+    hint: Compara o tipo depois da seta com o tipo de `each`.
+    explanation: A função pode falhar, por isso recebes um `Result`, mesmo que desta vez tudo corra bem. Usá-lo como um número é o erro **E0308**. Trata primeiro do erro.
+    options:
+      still-a-result:
+        text: '`share` dá-te um `Result`, e não um `i32`'
+      division:
+        text: 12 não pode ser dividido por 4 em números inteiros
+        feedback: Pode, e o resultado é 3. Olha para os tipos.
+      missing-ok:
+        text: A última linha de `share` precisa de `return`
+        feedback: A última expression é devolvida sem ele. Olha para `main`.
+  text-to-number:
+    comparisons:
+      kotlin:
+        body: '`parse::<i32>()` fica entre `toInt()`, que lança uma exceção, e `toIntOrNull()`, que não diz porque falhou.'
+    title: De texto para número
+    body: |-
+      Muitas funções em Rust devolvem um `Result`. Uma que vais usar muitas vezes é `parse`, que transforma um texto num número. Pode falhar, porque nem todos os textos são números.
+
+      `"12".parse::<i32>()` significa: tenta ler este texto como um `i32`. A parte entre `<` e `>` diz que tipo queres.
+
+      Um `Result` tem as mesmas ajudas que uma `Option`. `unwrap_or(0)` dá-te o valor, ou 0 se tiver havido um erro. E `if let Ok(number) = ...` só corre o bloco se tiver funcionado.
+    variants:
+      experienced:
+        title: parse e as suas ajudas
+        body: |-
+          `parse` funciona com todos os tipos que implementam `FromStr`. Indica o tipo com `parse::<i32>()`, a que se chama turbofish, ou na variável: `let n: Result<i32, _> = text.parse();`. Não ignora espaços, por isso chama primeiro `trim()` num texto que alguém escreveu.
+
+          `map` altera o valor dentro de `Ok`, e `map_err` o que está dentro de `Err`. `ok()` deita fora a razão e dá-te uma `Option`.
+  parse-or-replace:
+    prompt: O que mostra este programa?
+    hint: O segundo texto é todo ele um número?
+    explanation: '`"7"` é um número, por isso `a` é 7. `"7 cups"` não é, por isso `b` é o substituto 1. Ao todo, dá 8.'
+  option-or-result:
+    prompt: O que deve devolver cada função? Liga-a ao tipo que lhe serve.
+    hint: Pergunta se há sempre uma resposta, e se a falta dela precisa de uma razão.
+    explanation: Contar funciona sempre. Uma lista sem números pares não é um erro, apenas «nada encontrado». E se alguém escreveu mal um número, quer saber porquê.
+    pairs:
+      always:
+        left: Contar as letras de uma palavra
+        right: '`i32`'
+      maybe:
+        left: Encontrar o primeiro número par de uma lista
+        right: '`Option<i32>`'
+      fails:
+        left: Ler um número que alguém escreveu, e dizer o que está mal nele
+        right: '`Result<i32, String>`'

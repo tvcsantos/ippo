@@ -1,0 +1,269 @@
+id: custom-errors
+title: Your own errors
+summary: List what can go wrong, so that the caller can react to each case.
+minutes: 7
+concepts: [custom-errors, match]
+review: unreviewed
+
+steps:
+  - id: an-enum-of-errors
+    type: explanation
+    title: An enum of errors
+    body: |
+      An error that is a text is good to read, but hard to react to. Should the caller compare the whole sentence? One changed word, and the comparison fails.
+
+      You know a type for "one of a few choices": an enum. Write one that lists what can go wrong, and use it as the error type.
+
+      The caller can then handle each error in its own arm. A pattern may go two levels deep: `Err(OrderError::SoldOut)` fits only if it's an error **and** exactly this one.
+    snippet:
+      code: |
+        enum OrderError {
+            SoldOut,
+            Closed,
+        }
+
+        fn order(hour: i32, left: i32) -> Result<i32, OrderError> {
+            if hour > 18 {
+                Err(OrderError::Closed)
+            } else if left == 0 {
+                Err(OrderError::SoldOut)
+            } else {
+                Ok(left - 1)
+            }
+        }
+
+        fn main() {
+            match order(12, 0) {
+                Ok(left) => println!("{left} left"),
+                Err(OrderError::SoldOut) => println!("try the tea"),
+                Err(OrderError::Closed) => println!("come back tomorrow"),
+            }
+        }
+      expect: { output: try the tea }
+    variants:
+      experienced:
+        title: Error enums
+        body: |
+          An error enum makes the ways to fail part of your interface. `match` is exhaustive here too, so a new kind of error shows up everywhere it has to be handled.
+
+          A public error type normally implements the traits `Debug`, `Display` and `std::error::Error`. Crates such as `thiserror` write that for you, and `anyhow` offers one general error type for applications.
+    comparisons:
+      kotlin:
+        body: This takes the place of a family of exception classes. The difference is that the compiler knows the complete list, and checks that you handle all of it.
+
+  - id: which-error
+    type: predict-output
+    concepts: [custom-errors, match]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        enum DoorError {
+            Locked,
+            Blocked,
+        }
+
+        fn open(locked: bool, boxes: i32) -> Result<i32, DoorError> {
+            if locked {
+                return Err(DoorError::Locked);
+            }
+            if boxes > 0 {
+                return Err(DoorError::Blocked);
+            }
+            Ok(1)
+        }
+
+        fn main() {
+            match open(false, 3) {
+                Ok(doors) => println!("{doors} open"),
+                Err(DoorError::Locked) => println!("find the key"),
+                Err(DoorError::Blocked) => println!("move the boxes"),
+            }
+        }
+      expect: { output: move the boxes }
+    hint: Go through `open` with `locked` as `false` and `boxes` as 3.
+    explanation: The door isn't locked, so the first `if` is skipped. There are 3 boxes, so the function returns `Err(DoorError::Blocked)`.
+    explainedBy: an-enum-of-errors
+
+  - id: name-the-error-type
+    type: fill-code
+    concepts: [custom-errors]
+    difficulty: 1
+    prompt: Complete the return type and the error.
+    snippet:
+      code: |
+        #[derive(Debug)]
+        enum AgeError {
+            Negative,
+        }
+
+        fn check(age: i32) -> Result<i32, [[type]]> {
+            if age < 0 {
+                return Err([[error]]);
+            }
+            Ok(age)
+        }
+
+        fn main() {
+            println!("{:?}", check(-1));
+        }
+      expect: { output: Err(Negative) }
+    blanks:
+      type:
+        label: Type of the error
+        accept: [AgeError]
+      error:
+        label: The error to return
+        accept: ['AgeError::Negative']
+    hint: One blank needs the type, and the other a value of that type.
+    explanation: The type is the enum, `AgeError`. The value is one of its variants, `AgeError::Negative`.
+    explainedBy: an-enum-of-errors
+
+  - id: errors-with-data
+    type: explanation
+    title: Errors that say more
+    body: |
+      "Too many" is a start, but "at most 6" helps more. Variants can store values, so an error can bring along what the caller needs to know.
+
+      The caller takes the value out in the pattern, as with any enum: `Err(BookingError::TooMany(limit))`.
+
+      It's often useful to give the error a method that prints it for people. Then the wording is in one place, and the rest of the program works with the variants.
+    snippet:
+      code: |
+        enum BookingError {
+            NoGuests,
+            TooMany(i32),
+        }
+
+        impl BookingError {
+            fn show(&self) {
+                match self {
+                    BookingError::NoGuests => println!("who is coming?"),
+                    BookingError::TooMany(limit) => println!("at most {limit}"),
+                }
+            }
+        }
+
+        fn book(guests: i32) -> Result<i32, BookingError> {
+            if guests == 0 {
+                Err(BookingError::NoGuests)
+            } else if guests > 6 {
+                Err(BookingError::TooMany(6))
+            } else {
+                Ok(guests)
+            }
+        }
+
+        fn main() {
+            if let Err(error) = book(9) {
+                error.show();
+            }
+        }
+      expect: { output: at most 6 }
+    variants:
+      experienced:
+        title: Payloads and messages
+        body: |
+          Store what the caller can act on, such as a limit, a position or the error from a lower level. Leave the sentence out of the data.
+
+          The usual home for the message is the trait `Display`, which makes `println!("{error}")` and `to_string()` work. Traits have a unit of their own later, so the example uses a plain method.
+    comparisons:
+      kotlin:
+        body: Like the properties of an exception class. A Rust error doesn't record a stack trace by itself, so put in what you need to find the cause.
+
+  - id: take-out-the-limit
+    type: fill-code
+    concepts: [custom-errors, match]
+    difficulty: 2
+    prompt: Complete the pattern so that the arm can print the missing amount.
+    snippet:
+      code: |
+        enum PayError {
+            Short(i32),
+        }
+
+        fn pay(price: i32, money: i32) -> Result<i32, PayError> {
+            if money < price {
+                Err(PayError::Short(price - money))
+            } else {
+                Ok(money - price)
+            }
+        }
+
+        fn main() {
+            match pay(10, 7) {
+                Ok(change) => println!("{change} back"),
+                [[pattern]] => println!("{missing} missing"),
+            }
+        }
+      expect: { output: 3 missing }
+    blanks:
+      pattern:
+        label: The case for too little money
+        accept:
+          [
+            'Err(PayError::Short(missing))',
+            'Result::Err(PayError::Short(missing))',
+          ]
+    hint: Work from the outside in. It's an error, then which one, then the name for its value.
+    explanation: '`Err(PayError::Short(missing))` fits the error and gives the amount inside the name `missing`, which is 10 − 7 = 3.'
+    explainedBy: errors-with-data
+
+  - id: unhandled-error
+    type: multiple-choice
+    concepts: [custom-errors, match]
+    difficulty: 2
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        enum SendError {
+            Offline,
+            TooLong(i32),
+        }
+
+        fn send(letters: i32) -> Result<i32, SendError> {
+            if letters > 100 {
+                return Err(SendError::TooLong(100));
+            }
+            Ok(letters)
+        }
+
+        fn main() {
+            match send(20) {
+                Ok(letters) => println!("sent {letters}"),
+                Err(SendError::TooLong(limit)) => println!("limit {limit}"),
+            }
+        }
+      expect: { error: E0004 }
+    options:
+      - id: prints-sent
+        text: It prints `sent 20`
+        feedback: '`send` would return `Ok(20)`. But is the `match` complete?'
+      - id: prints-limit
+        text: It prints `limit 100`
+        feedback: 20 letters are within the limit. And is the `match` complete?
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: List the variants of `SendError`, and look for each in the `match`.
+    explanation: Nothing handles `SendError::Offline`, which is error **E0004**. The function never returns it today, but its type says that it could.
+    explainedBy: an-enum-of-errors
+
+  - id: why-not-text
+    type: multiple-choice
+    concepts: [custom-errors]
+    difficulty: 2
+    prompt: A function can fail in three ways, and the program should react differently to each. Why is an enum better than a `String` as the error type?
+    options:
+      - id: shorter-program
+        text: The program gets shorter
+        feedback: You have to write the enum as well. What can the compiler do with it?
+      - id: no-failures
+        text: The function can't fail any more
+        feedback: It fails as often as before. What changes for the caller?
+      - id: complete-list
+        text: The compiler knows all three, and checks that each is handled
+    answer: complete-list
+    hint: Think about what `match` checks for an enum, and what it can't know about a text.
+    explanation: With an enum, a forgotten or misspelt error doesn't compile. A text could say anything, so the compiler can't help.
+    explainedBy: an-enum-of-errors

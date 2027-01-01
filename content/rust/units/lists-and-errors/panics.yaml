@@ -1,0 +1,187 @@
+id: panics
+title: Panic
+summary: See what happens when a program stops, and when it should.
+minutes: 6
+concepts: [panics, vectors]
+review: unreviewed
+
+steps:
+  - id: when-it-stops
+    type: explanation
+    title: When the program stops
+    body: |
+      You've seen that `cities[5]` stops the program if the list is too short. Rust calls that a **panic**.
+
+      After a panic, the program can't carry on. It shows a message with the line where it happened, and nothing after that line runs.
+
+      That sounds harsh, but the alternative is worse: a program that goes on with a wrong value and does damage later.
+
+      You can start a panic yourself with `panic!` and a message. Dividing a whole number by 0 causes one too.
+    snippet:
+      code: |
+        fn share(cakes: i32, people: i32) -> i32 {
+            if people == 0 {
+                panic!("nobody to share with");
+            }
+            cakes / people
+        }
+
+        fn main() {
+            println!("{}", share(12, 4));
+            // share(12, 0) would stop the program.
+        }
+      expect: { output: '3' }
+    variants:
+      experienced:
+        title: Unwinding
+        body: |
+          A panic unwinds the current thread: it runs the destructors on the way out, so files and locks are released. Set `RUST_BACKTRACE=1` to see the chain of calls.
+
+          It isn't meant as exception handling. `catch_unwind` exists, but a build can be set to abort at once. Arithmetic overflow panics in debug builds and wraps around in release builds, unless you configure it. `checked_add` and its relatives return an `Option` in both.
+    comparisons:
+      kotlin:
+        body: A panic looks like an uncaught exception, but you don't catch it to carry on. For errors that you expect, Rust uses ordinary return values.
+
+  - id: before-and-after
+    type: multiple-choice
+    concepts: [panics, vectors]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let cups = vec![3, 5];
+            println!("start");
+            println!("{}", cups[2]);
+            println!("end");
+        }
+      expect: { compiles: true }
+    options:
+      - id: start-then-stop
+        text: It prints `start`, then stops with an error
+      - id: both-lines
+        text: It prints `start` and `end`
+        feedback: What happens to the lines after a panic?
+      - id: does-not-compile
+        text: It doesn't compile
+        feedback: The list could have any length, so the compiler doesn't check the position.
+    answer: start-then-stop
+    hint: Go through the lines one by one. Which positions does the list have?
+    explanation: The program compiles and prints `start`. The list has only positions 0 and 1, so `cups[2]` panics, and the last line never runs.
+    explainedBy: when-it-stops
+
+  - id: write-a-panic
+    type: fill-code
+    concepts: [panics]
+    difficulty: 1
+    prompt: Complete the code so that the program stops with this message if the age is negative.
+    snippet:
+      code: |
+        fn check(age: i32) {
+            if age < 0 {
+                [[macro]]("an age can't be negative");
+            }
+            println!("age {age}");
+        }
+
+        fn main() {
+            check(30);
+        }
+      expect: { output: age 30 }
+    blanks:
+      macro:
+        label: What stops the program
+        accept: ['panic!', 'std::panic!']
+    hint: Like `println!`, its name ends with an exclamation mark.
+    explanation: "`panic!` stops the program and shows the message. Here the age is fine, so that line doesn't run."
+    explainedBy: when-it-stops
+
+  - id: insist-on-a-value
+    type: explanation
+    title: Insisting on a value
+    body: |
+      With an `Option`, you can also insist: "I'm sure there is a value, so give it to me". That's `unwrap()`. If you're wrong and it's `None`, the program panics.
+
+      `expect("...")` does the same, but with your own message. Use it to say why there must be a value. That helps whoever reads the error.
+
+      So when is a panic right?
+
+      - **Yes**, if it can only happen because of a mistake in the program
+      - **No**, if it can happen in normal use, such as a typing mistake or a missing file
+
+      For the second case, the next lesson shows a better way.
+    snippet:
+      code: |
+        fn main() {
+            let days = vec![5, 8, 2];
+            let first = days.first().expect("the list is never empty");
+            println!("{first}");
+        }
+      expect: { output: '5' }
+    variants:
+      experienced:
+        title: unwrap, expect and when to use them
+        body: |
+          `unwrap()` and `expect()` turn `None` or an error into a panic. They're fine in tests, in small experiments, and where you can prove that there is a value. Let the message of `expect` state that proof.
+
+          In a library, return an `Option` or a `Result`, and let the caller decide. Panic only if the caller has broken a documented rule, as indexing does.
+    comparisons:
+      kotlin:
+        body: '`unwrap()` is like `!!`, and `expect("...")` is like `requireNotNull(x) { "..." }`.'
+
+  - id: which-can-panic
+    type: multiple-answer
+    concepts: [panics, vectors]
+    difficulty: 2
+    prompt: '`list` is a `Vec<i32>`. Which of these can stop the program? Choose all that apply.'
+    options:
+      - id: index
+        text: '`list[5]`'
+      - id: get
+        text: '`list.get(5)`'
+        feedback: What does `get` give you if the position doesn't exist?
+      - id: unwrap
+        text: '`list.first().unwrap()`'
+      - id: unwrap-or
+        text: '`list.first().unwrap_or(&0)`'
+        feedback: This one names a replacement. When would it be used?
+    answers: [index, unwrap]
+    hint: For each one, imagine that the list is empty.
+    explanation: With an empty list, `list[5]` and `unwrap()` both panic. `get` gives you `None`, and `unwrap_or` uses the replacement.
+    explainedBy: insist-on-a-value
+
+  - id: right-place-for-panic
+    type: multiple-choice
+    concepts: [panics]
+    difficulty: 2
+    prompt: In which situation is a panic the right choice?
+    options:
+      - id: typing-mistake
+        text: Someone types `2o` where a number belongs
+        feedback: People make typing mistakes all the time. Should that end the program?
+      - id: no-network
+        text: The phone has no connection just now
+        feedback: That's part of normal use, for example in a tunnel.
+      - id: broken-rule
+        text: A list that your own code always fills turns out to be empty
+    answer: broken-rule
+    hint: Which one can only happen if the programmer made a mistake?
+    explanation: If your own code always fills the list, an empty one means that the code is wrong. It's better to stop and find out. The other two are part of normal use.
+    explainedBy: insist-on-a-value
+
+  - id: checked-subtraction
+    type: predict-output
+    modes: [experienced, transition, refresher]
+    concepts: [panics]
+    difficulty: 3
+    prompt: A `u8` can't be negative, and `checked_sub` subtracts without a panic. What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let stock: u8 = 3;
+            println!("{:?} {:?}", stock.checked_sub(1), stock.checked_sub(5));
+        }
+      expect: { output: Some(2) None }
+    hint: The result may be missing. Which type stands for that, and how does `:?` print it?
+    explanation: "`checked_sub` returns an `Option<u8>`. 3 − 1 fits, so it's `Some(2)`. 3 − 5 would be negative, so it's `None`."
+    explainedBy: when-it-stops

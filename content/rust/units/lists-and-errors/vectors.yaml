@@ -1,0 +1,226 @@
+id: vectors
+title: Vectors
+summary: Keep a list that grows, and read from it safely.
+minutes: 7
+concepts: [vectors, moves]
+review: unreviewed
+
+steps:
+  - id: a-list-that-grows
+    type: explanation
+    title: A list that grows
+    body: |
+      An array always has the same length. For a shopping list, that isn't enough, because you add things as you think of them.
+
+      A **vector** is a list that can grow. Its type is `Vec<i32>` for whole numbers, `Vec<String>` for texts, and so on. All items have the same type.
+
+      - `vec![4, 7]` creates a list with two items, and `Vec::new()` an empty one
+      - `push` adds an item to the end
+      - `len()` tells you how many there are
+
+      `push` changes the list, so the variable needs `mut`.
+    snippet:
+      code: |
+        fn main() {
+            let mut steps = vec![4, 7];
+            steps.push(9);
+            println!("{} items", steps.len());
+            println!("{steps:?}");
+        }
+      expect: { output: "3 items\n[4, 7, 9]" }
+    variants:
+      experienced:
+        title: Vec<T>
+        body: |
+          `Vec<T>` owns a growable buffer on the heap. It's made of a pointer, a length and a capacity. When `push` finds the buffer full, it moves the items to a larger one, so `push` is fast on average. `Vec::with_capacity` avoids this if you know the size.
+
+          `pop()` removes the last item and returns an `Option`. The type of an empty `Vec::new()` comes from what you do with it later.
+    comparisons:
+      kotlin:
+        body: "`Vec` is like a `MutableList`. There is no second type for a list that can't change, because `let` without `mut` already does that."
+        code: |
+          val steps = mutableListOf(4, 7)
+          steps.add(9)
+          println("${steps.size} items")
+
+  - id: count-the-items
+    type: predict-output
+    concepts: [vectors]
+    difficulty: 1
+    prompt: What does this program print?
+    snippet:
+      code: |
+        fn main() {
+            let mut cups = Vec::new();
+            cups.push(2);
+            cups.push(5);
+            cups.push(5);
+            println!("{}", cups.len());
+        }
+      expect: { output: '3' }
+    hint: "`len()` counts the items. It doesn't look at their values."
+    explanation: The list starts empty and gets three items. Having the same number twice is fine in a list.
+    explainedBy: a-list-that-grows
+
+  - id: add-an-item
+    type: fill-code
+    concepts: [vectors]
+    difficulty: 1
+    prompt: Complete the code so that the list can change, and gets `3` at the end.
+    snippet:
+      code: |
+        fn main() {
+            let [[keyword]] days = vec![1, 2];
+            days.[[method]](3);
+            println!("{days:?}");
+        }
+      expect: { output: '[1, 2, 3]' }
+    blanks:
+      keyword:
+        label: Word before days
+        accept: [mut]
+      method:
+        label: Method that adds an item
+        accept: [push]
+    hint: The first word allows changes. The method shares its name with what you do to a door.
+    explanation: '`push` adds an item to the end. It borrows the list for changing, so `days` must be `mut`.'
+    explainedBy: a-list-that-grows
+
+  - id: one-type-only
+    type: multiple-choice
+    concepts: [vectors]
+    difficulty: 1
+    prompt: What happens when you try to build and run this program?
+    snippet:
+      code: |
+        fn main() {
+            let mut ages = vec![30, 41];
+            ages.push("twelve");
+            println!("{}", ages.len());
+        }
+      expect: { error: E0308 }
+    options:
+      - id: prints-three
+        text: It prints `3`
+        feedback: Look at what kind of value each item is.
+      - id: prints-two
+        text: It prints `2`, because the text is left out
+        feedback: Rust doesn't quietly ignore a value.
+      - id: does-not-compile
+        text: It doesn't compile
+    answer: does-not-compile
+    hint: What type do the first two items have?
+    explanation: The list holds whole numbers, and `"twelve"` is a text. All items of a list have the same type, so this is error **E0308**.
+    explainedBy: a-list-that-grows
+
+  - id: read-an-item
+    type: explanation
+    title: Is it really there?
+    body: |
+      You can read an item by its position, as in an array: `cities[0]` is the first. But what if the list is shorter than you think? Then the program stops with an error while it runs.
+
+      `cities.get(0)` is the careful way. It gives you an `Option`: `Some` with a reference to the item, or `None` if there is no such position. You already know how to handle both.
+
+      Use `[ ]` only if you're sure that the position exists.
+    snippet:
+      code: |
+        fn main() {
+            let cities = vec!["Porto", "Nara"];
+            println!("{}", cities[1]);
+
+            match cities.get(5) {
+                Some(city) => println!("{city}"),
+                None => println!("no such city"),
+            }
+        }
+      expect: { output: "Nara\nno such city" }
+    variants:
+      experienced:
+        title: Index or get
+        body: |
+          Indexing is checked when the program runs, and **panics** if it's out of range. `get` returns `Option<&T>`, and `first()` and `last()` do the same for the ends. Positions have the type `usize`.
+
+          `list[0]` stands for the item itself. Assigning it to a variable would move it out of the vector, which is error E0507 for a type like `String`. Borrow with `&list[0]`, clone it, or take it out with `remove`.
+    comparisons:
+      kotlin:
+        body: "`get(5)` in Kotlin throws an exception, like `cities[5]`. Rust's `get` is closer to `getOrNull`."
+
+  - id: past-the-end
+    type: multiple-choice
+    concepts: [vectors]
+    difficulty: 2
+    prompt: '`cups` is a vector with 3 items. What does `cups[3]` do when the program runs?'
+    options:
+      - id: last-item
+        text: It gives you the last item
+        feedback: Count the positions, starting with the first one.
+      - id: stops
+        text: It stops the program with an error
+      - id: gives-zero
+        text: It gives you 0
+        feedback: Rust doesn't make up a value.
+      - id: gives-none
+        text: It gives you `None`
+        feedback: That's what the careful way does. Is this the careful way?
+    answer: stops
+    hint: Which position does the third item have?
+    explanation: The positions are 0, 1 and 2, so 3 is past the end. `cups[3]` stops the program, while `cups.get(3)` would give you `None`.
+    explainedBy: read-an-item
+
+  - id: careful-reading
+    type: fill-code
+    concepts: [vectors]
+    difficulty: 2
+    prompt: Complete the line so that it reads position 2 without ever stopping the program.
+    snippet:
+      code: |
+        fn main() {
+            let stops = vec![10, 20];
+            if let Some(stop) = [[call]] {
+                println!("stop {stop}");
+            } else {
+                println!("end of the line");
+            }
+        }
+      expect: { output: end of the line }
+    blanks:
+      call:
+        label: Read position 2 of stops
+        accept:
+          [
+            'stops.get(2)',
+            'stops.get(2usize)',
+            'stops.get(2_usize)',
+            'stops.iter().nth(2)',
+          ]
+    hint: You need the method that gives you an `Option`.
+    explanation: '`stops.get(2)` gives you `None` here, because the list has only positions 0 and 1. So the `else` block runs.'
+    explainedBy: read-an-item
+
+  - id: out-of-the-list
+    type: multiple-choice
+    modes: [experienced, transition, refresher]
+    concepts: [vectors, moves]
+    difficulty: 3
+    prompt: This program doesn't compile. Which change fixes it?
+    snippet:
+      code: |
+        fn main() {
+            let names = vec![String::from("Aiko"), String::from("Rui")];
+            let first = names[0];
+            println!("{first}, {}", names.len());
+        }
+      expect: { error: E0507 }
+    options:
+      - id: borrow-item
+        text: Write `let first = &names[0];`
+      - id: mutable-list
+        text: Write `let mut names`
+        feedback: The list isn't changed here. What would happen to the text?
+      - id: other-position
+        text: Write `let first = names[1];`
+        feedback: Both positions exist. What does the assignment do to a `String`?
+    answer: borrow-item
+    hint: Who would own the text after the assignment, and what would be left in the list?
+    explanation: The assignment would move a `String` out and leave a gap in the list, which is error **E0507**. A reference leaves the text where it is.
+    explainedBy: read-an-item

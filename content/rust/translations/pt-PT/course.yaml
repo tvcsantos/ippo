@@ -1,4 +1,4 @@
-source: 27432d7f-0152cb23
+source: 9c7c3447-107e3190
 name: Rust
 summary: Uma linguagem rápida que apanha erros de memória antes de o teu programa correr.
 
@@ -72,6 +72,24 @@ concepts:
   option:
     name: Option
     summary: Uma `Option` tem um valor ou não tem nada, e o compilador obriga-te a verificar qual dos casos é.
+  vectors:
+    name: Vectors
+    summary: Um `Vec` é uma lista que pode crescer, e ler uma posição que pode não existir dá-te uma `Option`.
+  vec-loops:
+    name: Loops sobre vectors
+    summary: Um loop pode ler, alterar ou consumir os elementos de uma lista, conforme a emprestas.
+  panics:
+    name: Panic
+    summary: Um panic para o programa quando este chega a um estado que nunca devia acontecer.
+  result:
+    name: Result
+    summary: Um `Result` é um valor ou um erro que diz o que correu mal.
+  custom-errors:
+    name: Os teus próprios erros
+    summary: Um enum de erros indica tudo o que pode correr mal, para que quem chama possa reagir a cada caso.
+  question-mark:
+    name: O operador ?
+    summary: '`?` retira o valor de um `Result`, ou devolve o erro a quem chamou.'
 
 units:
   foundations:
@@ -83,3 +101,6 @@ units:
   own-types:
     title: Os teus próprios tipos
     summary: Descreve as coisas à tua maneira, e deixa o compilador verificar os pormenores.
+  lists-and-errors:
+    title: Listas e erros
+    summary: Guarda tantos valores quantos quiseres, e decide o que acontece quando alguma coisa corre mal.
