@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Next Version Placeholder -->
 
+## [0.7.0](https://github.com/tvcsantos/ippo/compare/v0.6.0...v0.7.0) - 2027-01-01
+
+### ✨ Features
+
+- Add Rust unit 6 about closures and iterators ([212d874](https://github.com/tvcsantos/ippo/commit/212d874cf83c6777b2de741e45e78b72b752779e))
+- Add Rust unit 6 to the placement quiz ([98d1e89](https://github.com/tvcsantos/ippo/commit/98d1e8901297bf0133d0cdebee1f16f9f6e8d337))
+
+### 🐛 Bug Fixes
+
+- Show code inside bold text without its backticks ([3631a96](https://github.com/tvcsantos/ippo/commit/3631a961dc816979d6ccd5af0012b81ac7bac01a))
+
+### ⚡️ Performance
+
+- Store code colours in less space ([87b213a](https://github.com/tvcsantos/ippo/commit/87b213a82f8bfae1b2baeb39dce433ea534e6a35))
+
 ## [0.6.0](https://github.com/tvcsantos/ippo/compare/v0.5.0...v0.6.0) - 2027-01-01
 
 ### ✨ Features
