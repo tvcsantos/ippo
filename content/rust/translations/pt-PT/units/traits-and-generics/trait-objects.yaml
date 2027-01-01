@@ -74,9 +74,9 @@ steps:
       experienced:
         title: Estático ou dinâmico
         body: |-
-          Os generics passam por monomorphisation: chamadas rápidas que podem ser inlined, mas mais código. `dyn` tem uma só versão do código, à custa de uma chamada indireta e, normalmente, de uma alocação.
+          O código genérico passa por monomorphisation: chamadas rápidas que podem ser inlined, mas mais código. `dyn` tem uma só versão do código, à custa de uma chamada indireta e, normalmente, de uma alocação.
 
-          Nem todas as traits podem ser usadas com `dyn`. Os seus methods não podem, por exemplo, ser generic nem devolver `Self`, por isso `dyn Clone` não é possível. Usa `&dyn Trait` num parâmetro que só faz borrow: não precisas de uma `Box`.
+          Nem todas as traits podem ser usadas com `dyn`. Os seus methods não podem, por exemplo, ser genéricos nem devolver `Self`, por isso `dyn Clone` não é possível. Usa `&dyn Trait` num parâmetro que só faz borrow: não precisas de uma `Box`.
 
   pick-the-tool:
     prompt: Liga cada situação à ferramenta que lhe serve.

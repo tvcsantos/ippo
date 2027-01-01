@@ -1,6 +1,6 @@
 source: dd2307ab-9445ba39
 review: unreviewed
-title: Tipos generic
+title: Tipos genéricos
 summary: Escreve uma struct ou um enum que pode guardar qualquer tipo.
 steps:
   you-know-two-already:
@@ -16,7 +16,7 @@ steps:
       Quando crias um valor, o Rust vê o que lá puseste e preenche o tipo. No exemplo, `scores` é um `Pair<i32>` e `cities` é um `Pair<&str>`.
     variants:
       experienced:
-        title: Structs e enums generic
+        title: Structs e enums genéricos
         body: |-
           `Pair<T>` não é, por si só, um tipo. `Pair<i32>` e `Pair<&str>` são, e não têm nada que ver um com o outro: não podes atribuir um ao outro.
 
@@ -25,7 +25,7 @@ steps:
   name-the-type:
     prompt: 'A struct é `struct Parcel<T> { content: T }`. Liga cada valor ao seu tipo.'
     hint: Descobre primeiro o tipo do conteúdo. Depois, põe-no entre `<` e `>`.
-    explanation: '`T` pode ser qualquer tipo, até um que também seja generic. Uma encomenda com uma lista de números inteiros é um `Parcel<Vec<i32>>`.'
+    explanation: '`T` pode ser qualquer tipo, até um que também seja genérico. Uma encomenda com uma lista de números inteiros é um `Parcel<Vec<i32>>`.'
     pairs:
       number:
         left: '`Parcel { content: 5 }`'
@@ -74,14 +74,14 @@ steps:
         body: Em Kotlin, `T` é conhecido em todo o corpo da classe. Em Rust, o bloco `impl` está separado, por isso tem de voltar a anunciar `T`. `impl Pair<f64>` é como uma extension function em `Pair<Double>`.
     title: Methods para todos os T
     body: |-
-      Para dares methods a um tipo generic, escreve `impl<T> Pair<T>`. Parece uma repetição, mas cada parte tem a sua função:
+      Para dares methods a um tipo genérico, escreve `impl<T> Pair<T>`. Parece uma repetição, mas cada parte tem a sua função:
 
       - `impl<T>` anuncia o tipo em aberto
       - `Pair<T>` diz a que tipo pertencem os methods
 
       Por isso, lê-se assim: «para qualquer tipo `T`, aqui estão os methods de `Pair<T>`».
 
-      Dentro do bloco, `T` é o tipo deste par em particular. Tal como nas funções generic, podes fazer move de um `T` ou devolvê-lo, mas não podes fazer contas com ele.
+      Dentro do bloco, `T` é o tipo deste par em particular. Tal como nas funções genéricas, podes fazer move de um `T` ou devolvê-lo, mas não podes fazer contas com ele.
     variants:
       experienced:
         title: Blocos impl e type arguments

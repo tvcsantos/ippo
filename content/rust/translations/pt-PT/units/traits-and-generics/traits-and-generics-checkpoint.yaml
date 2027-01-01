@@ -15,7 +15,7 @@ steps:
         left: Deixar que `?` transforme outro erro no teu
         right: '`impl From<ParseIntError> for TripError`'
       compare:
-        left: Usar `<` numa função generic
+        left: Usar `<` numa função genérica
         right: '`T: PartialOrd`'
       mix:
         left: Guardar um chá e um bolo na mesma lista

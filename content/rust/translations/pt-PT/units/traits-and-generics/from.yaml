@@ -6,14 +6,14 @@ steps:
   one-type-into-another:
     comparisons:
       kotlin:
-        body: Faz o trabalho de funções como `toMinutes()`. Como é uma trait, o código generic e o operador `?` também a podem usar. Nenhuma das duas linguagens converte números sem lho pedires.
+        body: Faz o trabalho de funções como `toMinutes()`. Como é uma trait, o código genérico e o operador `?` também a podem usar. Nenhuma das duas linguagens converte números sem lho pedires.
     title: De um tipo para outro
     body: |-
       Já escreveste `String::from("tea")` muitas vezes. É a trait **`From`**, que em inglês significa «a partir de»: `String` sabe criar-se **a partir de** um texto entre aspas.
 
       Podes ensinar o mesmo aos teus próprios tipos. `impl From<Hours> for Minutes` diz como transformar horas em minutos. A trait tem uma função, `from`, que recebe o valor antigo e devolve o novo.
 
-      `From<Hours>` tem o tipo de origem entre `<` e `>`, porque `From` é generic. Um tipo pode ter várias, uma para cada tipo a partir do qual pode ser criado.
+      `From<Hours>` tem o tipo de origem entre `<` e `>`, porque `From` é genérica. Um tipo pode ter várias, uma para cada tipo a partir do qual pode ser criado.
 
       Aqui não há `self`, por isso chamas a função no tipo: `Minutes::from(trip)`.
     variants:

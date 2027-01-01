@@ -9,7 +9,7 @@ steps:
         body: 'Em Kotlin, `<T : Priced>` também é um upper bound. Mas aí escreverias muitas vezes apenas `item: Priced`. Em Rust, uma trait não é um tipo que um parâmetro possa ter diretamente.'
     title: Qualquer tipo que saiba fazer isto
     body: |-
-      Numa função generic, não podias fazer muito com um `T`, porque podia ser qualquer coisa. Agora podes pedir mais.
+      Numa função genérica, não podias fazer muito com um `T`, porque podia ser qualquer coisa. Agora podes pedir mais.
 
       `<T: Priced>` significa: `T` pode ser qualquer tipo, **desde que** tenha a trait `Priced`. É um **trait bound**, ou seja, uma condição.
 

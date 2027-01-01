@@ -91,11 +91,11 @@ concepts:
     name: O operador ?
     summary: '`?` retira o valor de um `Result`, ou devolve o erro a quem chamou.'
   generic-functions:
-    name: Funções generic
-    summary: Uma função generic funciona com muitos tipos, e cada chamada decide qual.
+    name: Funções genéricas
+    summary: Uma função genérica funciona com muitos tipos, e cada chamada decide qual.
   generic-types:
-    name: Tipos generic
-    summary: Uma struct ou um enum generic deixa em aberto o tipo do seu conteúdo, como fazem Vec e Option.
+    name: Tipos genéricos
+    summary: Uma struct ou um enum genérico deixa em aberto o tipo do seu conteúdo, como fazem Vec e Option.
   traits:
     name: Traits
     summary: Uma trait indica o que um tipo sabe fazer, e cada tipo diz como o faz.
@@ -104,7 +104,7 @@ concepts:
     summary: Uma trait pode trazer um method já feito, que cada tipo recebe se não escrever o seu.
   trait-bounds:
     name: Trait bounds
-    summary: Um bound diz o que um tipo generic tem de saber fazer, para que a função o possa usar.
+    summary: Um bound diz o que um tipo genérico tem de saber fazer, para que a função o possa usar.
   display:
     name: Display
     summary: Com a trait `Display`, decides como `{}` mostra o teu próprio tipo.
@@ -129,5 +129,5 @@ units:
     title: Listas e erros
     summary: Guarda tantos valores quantos quiseres, e decide o que acontece quando alguma coisa corre mal.
   traits-and-generics:
-    title: Traits e generics
+    title: Traits e código genérico
     summary: Escreve o código uma vez, e usa-o com muitos tipos.

@@ -1,6 +1,6 @@
 source: 3f65e43d-3ffc5468
 review: unreviewed
-title: Funções generic
+title: Funções genéricas
 summary: Escreve uma função uma vez, e chama-a com tipos diferentes.
 steps:
   a-type-to-fill-in:
@@ -13,7 +13,7 @@ steps:
 
       Em vez de o escreveres duas vezes, deixa o tipo em aberto. Escreve `<T>` depois do nome da função, e usa `T` onde estaria o tipo. `T` representa um tipo que cada chamada preenche.
 
-      A uma função assim chama-se **generic**, ou genérica. O nome `T` é um hábito, abreviatura de «tipo».
+      A uma função assim chama-se **genérica**, em inglês «generic». O nome `T` é um hábito, abreviatura de «tipo».
 
       Com `pick(3, 5, true)`, `T` é `i32`. Com dois textos, `T` é `&str`. O Rust descobre-o a partir dos valores que passas.
     variants:
