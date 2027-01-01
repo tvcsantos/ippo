@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/6b848cf0-9f5a-4b8c-8829-ef27a5abea8f
+![Ippo. Small steps. Big skills.](docs/images/banner.png)
 
 <p align="center">
   <a href="https://github.com/tvcsantos/ippo/actions/workflows/checks.yml"><img alt="Status of the checks on main" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/ippo/checks.yml?branch=main&label=checks"></a>
@@ -12,6 +12,10 @@ https://github.com/user-attachments/assets/6b848cf0-9f5a-4b8c-8829-ef27a5abea8f
 Ippo is a free web app for learning something new in short daily lessons. You can start with the Rust programming language, how AI works, or the basics of electricity and electronics.
 
 **[Open Ippo](https://tiago.santos.com.pt/ippo/)** · [Quick start](#quick-start) · [Developer guide](https://tiago.santos.com.pt/ippo/docs/)
+
+**Watch the introduction** (52 seconds)
+
+https://github.com/user-attachments/assets/6b848cf0-9f5a-4b8c-8829-ef27a5abea8f
 
 > [!NOTE]
 > Ippo is in early development. There are four courses so far, Rust with 51 draft lessons, AI basics with 7, Electricity basics with 22 and Electronics basics with 21. The community hasn't reviewed them yet. See the [current limitations](docs/limitations.md).
