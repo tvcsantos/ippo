@@ -81,6 +81,7 @@ You don't have to answer all of them. "I got lost at the second explanation" is 
 - **what you know:** for example "I use Rust at work" or "I'm new to programming"
 - **what you found:** the step's `id`, what's wrong, and a better version if you have one
 - **your verdict:** ready, or needs changes
+- **if you suggest new wording:** that you agree to the [contributor agreement](CONTRIBUTOR_AGREEMENT.md)
 
 If you found nothing wrong, please say so. That counts too.
 
@@ -117,8 +118,8 @@ The [plan](PLAN.md), [tasks](TASKS.md) and [product requirements](PRD.md) explai
 
 Some rules keep Ippo what it is:
 
-- **It costs nothing to run.** No servers, paid services or accounts.
-- **Nothing leaves the device.** No tracking, and no requests to other sites.
+- **The core app works on its own.** Learning never needs a server, a paid service or an account.
+- **Nothing leaves the device unless the learner asks.** No tracking, and no requests to other sites. Anything that sends data, such as a future sync, must be optional and off by default.
 - **A learner's code is never executed.**
 - **Rules live in `src/domain`,** without React, storage or the clock.
 - **Everything works** with a keyboard, a screen reader, touch, and a screen 360 pixels wide.
@@ -136,4 +137,6 @@ docs: explain how to review a lesson
 
 ## Licences
 
-By contributing, you agree that your work is shared under the project's licences: [CC BY-SA 4.0](content/LICENSE) for the lessons in `content/`, and [MIT](LICENSE) for everything else.
+Ippo is shared under [CC BY-SA 4.0](content/LICENSE) for the lessons in `content/`, and [MIT](LICENSE) for everything else. The [name and artwork](TRADEMARKS.md) are kept apart.
+
+Before we can include your work, you need to agree to the [contributor agreement](CONTRIBUTOR_AGREEMENT.md). You keep your copyright. You also let the project use your work under other terms, including in paid versions. Ippo has no paid version today, but one may come, and we'd rather you knew that before you help.

@@ -37,7 +37,7 @@ Ippo turns that mountain into steps you can take over a coffee. You learn one id
 - **Skip what you already know.** Answer a few questions first, and Ippo suggests where to start. If you know Kotlin, you can also see how Rust compares.
 - **Learn from a wrong answer.** Mix up two names in a program and Ippo tells you where to look. You never run out of tries, and you can practise your mistakes later.
 - **Keep going without a connection.** Once you've started a course, its lessons also work on a plane or in a tunnel.
-- **Keep your learning to yourself.** There's nothing to pay, no account to create, and no ads or tracking. Your progress stays on your device.
+- **Keep your learning to yourself.** Start learning free, without an account, ads or tracking. Your progress stays on your device.
 
 <p align="center">
   <picture>
@@ -104,3 +104,5 @@ Thanks for helping improve Ippo! Before you get started, take a look at our [con
 ## Licence
 
 Ippo's code is available under the [MIT License](LICENSE). The lessons in `content/` are under [CC BY-SA 4.0](content/LICENSE), and the Zen Maru Gothic font is under the [SIL Open Font License](public/zen-maru-gothic-license.txt).
+
+The Ippo name, logo and mascot aren't covered by these licences. See [what you can do with them](TRADEMARKS.md).

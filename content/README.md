@@ -8,4 +8,4 @@ Each course has a folder here. It can be about any subject. You can write or imp
 - [Every field explained](../docs/content/schema.md)
 - [Review a lesson without coding](../CONTRIBUTING.md#review-a-lesson-without-coding)
 
-The lessons are under [CC BY-SA 4.0](LICENSE).
+The lessons are under [CC BY-SA 4.0](LICENSE). To contribute one, you also need to agree to the [contributor agreement](../CONTRIBUTOR_AGREEMENT.md).

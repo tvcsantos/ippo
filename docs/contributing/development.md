@@ -84,6 +84,8 @@ The result is a folder of static files, `dist`. Offline use only works in this b
 
 ## Host your own copy
 
+If you change Ippo and publish the result, give it [your own name and artwork](https://github.com/tvcsantos/ippo/blob/main/TRADEMARKS.md).
+
 Any static host works, as long as it uses HTTPS. Browsers need that for offline use and installing. Addresses inside the app start with `#`, so the host needs no special rules.
 
 To host Ippo under a sub-path, set `BASE_PATH`, with a slash at both ends:

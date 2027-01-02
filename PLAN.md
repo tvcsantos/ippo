@@ -198,6 +198,6 @@ We target WCAG 2.2 AA and design for a 360 px wide screen first. Code scrolls in
 
 ## 12. Decisions made along the way
 
-1. **Licences:** MIT for the code and CC BY-SA 4.0 for the lessons in `content/`.
+1. **Licences:** MIT for the code and CC BY-SA 4.0 for the lessons in `content/`. The name and artwork are [kept apart](TRADEMARKS.md), and contributors accept an [agreement](CONTRIBUTOR_AGREEMENT.md).
 2. **Mascot:** Koishi (小石, "pebble"), a small mossy stone that matches the stepping stones.
 3. **Any subject:** the goal grew from programming languages to any subject after the first release. A course about programming names its `codeLanguage`; any other course leaves it out, and can't contain code or comparisons. Saved progress still calls a course a `language`, because renaming it would break existing progress and backups for no benefit to learners.
