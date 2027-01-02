@@ -9,7 +9,8 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before taking part. To rep
 | Say whether a lesson is correct and clear | [Review a lesson](#review-a-lesson-without-coding)                                                |
 | Report a mistake or a problem             | [Report a problem](#report-a-problem)                                                             |
 | Suggest a lesson or a course              | [Fill in the content form](https://github.com/tvcsantos/ippo/issues/new?template=new-content.yml) |
-| Write a lesson, exercise or comparison    | [Add content](docs/content/add-content.md)                                                        |
+| Write a lesson                            | [Add a lesson](docs/content/add-lesson.md)                                                        |
+| Add an exercise, drawing or comparison    | [Add to a lesson](docs/content/extend-lesson.md)                                                  |
 | Fix or improve the app                    | [Change the code](#change-the-code)                                                               |
 | Translate a lesson or the app             | [Translate](docs/content/translate.md)                                                            |
 | Add a new kind of question                | [Add an exercise type](docs/contributing/add-exercise-type.md)                                    |
@@ -118,12 +119,12 @@ The [plan](PLAN.md), [tasks](TASKS.md) and [product requirements](PRD.md) explai
 
 Some rules keep Ippo what it is:
 
-- **The core app works on its own.** Learning never needs a server, a paid service or an account.
+- **The core app works on its own.** Starting to learn never needs a server, an account or a payment. Extras can need them, including paid ones, as long as they stay optional.
 - **Nothing leaves the device unless the learner asks.** No tracking, and no requests to other sites. Anything that sends data, such as a future sync, must be optional and off by default.
 - **A learner's code is never executed.**
 - **Rules live in `src/domain`,** without React, storage or the clock.
 - **Everything works** with a keyboard, a screen reader, touch, and a screen 360 pixels wide.
-- **Published IDs and saved progress keep working.** See [changing the format](docs/architecture/progress.md#changing-the-format).
+- **Until version 1.0, IDs and the format of saved progress can change.** Say so in the commit message, because learners can lose progress. See [changing the format](docs/architecture/progress.md#changing-the-format).
 
 ### Commit messages
 

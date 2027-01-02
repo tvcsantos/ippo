@@ -2,7 +2,7 @@
 
 An exercise type has three parts: a schema, a handler that checks answers, and the controls on the screen. TypeScript tells you if one is missing.
 
-First, check that an [existing type](/content/schema#exercise-types) can't do the job. "Find the error" works well as `multiple-choice`, for example.
+First, check that an [existing type](../content/schema.md#exercise-types) can't do the job. "Find the error" works well as `multiple-choice`, for example.
 
 This page adds `short-answer`, where the learner types a word. It's a small example, not part of Ippo, where `fill-text` already does this job.
 
@@ -58,7 +58,7 @@ Then register it in `handlers`:
 - `solution` must be an answer that `evaluate` accepts.
 - Never run code that a learner typed.
 
-[Checking answers](/architecture/evaluation) explains the four functions.
+[Checking answers](../architecture/evaluation.md) explains the four functions.
 
 ## 3. Controls
 
@@ -133,7 +133,7 @@ You can skip this if the exercise has no code, or keeps it unchanged in `snippet
 
 ## 6. Documentation
 
-Add the type to the [content schema](/content/schema#exercise-types), the table in [writing style](/content/writing-lessons#exercises) and the table in [checking answers](/architecture/evaluation#how-each-type-is-checked). Update the number of types in the [current limitations](/limitations) too.
+Add the type to the [content schema](../content/schema.md#exercise-types), the table in [writing style](../content/writing-lessons.md#exercises) and the table in [checking answers](../architecture/evaluation.md#how-each-type-is-checked). Update the number of types in the [current limitations](../limitations.md) too.
 
 The schema page needs a YAML example of every type, in the same order as `exerciseSchema`. `npm test` fails without it.
 

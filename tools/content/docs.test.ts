@@ -21,16 +21,10 @@ async function examples(page: string): Promise<unknown[]> {
 }
 
 test('the guide to adding content has valid examples', async () => {
-  const [
-    concepts,
-    unit,
-    lesson,
-    exercises,
-    image,
-    comparison,
-    newCourse,
-    ...rest
-  ] = await examples('add-content');
+  const [concepts, unit, lesson, ...others] = await examples('add-lesson');
+  const [exercises, image, comparison, ...more] =
+    await examples('extend-lesson');
+  const [newCourse, ...rest] = await examples('add-course');
   z.array(conceptSchema).parse(concepts);
   unitSchema.parse(unit);
   lessonSchema.parse(lesson);
@@ -38,7 +32,7 @@ test('the guide to adding content has valid examples', async () => {
   courseSchema.parse(newCourse);
   z.object({ image: imageSchema }).parse(image);
   expect(comparison).toHaveProperty('comparisons.kotlin.body');
-  expect(rest).toEqual([]);
+  expect([...others, ...more, ...rest]).toEqual([]);
 });
 
 test('the schema page has a valid example of every exercise type', async () => {

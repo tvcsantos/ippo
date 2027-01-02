@@ -19,5 +19,12 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "tools", "*.config.ts", "docs/.vitepress/*.ts"]
+  "include": [
+    "src",
+    "tests",
+    "tools",
+    "*.config.ts",
+    "docs/.vitepress/*.ts",
+    "docs/.vitepress/theme/*.ts"
+  ]
 }

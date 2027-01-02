@@ -95,7 +95,7 @@ npm run dev
 
 Open the address it prints, usually <http://localhost:5173>. You should see the welcome screen, and your changes appear as you save them.
 
-The [development guide](docs/contributing/development.md) covers the remaining checks, which also need Rust and test browsers, as well as hosting. To go further, read about the [architecture](docs/architecture/overview.md) or [write a lesson](docs/content/add-content.md).
+The [development guide](docs/contributing/development.md) covers the remaining checks, which also need Rust and test browsers, as well as hosting. To go further, read about the [architecture](docs/architecture/overview.md) or [write a lesson](docs/content/add-lesson.md).
 
 ## Contributing
 

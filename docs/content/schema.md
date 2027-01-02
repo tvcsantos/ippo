@@ -4,6 +4,8 @@ Every field in the lesson files. `src/domain/content/schema.ts` defines them, an
 
 Unknown fields are errors, so a typing mistake can't go unnoticed.
 
+This page is for looking things up. If you're writing your first lesson, start with [Add a lesson](./add-lesson.md), which has a complete one to copy.
+
 ## Common values
 
 - **ID:** lowercase words joined by hyphens, such as `use-after-move`.
@@ -84,7 +86,7 @@ A program, and what the real compiler must do with it.
 
 ## Image
 
-A drawing for an explanation or an exercise. [Add an image](./add-content#add-an-image) says what the file can contain.
+A drawing for an explanation or an exercise. [Add an image](./extend-lesson.md#add-an-image) says what the file can contain.
 
 | Field     | Required | Meaning                                                 |
 | --------- | -------- | ------------------------------------------------------- |
@@ -341,6 +343,6 @@ The check also reports:
 - an exercise about a concept that its lesson doesn't list
 - a lesson without an exercise for one of the course's modes
 - a comparison with a language that Ippo doesn't know
-- a [translation](./translate) with a text that is missing or has no place in the English lesson
+- a [translation](./translate.md) with a text that is missing or has no place in the English lesson
 - code or a comparison in a course without a `codeLanguage`
 - an image that is missing, isn't used, or contains something that isn't allowed

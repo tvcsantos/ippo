@@ -4,14 +4,22 @@ Ippo is one web app made of static files. There is no server: lessons are files 
 
 ## The main idea
 
-```text
-lesson files ──▶ checked and highlighted while building ──▶ course ─┐
-                                                                    ├──▶ screens
-learner's actions ──▶ events, saved on the device ──▶ progress ─────┘
-```
+<div class="flow">
+  <ol>
+    <li>Lesson files</li>
+    <li>Checked and highlighted while building</li>
+    <li><strong>Course</strong></li>
+  </ol>
+  <ol>
+    <li>Learner's actions</li>
+    <li>Events, saved on the device</li>
+    <li><strong>Progress</strong></li>
+  </ol>
+  <p>Screens</p>
+</div>
 
 - A **course** is fixed when the app is built. Mistakes in a lesson stop the build, so they never reach a learner.
-- **Progress** is calculated from a list of events. Only the events are saved, never a level or a score. [Progress and storage](./progress) explains why.
+- **Progress** is calculated from a list of events. Only the events are saved, never a level or a score. [Progress and storage](./progress.md) explains why.
 
 ## Folders
 
@@ -28,6 +36,19 @@ learner's actions ──▶ events, saved on the device ──▶ progress ─�
 | `tests/`        | Browser tests, test courses and shared helpers                           |
 | `docs/`         | This guide                                                               |
 
+## Where to change things
+
+| To change                                 | Look in                                                         |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| The text of a button or message           | `src/messages/en.ts`, and the same place in the other languages |
+| A colour, size or font                    | `src/ui/styles/tokens.css`                                      |
+| What a screen shows                       | `src/screens/`                                                  |
+| When a concept is reviewed, or its level  | `src/domain/learning/rules.ts`                                  |
+| How much XP something earns               | `src/domain/gamification/rules.ts`                              |
+| Which ways of writing an answer are right | `src/domain/exercises/normalise.ts`                             |
+| What a lesson file can contain            | `src/domain/content/schema.ts`                                  |
+| What is saved about a learner             | `src/domain/progress/events.ts`                                 |
+
 ## One rule about dependencies
 
 `src/domain` is plain TypeScript. It doesn't import React, storage or screens, use browser features, or read the clock. Functions receive the date as an argument.
@@ -40,9 +61,9 @@ That makes every rule testable without a browser, including what happens after 3
 2. `tools/content/validate.ts` checks everything that involves several files, such as references and the order of lessons.
 3. `tools/content/highlight.ts` colours the code. The phone doesn't have to do this, and downloads no highlighter. Only the colours are stored, by position, because the course already contains the code.
 4. `tools/content/images.ts` checks the drawings. They become part of the page, so it allows only shapes, text and the app's own colours.
-5. `tools/content/loadTranslations.ts` puts the words of each [translation](../content/translate) into a copy of the course. Lessons without one stay in English.
+5. `tools/content/loadTranslations.ts` puts the words of each [translation](../content/translate.md) into a copy of the course. Lessons without one stay in English.
 6. `tools/content/vitePlugin.ts` makes the result available to the app as the module `virtual:content`. A small catalogue describes every course. Each course then has one file per language, and one for its code and drawings, so nobody downloads a course they don't take or a language they don't read.
-7. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules#modes).
+7. When a lesson opens, `resolveLesson` picks the steps and wording for the learner's [mode](./learning-rules.md#modes).
 
 ## A session
 

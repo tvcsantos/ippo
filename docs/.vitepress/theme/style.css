@@ -1,0 +1,339 @@
+/*
+ * Gives VitePress the look of the app. The colours, font and sizes come from
+ * src/ui/styles/tokens.css, and follow the theme that the reader chooses.
+ */
+:root {
+  /* The background of the banner and the app icon, in either theme. */
+  --indigo: #2d4b96;
+
+  --vp-font-family-base: var(--body);
+  --vp-font-family-mono: var(--mono);
+
+  --vp-c-bg: var(--ground);
+  --vp-c-bg-alt: var(--ground);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface);
+  --vp-c-border: var(--line-strong);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-soft);
+  --vp-c-text-3: var(--ink-soft);
+
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+  --vp-c-important-1: var(--accent);
+  --vp-c-important-2: var(--vp-c-brand-2);
+
+  --vp-code-color: var(--ink);
+  --vp-code-bg: color-mix(in srgb, var(--ink) 9%, transparent);
+  --vp-code-block-color: var(--ink);
+  --vp-code-block-bg: var(--surface);
+  --vp-input-bg-color: var(--surface);
+
+  /* Notes are the app's soft indigo, and code inside them stays readable. */
+  --vp-custom-block-font-size: var(--text-s);
+  --vp-custom-block-code-font-size: 0.875em;
+  --vp-custom-block-tip-code-bg: var(--vp-code-bg);
+  --vp-custom-block-important-bg: var(--accent-soft);
+  --vp-custom-block-important-code-bg: var(--vp-code-bg);
+
+  --vp-home-hero-name-color: #ffffff;
+  --vp-button-brand-bg: #ffffff;
+  --vp-button-brand-text: var(--indigo);
+  --vp-button-brand-hover-bg: #e3e9f6;
+  --vp-button-brand-hover-text: var(--indigo);
+  --vp-button-brand-active-bg: #e3e9f6;
+  --vp-button-brand-active-text: var(--indigo);
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-border: #a6bcf5;
+  --vp-button-alt-text: #ffffff;
+  --vp-button-alt-hover-bg: #203a78;
+  --vp-button-alt-hover-border: #a6bcf5;
+  --vp-button-alt-hover-text: #ffffff;
+  --vp-button-alt-active-bg: #203a78;
+  --vp-button-alt-active-border: #a6bcf5;
+  --vp-button-alt-active-text: #ffffff;
+}
+
+/* The app's colours follow the device. Here, the switch in the top bar decides. */
+:root:not(.dark) {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* Keeps the links readable, instead of on top of the indigo band. */
+.VPNav .VPNavBar {
+  background: var(--vp-nav-bg-color);
+}
+
+/* Headings */
+
+.VPNavBarTitle .title,
+.VPHero .name,
+.VPHero .text,
+.VPHero .VPButton,
+.VPFeature .title,
+.VPSidebarItem.level-0 > .item > .text,
+.vp-doc :is(h1, h2, h3, h4),
+.vp-doc .custom-block .custom-block-title {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.vp-doc :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  font-size: var(--text-3xl);
+}
+
+/* Space separates the sections well enough without a line. */
+.vp-doc h2 {
+  margin-top: 2rem;
+  border-top: 0;
+  font-size: var(--text-2xl);
+}
+
+.vp-doc h3 {
+  font-size: var(--text-xl);
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-size: var(--text-m);
+}
+
+/* A stepping stone marks the page that is open. */
+.VPSidebarItem.level-1.is-active > .item::before {
+  position: absolute;
+  top: 50%;
+  left: -1.125rem;
+  width: 0.75rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  translate: 0 -50%;
+}
+
+/* Code, tables and notes */
+
+.vp-doc div[class*='language-'] {
+  margin-inline: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.vp-doc .custom-block {
+  border-radius: var(--radius);
+}
+
+.vp-doc .custom-block :not(pre, a) > code {
+  color: var(--ink);
+}
+
+.vp-doc table {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.vp-doc :is(tr, tr:nth-child(2n), th) {
+  background: transparent;
+}
+
+.vp-doc :is(th, td) {
+  border: 0;
+  padding: 0.625rem 1rem;
+}
+
+.vp-doc td {
+  font-size: var(--text-s);
+}
+
+.vp-doc thead tr {
+  border-top: 0;
+}
+
+/* Home page, after the banner in the README */
+
+.VPHome .VPHero {
+  background: var(--indigo);
+}
+
+.VPHome .VPHomeHero {
+  margin-bottom: 3rem;
+}
+
+.VPHome .VPHero .name {
+  font-size: clamp(4rem, 3rem + 4vw, 6rem);
+  line-height: 1.1;
+}
+
+.VPHome .VPHero .text {
+  color: #e3e9f6;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  padding-top: 0.75rem;
+  line-height: 1.3;
+}
+
+.VPHome .VPHero .tagline {
+  color: #e3e9f6;
+  font-size: var(--text-l);
+  font-weight: 400;
+}
+
+.VPHome .VPHero .VPButton {
+  border-radius: var(--radius);
+}
+
+.VPHome .VPHero :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* The drawing is wide, unlike the square that VitePress expects. */
+.VPHome .VPHero .image {
+  margin: 0 0 1.5rem;
+}
+
+.VPHome .VPHero .image-container {
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+
+.VPHome .VPHero .image-src {
+  position: static;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  transform: none;
+}
+
+@media (min-width: 60rem) {
+  .VPHome .VPHero .container {
+    align-items: center;
+  }
+
+  .VPHome .VPHero .main {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .VPHome .VPHero .image {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .VPHome .VPHero .image-src {
+    max-width: 36rem;
+  }
+}
+
+.VPFeatures .VPFeature {
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+
+.VPFeature .title {
+  font-size: var(--text-l);
+}
+
+.VPFeature .details {
+  font-size: var(--text-s);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* The diagram on the architecture page: two lists that lead to one result */
+
+.vp-doc .flow {
+  --gap: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap) 0.75rem;
+  margin: 1.5rem 0;
+  font-size: var(--text-s);
+  line-height: 1.4;
+}
+
+.vp-doc .flow ol {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .flow :is(li, p) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.vp-doc .flow p {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: #ffffff;
+  grid-column: 1 / -1;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.vp-doc .flow li::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: var(--accent);
+  content: '↓' / '';
+  line-height: var(--gap);
+  translate: -50% 0;
+}
+
+@media (min-width: 40rem) {
+  .vp-doc .flow {
+    grid-template-columns: 3fr 1fr;
+    gap: 0.75rem var(--gap);
+  }
+
+  .vp-doc .flow ol {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, 1fr);
+    grid-row: auto;
+    gap: var(--gap);
+  }
+
+  .vp-doc .flow p {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .vp-doc .flow li::after {
+    top: 50%;
+    left: 100%;
+    width: var(--gap);
+    content: '→' / '';
+    line-height: 1;
+    translate: 0 -50%;
+  }
+}

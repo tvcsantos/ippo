@@ -16,7 +16,7 @@ A translated lesson contains only words. Answers, code, the shapes in drawings, 
 
 ## Translate a lesson
 
-You need the project running on your computer. See the setup in the [README](https://github.com/tvcsantos/ippo#development).
+You need the project [running on your computer](../get-started.md#set-up-the-project).
 
 1. **Create the file.** This copies the English text to where the translation belongs:
 

@@ -85,7 +85,7 @@ test('the developer guide opens next to the app', async ({ page }) => {
     .toBe(true);
 
   await page.goto(`${courseUrl}docs/`);
-  await expectHeading(page, 'Ippo docs');
+  await expectHeading(page, 'Ippo');
   await page.getByRole('link', { name: 'How Ippo works' }).click();
   await expectHeading(page, 'Architecture');
   await page.reload();
@@ -95,6 +95,30 @@ test('the developer guide opens next to the app', async ({ page }) => {
   await expect(
     page.getByRole('button', { name: 'Start learning' }),
   ).toBeVisible();
+});
+
+test('the developer guide can switch between light and dark', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(`${courseUrl}docs/architecture/overview.html`);
+  const background = () =>
+    page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = await background();
+
+  // Small screens keep the switch in a menu, which needs the page's script.
+  const menu = page
+    .getByRole('banner')
+    .getByRole('button', { name: 'Menu', exact: true });
+  const toggle = page.getByRole('switch', { name: 'Appearance' });
+  await expect(async () => {
+    if (!(await toggle.isVisible())) await menu.click({ timeout: 1000 });
+    await expect(toggle).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await toggle.click();
+  await expect.poll(background).not.toBe(light);
+  await toggle.click();
+  await expect.poll(background).toBe(light);
 });
 
 test('can be installed', async ({ page, request }) => {

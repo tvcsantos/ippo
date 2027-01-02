@@ -1,6 +1,6 @@
 # Writing style
 
-How to write a lesson that fits the others. [Add content](./add-content) covers the files.
+How to write a lesson that fits the others. [Add a lesson](./add-lesson.md) covers the files.
 
 ## Before you write
 
@@ -34,6 +34,14 @@ Learners share one lesson, and see a version of it that suits them.
 
 Courses that aren't about programming don't have the `transition` mode.
 
+Here is the same idea in both versions, shortened from the Rust lesson "Moves":
+
+> **Main text:** A value can only have one owner at a time. So what happens when you assign it to a second variable? Rust **moves** it. Think of handing someone a book: they have it now, and you don't.
+
+> **`experienced`:** Assigning a `String` transfers ownership. Only the small handle is copied (pointer, length and capacity), not the text on the heap.
+
+The first starts from a question and something familiar. The second goes straight to what a programmer would ask: what is copied, and what does it cost?
+
 ## Text
 
 - Use short sentences, everyday words and British spelling. Speak to the learner as "you".
@@ -41,7 +49,7 @@ Courses that aren't about programming don't have the `transition` mode.
 - Use small, concrete examples, such as tea, steps and cities. Avoid `foo` and `bar`.
 - Never call something "easy", "simple" or "obvious". It doesn't help someone who is stuck.
 - Use `**bold**` for a new term, once, and backticks for code. Start each line with `- ` for a short list. Links and other Markdown don't work in lessons.
-- Add an [image](./add-content#add-an-image) when a drawing explains something faster than words. The text must still make sense without it.
+- Add an [image](./extend-lesson.md#add-an-image) when a drawing explains something faster than words. The text must still make sense without it.
 
 ## Exercises
 
@@ -64,3 +72,26 @@ The three about code, `fill-code`, `predict-output` and `reorder-code`, are only
 - **A hint** helps with the thinking. It never contains the answer.
 - **The explanation** appears after the answer, and says why it's right.
 - **Fill-in answers** list every form that a careful learner might write.
+
+### An example
+
+This program is also from "Moves". The question is what happens when you try to build and run it:
+
+```rust
+fn main() {
+    let city = String::from("Kyoto");
+    let trip = city;
+    println!("{city}");
+}
+```
+
+It doesn't compile, because the text has moved to `trip`.
+
+| Part         | Doesn't help                          | Helps                                                                             |
+| ------------ | ------------------------------------- | --------------------------------------------------------------------------------- |
+| Wrong option | It prints `Paris`                     | It prints `Kyoto`                                                                 |
+| Feedback     | Wrong, it doesn't compile.            | Look at which variable is printed. Who owns the text by then?                     |
+| Hint         | Think about compiler errors.          | Check who owns the text when `println!` needs it.                                 |
+| Explanation  | The right answer is the third option. | `let trip = city;` moves the text to `trip`. Using `city` afterwards is an error. |
+
+Nobody would choose `Paris`, but `Kyoto` is what most other languages would print. The feedback and the hint in the middle column give the answer away, and the explanation there teaches nothing.

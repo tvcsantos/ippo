@@ -1,5 +1,7 @@
 # Progress and storage
 
+Ippo doesn't save a level, a streak or a score. It saves what the learner did, and calculates the rest from that each time. This page covers what is saved, where, and how backups work.
+
 ## Events
 
 Everything a learner does is saved as an **event**. Events are only ever added, never changed or deleted.
@@ -20,7 +22,25 @@ Every event also has:
 - `date` and `offset`: the calendar date where the learner was, and the time zone. Streaks and reviews use these.
 - `seq`: the order of events recorded at the same moment.
 
-The learner's actual answer isn't saved, only whether it was right.
+The learner's actual answer isn't saved, only whether it was right. For example, this is a right answer at the first attempt, without help:
+
+```json
+{
+  "type": "exercise-answered",
+  "id": "0b8f6f0e-5a0e-4c0f-9d55-2f6f2f1f7c11",
+  "at": "2026-03-07T18:20:11.000Z",
+  "date": "2026-03-07",
+  "offset": 0,
+  "seq": 4,
+  "sessionId": "c1a5d3c2-7a41-4f0b-8f63-0d0a4f6f9a20",
+  "language": "rust",
+  "exercise": "moves/use-after-move",
+  "concepts": ["moves"],
+  "correct": true,
+  "attempt": 1,
+  "assisted": false
+}
+```
 
 `src/domain/progress/events.ts` defines the exact format.
 
@@ -43,7 +63,7 @@ In events and settings, `language` holds a course's ID, even for a course such a
 
 Streaks, due reviews and the next lesson are calculated from this when a screen needs them.
 
-This has three benefits:
+Calculating everything has three benefits:
 
 - **Rules can change.** A new formula applies to the whole history, with nothing to convert.
 - **Devices can be combined.** Joining two histories means joining two lists.

@@ -42,6 +42,6 @@ See `src/domain/exercises/normalise.ts`.
 
 ## Attempts and help
 
-After a wrong answer, the learner can try again or ask for the answer. The feedback never gives the answer away. A hint or "Remind me" marks later attempts as assisted. [Learning rules](./learning-rules) explains how this affects levels and XP.
+After a wrong answer, the learner can try again or ask for the answer. The feedback never gives the answer away. A hint or "Remind me" marks later attempts as assisted. [Learning rules](./learning-rules.md) explains how this affects levels and XP.
 
 In the placement quiz, each question has one attempt, with no help or feedback.

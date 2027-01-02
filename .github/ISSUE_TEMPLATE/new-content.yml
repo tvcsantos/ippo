@@ -5,7 +5,7 @@ labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: The guide explains how to [add content](https://github.com/tvcsantos/ippo/blob/main/docs/content/add-content.md). An idea is enough to start.
+      value: The guide explains how to [add a lesson](https://github.com/tvcsantos/ippo/blob/main/docs/content/add-lesson.md). An idea is enough to start.
   - type: dropdown
     id: kind
     attributes:

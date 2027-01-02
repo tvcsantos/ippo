@@ -1,5 +1,7 @@
 # Learning rules
 
+Ippo brings each concept back after a while. The better the learner knows it, the longer the wait. This page says exactly how that works, and what it means for lessons, reviews and XP.
+
 The numbers on this page live in two small files: `src/domain/learning/rules.ts` and `src/domain/gamification/rules.ts`. If you change one, update this page too.
 
 ## Modes
@@ -38,6 +40,22 @@ A concept is due again some days after it was last tested:
 | Wait  | Same day | 1 day | 3 days | 7 days | 14 days | 30 days |
 
 An answer given with help doesn't restart the wait.
+
+### An example
+
+Someone finishes the lesson "Moves" on Monday 2 March, and then does every review when it's due:
+
+| Date          | First attempt        | Level | Due again     |
+| ------------- | -------------------- | ----- | ------------- |
+| Mon, 2 March  | Right, several times | 1     | Tue, 3 March  |
+| Tue, 3 March  | Right                | 2     | Fri, 6 March  |
+| Fri, 6 March  | Right, after a hint  | 2     | The same day  |
+| Sat, 7 March  | Right                | 3     | Sat, 14 March |
+| Sat, 14 March | Wrong                | 2     | Tue, 17 March |
+
+On Monday, several right answers count as one level because of the daily limit. On Friday, the answer came after a hint, so the concept stays due and is still waiting on Saturday.
+
+### What's in a review
 
 A review has up to 10 exercises, and up to 3 for each concept. The longest overdue concept comes first, then the weakest. Concepts take turns, so each one gets an exercise before any gets a second. For each concept, Ippo prefers:
 

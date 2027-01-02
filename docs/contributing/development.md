@@ -1,6 +1,6 @@
-# Development guide
+# Development
 
-Start with the setup in the [README](https://github.com/tvcsantos/ippo#development). This page covers everything after your first build.
+The commands, checks and releases behind Ippo. If the app isn't running on your computer yet, [set it up](../get-started.md#set-up-the-project) first.
 
 ## Technology
 
@@ -104,7 +104,7 @@ To publish your copy on GitHub Pages:
 
 1. Choose **GitHub Actions** as the source under **Settings → Pages** in your repository.
 2. In `.github/workflows/checks.yml`, change both `BASE_PATH` values to your repository's name, such as `/my-copy/`.
-3. Change the repository's address in `src/app/links.ts` and `docs/.vitepress/config.ts`. Otherwise, **Report a problem** and the links to GitHub lead to the original project.
+3. Change the repository's address in `src/app/links.ts` and `docs/.vitepress/config.ts`. Otherwise, **Report a problem** and the links to GitHub lead to the original project. Change the app's address in `docs/.vitepress/config.ts` too, for **Open Ippo**.
 
 > [!IMPORTANT]
 > A browser ties saved progress to the site's address. If the address changes, learners need to export a backup from the old one first.
