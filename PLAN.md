@@ -6,7 +6,7 @@ This plan covers the first public release. [PRD.md](PRD.md) describes the full p
 
 Ippo is an open-source web app for learning any subject in short daily lessons. Programming languages come first, starting with Rust. Anyone can open a link and start learning without an account. It can be added to a phone or desktop and works offline.
 
-**Hard rule: it costs nothing to run.** There is no server, paid service, app store or custom domain.
+**Hard rule for the first release: it costs nothing to run.** There is no server, paid service, app store or custom domain. Later versions may add optional extras, but [the core app must work without them](CONTRIBUTING.md#change-the-code).
 
 ### Decisions made
 

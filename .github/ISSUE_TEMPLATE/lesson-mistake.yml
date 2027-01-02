@@ -35,3 +35,10 @@ body:
     attributes:
       label: How would you put it?
       description: Optional. A better version, or a link that explains it.
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Can we use your wording?
+      description: Optional. Without this we can still fix the mistake, but in our own words.
+      options:
+        - label: I agree to the [contributor agreement](https://github.com/tvcsantos/ippo/blob/main/CONTRIBUTOR_AGREEMENT.md), version 1.0, for the wording I suggest.
